@@ -74,5 +74,5 @@ Generate the world wine map screen on a deep burgundy-brown (#2E100B) background
 ## ⑦ オンボーディング（任意）
 
 ```
-Generate an onboarding screen using the attached key visual as the full-screen background image (the wine bottle whose label unfolds into a vineyard storybook landscape), darkened slightly toward the bottom. Centered near the bottom, a floating Liquid Glass panel containing: the Vinostoria wordmark in ivory serif, the Japanese headline "飲んだワインで、ワインがわかっていく。" in ivory, a smaller line "この味には、理由がある。", and one prominent gold button "まずはスキャンしてみる". Quiet, cinematic, luxurious — like the cover of a storybook about wine.
+Generate an onboarding screen using the attached key visual as the full-screen background image (the wine bottle whose label unfolds into a vineyard storybook landscape), darkened slightly toward the bottom. Centered near the bottom, a floating Liquid Glass panel containing: the Vinostoria wordmark in ivory serif, the Japanese headline "その一杯には、まだ知らない物語がある。" in ivory, a smaller line "Every wine has a story worth discovering.", and one prominent gold button "まずはスキャンしてみる". Quiet, cinematic, luxurious — like the cover of a storybook about wine.
 ```
