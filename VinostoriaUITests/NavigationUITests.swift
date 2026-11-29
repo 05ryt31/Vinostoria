@@ -2,6 +2,18 @@ import XCTest
 
 final class NavigationUITests: XCTestCase {
     @MainActor
+    func testAppleButtonAppearsForSignedOutAccount() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launch()
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+        XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")
+    }
+
+    @MainActor
     func testTabNavigationAndScanDismissal() {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
