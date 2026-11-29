@@ -33,7 +33,7 @@ struct MyPageSignInSection: View {
         }
     }
 
-    private enum State {
+    private enum AccountState {
         case loading
         case signedOut(AuthenticationFailure?)
         case owner(AuthOwner, AuthenticationFailure?)
@@ -44,7 +44,7 @@ struct MyPageSignInSection: View {
 
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
-    @State private var state: State = .loading
+    @State private var state: AccountState = .loading
     @State private var sessionEndConfirmation: SessionEnd?
     @State private var signsIn = false
 
