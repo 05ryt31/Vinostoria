@@ -1,0 +1,51 @@
+name: iOS
+
+on:
+  pull_request:
+    paths:
+      - 'Config/**'
+      - 'Vinostoria*/**'
+      - '.github/workflows/ios.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Config/**'
+      - 'Vinostoria*/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: iPhone simulator tests
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run unit and UI tests
+        run: |
+          xcodebuild -version
+          device_id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted(
+              (key for key in devices if ".iOS-" in key),
+              key=lambda key: tuple(map(int, key.split(".iOS-")[1].split("-"))),
+              reverse=True,
+          )
+          for runtime in runtimes:
+              if int(runtime.split(".iOS-")[1].split("-")[0]) < 26:
+                  continue
+              phone = next((d for d in devices[runtime] if d["name"].startswith("iPhone ")), None)
+              if phone:
+                  print(phone["udid"])
+                  break
+          else:
+              sys.exit("An iOS 26 or later iPhone simulator is required.")
+          ')
+          xcodebuild -project Vinostoria.xcodeproj -scheme Vinostoria \
+            -destination "platform=iOS Simulator,id=$device_id" \
+            -parallel-testing-enabled NO test
