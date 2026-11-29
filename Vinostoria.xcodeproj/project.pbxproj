@@ -1,0 +1,467 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */; };
+		1A384278D108E62D74F54E9E /* BottleCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = D22F934BFAE04934A17C0BF4 /* BottleCards.swift */; };
+		4CF612B9DD00214234510D3A /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5520FCEBF670CEFA44A66C8F /* Brand.swift */; };
+		502107CDF133E115D9E8DB8B /* DesignSystemPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9170CB17A1F8C41F540E6E9 /* DesignSystemPreviews.swift */; };
+		5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3967CC45207290F99C70CBBB /* VinostoriaApp.swift */; };
+		62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D41C6756DA67105D8EBA64 /* TabBar.swift */; };
+		AB8DECA19DD99853CD4AAD5F /* NavigationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BDA171420F22A277306DAA /* NavigationUITests.swift */; };
+		B8036505F1793E2081DBC23E /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68532C039B999CCFB99604C5 /* AppShell.swift */; };
+		D7D683142529FE2069D6E44F /* RatingStars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA4208E8CE5A73D8366C576 /* RatingStars.swift */; };
+		E16DF96F0B02EEB318530ACD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */; };
+		F598D27A382DDF3D3CDA8F31 /* SliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4812AD87765AE7B9786848B3 /* SliderRow.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5431A0CF0C4E7A1DD5C8992C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 112159A4ABD6F484045B17F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 14BC864DD6CDC1061537777D;
+			remoteInfo = Vinostoria;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		24BDA171420F22A277306DAA /* NavigationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationUITests.swift; sourceTree = "<group>"; };
+		3967CC45207290F99C70CBBB /* VinostoriaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VinostoriaApp.swift; sourceTree = "<group>"; };
+		4812AD87765AE7B9786848B3 /* SliderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderRow.swift; sourceTree = "<group>"; };
+		4DA4208E8CE5A73D8366C576 /* RatingStars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingStars.swift; sourceTree = "<group>"; };
+		5520FCEBF670CEFA44A66C8F /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		68532C039B999CCFB99604C5 /* AppShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShell.swift; sourceTree = "<group>"; };
+		73D41C6756DA67105D8EBA64 /* TabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBar.swift; sourceTree = "<group>"; };
+		A9170CB17A1F8C41F540E6E9 /* DesignSystemPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemPreviews.swift; sourceTree = "<group>"; };
+		B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCard.swift; sourceTree = "<group>"; };
+		D22F934BFAE04934A17C0BF4 /* BottleCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleCards.swift; sourceTree = "<group>"; };
+		F6CADA1B88F45194EF87C673 /* Vinostoria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vinostoria.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */ = {
+			isa = PBXGroup;
+			children = (
+				BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */,
+				749EAA519CD1763DDEAA95A7 /* App */,
+				A72A4B96CC4F3C65D7740865 /* DesignSystem */,
+				F205BB3A2264500437A2FF0C /* Previews */,
+			);
+			path = Vinostoria;
+			sourceTree = "<group>";
+		};
+		4CD94654ACBFA53594C011EC /* VinostoriaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				24BDA171420F22A277306DAA /* NavigationUITests.swift */,
+			);
+			path = VinostoriaUITests;
+			sourceTree = "<group>";
+		};
+		749EAA519CD1763DDEAA95A7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				68532C039B999CCFB99604C5 /* AppShell.swift */,
+				3967CC45207290F99C70CBBB /* VinostoriaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A72A4B96CC4F3C65D7740865 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				D22F934BFAE04934A17C0BF4 /* BottleCards.swift */,
+				5520FCEBF670CEFA44A66C8F /* Brand.swift */,
+				4DA4208E8CE5A73D8366C576 /* RatingStars.swift */,
+				4812AD87765AE7B9786848B3 /* SliderRow.swift */,
+				C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */,
+				73D41C6756DA67105D8EBA64 /* TabBar.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		D917E2F25A7736A555C95102 = {
+			isa = PBXGroup;
+			children = (
+				33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */,
+				4CD94654ACBFA53594C011EC /* VinostoriaUITests */,
+				E0FC9143FFA03ADBC4C22BA6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E0FC9143FFA03ADBC4C22BA6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F6CADA1B88F45194EF87C673 /* Vinostoria.app */,
+				B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F205BB3A2264500437A2FF0C /* Previews */ = {
+			isa = PBXGroup;
+			children = (
+				A9170CB17A1F8C41F540E6E9 /* DesignSystemPreviews.swift */,
+			);
+			path = Previews;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		14BC864DD6CDC1061537777D /* Vinostoria */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F077A0B28F52107E71E5626 /* Build configuration list for PBXNativeTarget "Vinostoria" */;
+			buildPhases = (
+				AC33043B220A3EA8208E3054 /* Sources */,
+				1FA9B931CBECF5E06DC2BCEC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Vinostoria;
+			packageProductDependencies = (
+			);
+			productName = Vinostoria;
+			productReference = F6CADA1B88F45194EF87C673 /* Vinostoria.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9038BCC807ABD01E7AD700A3 /* VinostoriaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11C246C6153A29CE1C6B9BC /* Build configuration list for PBXNativeTarget "VinostoriaUITests" */;
+			buildPhases = (
+				9AA5506E923D522E3A33D788 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1D27A9E0FDAC023D3E9D6B1 /* PBXTargetDependency */,
+			);
+			name = VinostoriaUITests;
+			packageProductDependencies = (
+			);
+			productName = VinostoriaUITests;
+			productReference = B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		112159A4ABD6F484045B17F6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9038BCC807ABD01E7AD700A3 = {
+						TestTargetID = 14BC864DD6CDC1061537777D;
+					};
+				};
+			};
+			buildConfigurationList = B476A39F5E087594EF1838E0 /* Build configuration list for PBXProject "Vinostoria" */;
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ja,
+			);
+			mainGroup = D917E2F25A7736A555C95102;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E0FC9143FFA03ADBC4C22BA6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				14BC864DD6CDC1061537777D /* Vinostoria */,
+				9038BCC807ABD01E7AD700A3 /* VinostoriaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1FA9B931CBECF5E06DC2BCEC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E16DF96F0B02EEB318530ACD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9AA5506E923D522E3A33D788 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB8DECA19DD99853CD4AAD5F /* NavigationUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC33043B220A3EA8208E3054 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8036505F1793E2081DBC23E /* AppShell.swift in Sources */,
+				1A384278D108E62D74F54E9E /* BottleCards.swift in Sources */,
+				4CF612B9DD00214234510D3A /* Brand.swift in Sources */,
+				502107CDF133E115D9E8DB8B /* DesignSystemPreviews.swift in Sources */,
+				D7D683142529FE2069D6E44F /* RatingStars.swift in Sources */,
+				F598D27A382DDF3D3CDA8F31 /* SliderRow.swift in Sources */,
+				0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */,
+				62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */,
+				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E1D27A9E0FDAC023D3E9D6B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 14BC864DD6CDC1061537777D /* Vinostoria */;
+			targetProxy = 5431A0CF0C4E7A1DD5C8992C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		010F4D866C77F9B4D836D872 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		148DCE2FFD94337823ECD858 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Vinostoria;
+			};
+			name = Debug;
+		};
+		6130C56A440EBC31C3340EC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		686EA79DD768C3124DA5BB42 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Vinostoria;
+			};
+			name = Release;
+		};
+		ABFF1B2FB6957D101E726B98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FDD5F9C90D0ACC80025DA45E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0F077A0B28F52107E71E5626 /* Build configuration list for PBXNativeTarget "Vinostoria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABFF1B2FB6957D101E726B98 /* Debug */,
+				FDD5F9C90D0ACC80025DA45E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A11C246C6153A29CE1C6B9BC /* Build configuration list for PBXNativeTarget "VinostoriaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				148DCE2FFD94337823ECD858 /* Debug */,
+				686EA79DD768C3124DA5BB42 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B476A39F5E087594EF1838E0 /* Build configuration list for PBXProject "Vinostoria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6130C56A440EBC31C3340EC1 /* Debug */,
+				010F4D866C77F9B4D836D872 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 112159A4ABD6F484045B17F6 /* Project object */;
+}
