@@ -70,8 +70,8 @@ struct AppShell: View {
                     .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
             }
         }
-        .fullScreenCover(item: scanOwner) { _ in
-            ScanShell()
+        .fullScreenCover(item: scanOwner) { owner in
+            BottleScanFlow(ownerID: owner.id)
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }
@@ -185,28 +185,16 @@ private struct HomeShell: View {
     }
 }
 
-private struct ScanShell: View {
-    @Environment(\.dismiss) private var dismiss
+private struct BottleScanFlow: View {
+    let ownerID: UUID
+    @State private var mode: ScanMode = .bottle
+    @State private var photo: ScanPhoto?
 
     var body: some View {
-        NavigationStack {
-            ContentUnavailableView {
-                Label("ボトルスキャン", systemImage: "viewfinder")
-                    .accessibilityIdentifier("screen.scan")
-            } description: {
-                Text("ボトルを撮影するための画面です。")
-            }
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Label("閉じる", systemImage: "xmark")
-                            .labelStyle(.iconOnly)
-                    }
-                    .accessibilityIdentifier("scan.close")
-                }
-            }
+        if let photo {
+            ScanPhotoReview(photo: photo) { self.photo = nil }
+        } else {
+            ScanScreen(ownerID: ownerID, mode: $mode) { photo = $0 }
         }
     }
 }

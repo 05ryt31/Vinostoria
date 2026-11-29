@@ -7,6 +7,8 @@
         <key>NSAllowsLocalNetworking</key>
         <true/>
     </dict>
+    <key>NSCameraUsageDescription</key>
+    <string>ワインのボトルやラベルを撮影するためにカメラを使います。</string>
     <key>VINOSTORIA_SUPABASE_PUBLISHABLE_KEY</key>
     <string>$(VINOSTORIA_SUPABASE_PUBLISHABLE_KEY)</string>
     <key>VINOSTORIA_SUPABASE_URL</key>

@@ -40,6 +40,36 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testScanImportsPhotoFromSystemLibrary() throws {
+        guard ProcessInfo.processInfo.environment["VINOSTORIA_SCAN_PICKER_TEST"] == "1" else {
+            throw XCTSkip("Run on a disposable simulator seeded with one test image.")
+        }
+
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launch()
+        app.buttons["tab.scan"].tap()
+
+        let library = app.buttons["scan.library"]
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        app.buttons["ラベル"].tap()
+        XCTAssertEqual(app.staticTexts["screen.scan"].label, "ラベルを枠に合わせてください")
+        library.tap()
+
+        let fixture = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        guard fixture.waitForExistence(timeout: 10) else {
+            XCTFail("The system photo picker did not show an image on the disposable simulator.")
+            return
+        }
+        fixture.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["scan.preview"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["scan.retake"].tap()
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["screen.scan"].label, "ラベルを枠に合わせてください")
+    }
+
+    @MainActor
     func testLocalSupabaseGuestSurvivesRelaunch() throws {
         let environment = ProcessInfo.processInfo.environment
         guard let url = environment["VINOSTORIA_LIVE_TEST_URL"],
