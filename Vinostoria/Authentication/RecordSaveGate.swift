@@ -1,29 +1,58 @@
 import Foundation
 import Observation
 
+struct RecordSaveDraft: Equatable, Sendable {
+    let id: UUID
+    let ownerID: UUID
+}
+
+struct RecordSaveAuthorization: Equatable, Sendable {
+    let draft: RecordSaveDraft
+    let ownerID: UUID
+}
+
 @MainActor
 @Observable
 final class RecordSaveGate {
-    struct Prompt: Identifiable {
+    struct Prompt: Identifiable, Equatable {
+        enum Step: Hashable {
+            case linkApple
+            case confirmExistingAccount
+            case signInExistingAccount
+        }
+
         let id: UUID
+        let step: Step
     }
 
     private struct Save {
         let id = UUID()
-        let ownerID: UUID
-        let perform: @MainActor (UUID) async throws -> Void
+        let draft: RecordSaveDraft
+        let perform: @MainActor (RecordSaveAuthorization) async throws -> Void
+
+        func prompt(_ step: Prompt.Step) -> Prompt {
+            Prompt(id: id, step: step)
+        }
+    }
+
+    private struct SwitchAccount {
+        let save: Save
+        let appleUserID: String
     }
 
     private enum Phase {
         case idle
         case checking
-        case waitingForApple(Save)
-        case linkingApple(Save)
+        case waitingForLink(Save)
+        case confirmingSwitch(SwitchAccount)
+        case waitingForSwitch(SwitchAccount)
+        case authorizing(Prompt)
         case saving
     }
 
     private let authentication: AuthenticationSession
     private var phase: Phase = .idle
+    private var retryAuthorization: RecordSaveAuthorization?
     private(set) var failure: AuthenticationFailure?
 
     init(authentication: AuthenticationSession) {
@@ -32,8 +61,14 @@ final class RecordSaveGate {
 
     var prompt: Prompt? {
         switch phase {
-        case .waitingForApple(let save), .linkingApple(let save):
-            Prompt(id: save.id)
+        case .waitingForLink(let save):
+            save.prompt(.linkApple)
+        case .confirmingSwitch(let attempt):
+            attempt.save.prompt(.confirmExistingAccount)
+        case .waitingForSwitch(let attempt):
+            attempt.save.prompt(.signInExistingAccount)
+        case .authorizing(let prompt):
+            prompt
         case .idle, .checking, .saving:
             nil
         }
@@ -44,23 +79,29 @@ final class RecordSaveGate {
         return true
     }
 
-    var isLinking: Bool {
-        if case .linkingApple = phase { return true }
+    var isAuthorizing: Bool {
+        if case .authorizing = phase { return true }
         return false
     }
 
-    func requestSave(ownerID: UUID, perform: @escaping @MainActor (UUID) async throws -> Void) async {
+    func requestSave(
+        draft: RecordSaveDraft,
+        perform: @escaping @MainActor (RecordSaveAuthorization) async throws -> Void
+    ) async {
         guard case .idle = phase else { return }
-        let save = Save(ownerID: ownerID, perform: perform)
+        let save = Save(draft: draft, perform: perform)
+        if retryAuthorization?.draft != draft { retryAuthorization = nil }
+        let ownerID = retryAuthorization?.ownerID ?? draft.ownerID
         failure = nil
         phase = .checking
 
         do {
             let owner = try await authentication.ownerForSave(ownerID)
             if owner.isAnonymous {
-                phase = .waitingForApple(save)
+                guard owner.id == draft.ownerID else { throw AuthenticationFailure.ownerChanged }
+                phase = .waitingForLink(save)
             } else {
-                await performSave(save)
+                await performSave(save, owner: owner)
             }
         } catch {
             phase = .idle
@@ -68,29 +109,36 @@ final class RecordSaveGate {
         }
     }
 
-    func authorize(_ promptID: UUID, with identity: AppleIdentity) async {
-        guard case .waitingForApple(let save) = phase, save.id == promptID else { return }
+    func confirmExistingAccount(_ request: Prompt) {
+        guard prompt == request, case .confirmingSwitch(let attempt) = phase else { return }
         failure = nil
-        phase = .linkingApple(save)
+        phase = .waitingForSwitch(attempt)
+    }
 
-        do {
-            _ = try await authentication.linkApple(identity, to: save.ownerID)
-        } catch {
-            phase = .waitingForApple(save)
-            failure = error as? AuthenticationFailure ?? .appleAuthorizationFailed
-            return
+    func authorize(_ request: Prompt, with identity: AppleIdentity) async {
+        guard prompt == request else { return }
+        switch phase {
+        case .waitingForLink(let save):
+            await linkApple(identity, to: save, request: request)
+        case .waitingForSwitch(let attempt):
+            await switchAccount(attempt, with: identity, request: request)
+        default:
+            break
         }
-
-        await performSave(save)
     }
 
-    func reportAppleFailure(_ promptID: UUID) {
-        guard case .waitingForApple(let save) = phase, save.id == promptID else { return }
-        failure = .appleAuthorizationFailed
+    func reportAppleFailure(_ request: Prompt) {
+        guard prompt == request else { return }
+        switch phase {
+        case .waitingForLink, .waitingForSwitch:
+            failure = .appleAuthorizationFailed
+        default:
+            break
+        }
     }
 
-    func cancelPrompt(_ promptID: UUID) {
-        guard case .waitingForApple(let save) = phase, save.id == promptID else { return }
+    func cancelPrompt(_ request: Prompt) {
+        guard prompt == request, !isAuthorizing else { return }
         phase = .idle
         failure = nil
     }
@@ -99,12 +147,49 @@ final class RecordSaveGate {
         failure = nil
     }
 
-    private func performSave(_ save: Save) async {
+    private func linkApple(_ identity: AppleIdentity, to save: Save, request: Prompt) async {
+        failure = nil
+        phase = .authorizing(request)
+
+        do {
+            let owner = try await authentication.linkApple(identity, to: save.draft.ownerID)
+            await performSave(save, owner: owner)
+        } catch AuthenticationFailure.identityAlreadyLinked {
+            phase = .confirmingSwitch(SwitchAccount(save: save, appleUserID: identity.appleUserID))
+        } catch {
+            phase = .waitingForLink(save)
+            failure = error as? AuthenticationFailure ?? .appleAuthorizationFailed
+        }
+    }
+
+    private func switchAccount(_ attempt: SwitchAccount, with identity: AppleIdentity, request: Prompt) async {
+        guard identity.appleUserID == attempt.appleUserID else {
+            failure = .appleAccountChanged
+            return
+        }
+
+        failure = nil
+        phase = .authorizing(request)
+
+        do {
+            let save = attempt.save
+            let owner = try await authentication.switchFromGuest(identity, guestID: save.draft.ownerID)
+            retryAuthorization = RecordSaveAuthorization(draft: save.draft, ownerID: owner.id)
+            await performSave(save, owner: owner)
+        } catch {
+            phase = .waitingForSwitch(attempt)
+            failure = error as? AuthenticationFailure ?? .appleAuthorizationFailed
+        }
+    }
+
+    private func performSave(_ save: Save, owner: AuthOwner) async {
         phase = .saving
         defer { phase = .idle }
 
+        let authorization = RecordSaveAuthorization(draft: save.draft, ownerID: owner.id)
         do {
-            try await save.perform(save.ownerID)
+            try await save.perform(authorization)
+            if retryAuthorization == authorization { retryAuthorization = nil }
         } catch {
             failure = .saveFailed
         }

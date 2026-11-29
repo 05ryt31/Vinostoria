@@ -1,0 +1,4 @@
+// Copy to Local.xcconfig and enter the project's values.
+VINOSTORIA_URL_SLASH = /
+VINOSTORIA_SUPABASE_URL = https:$(VINOSTORIA_URL_SLASH)/your-project-ref.supabase.co
+VINOSTORIA_SUPABASE_PUBLISHABLE_KEY =

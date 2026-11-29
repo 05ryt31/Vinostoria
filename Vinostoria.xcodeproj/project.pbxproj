@@ -26,6 +26,7 @@
 		A01D00000000000000000020 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A01D0000000000000000001F /* Supabase */; };
 		A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000006 /* AppleAuthorizationButton.swift */; };
 		A01D00000000000000000011 /* MyPageSignInSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000007 /* MyPageSignInSection.swift */; };
+		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,10 @@
 		A01D00000000000000000029 /* VinostoriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A01D00000000000000000006 /* AppleAuthorizationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleAuthorizationButton.swift; sourceTree = "<group>"; };
 		A01D00000000000000000007 /* MyPageSignInSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageSignInSection.swift; sourceTree = "<group>"; };
+		A01C00000000000000000001 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000002 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000003 /* Info-Simulator-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Simulator-Debug.plist"; sourceTree = "<group>"; };
+		A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSessionRecoveryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -92,6 +97,7 @@
 				A72A4B96CC4F3C65D7740865 /* DesignSystem */,
 				F205BB3A2264500437A2FF0C /* Previews */,
 				A01D00000000000000000017 /* Info.plist */,
+				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
 				A01D00000000000000000018 /* Vinostoria.entitlements */,
 			);
 			path = Vinostoria;
@@ -130,6 +136,7 @@
 		D917E2F25A7736A555C95102 = {
 			isa = PBXGroup;
 			children = (
+				A01C00000000000000000010 /* Config */,
 				33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */,
 				A01D00000000000000000016 /* VinostoriaTests */,
 				4CD94654ACBFA53594C011EC /* VinostoriaUITests */,
@@ -172,8 +179,18 @@
 			isa = PBXGroup;
 			children = (
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
+				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
 			);
 			path = VinostoriaTests;
+			sourceTree = "<group>";
+		};
+		A01C00000000000000000010 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A01C00000000000000000001 /* App.xcconfig */,
+				A01C00000000000000000002 /* Example.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -326,6 +343,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
+				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -504,12 +522,14 @@
 		};
 		ABFF1B2FB6957D101E726B98 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vinostoria/Info.plist;
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "Vinostoria/Info-Simulator-Debug.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -524,6 +544,7 @@
 		};
 		FDD5F9C90D0ACC80025DA45E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;

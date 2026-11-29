@@ -24,6 +24,7 @@
 - デザイン: **Liquid Glass**（iOS 26 以降が対象）
 - バックエンド: **Supabase**（PostgreSQL / Auth / Storage / Edge Functions）
 - 認証は Supabase Auth を使う。初回スキャンの開始時にログイン画面を出さず、匿名ゲストセッションを取得する。Sign in with Apple を案内する初期タイミングは記録の保存時とする（concept.md §5.1・§9）
+- ゲストでもマイページからAppleでサインインできる。既存アカウントへの切り替えは本人の確認後に行い、保存時は編集中の1件とその写真を引き継ぐ。マイページの表示名は本人が設定する（concept.md §5.1）
 - OCR: 端末上の **Apple Vision** フレームワーク（ラベルの文字認識）
 - 課金: **StoreKit 2**
 - Android は対象外

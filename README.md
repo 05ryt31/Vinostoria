@@ -53,11 +53,11 @@ UIの固定文言は日本語で、日付の書式は端末の地域設定に従
 
 ### 認証を設定する
 
-アプリのビルド設定に `VINOSTORIA_SUPABASE_URL` と `VINOSTORIA_SUPABASE_PUBLISHABLE_KEY` を設定します。Debugビルドをシミュレーターで実行するときは、同名の環境変数も使えます。ローカルSupabaseに接続する場合は、URLに `http://127.0.0.1:55321` を使います。アプリに渡すキーはSupabaseのPublishable keyです。Debugのローカル接続では従来の `anon` キーも使えます。
+`Config/Example.xcconfig` を `Config/Local.xcconfig` にコピーし、プロジェクトのURLとSupabaseのPublishable keyを設定します。`Local.xcconfig` はGitの追跡対象外です。ローカルSupabaseをDebugのシミュレーターから使う場合は、`http:$(VINOSTORIA_URL_SLASH)/127.0.0.1:55321` と設定します。同じビルドでは `VINOSTORIA_SUPABASE_URL` と `VINOSTORIA_SUPABASE_PUBLISHABLE_KEY` の環境変数や、従来の `anon` キーも使えます。
 
 Sign in with Appleを実機で確認するには、Apple Developerで `app.vinostoria.ios` のApp IDに対応する機能を有効にします。Xcodeで対象のTeamを選択して署名します。Supabase Authでは匿名サインイン、手動ID連携、Appleプロバイダーを有効にし、AppleのClient IDsに同じApp IDを設定します。
 
-端末変更などでセッションがない場合は、スキャンを始める前にマイページからAppleでサインインできます。記録画面を実装するときは `RecordSaveButton` にスキャン時のユーザーIDと保存処理を渡します。ゲストが保存するときは、現在のユーザーにApple IDを連携します。
+マイページからAppleでサインインし、端末を替えた後もコレクションを開けます。サインイン済みの場合はマイページからこの端末のセッションを終了できます。保存画面では `RecordSaveButton` に下書きのIDと元の所有者を持つ `RecordSaveDraft` を渡します。保存処理は `RecordSaveAuthorization` の下書きと保存先を照合して、その1件を保存します。すでに登録したAppleアカウントへ切り替えた場合も、保存先には確認したユーザーIDを使います。
 
 ## Supabase のローカル開発
 

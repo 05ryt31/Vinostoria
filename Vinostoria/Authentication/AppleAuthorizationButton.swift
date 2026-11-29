@@ -83,8 +83,9 @@ struct AppleAuthorizationButton: View {
         case .success(let authorization):
             if let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
                let data = credential.identityToken,
-               let token = String(data: data, encoding: .utf8), !token.isEmpty {
-                identity = .success(AppleIdentity(token: token, nonce: nonce.raw))
+               let token = String(data: data, encoding: .utf8), !token.isEmpty,
+               !credential.user.isEmpty {
+                identity = .success(AppleIdentity(token: token, nonce: nonce.raw, appleUserID: credential.user))
             } else {
                 identity = .failure(.failed)
             }
