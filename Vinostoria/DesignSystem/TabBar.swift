@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct TabBar: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     @Binding var selection: AppTab
     let onScan: () -> Void
 
@@ -15,7 +17,7 @@ struct TabBar: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 8)
         .frame(maxWidth: 365)
-        .glassEffect(.regular.tint(Brand.burgundy.opacity(0.82)), in: .capsule)
+        .glassEffect(.regular, in: .capsule)
     }
 
     private var scanButton: some View {
@@ -41,11 +43,11 @@ struct TabBar: View {
         } label: {
             Image(systemName: tab.symbol)
                 .font(.system(size: 21, weight: isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? Brand.gold : Brand.ivory)
+                .foregroundStyle(isSelected ? selectionColor : Color.primary)
                 .frame(minWidth: 44, minHeight: 44)
                 .background {
                     if isSelected {
-                        Capsule().fill(Brand.ivory.opacity(0.12))
+                        Capsule().fill(Brand.gold.opacity(0.24))
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -55,5 +57,9 @@ struct TabBar: View {
         .accessibilityLabel(Text(tab.title))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("tab.\(tab.rawValue)")
+    }
+
+    private var selectionColor: Color {
+        colorScheme == .dark ? Brand.gold : Brand.burgundy
     }
 }
