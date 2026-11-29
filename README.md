@@ -51,6 +51,19 @@ Xcode 26 以降で `Vinostoria.xcodeproj` を開き、`Vinostoria` スキーム�
 共通部品のプレビューは [DesignSystemPreviews.swift](Vinostoria/Previews/DesignSystemPreviews.swift)、タブバーのプレビューは [AppShell.swift](Vinostoria/App/AppShell.swift) にあります。
 UIの固定文言は日本語で、日付の書式は端末の地域設定に従います。
 
+## Supabase のローカル開発
+
+Dockerを起動し、リポジトリのルートで実行します。
+
+```sh
+supabase start
+supabase test db --local
+```
+
+APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の開発DBから検証し直すときは `supabase db reset --local` を実行します。ローカルデータを作り直し、`supabase/migrations/` と `supabase/seed.sql` を適用します。
+
+マスターの書き込みは、Edge Functionsから `service_role` で行います。ワイン用語はログイン前から読めます。記録と写真は所有者だけが操作でき、写真は非公開バケット `bottle-photos` の `<ユーザーID>/<ファイル名>` に保存します。
+
 ## ドキュメント
 
 - [AGENTS.md](AGENTS.md) — 開発ガイド（決定事項・絶対ルール・未決定事項）
