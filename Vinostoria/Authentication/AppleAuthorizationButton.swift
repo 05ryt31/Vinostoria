@@ -44,15 +44,17 @@ struct AppleAuthorizationButton: View {
                 .frame(height: 52)
                 .disabled(isAuthorizing)
                 .accessibilityIdentifier("auth.apple")
+            } else if case .preparing = phase {
+                ProgressView("サインインを準備しています")
+                    .onAppear {
+                        if case .preparing = phase { prepare() }
+                    }
             } else if case .verifying = phase {
                 ProgressView("サインインを確認しています")
             } else if case .unavailable = phase {
                 Button("もう一度試す", action: prepare)
                     .buttonStyle(.glass)
             }
-        }
-        .onAppear {
-            if case .preparing = phase { prepare() }
         }
     }
 
