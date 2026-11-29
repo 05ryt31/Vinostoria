@@ -45,6 +45,12 @@
 | OCR | Apple Vision（端末上） |
 | 課金 | StoreKit 2 |
 
+## iOS の開発
+
+Xcode 26 以降で `Vinostoria.xcodeproj` を開き、`Vinostoria` スキームを iOS 26 以降の iPhone シミュレータで実行します。
+共通部品のプレビューは [DesignSystemPreviews.swift](Vinostoria/Previews/DesignSystemPreviews.swift)、タブバーのプレビューは [AppShell.swift](Vinostoria/App/AppShell.swift) にあります。
+UIの固定文言は日本語で、日付の書式は端末の地域設定に従います。
+
 ## ドキュメント
 
 - [AGENTS.md](AGENTS.md) — 開発ガイド（決定事項・絶対ルール・未決定事項）

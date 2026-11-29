@@ -1,0 +1,146 @@
+import SwiftUI
+
+enum StoryTheme: Int, CaseIterable {
+    case grape = 1
+    case land
+    case maker
+    case glass
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .grape: "ぶどう"
+        case .land: "土地"
+        case .maker: "造り手"
+        case .glass: "グラス"
+        }
+    }
+}
+
+struct ProgressLabel: View {
+    let theme: StoryTheme
+
+    var body: some View {
+        Text("\(theme.rawValue) / \(StoryTheme.allCases.count)")
+            .font(.subheadline.weight(.medium).monospacedDigit())
+            .foregroundStyle(Brand.primaryInk)
+            .accessibilityLabel("\(StoryTheme.allCases.count)枚中\(theme.rawValue)枚目")
+    }
+}
+
+struct StoryCard: View {
+    enum Discovery: Int {
+        case first = 1
+        case second
+        case third
+    }
+
+    struct DiscoveryPoint {
+        let number: Discovery
+        let text: String
+    }
+
+    enum Topic {
+        case grape(discovery: DiscoveryPoint? = nil)
+        case land(discovery: DiscoveryPoint? = nil)
+        case maker(discovery: DiscoveryPoint? = nil)
+        case glass(tastingFocus: String)
+
+        var theme: StoryTheme {
+            switch self {
+            case .grape: .grape
+            case .land: .land
+            case .maker: .maker
+            case .glass: .glass
+            }
+        }
+    }
+
+    let topic: Topic
+    let explanation: String
+    var plainWording: String? = nil
+    var illustration: Image? = nil
+    let source: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("ストーリー")
+                    .font(.caption)
+                    .foregroundStyle(Brand.mutedInk)
+                Spacer(minLength: 12)
+                ProgressLabel(theme: topic.theme)
+            }
+            Text(topic.theme.title)
+                .font(Brand.heading(.title))
+                .accessibilityAddTraits(.isHeader)
+            Text(explanation)
+                .font(.body)
+                .lineSpacing(4)
+
+            if let plainWording {
+                Text(plainWording)
+                    .font(.footnote)
+                    .foregroundStyle(Brand.mutedInk)
+            }
+            if let illustration {
+                illustration
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity)
+                    .clipShape(.rect(cornerRadius: 8))
+            }
+            highlight
+
+            Text("出典 ｜ \(source)")
+                .font(.caption)
+                .foregroundStyle(Brand.mutedInk)
+                .padding(.top, 4)
+        }
+        .foregroundStyle(Brand.primaryInk)
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Brand.storySurface, in: .rect(cornerRadius: 16))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold)
+        }
+    }
+
+    @ViewBuilder
+    private var highlight: some View {
+        switch topic {
+        case let .grape(discovery), let .land(discovery), let .maker(discovery):
+            if let discovery {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("発見 \(discovery.number.rawValue)")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Brand.gold.opacity(0.21), in: .rect(cornerRadius: 5))
+                    Text(discovery.text)
+                        .font(.subheadline.weight(.medium))
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Brand.cardSurface, in: .rect(cornerRadius: 8))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold)
+                }
+            }
+        case let .glass(tastingFocus):
+            VStack(alignment: .leading, spacing: 6) {
+                Text("飲む前の注目ポイント")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Brand.gold)
+                Text(tastingFocus)
+                    .font(Brand.heading(.title3))
+                    .foregroundStyle(Brand.ivory)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Brand.burgundy, in: .rect(cornerRadius: 8))
+            .overlay {
+                RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold.opacity(0.45))
+            }
+        }
+    }
+}
