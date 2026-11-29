@@ -170,6 +170,16 @@ final class AuthenticationTests: XCTestCase {
         }
     }
 
+    func testDefaultBackendTreatsAnEmptyKeychainAsSignedOut() async throws {
+        let url = "https://\(UUID().uuidString.lowercased()).example.test"
+        let configuration = try XCTUnwrap(SupabaseAuthConfiguration(
+            url: url, publishableKey: "sb_publishable_fixture"
+        ))
+        let backend = SupabaseAuthenticationBackend(configuration: configuration)
+        let owner = try await backend.currentOwner()
+        XCTAssertNil(owner)
+    }
+
     func testAppleChallengesUseDistinctNoncesAndHashTheirRawValue() throws {
         let first = try AppleSignInNonce.generate()
         let second = try AppleSignInNonce.generate()

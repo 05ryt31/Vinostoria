@@ -1,4 +1,5 @@
 import Foundation
+import Security
 import Supabase
 
 struct SupabaseAuthConfiguration: Sendable {
@@ -83,7 +84,7 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         options: SupabaseClientOptions(auth: .init(storage: storage, storageKey: storageKey))
     )
 
-    init(configuration: SupabaseAuthConfiguration, storage: any AuthLocalStorage = KeychainLocalStorage()) {
+    init(configuration: SupabaseAuthConfiguration, storage: any AuthLocalStorage = SessionKeychainStorage()) {
         self.configuration = configuration
         self.storage = storage
     }
@@ -175,6 +176,39 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
             return .identityAlreadyLinked
         }
         return .appleAuthorizationFailed
+    }
+}
+
+struct SessionKeychainStorage: AuthLocalStorage {
+    private static let service = "supabase.gotrue.swift"
+    private let storage = KeychainLocalStorage(service: Self.service)
+
+    func retrieve(key: String) throws -> Data? {
+        let query = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: Self.service,
+            kSecAttrAccount: key,
+            kSecMatchLimit: kSecMatchLimitOne,
+            kSecReturnData: kCFBooleanTrue as Any
+        ] as CFDictionary
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(query, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
+        }
+        guard let data = result as? Data else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(errSecDecode))
+        }
+        return data
+    }
+
+    func store(key: String, value: Data) throws {
+        try storage.store(key: key, value: value)
+    }
+
+    func remove(key: String) throws {
+        try storage.remove(key: key)
     }
 }
 
