@@ -32,6 +32,7 @@
 		A01E00000000000000000014 /* BottlePhotoStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000004 /* BottlePhotoStorage.swift */; };
 		A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000005 /* ScanPhotoTests.swift */; };
 		A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */; };
+		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +82,10 @@
 		A01E00000000000000000004 /* BottlePhotoStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottlePhotoStorage.swift; sourceTree = "<group>"; };
 		A01E00000000000000000005 /* ScanPhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPhotoTests.swift; sourceTree = "<group>"; };
 		A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottlePhotoStorageIntegrationTests.swift; sourceTree = "<group>"; };
+		A01C00000000000000000001 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000002 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000003 /* Info-Simulator-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Simulator-Debug.plist"; sourceTree = "<group>"; };
+		A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSessionRecoveryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +110,7 @@
 				F205BB3A2264500437A2FF0C /* Previews */,
 				A01E00000000000000000021 /* Scan */,
 				A01D00000000000000000017 /* Info.plist */,
+				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
 				A01D00000000000000000018 /* Vinostoria.entitlements */,
 			);
 			path = Vinostoria;
@@ -143,6 +149,7 @@
 		D917E2F25A7736A555C95102 = {
 			isa = PBXGroup;
 			children = (
+				A01C00000000000000000010 /* Config */,
 				33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */,
 				A01D00000000000000000016 /* VinostoriaTests */,
 				4CD94654ACBFA53594C011EC /* VinostoriaUITests */,
@@ -187,6 +194,7 @@
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
 				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
 				A01E00000000000000000005 /* ScanPhotoTests.swift */,
+				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
 			);
 			path = VinostoriaTests;
 			sourceTree = "<group>";
@@ -200,6 +208,15 @@
 				A01E00000000000000000002 /* ScanScreen.swift */,
 			);
 			path = Scan;
+			sourceTree = "<group>";
+		};
+		A01C00000000000000000010 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A01C00000000000000000001 /* App.xcconfig */,
+				A01C00000000000000000002 /* Example.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -358,6 +375,7 @@
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
 				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
 				A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */,
+				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -536,12 +554,14 @@
 		};
 		ABFF1B2FB6957D101E726B98 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vinostoria/Info.plist;
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "Vinostoria/Info-Simulator-Debug.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -556,6 +576,7 @@
 		};
 		FDD5F9C90D0ACC80025DA45E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;

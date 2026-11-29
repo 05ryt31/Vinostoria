@@ -36,7 +36,8 @@ final class NavigationUITests: XCTestCase {
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["auth.apple"].exists)
+        let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+        XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
     }
 
     @MainActor

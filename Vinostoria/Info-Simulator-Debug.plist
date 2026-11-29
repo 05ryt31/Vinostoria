@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSCameraUsageDescription</key>
+    <string>ワインのボトルやラベルを撮影するためにカメラを使います。</string>
+    <key>VINOSTORIA_SUPABASE_PUBLISHABLE_KEY</key>
+    <string>$(VINOSTORIA_SUPABASE_PUBLISHABLE_KEY)</string>
+    <key>VINOSTORIA_SUPABASE_URL</key>
+    <string>$(VINOSTORIA_SUPABASE_URL)</string>
+</dict>
+</plist>

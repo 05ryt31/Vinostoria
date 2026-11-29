@@ -8,6 +8,7 @@ struct AuthOwner: Equatable, Identifiable, Sendable {
 struct AppleIdentity: Sendable {
     let token: String
     let nonce: String
+    let appleUserID: String
 }
 
 enum AuthenticationFailure: Error, Equatable {
@@ -17,6 +18,7 @@ enum AuthenticationFailure: Error, Equatable {
     case ownerChanged
     case ownerAlreadyActive
     case identityAlreadyLinked
+    case appleAccountChanged
     case operationInProgress
     case appleAuthorizationFailed
     case saveFailed
@@ -32,9 +34,11 @@ enum AuthenticationFailure: Error, Equatable {
         case .ownerChanged:
             "この記録を始めたときのアカウントで続けてください。"
         case .ownerAlreadyActive:
-            "この端末には利用中のアカウントがあります。"
+            "今の利用状況はマイページで確認できます。"
         case .identityAlreadyLinked:
-            "このAppleアカウントは別のアカウントに登録されています。キャンセルすると記録の入力に戻れます。"
+            "このAppleアカウントは、すでにVinostoriaに登録されています。"
+        case .appleAccountChanged:
+            "最初に選んだAppleアカウントで続けてください。"
         case .operationInProgress:
             "認証を処理しています。少し待ってからお試しください。"
         case .appleAuthorizationFailed:
@@ -50,6 +54,7 @@ protocol AuthenticationBackend: Sendable {
     func signInGuest() async throws -> AuthOwner
     func signInApple(_ identity: AppleIdentity) async throws -> AuthOwner
     func linkApple(_ identity: AppleIdentity, to ownerID: UUID) async throws -> AuthOwner
+    func signOut(expectedOwnerID: UUID?) async throws
 }
 
 actor AuthenticationSession {
@@ -57,12 +62,14 @@ actor AuthenticationSession {
         case openScan
         case signInApple
         case linkApple
+        case switchAccount
+        case signOut
     }
 
     private struct InFlight {
         let id: UUID
         let operation: Operation
-        let result: Task<AuthOwner, Error>
+        let result: Task<AuthOwner?, Error>
     }
 
     private let backend: any AuthenticationBackend
@@ -82,7 +89,7 @@ actor AuthenticationSession {
     func signInApple(_ identity: AppleIdentity) async throws -> AuthOwner {
         guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
 
-        return try await run(.signInApple) { [backend] in
+        return try await runForOwner(.signInApple) { [backend] in
             guard try await backend.currentOwner() == nil else {
                 throw AuthenticationFailure.ownerAlreadyActive
             }
@@ -94,10 +101,13 @@ actor AuthenticationSession {
 
     func ownerForScan() async throws -> AuthOwner {
         if let inFlight {
-            return try await inFlight.result.value
+            guard let owner = try await inFlight.result.value else {
+                throw AuthenticationFailure.ownerUnavailable
+            }
+            return owner
         }
 
-        return try await run(.openScan) { [backend] in
+        return try await runForOwner(.openScan) { [backend] in
             if let existing = try await backend.currentOwner() {
                 return existing
             }
@@ -118,7 +128,7 @@ actor AuthenticationSession {
         }
 
         let scan = inFlight?.result
-        return try await run(.linkApple) { [backend] in
+        return try await runForOwner(.linkApple) { [backend] in
             _ = try await scan?.value
             let owner = try await Self.requireOwner(id, from: backend)
             if !owner.isAnonymous {
@@ -132,10 +142,44 @@ actor AuthenticationSession {
         }
     }
 
-    private func run(
+    func switchFromGuest(_ identity: AppleIdentity, guestID: UUID) async throws -> AuthOwner {
+        guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
+
+        return try await runForOwner(.switchAccount) { [backend] in
+            let guest = try await Self.requireOwner(guestID, from: backend)
+            guard guest.isAnonymous else { throw AuthenticationFailure.ownerChanged }
+
+            let member = try await backend.signInApple(identity)
+            guard !member.isAnonymous, member.id != guestID else {
+                throw AuthenticationFailure.appleAuthorizationFailed
+            }
+            return member
+        }
+    }
+
+    func signOut(expectedOwnerID: UUID? = nil) async throws {
+        guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
+
+        _ = try await run(.signOut) { [backend] in
+            try await backend.signOut(expectedOwnerID: expectedOwnerID)
+            return nil
+        }
+    }
+
+    private func runForOwner(
         _ operation: Operation,
         work: @escaping @Sendable () async throws -> AuthOwner
     ) async throws -> AuthOwner {
+        guard let owner = try await run(operation, work: { try await work() }) else {
+            throw AuthenticationFailure.ownerUnavailable
+        }
+        return owner
+    }
+
+    private func run(
+        _ operation: Operation,
+        work: @escaping @Sendable () async throws -> AuthOwner?
+    ) async throws -> AuthOwner? {
         let id = UUID()
         let result = Task { try await work() }
         inFlight = InFlight(id: id, operation: operation, result: result)

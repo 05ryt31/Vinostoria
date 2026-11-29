@@ -43,19 +43,19 @@ final class AuthenticationTests: XCTestCase {
         let backend = TestAuthenticationBackend(current: guest)
         let authentication = AuthenticationSession(backend: backend)
         let gate = RecordSaveGate(authentication: authentication)
-        let draft = "残しておきたい記録"
-        var savedDrafts: [String] = []
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        var savedDrafts: [RecordSaveDraft] = []
 
-        await gate.requestSave(ownerID: guest.id) { _ in savedDrafts.append(draft) }
-        let first = try XCTUnwrap(gate.prompt?.id)
+        await gate.requestSave(draft: draft) { savedDrafts.append($0.draft) }
+        let first = try XCTUnwrap(gate.prompt)
         gate.cancelPrompt(first)
 
-        await gate.requestSave(ownerID: guest.id) { _ in savedDrafts.append(draft) }
-        let retry = try XCTUnwrap(gate.prompt?.id)
+        await gate.requestSave(draft: draft) { savedDrafts.append($0.draft) }
+        let retry = try XCTUnwrap(gate.prompt)
         XCTAssertNotEqual(retry, first)
 
         await gate.authorize(first, with: .test)
-        XCTAssertEqual(gate.prompt?.id, retry)
+        XCTAssertEqual(gate.prompt, retry)
         XCTAssertTrue(savedDrafts.isEmpty)
         let owner = try await authentication.ownerForSave(guest.id)
         let links = await backend.links
@@ -64,25 +64,18 @@ final class AuthenticationTests: XCTestCase {
     }
 
     @MainActor
-    func testLinkConflictKeepsGuestAndMatchingOwnerCanResumeOnce() async throws {
+    func testGuestLinkKeepsOwnerAndSavesOnce() async throws {
         let guest = AuthOwner(id: UUID(), isAnonymous: true)
         let member = AuthOwner(id: guest.id, isAnonymous: false)
         let backend = TestAuthenticationBackend(current: guest)
         let authentication = AuthenticationSession(backend: backend)
         let gate = RecordSaveGate(authentication: authentication)
-        var savedOwners: [UUID] = []
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        var saved: [RecordSaveAuthorization] = []
 
-        await gate.requestSave(ownerID: guest.id) { savedOwners.append($0) }
-        let prompt = try XCTUnwrap(gate.prompt?.id)
-        await backend.failNextLink()
-        await gate.authorize(prompt, with: .test)
-
-        XCTAssertEqual(gate.prompt?.id, prompt)
-        XCTAssertEqual(gate.failure, .identityAlreadyLinked)
-        XCTAssertTrue(savedOwners.isEmpty)
-        let original = try await authentication.ownerForSave(guest.id)
-        XCTAssertEqual(original, guest)
-
+        await gate.requestSave(draft: draft) { saved.append($0) }
+        let prompt = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(prompt.step, .linkApple)
         await backend.setLinkedOwner(member)
         async let first: Void = gate.authorize(prompt, with: .test)
         async let second: Void = gate.authorize(prompt, with: .test)
@@ -90,9 +83,9 @@ final class AuthenticationTests: XCTestCase {
 
         XCTAssertNil(gate.prompt)
         XCTAssertNil(gate.failure)
-        XCTAssertEqual(savedOwners, [guest.id])
+        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: guest.id)])
         let links = await backend.links
-        XCTAssertEqual(links, 2)
+        XCTAssertEqual(links, 1)
     }
 
     @MainActor
@@ -104,13 +97,174 @@ final class AuthenticationTests: XCTestCase {
         let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
         var saved = false
 
-        await gate.requestSave(ownerID: guest.id) { _ in saved = true }
-        let prompt = try XCTUnwrap(gate.prompt?.id)
+        await gate.requestSave(draft: RecordSaveDraft(id: UUID(), ownerID: guest.id)) { _ in saved = true }
+        let prompt = try XCTUnwrap(gate.prompt)
         await gate.authorize(prompt, with: .test)
 
         XCTAssertFalse(saved)
         XCTAssertEqual(gate.failure, .ownerChanged)
-        XCTAssertEqual(gate.prompt?.id, prompt)
+        XCTAssertEqual(gate.prompt, prompt)
+    }
+
+    @MainActor
+    func testSwitchRequiresConfirmationAndTheSameAppleAccount() async throws {
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: guest)
+        let authentication = AuthenticationSession(backend: backend)
+        let gate = RecordSaveGate(authentication: authentication)
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        var saved: [RecordSaveAuthorization] = []
+
+        await backend.failNextLink()
+        await backend.setLinkedOwner(member)
+        await gate.requestSave(draft: draft) { saved.append($0) }
+        let link = try XCTUnwrap(gate.prompt)
+        await gate.authorize(link, with: .test)
+
+        let confirmation = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(confirmation.step, .confirmExistingAccount)
+        await gate.authorize(confirmation, with: .freshTest)
+        let stillGuest = try await authentication.currentOwner()
+        let signInsWithoutConfirmation = await backend.appleSignIns
+        XCTAssertEqual(stillGuest, guest)
+        XCTAssertEqual(signInsWithoutConfirmation, 0)
+
+        gate.confirmExistingAccount(confirmation)
+        let signIn = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(signIn.step, .signInExistingAccount)
+        await gate.authorize(link, with: .freshTest)
+        await gate.authorize(signIn, with: .otherAppleAccount)
+        XCTAssertEqual(gate.failure, .appleAccountChanged)
+        let signInsWithDifferentAppleAccount = await backend.appleSignIns
+        XCTAssertEqual(signInsWithDifferentAppleAccount, 0)
+        XCTAssertTrue(saved.isEmpty)
+
+        async let first: Void = gate.authorize(signIn, with: .freshTest)
+        async let second: Void = gate.authorize(signIn, with: .freshTest)
+        _ = await (first, second)
+
+        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertNil(gate.failure)
+        XCTAssertNil(gate.prompt)
+        let switches = await backend.appleSignIns
+        let signOuts = await backend.signOuts
+        XCTAssertEqual(switches, 1)
+        XCTAssertEqual(signOuts, 0)
+    }
+
+    @MainActor
+    func testCancelledConfirmedSwitchKeepsGuestAndIgnoresLateResults() async throws {
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let backend = TestAuthenticationBackend(current: guest)
+        let authentication = AuthenticationSession(backend: backend)
+        let gate = RecordSaveGate(authentication: authentication)
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        let signIn = try await confirmSwitch(draft, gate: gate, backend: backend) { _ in
+            XCTFail("Cancelled authorization must preserve the draft.")
+        }
+
+        gate.cancelPrompt(signIn)
+        await gate.authorize(signIn, with: .freshTest)
+
+        let owner = try await authentication.currentOwner()
+        let attempts = await backend.appleSignIns
+        XCTAssertEqual(owner, guest)
+        XCTAssertNil(gate.prompt)
+        XCTAssertEqual(attempts, 0)
+    }
+
+    @MainActor
+    func testFailedSwitchKeepsGuestUntilSuccessfulSignIn() async throws {
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: guest)
+        let authentication = AuthenticationSession(backend: backend)
+        let gate = RecordSaveGate(authentication: authentication)
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        var saved: [RecordSaveAuthorization] = []
+        let signIn = try await confirmSwitch(draft, gate: gate, backend: backend) { saved.append($0) }
+
+        await gate.authorize(signIn, with: .freshTest)
+        let owner = try await authentication.currentOwner()
+        XCTAssertEqual(owner, guest)
+        XCTAssertEqual(gate.prompt, signIn)
+        XCTAssertEqual(gate.failure, .appleAuthorizationFailed)
+        XCTAssertTrue(saved.isEmpty)
+
+        await backend.setLinkedOwner(member)
+        let retry = AppleIdentity(token: "retry", nonce: "retry", appleUserID: .testAppleUserID)
+        await gate.authorize(signIn, with: retry)
+
+        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertNil(gate.failure)
+    }
+
+    @MainActor
+    func testSwitchedDraftRetriesSavingForTheSameActiveAccount() async throws {
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: guest)
+        let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        await backend.setLinkedOwner(member)
+        let signIn = try await confirmSwitch(draft, gate: gate, backend: backend) { authorization in
+            XCTAssertEqual(authorization.ownerID, member.id)
+            throw TestAuthenticationBackend.Failure.network
+        }
+        await gate.authorize(signIn, with: .freshTest)
+        XCTAssertEqual(gate.failure, .saveFailed)
+
+        var saved: [RecordSaveAuthorization] = []
+        await gate.requestSave(draft: draft) { saved.append($0) }
+
+        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertNil(gate.prompt)
+        XCTAssertNil(gate.failure)
+        let signIns = await backend.appleSignIns
+        XCTAssertEqual(signIns, 1)
+    }
+
+    @MainActor
+    func testSwitchAuthorizationCannotBeReusedForAnotherDraftOrAccount() async throws {
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: guest)
+        let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
+        let draft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        await backend.setLinkedOwner(member)
+        let signIn = try await confirmSwitch(draft, gate: gate, backend: backend) { _ in
+            throw TestAuthenticationBackend.Failure.network
+        }
+        await gate.authorize(signIn, with: .freshTest)
+
+        await backend.setCurrent(AuthOwner(id: UUID(), isAnonymous: false))
+        await gate.requestSave(draft: draft) { _ in XCTFail("The new account did not authorize this draft.") }
+        XCTAssertEqual(gate.failure, .ownerChanged)
+
+        await backend.setCurrent(member)
+        let otherDraft = RecordSaveDraft(id: UUID(), ownerID: guest.id)
+        await gate.requestSave(draft: otherDraft) { _ in XCTFail("The original consent covered one draft.") }
+        XCTAssertEqual(gate.failure, .ownerChanged)
+    }
+
+    @MainActor
+    private func confirmSwitch(
+        _ draft: RecordSaveDraft,
+        gate: RecordSaveGate,
+        backend: TestAuthenticationBackend,
+        save: @escaping @MainActor (RecordSaveAuthorization) async throws -> Void
+    ) async throws -> RecordSaveGate.Prompt {
+        await backend.failNextLink()
+        await gate.requestSave(draft: draft, perform: save)
+        let link = try XCTUnwrap(gate.prompt)
+        await gate.authorize(link, with: .test)
+        let confirmation = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(confirmation.step, .confirmExistingAccount)
+        gate.confirmExistingAccount(confirmation)
+        let signIn = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(signIn.step, .signInExistingAccount)
+        return signIn
     }
 
     func testAppleSignInCreatesAMemberOnlyWhenSignedOut() async throws {
@@ -147,6 +301,25 @@ final class AuthenticationTests: XCTestCase {
             XCTAssertEqual(owner, existing)
             XCTAssertEqual(appleSignIns, 0)
         }
+    }
+
+    func testLocalLogoutCanRequireThePresentedMember() async throws {
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: member)
+        let authentication = AuthenticationSession(backend: backend)
+
+        do {
+            try await authentication.signOut(expectedOwnerID: UUID())
+            XCTFail("A stale logout confirmation must preserve the current member.")
+        } catch let failure as AuthenticationFailure {
+            XCTAssertEqual(failure, .ownerChanged)
+        }
+        let original = try await authentication.currentOwner()
+        XCTAssertEqual(original, member)
+
+        try await authentication.signOut(expectedOwnerID: member.id)
+        let signedOut = try await authentication.currentOwner()
+        XCTAssertNil(signedOut)
     }
 
     func testMissingSessionDistinguishesMissingKeyFromUnreadableOrInvalidStorage() async throws {
@@ -216,7 +389,8 @@ final class AuthenticationTests: XCTestCase {
         let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
         var savedOwners: [UUID] = []
 
-        await gate.requestSave(ownerID: member.id) { savedOwners.append($0) }
+        let draft = RecordSaveDraft(id: UUID(), ownerID: member.id)
+        await gate.requestSave(draft: draft) { savedOwners.append($0.ownerID) }
 
         XCTAssertNil(gate.prompt)
         XCTAssertEqual(savedOwners, [member.id])
@@ -226,7 +400,13 @@ final class AuthenticationTests: XCTestCase {
 }
 
 private extension AppleIdentity {
-    static let test = Self(token: "fixture", nonce: "fixture")
+    static let test = Self(token: "fixture", nonce: "fixture", appleUserID: .testAppleUserID)
+    static let freshTest = Self(token: "fresh", nonce: "fresh", appleUserID: .testAppleUserID)
+    static let otherAppleAccount = Self(token: "other", nonce: "other", appleUserID: "other-apple-user")
+}
+
+private extension String {
+    static let testAppleUserID = "apple-user"
 }
 
 private actor TestAuthenticationBackend: AuthenticationBackend {
@@ -241,6 +421,7 @@ private actor TestAuthenticationBackend: AuthenticationBackend {
     private(set) var signups = 0
     private(set) var links = 0
     private(set) var appleSignIns = 0
+    private(set) var signOuts = 0
 
     init(current: AuthOwner? = nil) {
         self.current = current
@@ -281,6 +462,14 @@ private actor TestAuthenticationBackend: AuthenticationBackend {
         return linkedOwner
     }
 
+    func signOut(expectedOwnerID: UUID?) async throws {
+        if let expectedOwnerID, current?.id != expectedOwnerID {
+            throw AuthenticationFailure.ownerChanged
+        }
+        signOuts += 1
+        current = nil
+    }
+
     func failNextLookup() {
         lookupFails = true
     }
@@ -291,6 +480,10 @@ private actor TestAuthenticationBackend: AuthenticationBackend {
 
     func setLinkedOwner(_ owner: AuthOwner) {
         linkedOwner = owner
+    }
+
+    func setCurrent(_ owner: AuthOwner) {
+        current = owner
     }
 }
 
