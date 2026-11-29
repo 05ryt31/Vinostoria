@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(31);
+select plan(35);
 
 insert into auth.users (id)
 values ('a0000000-0000-4000-8000-000000000001'), ('b0000000-0000-4000-8000-000000000002');
@@ -63,11 +63,11 @@ select throws_ok(
 
 select lives_ok(
     $$
-        insert into public.wine_records (wine_id, photo_path, stars)
-        select id, 'a0000000-0000-4000-8000-000000000001/catalog.jpg', 5
+        insert into public.wine_records (wine_id, photo_path, stars, tasted_on)
+        select id, 'a0000000-0000-4000-8000-000000000001/catalog.jpg', 5, date '2026-11-28'
         from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge'
     $$,
-    'an authenticated guest can save their own identified wine with just a star rating'
+    'an authenticated guest can save their own identified wine with a star rating and no optional inputs'
 );
 
 select ok(
@@ -78,19 +78,28 @@ select ok(
 
 select lives_ok(
     $$
-        insert into public.wine_records (manual_wine_name, manual_producer_name, photo_path, stars)
-        values ('Bottle from the scan', 'Test producer', 'a0000000-0000-4000-8000-000000000001/manual.jpg', 4)
+        insert into public.wine_records (manual_wine_name, manual_producer_name, photo_path, stars, tasted_on)
+        values ('Bottle from the scan', 'Test producer', 'a0000000-0000-4000-8000-000000000001/manual.jpg', 4, date '2026-11-28')
     $$,
     'a manually identified wine can be recorded without a vintage or master row'
 );
 
 select throws_ok(
     $$
-        insert into public.wine_records (manual_wine_name, manual_producer_name, photo_path, stars)
-        values (chr(9) || chr(12288), 'Test producer', 'a0000000-0000-4000-8000-000000000001/no-name.jpg', 3)
+        insert into public.wine_records (manual_wine_name, manual_producer_name, photo_path, stars, tasted_on)
+        values (chr(9) || chr(12288), 'Test producer', 'a0000000-0000-4000-8000-000000000001/no-name.jpg', 3, date '2026-11-28')
     $$,
     '23514', null,
     'a manual wine name cannot consist of tabs and full-width spaces'
+);
+
+select throws_ok(
+    $$
+        insert into public.wine_records (manual_wine_name, manual_producer_name, photo_path, stars)
+        values ('Bottle from the scan', 'Test producer', 'a0000000-0000-4000-8000-000000000001/no-date.jpg', 4)
+    $$,
+    '23502', null,
+    'the client must send the local drinking date'
 );
 
 select throws_ok(
@@ -124,6 +133,23 @@ select throws_ok(
 );
 
 select throws_ok(
+    $$update public.wine_records set note = 'first line' || chr(8232) || 'second line' where wine_id is not null$$,
+    '23514', null,
+    'optional notes reject Unicode line separators'
+);
+
+select lives_ok(
+    $$update public.wine_records set note = repeat('あ', 140) where wine_id is not null$$,
+    'an optional note accepts 140 Japanese characters'
+);
+
+select throws_ok(
+    $$update public.wine_records set note = repeat('あ', 141) where wine_id is not null$$,
+    '23514', null,
+    'an optional note cannot exceed 140 characters'
+);
+
+select throws_ok(
     $$update public.wine_records set photo_path = 'b0000000-0000-4000-8000-000000000002/other.jpg' where wine_id is not null$$,
     '23514', null,
     'a record cannot reference another user’s photo namespace'
@@ -131,9 +157,9 @@ select throws_ok(
 
 select throws_ok(
     $$
-        insert into public.wine_records (user_id, manual_wine_name, manual_producer_name, photo_path, stars)
+        insert into public.wine_records (user_id, manual_wine_name, manual_producer_name, photo_path, stars, tasted_on)
         values ('b0000000-0000-4000-8000-000000000002', 'New bottle', 'Test producer',
-            'b0000000-0000-4000-8000-000000000002/other.jpg', 3)
+            'b0000000-0000-4000-8000-000000000002/other.jpg', 3, date '2026-11-28')
     $$,
     '42501', null,
     'a client cannot insert a record for another owner'

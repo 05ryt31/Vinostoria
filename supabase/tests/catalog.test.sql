@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(13);
+select plan(25);
 
 select results_eq(
     $$
@@ -32,19 +32,56 @@ select is(
     'Santa Barbara County is a child of California'
 );
 
-select is(
-    (select count(*)::integer from pg_tables where schemaname = 'public' and rowsecurity
-        and tablename in (
-            'countries', 'regions', 'grape_varieties', 'producers', 'wines', 'wine_grapes', 'sources',
-            'wine_sources', 'wine_terms', 'badge_definitions', 'wine_records', 'user_grape_discoveries', 'user_badges'
-        )),
-    13,
-    'RLS applies to every Vinostoria table'
+select is_empty(
+    $$
+        select c.relname
+        from pg_catalog.pg_class as c
+        join pg_catalog.pg_namespace as n on n.oid = c.relnamespace
+        where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity
+    $$,
+    'every public table has RLS enabled'
+);
+
+select is_empty(
+    $$
+        select format('%s has %s on %I', client.role_name, permission.privilege, c.relname)
+        from pg_catalog.pg_class as c
+        join pg_catalog.pg_namespace as n on n.oid = c.relnamespace
+        cross join (values ('anon'::name), ('authenticated'::name)) as client(role_name)
+        cross join unnest(array['INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER', 'MAINTAIN'])
+            as permission(privilege)
+        where n.nspname = 'public' and c.relkind in ('r', 'p')
+            and not (
+                c.relname = 'wine_records' and client.role_name = 'authenticated'
+                and permission.privilege in ('INSERT', 'UPDATE', 'DELETE')
+            )
+            and (
+                has_table_privilege(client.role_name, c.oid, permission.privilege)
+                or case
+                    when permission.privilege in ('INSERT', 'UPDATE', 'REFERENCES')
+                        then has_any_column_privilege(client.role_name, c.oid, permission.privilege)
+                    else false
+                end
+            )
+    $$,
+    'only authenticated users may write wine_records and no client may write other public tables'
 );
 
 select ok(
     (select not public from storage.buckets where id = 'bottle-photos'),
     'the bottle photos bucket is private'
+);
+
+select is(
+    (select file_size_limit from storage.buckets where id = 'bottle-photos'),
+    (20 * 1024 * 1024)::bigint,
+    'each bottle photo is limited to 20 MiB'
+);
+
+select set_eq(
+    $$select unnest(allowed_mime_types) from storage.buckets where id = 'bottle-photos'$$,
+    $$values ('image/jpeg'::text), ('image/png'), ('image/heic'), ('image/heif'), ('image/webp')$$,
+    'the bucket accepts still camera and library formats'
 );
 
 select ok(
@@ -89,6 +126,75 @@ select throws_ok(
     $$,
     '23503', null,
     'a region cannot become a descendant of its child'
+);
+
+select lives_ok(
+    $$
+        with country as (
+            insert into public.countries (code, name) values ('ZZ', 'Fixture country') returning code
+        ), region as (
+            insert into public.regions (country_code, slug, name)
+            select code, 'fixture-region', 'Fixture region' from country returning id
+        ), producer as (
+            insert into public.producers (slug, name) values ('fixture-producer', 'Fixture producer') returning id
+        ), grape as (
+            insert into public.grape_varieties (slug, name) values ('fixture-grape', 'Fixture grape')
+        )
+        insert into public.wines (producer_id, region_id, slug, name)
+        select producer.id, region.id, 'fixture-wine', 'Fixture wine' from producer cross join region
+    $$,
+    'a catalog can store an original name before a Japanese translation is available'
+);
+
+select throws_ok(
+    $$insert into public.producers (slug, name, name_ja) values ('blank-name', chr(9) || chr(12288), '生産者')$$,
+    '23514', null,
+    'an original name cannot consist of tabs and full-width spaces'
+);
+
+select throws_ok(
+    $$insert into public.producers (slug, name, name_ja) values ('blank-translation', 'Producer', '')$$,
+    '23514', null,
+    'a supplied Japanese translation cannot be empty'
+);
+
+select throws_ok(
+    $$insert into public.badge_definitions (slug, name_ja, description_ja) values ('blank-badge', ' ', 'バッジ')$$,
+    '23514', null,
+    'a Japanese-only badge must have a display name'
+);
+
+select throws_ok(
+    $$insert into public.wine_terms (slug, term, definition) values ('blank-term', '', '定義')$$,
+    '23514', null,
+    'a guide term cannot be empty'
+);
+
+select throws_ok(
+    $$insert into public.wine_terms (slug, term, definition) values ('blank-definition', '用語', chr(12288))$$,
+    '23514', null,
+    'a guide definition cannot consist of full-width spaces'
+);
+
+select lives_ok(
+    $$insert into public.sources (title, publisher) values ('Book one', 'Publisher'), ('Book two', 'Publisher')$$,
+    'more than one offline source can have no URL'
+);
+
+select throws_ok(
+    $$insert into public.sources (url, title, publisher) values (' ', 'Book', 'Publisher')$$,
+    '23514', null,
+    'a supplied source URL cannot be blank'
+);
+
+select throws_ok(
+    $$
+        insert into public.sources (url, title, publisher)
+        values ('https://example.invalid/duplicate', 'One', 'Publisher'),
+            ('https://example.invalid/duplicate', 'Two', 'Publisher')
+    $$,
+    '23505', null,
+    'known source URLs remain unique'
 );
 
 with glossary_source as (
