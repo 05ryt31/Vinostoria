@@ -1,0 +1,31 @@
+name: Supabase
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/supabase.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/supabase.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
+        with:
+          version: 2.51.0
+      - run: supabase start --exclude edge-runtime,realtime,imgproxy
+      - run: supabase test db --local
+      - run: supabase db lint --local --schema public,vinostoria_private --fail-on error

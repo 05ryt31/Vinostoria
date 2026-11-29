@@ -41,7 +41,7 @@
 |---|---|
 | クライアント | SwiftUI（iOS 26 以降、Liquid Glass） |
 | バックエンド | Supabase（PostgreSQL / Auth / Storage / Edge Functions） |
-| ログイン | Sign in with Apple |
+| 認証 | 匿名ゲスト、Sign in with Apple |
 | OCR | Apple Vision（端末上） |
 | 課金 | StoreKit 2 |
 
@@ -50,6 +50,21 @@
 Xcode 26 以降で `Vinostoria.xcodeproj` を開き、`Vinostoria` スキームを iOS 26 以降の iPhone シミュレータで実行します。
 共通部品のプレビューは [DesignSystemPreviews.swift](Vinostoria/Previews/DesignSystemPreviews.swift)、タブバーのプレビューは [AppShell.swift](Vinostoria/App/AppShell.swift) にあります。
 UIの固定文言は日本語で、日付の書式は端末の地域設定に従います。
+
+## Supabase のローカル開発
+
+Dockerを起動し、リポジトリのルートで実行します。
+
+```sh
+supabase start
+supabase test db --local
+```
+
+APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の開発DBから検証し直すときは `supabase db reset --local` を実行します。ローカルデータを作り直し、`supabase/migrations/` と `supabase/seed.sql` を適用します。
+
+マスターの書き込みは Edge Functions が `service_role` で行います。ワイン用語ガイドはセッションを作成せずに読めます。ワインのカタログを読むには Supabase Auth のセッションが必要です。初回スキャンで取得する匿名ゲストセッションでも読めます。日本語名が未登録のマスターは元の名前を表示します。
+
+記録と写真は所有者だけが操作できます。記録の `tasted_on` にはクライアントから飲んだ日の現地日付を送ります。任意のメモは改行なしで140文字までです（PostgreSQL の `char_length` で計数）。写真は非公開バケット `bottle-photos` の `<ユーザーID>/<ファイル名>` に保存します。1枚の上限は20 MiBで、JPEG、HEIC、HEIF、PNG、WebPに対応します。
 
 ## ドキュメント
 
