@@ -26,8 +26,16 @@ enum AppTab: String, Hashable {
 }
 
 struct AppShell: View {
+    private enum ScanRoute {
+        case idle
+        case opening
+        case ready(AuthOwner)
+        case failed(AuthenticationFailure)
+    }
+
+    let authentication: AuthenticationSession
     @State private var selection: AppTab = .home
-    @State private var showingScan = false
+    @State private var scanRoute: ScanRoute = .idle
 
     var body: some View {
         TabView(selection: $selection) {
@@ -49,14 +57,66 @@ struct AppShell: View {
         .tabViewStyle(.tabBarOnly)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             TabBar(selection: $selection) {
-                showingScan = true
+                beginScan()
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 4)
         }
         .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-        .fullScreenCover(isPresented: $showingScan) {
+        .overlay {
+            if case .opening = scanRoute {
+                ProgressView("スキャンを準備しています")
+                    .padding(16)
+                    .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
+            }
+        }
+        .fullScreenCover(item: scanOwner) { _ in
             ScanShell()
+        }
+        .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
+            Button("再試行") { beginScan() }
+            Button("閉じる", role: .cancel) { scanRoute = .idle }
+        } message: {
+            if case .failed(let failure) = scanRoute { Text(failure.message) }
+        }
+    }
+
+    private var scanOwner: Binding<AuthOwner?> {
+        Binding(
+            get: {
+                if case .ready(let owner) = scanRoute { return owner }
+                return nil
+            },
+            set: { if $0 == nil { scanRoute = .idle } }
+        )
+    }
+
+    private var showsScanFailure: Binding<Bool> {
+        Binding(
+            get: {
+                if case .failed = scanRoute { return true }
+                return false
+            },
+            set: {
+                if !$0, case .failed = scanRoute { scanRoute = .idle }
+            }
+        )
+    }
+
+    private func beginScan() {
+        switch scanRoute {
+        case .idle, .failed:
+            scanRoute = .opening
+        case .opening, .ready:
+            return
+        }
+
+        Task {
+            do {
+                scanRoute = .ready(try await authentication.ownerForScan())
+            } catch {
+                scanRoute = .failed(error as? AuthenticationFailure ?? .serviceUnavailable)
+            }
         }
     }
 
@@ -70,6 +130,9 @@ struct AppShell: View {
             Text(description)
                 .foregroundStyle(Brand.mutedInk)
                 .multilineTextAlignment(.center)
+            if tab == .myPage {
+                MyPageSignInSection(authentication: authentication, scanOwnerID: scanOwner.wrappedValue?.id)
+            }
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -149,5 +212,5 @@ private struct ScanShell: View {
 }
 
 #Preview("ホーム") {
-    AppShell()
+    AppShell(authentication: .configured())
 }

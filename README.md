@@ -51,6 +51,14 @@ Xcode 26 以降で `Vinostoria.xcodeproj` を開き、`Vinostoria` スキーム�
 共通部品のプレビューは [DesignSystemPreviews.swift](Vinostoria/Previews/DesignSystemPreviews.swift)、タブバーのプレビューは [AppShell.swift](Vinostoria/App/AppShell.swift) にあります。
 UIの固定文言は日本語で、日付の書式は端末の地域設定に従います。
 
+### 認証を設定する
+
+`Config/Example.xcconfig` を `Config/Local.xcconfig` にコピーし、プロジェクトのURLとSupabaseのPublishable keyを設定します。`Local.xcconfig` はGitの追跡対象外です。ローカルSupabaseをDebugのシミュレーターから使う場合は、`http:$(VINOSTORIA_URL_SLASH)/127.0.0.1:55321` と設定します。同じビルドでは `VINOSTORIA_SUPABASE_URL` と `VINOSTORIA_SUPABASE_PUBLISHABLE_KEY` の環境変数や、従来の `anon` キーも使えます。
+
+Sign in with Appleを実機で確認するには、Apple Developerで `app.vinostoria.ios` のApp IDに対応する機能を有効にします。Xcodeで対象のTeamを選択して署名します。Supabase Authでは匿名サインイン、手動ID連携、Appleプロバイダーを有効にし、AppleのClient IDsに同じApp IDを設定します。
+
+マイページからAppleでサインインし、端末を替えた後もコレクションを開けます。サインイン済みの場合はマイページからこの端末のセッションを終了できます。保存画面では `RecordSaveButton` に下書きのIDと元の所有者を持つ `RecordSaveDraft` を渡します。保存処理は `RecordSaveAuthorization` の下書きと保存先を照合して、その1件を保存します。すでに登録したAppleアカウントへ切り替えた場合も、保存先には確認したユーザーIDを使います。
+
 ## Supabase のローカル開発
 
 Dockerを起動し、リポジトリのルートで実行します。
@@ -65,6 +73,8 @@ APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の�
 マスターの書き込みは Edge Functions が `service_role` で行います。ワイン用語ガイドはセッションを作成せずに読めます。ワインのカタログを読むには Supabase Auth のセッションが必要です。初回スキャンで取得する匿名ゲストセッションでも読めます。日本語名が未登録のマスターは元の名前を表示します。
 
 記録と写真は所有者だけが操作できます。記録の `tasted_on` にはクライアントから飲んだ日の現地日付を送ります。任意のメモは改行なしで140文字までです（PostgreSQL の `char_length` で計数）。写真は非公開バケット `bottle-photos` の `<ユーザーID>/<ファイル名>` に保存します。1枚の上限は20 MiBで、JPEG、HEIC、HEIF、PNG、WebPに対応します。
+
+`scan_attempts` はサーバー側で受理したスキャンをユーザーごとに数えるためのテーブルです。後続のスキャン処理で、認証済みセッションのユーザーIDと、再試行でも同じ `attempt_id` を使って記録します。無料上限はIssue #14で決めます。
 
 ## ドキュメント
 

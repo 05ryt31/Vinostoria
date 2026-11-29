@@ -35,6 +35,20 @@
                ReferencedContainer = "container:Vinostoria.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A01D00000000000000000028"
+               BuildableName = "VinostoriaTests.xctest"
+               BlueprintName = "VinostoriaTests"
+               ReferencedContainer = "container:Vinostoria.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -61,6 +75,17 @@
                BlueprintIdentifier = "9038BCC807ABD01E7AD700A3"
                BuildableName = "VinostoriaUITests.xctest"
                BlueprintName = "VinostoriaUITests"
+               ReferencedContainer = "container:Vinostoria.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A01D00000000000000000028"
+               BuildableName = "VinostoriaTests.xctest"
+               BlueprintName = "VinostoriaTests"
                ReferencedContainer = "container:Vinostoria.xcodeproj">
             </BuildableReference>
          </TestableReference>

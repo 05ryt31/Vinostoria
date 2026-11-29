@@ -6,5 +6,6 @@ xcuserdata/
 .env
 .env.*
 !.env.example
+/Config/Local.xcconfig
 supabase/.branches/
 supabase/.temp/

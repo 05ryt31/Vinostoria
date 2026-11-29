@@ -18,10 +18,26 @@
 		D7D683142529FE2069D6E44F /* RatingStars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA4208E8CE5A73D8366C576 /* RatingStars.swift */; };
 		E16DF96F0B02EEB318530ACD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */; };
 		F598D27A382DDF3D3CDA8F31 /* SliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4812AD87765AE7B9786848B3 /* SliderRow.swift */; };
+		A01D0000000000000000000B /* AuthenticationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000001 /* AuthenticationSession.swift */; };
+		A01D0000000000000000000C /* RecordSaveGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000002 /* RecordSaveGate.swift */; };
+		A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */; };
+		A01D0000000000000000000E /* RecordSaveButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000004 /* RecordSaveButton.swift */; };
+		A01D0000000000000000000F /* AuthenticationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000005 /* AuthenticationTests.swift */; };
+		A01D00000000000000000020 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A01D0000000000000000001F /* Supabase */; };
+		A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000006 /* AppleAuthorizationButton.swift */; };
+		A01D00000000000000000011 /* MyPageSignInSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000007 /* MyPageSignInSection.swift */; };
+		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		5431A0CF0C4E7A1DD5C8992C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 112159A4ABD6F484045B17F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 14BC864DD6CDC1061537777D;
+			remoteInfo = Vinostoria;
+		};
+		A01D0000000000000000002F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 112159A4ABD6F484045B17F6 /* Project object */;
 			proxyType = 1;
@@ -44,7 +60,32 @@
 		C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCard.swift; sourceTree = "<group>"; };
 		D22F934BFAE04934A17C0BF4 /* BottleCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleCards.swift; sourceTree = "<group>"; };
 		F6CADA1B88F45194EF87C673 /* Vinostoria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vinostoria.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A01D00000000000000000001 /* AuthenticationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationSession.swift; sourceTree = "<group>"; };
+		A01D00000000000000000002 /* RecordSaveGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSaveGate.swift; sourceTree = "<group>"; };
+		A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthenticationBackend.swift; sourceTree = "<group>"; };
+		A01D00000000000000000004 /* RecordSaveButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSaveButton.swift; sourceTree = "<group>"; };
+		A01D00000000000000000005 /* AuthenticationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationTests.swift; sourceTree = "<group>"; };
+		A01D00000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A01D00000000000000000018 /* Vinostoria.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vinostoria.entitlements; sourceTree = "<group>"; };
+		A01D00000000000000000029 /* VinostoriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A01D00000000000000000006 /* AppleAuthorizationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleAuthorizationButton.swift; sourceTree = "<group>"; };
+		A01D00000000000000000007 /* MyPageSignInSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageSignInSection.swift; sourceTree = "<group>"; };
+		A01C00000000000000000001 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000002 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
+		A01C00000000000000000003 /* Info-Simulator-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Simulator-Debug.plist"; sourceTree = "<group>"; };
+		A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSessionRecoveryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A01D00000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A01D00000000000000000020 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */ = {
@@ -52,8 +93,12 @@
 			children = (
 				BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */,
 				749EAA519CD1763DDEAA95A7 /* App */,
+				A01D00000000000000000015 /* Authentication */,
 				A72A4B96CC4F3C65D7740865 /* DesignSystem */,
 				F205BB3A2264500437A2FF0C /* Previews */,
+				A01D00000000000000000017 /* Info.plist */,
+				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
+				A01D00000000000000000018 /* Vinostoria.entitlements */,
 			);
 			path = Vinostoria;
 			sourceTree = "<group>";
@@ -91,7 +136,9 @@
 		D917E2F25A7736A555C95102 = {
 			isa = PBXGroup;
 			children = (
+				A01C00000000000000000010 /* Config */,
 				33C6BAAB10B6327FFEDFF6D8 /* Vinostoria */,
+				A01D00000000000000000016 /* VinostoriaTests */,
 				4CD94654ACBFA53594C011EC /* VinostoriaUITests */,
 				E0FC9143FFA03ADBC4C22BA6 /* Products */,
 			);
@@ -101,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				F6CADA1B88F45194EF87C673 /* Vinostoria.app */,
+				A01D00000000000000000029 /* VinostoriaTests.xctest */,
 				B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */,
 			);
 			name = Products;
@@ -114,6 +162,37 @@
 			path = Previews;
 			sourceTree = "<group>";
 		};
+		A01D00000000000000000015 /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				A01D00000000000000000001 /* AuthenticationSession.swift */,
+				A01D00000000000000000002 /* RecordSaveGate.swift */,
+				A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */,
+				A01D00000000000000000004 /* RecordSaveButton.swift */,
+				A01D00000000000000000007 /* MyPageSignInSection.swift */,
+				A01D00000000000000000006 /* AppleAuthorizationButton.swift */,
+			);
+			path = Authentication;
+			sourceTree = "<group>";
+		};
+		A01D00000000000000000016 /* VinostoriaTests */ = {
+			isa = PBXGroup;
+			children = (
+				A01D00000000000000000005 /* AuthenticationTests.swift */,
+				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
+			);
+			path = VinostoriaTests;
+			sourceTree = "<group>";
+		};
+		A01C00000000000000000010 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A01C00000000000000000001 /* App.xcconfig */,
+				A01C00000000000000000002 /* Example.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -122,6 +201,7 @@
 			buildConfigurationList = 0F077A0B28F52107E71E5626 /* Build configuration list for PBXNativeTarget "Vinostoria" */;
 			buildPhases = (
 				AC33043B220A3EA8208E3054 /* Sources */,
+				A01D00000000000000000021 /* Frameworks */,
 				1FA9B931CBECF5E06DC2BCEC /* Resources */,
 			);
 			buildRules = (
@@ -130,6 +210,7 @@
 			);
 			name = Vinostoria;
 			packageProductDependencies = (
+				A01D0000000000000000001F /* Supabase */,
 			);
 			productName = Vinostoria;
 			productReference = F6CADA1B88F45194EF87C673 /* Vinostoria.app */;
@@ -153,6 +234,22 @@
 			productReference = B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		A01D00000000000000000028 /* VinostoriaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A01D0000000000000000002B /* Build configuration list for PBXNativeTarget "VinostoriaTests" */;
+			buildPhases = (
+				A01D0000000000000000002A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A01D0000000000000000002E /* PBXTargetDependency */,
+			);
+			name = VinostoriaTests;
+			productName = VinostoriaTests;
+			productReference = A01D00000000000000000029 /* VinostoriaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -162,6 +259,14 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					14BC864DD6CDC1061537777D = {
+						SystemCapabilities = {
+							com.apple.SignInWithApple = { enabled = 1; };
+						};
+					};
+					A01D00000000000000000028 = {
+						TestTargetID = 14BC864DD6CDC1061537777D;
+					};
 					9038BCC807ABD01E7AD700A3 = {
 						TestTargetID = 14BC864DD6CDC1061537777D;
 					};
@@ -176,12 +281,16 @@
 			);
 			mainGroup = D917E2F25A7736A555C95102;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A01D0000000000000000001E /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E0FC9143FFA03ADBC4C22BA6 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				14BC864DD6CDC1061537777D /* Vinostoria */,
+				A01D00000000000000000028 /* VinostoriaTests */,
 				9038BCC807ABD01E7AD700A3 /* VinostoriaUITests */,
 			);
 		};
@@ -212,6 +321,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				B8036505F1793E2081DBC23E /* AppShell.swift in Sources */,
+				A01D0000000000000000000B /* AuthenticationSession.swift in Sources */,
+				A01D0000000000000000000C /* RecordSaveGate.swift in Sources */,
+				A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */,
+				A01D0000000000000000000E /* RecordSaveButton.swift in Sources */,
+				A01D00000000000000000011 /* MyPageSignInSection.swift in Sources */,
+				A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */,
 				1A384278D108E62D74F54E9E /* BottleCards.swift in Sources */,
 				4CF612B9DD00214234510D3A /* Brand.swift in Sources */,
 				502107CDF133E115D9E8DB8B /* DesignSystemPreviews.swift in Sources */,
@@ -223,6 +338,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A01D0000000000000000002A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
+				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -230,6 +354,11 @@
 			isa = PBXTargetDependency;
 			target = 14BC864DD6CDC1061537777D /* Vinostoria */;
 			targetProxy = 5431A0CF0C4E7A1DD5C8992C /* PBXContainerItemProxy */;
+		};
+		A01D0000000000000000002E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 14BC864DD6CDC1061537777D /* Vinostoria */;
+			targetProxy = A01D0000000000000000002F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -393,10 +522,14 @@
 		};
 		ABFF1B2FB6957D101E726B98 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Vinostoria/Info.plist;
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "Vinostoria/Info-Simulator-Debug.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -411,9 +544,12 @@
 		};
 		FDD5F9C90D0ACC80025DA45E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A01C00000000000000000001 /* App.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Vinostoria/Vinostoria.entitlements;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Vinostoria/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Vinostoria;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -423,6 +559,38 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios;
 				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		A01D0000000000000000002C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios.tests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinostoria.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Vinostoria";
+			};
+			name = Debug;
+		};
+		A01D0000000000000000002D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.vinostoria.ios.tests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinostoria.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Vinostoria";
 			};
 			name = Release;
 		};
@@ -456,7 +624,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		A01D0000000000000000002B /* Build configuration list for PBXNativeTarget "VinostoriaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A01D0000000000000000002C /* Debug */,
+				A01D0000000000000000002D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A01D0000000000000000001E /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.55.8;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A01D0000000000000000001F /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A01D0000000000000000001E /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 112159A4ABD6F484045B17F6 /* Project object */;
 }
