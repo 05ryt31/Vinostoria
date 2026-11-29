@@ -4,19 +4,29 @@ enum Brand {
     static let burgundy = rgb(0x2E100B)
     static let ivory = rgb(0xF3EBD9)
     static let gold = rgb(0xC6A15B)
-    static let paper = rgb(0xFCF8EF)
-    static let line = rgb(0xD8CDBE)
-    static let muted = rgb(0x64564D)
+    static let canvas = Color(.canvas)
+    static let cardSurface = Color(.cardSurface)
+    static let storySurface = Color(.storySurface)
+    static let primaryInk = Color(.primaryInk)
+    static let mutedInk = Color(.mutedInk)
+    static let rule = Color(.rule)
+    static let sliderTrack = Color(.sliderTrack)
+    static let accentInk = Color(.accentInk)
 
     static func heading(_ style: Font.TextStyle) -> Font {
         let size: CGFloat
         switch style {
+        case .largeTitle: size = 34
         case .title: size = 28
         case .title2: size = 22
         case .title3: size = 20
-        case .headline: size = 17
+        case .headline, .body: size = 17
+        case .callout: size = 16
         case .subheadline: size = 15
-        default: return .system(style, design: .serif, weight: .semibold)
+        case .footnote: size = 13
+        case .caption: size = 12
+        case .caption2: size = 11
+        default: size = 17
         }
         return .custom("HiraMinProN-W6", size: size, relativeTo: style)
     }

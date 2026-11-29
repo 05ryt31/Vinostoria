@@ -27,7 +27,7 @@ struct RatingStars: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(rating?.includes(star) == true ? Brand.gold : Color.secondary)
+                .foregroundStyle(rating?.includes(star) == true ? Brand.accentInk : Brand.mutedInk)
                 .accessibilityLabel("\(star.rawValue)つ星")
                 .accessibilityAddTraits(rating == star ? .isSelected : [])
             }

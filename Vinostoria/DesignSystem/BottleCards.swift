@@ -17,13 +17,13 @@ struct BottleRecordCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(producer)
                     .font(.caption)
-                    .foregroundStyle(Brand.muted)
+                    .foregroundStyle(Brand.mutedInk)
                 Text(name)
                     .font(Brand.heading(.headline))
-                    .foregroundStyle(Brand.burgundy)
+                    .foregroundStyle(Brand.primaryInk)
                 Text([region, grape, vintage].compactMap { $0 }.joined(separator: " ・ "))
                     .font(.caption)
-                    .foregroundStyle(Brand.muted)
+                    .foregroundStyle(Brand.mutedInk)
                 ViewThatFits(in: .horizontal) {
                     HStack {
                         ratingSummary
@@ -39,9 +39,9 @@ struct BottleRecordCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background(Brand.paper, in: .rect(cornerRadius: 12))
+        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
         .overlay {
-            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.line)
+            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.rule)
         }
         .accessibilityElement(children: .combine)
     }
@@ -53,15 +53,15 @@ struct BottleRecordCard: View {
             }
         }
         .font(.caption2)
-        .foregroundStyle(Brand.burgundy)
+        .foregroundStyle(Brand.primaryInk)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("自分の評価、5つ星中\(rating.rawValue)つ")
     }
 
     private var dateLabel: some View {
-        Text(tastedOn, format: .dateTime.year().month().day().locale(Locale(identifier: "ja_JP")))
+        Text(tastedOn, format: .dateTime.year().month().day())
             .font(.caption)
-            .foregroundStyle(Brand.muted)
+            .foregroundStyle(Brand.mutedInk)
     }
 }
 
@@ -80,13 +80,13 @@ struct ConnectionCard: View {
                 Text(connection)
                     .font(.subheadline)
             }
-            .foregroundStyle(Brand.burgundy)
+            .foregroundStyle(Brand.primaryInk)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background(Brand.paper, in: .rect(cornerRadius: 12))
+        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
         .overlay {
-            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.line)
+            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.rule)
         }
         .accessibilityElement(children: .combine)
     }
@@ -98,7 +98,7 @@ private struct BottleThumbnail: View {
 
     var body: some View {
         Rectangle()
-            .fill(Brand.ivory)
+            .fill(Brand.storySurface)
             .frame(width: width, height: width * 2.2)
             .overlay {
                 if let photo {
@@ -108,7 +108,7 @@ private struct BottleThumbnail: View {
                 } else {
                     Image(systemName: "wineglass")
                         .font(.body)
-                        .foregroundStyle(Brand.muted)
+                        .foregroundStyle(Brand.mutedInk)
                 }
             }
             .clipShape(.rect(cornerRadius: 8))

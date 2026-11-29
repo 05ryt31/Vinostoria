@@ -13,13 +13,31 @@ struct SliderRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack {
                 Text(title)
                     .font(.subheadline.weight(.medium))
+                    .accessibilityHidden(true)
                 Spacer(minLength: 12)
-                Text(normalizedValue == nil ? "未設定" : "入力済み")
-                    .font(.caption)
+                if normalizedValue == nil {
+                    Text("未設定")
+                        .font(.caption)
+                        .foregroundStyle(Brand.mutedInk)
+                        .accessibilityHidden(true)
+                } else {
+                    Button {
+                        value = nil
+                    } label: {
+                        Text("クリア")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Brand.accentInk)
+                    .accessibilityLabel("\(Text(title))の入力をクリア")
+                }
             }
+            .frame(minHeight: 44)
 
             GeometryReader { geometry in
                 track(width: geometry.size.width, height: geometry.size.height)
@@ -37,6 +55,12 @@ struct SliderRow: View {
                     )
             }
             .frame(height: 44)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(accessibilityReading)
+            .accessibilityHint("\(Text(lowerLabel))から\(Text(upperLabel))まで")
+            .accessibilityAdjustableAction(adjustAccessibilityValue)
+            .accessibilitySortPriority(1)
 
             HStack(alignment: .firstTextBaseline) {
                 Text(lowerLabel)
@@ -45,25 +69,12 @@ struct SliderRow: View {
                     .multilineTextAlignment(.trailing)
             }
             .font(.caption)
+            .foregroundStyle(Brand.mutedInk)
+            .accessibilityHidden(true)
         }
-        .foregroundStyle(Brand.ivory)
+        .foregroundStyle(Brand.primaryInk)
         .opacity(isEnabled ? 1 : 0.55)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(accessibilityReading)
-        .accessibilityHint("\(Text(lowerLabel))から\(Text(upperLabel))まで")
-        .accessibilityAdjustableAction { direction in
-            guard isEnabled else { return }
-            let startingValue = normalizedValue ?? 0.5
-            switch direction {
-            case .increment:
-                value = min(1, startingValue + 0.1)
-            case .decrement:
-                value = max(0, startingValue - 0.1)
-            @unknown default:
-                break
-            }
-        }
+        .accessibilityElement(children: .contain)
     }
 
     private var normalizedValue: Double? {
@@ -72,10 +83,30 @@ struct SliderRow: View {
     }
 
     private var accessibilityReading: Text {
-        if let normalizedValue {
-            Text(normalizedValue, format: .percent.precision(.fractionLength(0)))
-        } else {
-            Text("未設定")
+        switch accessibilityStep {
+        case nil: Text("未設定")
+        case 0: Text(lowerLabel)
+        case 1: Text("\(Text(lowerLabel))寄り")
+        case 3: Text("\(Text(upperLabel))寄り")
+        case 4: Text(upperLabel)
+        default: Text("中間")
+        }
+    }
+
+    private var accessibilityStep: Int? {
+        normalizedValue.map { Int(($0 * 4).rounded()) }
+    }
+
+    private func adjustAccessibilityValue(_ direction: AccessibilityAdjustmentDirection) {
+        guard isEnabled else { return }
+        let step = accessibilityStep ?? 2
+        switch direction {
+        case .increment:
+            value = Double(min(4, step + 1)) / 4
+        case .decrement:
+            value = Double(max(0, step - 1)) / 4
+        @unknown default:
+            break
         }
     }
 
@@ -87,7 +118,7 @@ struct SliderRow: View {
 
         return ZStack {
             Capsule()
-                .fill(Brand.ivory.opacity(0.42))
+                .fill(Brand.sliderTrack)
                 .frame(width: travel, height: 6)
                 .position(x: width / 2, y: centerY)
 
@@ -103,6 +134,9 @@ struct SliderRow: View {
                 Circle()
                     .fill(Brand.ivory)
                     .frame(width: thumbSize, height: thumbSize)
+                    .overlay {
+                        Circle().strokeBorder(Brand.sliderTrack)
+                    }
                     .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
                     .position(x: startX + direction * fill, y: centerY)
             }

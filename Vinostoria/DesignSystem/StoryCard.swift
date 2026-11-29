@@ -22,7 +22,7 @@ struct ProgressLabel: View {
     var body: some View {
         Text("\(theme.rawValue) / \(StoryTheme.allCases.count)")
             .font(.subheadline.weight(.medium).monospacedDigit())
-            .foregroundStyle(Brand.burgundy)
+            .foregroundStyle(Brand.primaryInk)
             .accessibilityLabel("\(StoryTheme.allCases.count)枚中\(theme.rawValue)枚目")
     }
 }
@@ -34,16 +34,31 @@ struct StoryCard: View {
         case third
     }
 
-    enum Highlight {
-        case discovery(Discovery, String)
-        case tastingFocus(String)
+    struct DiscoveryPoint {
+        let number: Discovery
+        let text: String
     }
 
-    let theme: StoryTheme
+    enum Topic {
+        case grape(discovery: DiscoveryPoint? = nil)
+        case land(discovery: DiscoveryPoint? = nil)
+        case maker(discovery: DiscoveryPoint? = nil)
+        case glass(tastingFocus: String)
+
+        var theme: StoryTheme {
+            switch self {
+            case .grape: .grape
+            case .land: .land
+            case .maker: .maker
+            case .glass: .glass
+            }
+        }
+    }
+
+    let topic: Topic
     let explanation: String
     var plainWording: String? = nil
     var illustration: Image? = nil
-    var highlight: Highlight? = nil
     let source: String
 
     var body: some View {
@@ -51,11 +66,11 @@ struct StoryCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("ストーリー")
                     .font(.caption)
-                    .foregroundStyle(Brand.muted)
+                    .foregroundStyle(Brand.mutedInk)
                 Spacer(minLength: 12)
-                ProgressLabel(theme: theme)
+                ProgressLabel(theme: topic.theme)
             }
-            Text(theme.title)
+            Text(topic.theme.title)
                 .font(Brand.heading(.title))
                 .accessibilityAddTraits(.isHeader)
             Text(explanation)
@@ -65,7 +80,7 @@ struct StoryCard: View {
             if let plainWording {
                 Text(plainWording)
                     .font(.footnote)
-                    .foregroundStyle(Brand.muted)
+                    .foregroundStyle(Brand.mutedInk)
             }
             if let illustration {
                 illustration
@@ -74,55 +89,58 @@ struct StoryCard: View {
                     .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: 8))
             }
-            if let highlight {
-                highlightView(highlight)
-            }
+            highlight
 
             Text("出典 ｜ \(source)")
                 .font(.caption)
-                .foregroundStyle(Brand.muted)
+                .foregroundStyle(Brand.mutedInk)
                 .padding(.top, 4)
         }
-        .foregroundStyle(Brand.burgundy)
+        .foregroundStyle(Brand.primaryInk)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.ivory, in: .rect(cornerRadius: 16))
+        .background(Brand.storySurface, in: .rect(cornerRadius: 16))
         .overlay {
             RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold)
         }
     }
 
     @ViewBuilder
-    private func highlightView(_ highlight: Highlight) -> some View {
-        switch highlight {
-        case let .discovery(discovery, text):
-            VStack(alignment: .leading, spacing: 6) {
-                Text("発見 \(discovery.rawValue)")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Brand.gold.opacity(0.21), in: .rect(cornerRadius: 5))
-                Text(text)
-                    .font(.subheadline.weight(.medium))
+    private var highlight: some View {
+        switch topic {
+        case let .grape(discovery), let .land(discovery), let .maker(discovery):
+            if let discovery {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("発見 \(discovery.number.rawValue)")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Brand.gold.opacity(0.21), in: .rect(cornerRadius: 5))
+                    Text(discovery.text)
+                        .font(.subheadline.weight(.medium))
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Brand.cardSurface, in: .rect(cornerRadius: 8))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold)
+                }
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Brand.paper, in: .rect(cornerRadius: 8))
-            .overlay {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold)
-            }
-        case let .tastingFocus(text):
+        case let .glass(tastingFocus):
             VStack(alignment: .leading, spacing: 6) {
                 Text("飲む前の注目ポイント")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Brand.gold)
-                Text(text)
+                Text(tastingFocus)
                     .font(Brand.heading(.title3))
                     .foregroundStyle(Brand.ivory)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Brand.burgundy, in: .rect(cornerRadius: 8))
+            .overlay {
+                RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold.opacity(0.45))
+            }
         }
     }
 }

@@ -26,7 +26,6 @@ enum AppTab: String, Hashable {
 }
 
 struct AppShell: View {
-    @Environment(\.colorScheme) private var colorScheme
     @State private var selection: AppTab = .home
     @State private var showingScan = false
 
@@ -34,7 +33,7 @@ struct AppShell: View {
         TabView(selection: $selection) {
             Tab(value: .home) {
                 HomeShell()
-                    .background(surface, ignoresSafeAreaEdges: .all)
+                    .background(Brand.canvas, ignoresSafeAreaEdges: .all)
                     .toolbarVisibility(.hidden, for: .tabBar)
             }
             Tab(value: .worldMap) {
@@ -55,29 +54,26 @@ struct AppShell: View {
             .padding(.horizontal, 14)
             .padding(.bottom, 4)
         }
-        .background(surface, ignoresSafeAreaEdges: .all)
+        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
         .fullScreenCover(isPresented: $showingScan) {
             ScanShell()
         }
-    }
-
-    private var surface: Color {
-        colorScheme == .dark ? Brand.burgundy : Brand.paper
     }
 
     private func emptyTab(_ tab: AppTab, description: LocalizedStringKey) -> some View {
         VStack(spacing: 12) {
             Text(tab.title)
                 .font(Brand.heading(.title))
+                .foregroundStyle(Brand.primaryInk)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("screen.\(tab.rawValue)")
             Text(description)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.mutedInk)
                 .multilineTextAlignment(.center)
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(surface, ignoresSafeAreaEdges: .all)
+        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
         .toolbarVisibility(.hidden, for: .tabBar)
     }
 }
@@ -88,10 +84,10 @@ private struct HomeShell: View {
             VStack(alignment: .leading, spacing: 24) {
                 Text("ホーム")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.mutedInk)
                     .accessibilityIdentifier("screen.home")
 
-                VStack(spacing: 0) {
+                VStack(spacing: 12) {
                     Image(.wordmark)
                         .resizable()
                         .scaledToFit()
@@ -107,16 +103,16 @@ private struct HomeShell: View {
                                     .frame(width: geometry.size.width, height: geometry.size.height)
                             }
                         }
-                        .clipped()
+                        .clipShape(.rect(cornerRadius: 16))
                         .accessibilityHidden(true)
                 }
-                .clipShape(.rect(cornerRadius: 16))
 
                 Text("その一杯には、まだ知らない物語がある。")
                     .font(Brand.heading(.title2))
+                    .foregroundStyle(Brand.primaryInk)
                     .accessibilityAddTraits(.isHeader)
                 Text("スキャンしたワインの記録がここに並びます。")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.mutedInk)
             }
             .frame(maxWidth: 520)
             .padding(.horizontal, 24)

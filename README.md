@@ -31,7 +31,7 @@
 | フェーズ | 内容 |
 |---|---|
 | MVP | ボトルスキャン＆写真記録、ストーリーカード（発見3つ）、かんたん記録、過去の1本とのつながり、ワイン世界地図（国・主要産地レベル） |
-| v1.1 | 地図の産地掘り下げ、ぶどう品種図鑑、ワイン用語ガイド、実績バッジ |
+| v1.1 | 地図の産地掘り下げ、ぶどう品種図鑑、わかった言葉、実績バッジ |
 | v1.2 | 次の1本の提案、サブスクリプション |
 | v2 | EC（まずは提携ショップへの送客から） |
 
@@ -49,6 +49,7 @@
 
 Xcode 26 以降で `Vinostoria.xcodeproj` を開き、`Vinostoria` スキームを iOS 26 以降の iPhone シミュレータで実行します。
 共通部品のプレビューは [DesignSystemPreviews.swift](Vinostoria/Previews/DesignSystemPreviews.swift)、タブバーのプレビューは [AppShell.swift](Vinostoria/App/AppShell.swift) にあります。
+UIの固定文言は日本語で、日付の書式は端末の地域設定に従います。
 
 ## ドキュメント
 
