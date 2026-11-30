@@ -7,7 +7,7 @@ struct BottleScanFlow: View {
         case reviewing(ScanPhoto)
         case identifying(ScanPhoto)
         case choosing(ScanPhoto, WineIdentificationFallback)
-        case entering(ScanPhoto, WineIdentificationFallback, route: ManualEntryRoute, fields: ManualScanWineFields)
+        case entering(ScanPhoto, WineIdentificationFallback, route: ManualEntryRoute)
         case story(ScanPhoto, ScannedWineIdentity)
     }
 
@@ -86,7 +86,7 @@ struct BottleScanFlow: View {
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.manual")
             }
-        case .entering(let photo, let fallback, let route, let fields):
+        case .entering(let photo, let fallback, let route):
             let backToCandidates: (() -> Void)? = fallback.candidates.isEmpty ? nil : {
                 phase = .choosing(photo, fallback)
             }
@@ -108,11 +108,13 @@ struct BottleScanFlow: View {
                     EmptyView()
                 }
                 bottleImage(photo)
-                ManualScanWineForm(
-                    fields: fields,
-                    nameHints: fallback.reading?.nameHints ?? []
-                ) { wine in
-                    phase = .story(photo, .manual(wine))
+                if let fields = manualFields[route] {
+                    ManualScanWineForm(
+                        fields: fields,
+                        nameHints: fallback.reading?.nameHints ?? []
+                    ) { wine in
+                        phase = .story(photo, .manual(wine))
+                    }
                 }
             }
         case .story(let photo, let wine):
@@ -137,13 +139,12 @@ struct BottleScanFlow: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("候補に戻る")
                 .accessibilityIdentifier("scan.backToCandidates")
-                Spacer()
             }
+            Spacer()
             ScanCloseButton { dismiss() }
-            if backToCandidates == nil { Spacer() }
         }
         .padding(.horizontal, 24)
-        .padding(.vertical, 8)
+        .padding(.vertical, 12)
         .background(Brand.canvas)
     }
 
@@ -184,9 +185,10 @@ struct BottleScanFlow: View {
         route: ManualEntryRoute = .unmatched,
         prefill: ManualScanWineDraft? = nil
     ) {
-        let fields = manualFields[route] ?? ManualScanWineFields(prefill ?? fallback.manualDraft)
-        manualFields[route] = fields
-        phase = .entering(photo, fallback, route: route, fields: fields)
+        if manualFields[route] == nil {
+            manualFields[route] = ManualScanWineFields(prefill ?? fallback.manualDraft)
+        }
+        phase = .entering(photo, fallback, route: route)
     }
 
     private func identify(_ photo: ScanPhoto) async {

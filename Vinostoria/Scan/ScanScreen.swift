@@ -130,11 +130,7 @@ struct ScanScreen: View {
     }
 
     private var header: some View {
-        HStack(spacing: 10) {
-            ScanCloseButton {
-                camera.stop()
-                dismiss()
-            }
+        HStack(alignment: .top, spacing: 10) {
             Text(guide)
                 .font(.subheadline.weight(.medium))
                 .multilineTextAlignment(.center)
@@ -143,6 +139,10 @@ struct ScanScreen: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .glassEffect(.regular.tint(Brand.burgundy.opacity(0.34)), in: .capsule)
                 .accessibilityIdentifier("screen.scan")
+            ScanCloseButton {
+                camera.stop()
+                dismiss()
+            }
         }
     }
 
@@ -323,8 +323,8 @@ struct ScanPhotoReview: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack {
-                ScanCloseButton { dismiss() }
                 Spacer()
+                ScanCloseButton { dismiss() }
             }
             GeometryReader { geometry in
                 ScannedBottleImage(photo: photo)
