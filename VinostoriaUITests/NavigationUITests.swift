@@ -106,6 +106,7 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["scan.backToCandidates"].exists)
         XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
         let wineName = "Test Pinot"
         let wine = app.textFields["scan.wineName"]
@@ -121,6 +122,133 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", wineName)).firstMatch.exists)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testCandidateSelectionKeepsTheScanPhotoOnTheStoryCover() {
+        let app = openCandidateReview()
+        let candidates = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+        let candidate = candidates.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(candidates.count, 3)
+        XCTAssertTrue(candidate.label.contains("ルイ・ジャド"))
+        XCTAssertTrue(candidate.label.contains("2021"))
+        XCTAssertFalse(candidate.label.contains("%"))
+
+        candidate.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testManualEntryCanReopenCandidatesAndKeepItsDraft() {
+        let app = openCandidateReview()
+        let manual = app.buttons["scan.manual"]
+        manual.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        let name = app.textFields["scan.wineName"]
+        let producer = app.textFields["scan.producer"]
+        let vintage = app.textFields["scan.vintage"]
+        XCTAssertEqual(vintage.value as? String, "2021")
+        name.tap()
+        name.typeText("Test Pinot")
+        producer.tap()
+        producer.typeText("Test Maison")
+        XCTAssertEqual(name.value as? String, "Test Pinot")
+        XCTAssertEqual(producer.value as? String, "Test Maison")
+
+        let back = app.buttons["scan.backToCandidates"]
+        guard back.waitForExistence(timeout: 5) else {
+            XCTFail("The manual form did not offer a return to its candidates.")
+            return
+        }
+        XCTAssertLessThan(back.frame.midX, app.frame.midX)
+        back.tap()
+        XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        manual.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, "Test Pinot")
+        XCTAssertEqual(producer.value as? String, "Test Maison")
+        XCTAssertEqual(vintage.value as? String, "2021")
+        XCTAssertEqual(name.label, "ワイン名")
+        XCTAssertEqual(producer.label, "生産者")
+        XCTAssertEqual(vintage.label, "収穫年（任意）")
+        app.buttons["scan.confirmManual"].tap()
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Test Pinot")).firstMatch.exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testDifferentVintageKeepsItsDraftSeparateFromUnmatchedEntry() {
+        let app = openCandidateReview()
+        let name = app.textFields["scan.wineName"]
+        let manual = app.buttons["scan.manual"]
+        let back = app.buttons["scan.backToCandidates"]
+
+        manual.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        name.typeText("Test Pinot")
+        back.tap()
+
+        let differentVintage = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+            "scan.candidate.", "2020"
+        )).firstMatch
+        XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        differentVintage.tap()
+
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
+        back.tap()
+
+        XCTAssertTrue(manual.waitForExistence(timeout: 5))
+        manual.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, "Test Pinot")
+    }
+
+    @MainActor
+    private func openCandidateReview() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
+        app.launch()
+
+        app.buttons["tab.scan"].tap()
+        let shutter = app.buttons["scan.shutter"]
+        XCTAssertTrue(shutter.waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(shutter.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        shutter.tap()
+
+        let identify = app.buttons["scan.identify"]
+        XCTAssertTrue(identify.waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        identify.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 20))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        return app
+    }
+
+    @MainActor
+    private func assertCloseOnRight(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let close = app.buttons["scan.close"]
+        XCTAssertTrue(close.exists, file: file, line: line)
+        XCTAssertGreaterThan(close.frame.midX, app.frame.midX, file: file, line: line)
     }
 
     @MainActor
