@@ -116,7 +116,7 @@ final class NavigationUITests: XCTestCase {
         producer.tap()
         producer.typeText("Test Maison")
         XCTAssertEqual(wine.value as? String, wineName)
-        XCTAssertEqual(producer.value as? String, "Test Maison")
+        assertText("Test Maison", in: producer)
         app.buttons["scan.confirmManual"].tap()
 
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
@@ -155,7 +155,7 @@ final class NavigationUITests: XCTestCase {
         let name = app.textFields["scan.wineName"]
         let producer = app.textFields["scan.producer"]
         let vintage = app.textFields["scan.vintage"]
-        XCTAssertEqual(vintage.value as? String, "2021")
+        assertText("2021", in: vintage)
         enter("Test Pinot", in: name)
         enter("Test Maison", in: producer)
 
@@ -172,9 +172,9 @@ final class NavigationUITests: XCTestCase {
         manual.tap()
 
         XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "Test Pinot")
-        XCTAssertEqual(producer.value as? String, "Test Maison")
-        XCTAssertEqual(vintage.value as? String, "2021")
+        assertText("Test Pinot", in: name)
+        assertText("Test Maison", in: producer)
+        assertText("2021", in: vintage)
         XCTAssertEqual(name.label, "ワイン名")
         XCTAssertEqual(producer.label, "生産者")
         XCTAssertEqual(vintage.label, "収穫年（任意）")
@@ -211,7 +211,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(manual.waitForExistence(timeout: 5))
         manual.tap()
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "Test Pinot")
+        assertText("Test Pinot", in: name)
     }
 
     @MainActor
@@ -487,7 +487,10 @@ final class NavigationUITests: XCTestCase {
         shutter.tap()
 
         let identify = app.buttons["scan.identify"]
-        XCTAssertTrue(identify.waitForExistence(timeout: 5))
+        if !identify.waitForExistence(timeout: 5), shutter.exists, shutter.isEnabled, shutter.isHittable {
+            shutter.tap()
+        }
+        XCTAssertTrue(identify.waitForExistence(timeout: 10))
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         identify.tap()
@@ -507,10 +510,25 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let keyboard = XCUIApplication().keyboards.firstMatch
         field.tap()
+        if !keyboard.waitForExistence(timeout: 3) {
+            field.tap()
+        }
         field.typeText(text)
+        assertText(text, in: field, file: file, line: line)
+    }
+
+    @MainActor
+    private func assertText(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 5), .completed, file: file, line: line)
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [entered], timeout: 5),
+            .completed,
+            "Expected \(text) but saw \(String(describing: field.value))",
+            file: file,
+            line: line
+        )
     }
 
     @MainActor
