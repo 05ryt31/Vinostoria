@@ -1,3 +1,4 @@
 VINOSTORIA_SUPABASE_URL =
 VINOSTORIA_SUPABASE_PUBLISHABLE_KEY =
+INFOPLIST_KEY_NSCameraUsageDescription = ワインのボトルやラベルを撮影するためにカメラを使います。
 #include? "Local.xcconfig"
