@@ -10,13 +10,17 @@ alter table public.wines
     add column normalized_name text generated always as (vinostoria_private.normalize_wine_label(name)) stored,
     add column normalized_name_ja text generated always as (vinostoria_private.normalize_wine_label(name_ja)) stored;
 
+alter table public.wine_cuvees
+    add column normalized_name text generated always as (vinostoria_private.normalize_wine_label(name)) stored,
+    add column normalized_name_ja text generated always as (vinostoria_private.normalize_wine_label(name_ja)) stored;
+
 create index producers_normalized_name_trgm_idx on public.producers using gin (normalized_name extensions.gin_trgm_ops)
     where char_length(normalized_name) >= 5;
 create index producers_normalized_name_ja_trgm_idx on public.producers using gin (normalized_name_ja extensions.gin_trgm_ops)
     where char_length(normalized_name_ja) >= 5;
-create index wines_normalized_name_trgm_idx on public.wines using gin (normalized_name extensions.gin_trgm_ops)
+create index wine_cuvees_normalized_name_trgm_idx on public.wine_cuvees using gin (normalized_name extensions.gin_trgm_ops)
     where char_length(normalized_name) >= 5;
-create index wines_normalized_name_ja_trgm_idx on public.wines using gin (normalized_name_ja extensions.gin_trgm_ops)
+create index wine_cuvees_normalized_name_ja_trgm_idx on public.wine_cuvees using gin (normalized_name_ja extensions.gin_trgm_ops)
     where char_length(normalized_name_ja) >= 5;
 
 create function vinostoria_private.normalized_wine_label_lines(label_lines text[], label_vintage smallint)
@@ -196,22 +200,22 @@ as $$
         from producer_evidence
         group by id
     ), cuvee_scores as (
-        select wine.cuvee_id, max(greatest(
-            extensions.similarity(wine.normalized_name, probe.line),
-            extensions.similarity(wine.normalized_name_ja, probe.line)
+        select cuvee.id, max(greatest(
+            extensions.similarity(cuvee.normalized_name, probe.line),
+            extensions.similarity(cuvee.normalized_name_ja, probe.line)
         )) as score
         from probe_lines as probe
-        join public.wines as wine on
-            (char_length(wine.normalized_name) >= 5 and wine.normalized_name operator(extensions.%) probe.line
-                and strpos(' ' || wine.normalized_name || ' ', ' ' || probe.line || ' ') = 0)
-            or (char_length(wine.normalized_name_ja) >= 5 and wine.normalized_name_ja operator(extensions.%) probe.line
-                and strpos(' ' || wine.normalized_name_ja || ' ', ' ' || probe.line || ' ') = 0)
-        group by wine.cuvee_id
+        join public.wine_cuvees as cuvee on
+            (char_length(cuvee.normalized_name) >= 5 and cuvee.normalized_name operator(extensions.%) probe.line
+                and strpos(' ' || cuvee.normalized_name || ' ', ' ' || probe.line || ' ') = 0)
+            or (char_length(cuvee.normalized_name_ja) >= 5 and cuvee.normalized_name_ja operator(extensions.%) probe.line
+                and strpos(' ' || cuvee.normalized_name_ja || ' ', ' ' || probe.line || ' ') = 0)
+        group by cuvee.id
     )
     select vintage.id
     from public.wine_cuvees as cuvee
     left join producer_scores as producer on producer.id = cuvee.producer_id
-    left join cuvee_scores as name on name.cuvee_id = cuvee.id
+    left join cuvee_scores as name on name.id = cuvee.id
     cross join lateral (
         select wine.id, wine.vintage_key, coalesce(wine.vintage = label_vintage, false) as has_requested_year
         from public.wines as wine
@@ -251,9 +255,10 @@ rows 3
 as $$
     with strict_matches as materialized (
         select matched.id, matched.is_exact, matched.ordinality, wine.cuvee_id,
-            wine.normalized_name, wine.normalized_name_ja
-        from public.match_wine_label(label_lines, label_vintage) with ordinality as matched
+            cuvee.normalized_name, cuvee.normalized_name_ja
+        from vinostoria_private.match_strict_wine_cuvees(label_lines, label_vintage) with ordinality as matched
         join public.wines as wine on wine.id = matched.id
+        join public.wine_cuvees as cuvee on cuvee.id = wine.cuvee_id
     ), fallback as (
         select count(*) as strict_count,
             case
@@ -298,12 +303,13 @@ as $$
         where wine.vintage is not null or wine.is_non_vintage
         group by wine.cuvee_id
     )
-    select wine.id, coalesce(producer.name_ja, producer.name), coalesce(wine.name_ja, wine.name),
+    select wine.id, coalesce(producer.name_ja, producer.name), coalesce(cuvee.name_ja, cuvee.name),
         wine.vintage, coalesce(region.name_ja, region.name), candidate.is_exact, wine.cuvee_id,
         wine.is_non_vintage, coalesce(variants.available_vintages, '[]'::jsonb)
     from candidates as candidate
     join public.wines as wine on wine.id = candidate.id
-    join public.producers as producer on producer.id = wine.producer_id
+    join public.wine_cuvees as cuvee on cuvee.id = wine.cuvee_id
+    join public.producers as producer on producer.id = cuvee.producer_id
     join public.regions as region on region.id = wine.region_id
     left join variants on variants.cuvee_id = wine.cuvee_id
     order by candidate.ordinality;

@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(21);
+select plan(22);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"role":"authenticated","is_anonymous":true}';
@@ -200,6 +200,23 @@ select results_eq(
       order by variant.ordinality$$,
     $$values (2021::smallint, 'ブルゴーニュ'::text, false), (2018::smallint, 'ブルゴーニュ'::text, false)$$,
     'a fuzzy candidate returns all cataloged vintages with their original metadata'
+);
+
+reset role;
+set local role service_role;
+
+update public.wine_cuvees
+set name = 'Réserve des Pionniers', name_ja = 'ピオニエール'
+where slug = 'bourgogne-couvent-des-jacobins-rouge';
+
+reset role;
+set local role authenticated;
+
+select results_eq(
+    $$select wine_name, vintage, is_exact
+      from public.match_wine_label_v2(array['Reserve des Pionn1ers'], 2021::smallint)$$,
+    $$values ('ピオニエール'::text, 2021::smallint, false)$$,
+    'OCR fallback searches and displays the updated cuvee name'
 );
 
 reset role;
