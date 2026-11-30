@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 struct DiscoveryResultView: View {
-    private enum State {
+    private enum LoadState {
         case loading
         case loaded(WineRecordDiscovery)
         case failed
@@ -14,7 +14,7 @@ struct DiscoveryResultView: View {
     let onShowRecord: () -> Void
     let onShowMap: () -> Void
 
-    @State private var state: State = .loading
+    @State private var state: LoadState = .loading
     @State private var attempts = 0
 
     var body: some View {
