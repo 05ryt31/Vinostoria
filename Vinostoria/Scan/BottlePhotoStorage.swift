@@ -3,6 +3,7 @@ import Supabase
 
 struct BottlePhotoStorage: Sendable {
     enum AccessError: Error, Equatable {
+        case draftMismatch
         case invalidPath
         case ownerMismatch
         case requiresSignIn
@@ -14,12 +15,13 @@ struct BottlePhotoStorage: Sendable {
         self.client = client
     }
 
-    func upload(_ photo: ScanPhoto, recordID: UUID) async throws -> String {
+    func upload(_ photo: ScanPhoto, authorization: RecordSaveAuthorization) async throws -> String {
+        guard authorization.draft == photo.saveDraft else { throw AccessError.draftMismatch }
         let owner = try await client.auth.session.user
-        guard owner.id == photo.ownerID else { throw AccessError.ownerMismatch }
+        guard owner.id == authorization.ownerID else { throw AccessError.ownerMismatch }
         guard !owner.isAnonymous else { throw AccessError.requiresSignIn }
 
-        let path = Self.path(ownerID: owner.id, recordID: recordID)
+        let path = Self.path(ownerID: authorization.ownerID, recordID: authorization.draft.id)
         let bucket = client.storage.from("bottle-photos")
         let options = FileOptions(cacheControl: "0", contentType: "image/jpeg", upsert: false)
         do {

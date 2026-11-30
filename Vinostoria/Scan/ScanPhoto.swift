@@ -19,6 +19,10 @@ struct ScanPhoto: Identifiable, Sendable {
     let mode: ScanMode
     let jpegData: Data
 
+    var saveDraft: RecordSaveDraft {
+        RecordSaveDraft(id: id, ownerID: ownerID)
+    }
+
     private static let longestEdge = 2560
     private static let maximumUploadBytes = 20 * 1024 * 1024
 

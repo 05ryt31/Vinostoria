@@ -89,7 +89,7 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
-        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -105,7 +105,7 @@ final class NavigationUITests: XCTestCase {
         openImportedLabel(in: app)
 
         XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
         let wineName = "Test Pinot"
         let wine = app.textFields["scan.wineName"]
@@ -120,7 +120,7 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", wineName)).firstMatch.exists)
-        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -134,7 +134,7 @@ final class NavigationUITests: XCTestCase {
         fixture.tap()
         let identify = app.buttons["scan.identify"]
         XCTAssertTrue(identify.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         identify.tap()
     }
 

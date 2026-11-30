@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 struct BottleScanFlow: View {
     private enum Phase {
@@ -141,20 +140,6 @@ struct BottleScanFlow: View {
             phase = .story(photo, .catalog(wine))
         case .needsInput(let fallback):
             phase = fallback.candidates.isEmpty ? .entering(photo, fallback) : .choosing(photo, fallback)
-        }
-    }
-}
-
-struct ScannedBottleImage: View {
-    let photo: ScanPhoto
-
-    var body: some View {
-        if let image = UIImage(data: photo.jpegData) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .accessibilityLabel("ボトルの写真")
-                .accessibilityIdentifier("scan.preview")
         }
     }
 }

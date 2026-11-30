@@ -19,6 +19,7 @@ struct ScanScreen: View {
     @State private var showsLibrary = false
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var acquisition: Acquisition?
+    @State private var didHandOffPhoto = false
     @State private var showsPhotoError = false
 
     private struct CameraTask: Equatable {
@@ -43,7 +44,8 @@ struct ScanScreen: View {
     }
 
     private var cameraTask: CameraTask {
-        CameraTask(active: scenePhase == .active && !showsLibrary && acquisition?.usesLibrary != true, retry: retry)
+        let active = scenePhase == .active && !showsLibrary && !didHandOffPhoto && acquisition?.usesLibrary != true
+        return CameraTask(active: active, retry: retry)
     }
 
     private var guide: LocalizedStringKey {
@@ -234,7 +236,7 @@ struct ScanScreen: View {
     @MainActor
     private func acquirePhoto(_ request: Acquisition) async {
         defer {
-            if acquisition?.id == request.id { acquisition = nil }
+            if acquisition?.id == request.id && !didHandOffPhoto { acquisition = nil }
         }
 
         do {
@@ -245,17 +247,18 @@ struct ScanScreen: View {
                 photo = try await ScanPhoto.prepare(data, ownerID: ownerID, mode: request.mode)
             case .library(let item):
                 guard let imported = try await item.loadTransferable(type: ImportedScanPhoto.self) else {
-                    if !Task.isCancelled { showsPhotoError = true }
+                    if !Task.isCancelled, acquisition?.id == request.id { showsPhotoError = true }
                     return
                 }
                 photo = try await imported.prepare(ownerID: ownerID, mode: request.mode)
             }
 
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, acquisition?.id == request.id else { return }
+            didHandOffPhoto = true
             camera.stop()
             onPhoto(photo)
         } catch {
-            if !Task.isCancelled { showsPhotoError = true }
+            if !Task.isCancelled, acquisition?.id == request.id { showsPhotoError = true }
         }
     }
 }
@@ -317,6 +320,30 @@ struct ScanPhotoReview: View {
         .background(Brand.burgundy.ignoresSafeArea())
         .foregroundStyle(Brand.ivory)
         .preferredColorScheme(.dark)
+    }
+}
+
+struct ScannedBottleImage: View {
+    let photo: ScanPhoto
+
+    @State private var preview: (id: UUID, image: UIImage)?
+
+    var body: some View {
+        ZStack {
+            if let preview, preview.id == photo.id {
+                Image(uiImage: preview.image)
+                    .resizable()
+                    .scaledToFit()
+                    .accessibilityLabel("ボトルの写真")
+                    .accessibilityIdentifier("scan.preview")
+            }
+        }
+        .task(id: photo.id) {
+            guard preview?.id != photo.id, let image = UIImage(data: photo.jpegData) else { return }
+            let prepared = await image.byPreparingForDisplay() ?? image
+            guard !Task.isCancelled else { return }
+            preview = (photo.id, prepared)
+        }
     }
 }
 
