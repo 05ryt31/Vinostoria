@@ -35,8 +35,8 @@ from (values
 join public.producers as producer on producer.slug = cuvee.producer_slug
 on conflict (producer_id, slug) do nothing;
 
-insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
-select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2021
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage, style)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2021, 'red'
 from public.wine_cuvees as cuvee
 join public.regions as region on region.country_code = 'FR' and region.depth = 1 and region.slug = 'bourgogne'
 join public.producers as producer on producer.id = cuvee.producer_id and producer.slug = 'louis-jadot'

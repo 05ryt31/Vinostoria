@@ -82,6 +82,10 @@ struct RecordDetailView: View {
             if !detail.grapes.isEmpty {
                 LabeledContent("ぶどう", value: detail.grapes.joined(separator: " ・ "))
             }
+            if let style = detail.style {
+                LabeledContent("スタイル", value: style.label)
+                    .accessibilityIdentifier("record.style")
+            }
         }
         .font(.subheadline)
         .frame(maxWidth: .infinity, alignment: .leading)

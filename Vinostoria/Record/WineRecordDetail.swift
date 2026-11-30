@@ -1,6 +1,22 @@
 import Foundation
 import Supabase
 
+enum WineStyle: String, Sendable {
+    case red
+    case white
+    case rose
+    case orange
+
+    var label: String {
+        switch self {
+        case .red: "赤"
+        case .white: "白"
+        case .rose: "ロゼ"
+        case .orange: "オレンジ"
+        }
+    }
+}
+
 struct WineRecordDetail: Equatable, Identifiable, Sendable {
     let record: WineRecord
     let producer: String
@@ -12,13 +28,14 @@ struct WineRecordDetail: Equatable, Identifiable, Sendable {
     let countryCode: String?
     let countryName: String?
     let grapes: [String]
+    let style: WineStyle?
 
     var id: UUID { record.id }
 }
 
 extension WineRecordDetail: Decodable {
     private enum CodingKeys: String, CodingKey {
-        case producer, grapes
+        case producer, grapes, style
         case wineName = "wine_name"
         case regionID = "region_id"
         case regionName = "region_name"
@@ -40,6 +57,8 @@ extension WineRecordDetail: Decodable {
         countryCode = try values.decodeIfPresent(String.self, forKey: .countryCode)
         countryName = try values.decodeIfPresent(String.self, forKey: .countryName)
         grapes = try values.decode([String].self, forKey: .grapes)
+        let styleCode = try values.decodeIfPresent(String.self, forKey: .style)
+        style = styleCode.flatMap(WineStyle.init(rawValue:))
     }
 }
 
