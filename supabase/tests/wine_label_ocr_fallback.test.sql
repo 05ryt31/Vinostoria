@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(15);
+select plan(20);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"role":"authenticated","is_anonymous":true}';
@@ -120,6 +120,31 @@ insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja,
 select cuvee_id, producer_id, region_id, slug, name, name_ja, 2018, false
 from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021;
 
+insert into public.countries (code, name, name_ja)
+values ('PT', 'Portugal', 'ポルトガル');
+
+insert into public.grape_varieties (slug, name, name_ja)
+values ('torrontes', 'Torrontés', 'トロンテス');
+
+insert into public.producers (slug, name)
+values
+    ('ocr-fallback-words-domaines', 'Domaines Barons de Rothschild'),
+    ('ocr-fallback-words-maisons', 'Barons Maisons'),
+    ('ocr-fallback-words-bordeaux', 'Bordeaux Families'),
+    ('ocr-fallback-words-bourgogne', 'Laurent Bourgogne'),
+    ('ocr-fallback-words-portugal', 'Antonio Portugal'),
+    ('ocr-fallback-words-torrontes', 'Miguel Torrontes');
+
+insert into public.wine_cuvees (producer_id, slug, name)
+select id, 'ocr-fallback-name-test-cuvee', 'Réserve Millésime'
+from public.producers where slug like 'ocr-fallback-words-%';
+
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, vintage)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, 2021
+from public.wine_cuvees as cuvee
+cross join public.regions as region
+where cuvee.slug = 'ocr-fallback-name-test-cuvee' and region.slug = 'bourgogne';
+
 reset role;
 set local role authenticated;
 
@@ -131,6 +156,32 @@ select is_empty(
 select is_empty(
     $$select * from public.match_wine_label_v2(array['Bourgogne', 'Domaine', 'D0maine'])$$,
     'even very similar generic fragments do not match short catalog names'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['D0MAINES', '2021'], 2021::smallint)
+      union all select * from public.match_wine_label_v2(array['MAIS0NS', '2021'], 2021::smallint)$$,
+    'the corrected token cannot be a generic plural'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['B0RDEAUX', '2021'], 2021::smallint)$$,
+    'a corrected leading producer token is insufficient even if the region is absent from the catalog'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['BOURG0GNE', '2021'], 2021::smallint)$$,
+    'the corrected token cannot be a cataloged region'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['P0RTUGAL', '2021'], 2021::smallint)$$,
+    'the corrected token cannot be a cataloged country'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['T0RRONTES', '2021'], 2021::smallint)$$,
+    'the corrected token cannot be a cataloged grape variety'
 );
 
 select results_eq(

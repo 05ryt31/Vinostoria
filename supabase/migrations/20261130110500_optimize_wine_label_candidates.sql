@@ -153,15 +153,31 @@ as $$
         select replace(line, '0', 'o') as token
         from probe_lines
         where line ~ '^[a-z]+0[a-z]+$'
-            and replace(line, '0', 'o') not in ('chateau', 'domaine', 'estate', 'maison', 'winery')
-    ), unique_token_matches as (
-        select array_agg(producer.id) as producer_ids
+    ), unique_suffix_matches as (
+        select token, array_agg(producer.id) as producer_ids
         from corrected_tokens
         join public.producers as producer on
             token = any(string_to_array(producer.normalized_name, ' '))
             or token = any(string_to_array(producer.normalized_name_ja, ' '))
+        where token !~ '^(bottles?|chateaux?|clos|cotes?|domaines?|estates?|maisons?|rouges?|wines?|winer(y|ies))$'
         group by token
         having count(*) = 1
+            and bool_or(right(producer.normalized_name, char_length(token) + 1) = ' ' || token
+                or right(producer.normalized_name_ja, char_length(token) + 1) = ' ' || token)
+    ), optical_evidence as (
+        select matches.producer_ids[1] as id
+        from unique_suffix_matches as matches
+        where not exists (
+            select 1
+            from (
+                select name, name_ja, null::text as slug from public.countries
+                union all select name, name_ja, slug from public.regions
+                union all select name, name_ja, slug from public.grape_varieties
+            ) as vocabulary
+            where matches.token = any(string_to_array(vinostoria_private.normalize_wine_label(vocabulary.name), ' '))
+                or matches.token = any(string_to_array(vinostoria_private.normalize_wine_label(vocabulary.name_ja), ' '))
+                or matches.token = any(string_to_array(vinostoria_private.normalize_wine_label(vocabulary.slug), ' '))
+        )
     ), producer_evidence as (
         select producer.id, greatest(
             extensions.similarity(producer.normalized_name, probe.line),
@@ -174,7 +190,7 @@ as $$
             or (char_length(producer.normalized_name_ja) >= 5 and producer.normalized_name_ja operator(extensions.%) probe.line
                 and strpos(' ' || producer.normalized_name_ja || ' ', ' ' || probe.line || ' ') = 0)
         union all
-        select producer_ids[1], 0.55::real from unique_token_matches
+        select id, 0.55::real from optical_evidence
     ), producer_scores as (
         select id, max(score) as score
         from producer_evidence
