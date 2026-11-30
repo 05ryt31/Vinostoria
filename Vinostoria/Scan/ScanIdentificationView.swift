@@ -12,6 +12,7 @@ struct BottleScanFlow: View {
         case tasting(ScanTastingHandoff, QuickRecordDraft)
         case recording(ScanTastingHandoff, QuickRecordDraft)
         case saved(ScanTastingHandoff, WineRecord)
+        case recordDetail(ScanTastingHandoff, WineRecord)
     }
 
     private enum ManualEntryRoute: Hashable {
@@ -29,6 +30,9 @@ struct BottleScanFlow: View {
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let authentication: AuthenticationSession
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
+    let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
+    let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let onShowMap: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var mode: ScanMode = .bottle
@@ -175,10 +179,26 @@ struct BottleScanFlow: View {
                 onBack: { phase = .tasting(handoff, draft) },
                 onClose: { dismiss() }
             )
-        case .saved(let handoff, _):
+        case .saved(let handoff, let record):
             page("記録しました", id: "record.saved") {
                 bottleImage(handoff.photo)
                 ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
+                DiscoveryResultView(
+                    record: record,
+                    discover: discover,
+                    loadPhoto: loadBottlePhoto,
+                    onShowRecord: { phase = .recordDetail(handoff, record) },
+                    onShowMap: onShowMap
+                )
+            }
+        case .recordDetail(let handoff, let record):
+            page("記録詳細", id: "record.detail") {
+                ScannedBottleImage(photo: handoff.photo)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 224)
+                ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
+                Text("自分の星評価：\(record.stars, format: .number) / 5")
+                    .font(.headline)
             }
         }
     }

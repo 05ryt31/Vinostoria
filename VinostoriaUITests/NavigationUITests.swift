@@ -277,29 +277,8 @@ final class NavigationUITests: XCTestCase {
     @MainActor
     func testStarOnlyRecordCanRetryAndSaveTheSameBottle() {
         let app = openCandidateReview(recording: true)
-        let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
-            .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
-        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
-        candidate.tap()
-
-        let read = app.buttons["story.read"]
-        XCTAssertTrue(read.waitForExistence(timeout: 5))
-        read.tap()
-        for _ in 1...4 {
-            let next = app.buttons["story.next"]
-            XCTAssertTrue(next.waitForExistence(timeout: 5))
-            next.tap()
-        }
-        let taste = app.buttons["story.taste"]
-        XCTAssertTrue(taste.waitForExistence(timeout: 5))
-        taste.tap()
-
+        openQuickRecord(in: app)
         let beginRecord = app.buttons["scan.beginRecord"]
-        guard beginRecord.waitForExistence(timeout: 5) else {
-            XCTFail("The tasting screen must open quick recording")
-            return
-        }
-        beginRecord.tap()
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].exists)
         let save = app.buttons["record.save"]
@@ -324,6 +303,60 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["scan.preview"].exists)
         assertCloseOnRight(in: app)
+        XCTAssertTrue(app.staticTexts["discovery.firstRecord"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["discovery.newCountry"].label, "フランス")
+        XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
+        app.buttons["discovery.map"].tap()
+        XCTAssertTrue(app.staticTexts["screen.worldMap"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testReturningTasterSeesAConnectionAndOpensTheRecord() {
+        let app = openCandidateReview(recording: true, hasPreviousRecord: true)
+        openQuickRecord(in: app)
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["4つ星"].tap()
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+
+        let connection = app.descendants(matching: .any)["discovery.connection"].firstMatch
+        XCTAssertTrue(connection.waitForExistence(timeout: 5))
+        XCTAssertTrue(connection.label.contains("同じ銘柄"))
+        XCTAssertTrue(connection.label.contains("2020年"))
+        XCTAssertTrue(connection.label.contains("2021年"))
+        XCTAssertFalse(app.staticTexts["discovery.firstRecord"].exists)
+        XCTAssertFalse(app.buttons["discovery.map"].exists)
+        app.buttons["discovery.record"].tap()
+        XCTAssertTrue(app.staticTexts["record.detail"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+    }
+
+    @MainActor
+    private func openQuickRecord(in app: XCUIApplication) {
+        let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+            .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        candidate.tap()
+
+        let read = app.buttons["story.read"]
+        XCTAssertTrue(read.waitForExistence(timeout: 5))
+        read.tap()
+        for _ in 1...4 {
+            let next = app.buttons["story.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            next.tap()
+        }
+        let taste = app.buttons["story.taste"]
+        XCTAssertTrue(taste.waitForExistence(timeout: 5))
+        taste.tap()
+
+        let beginRecord = app.buttons["scan.beginRecord"]
+        guard beginRecord.waitForExistence(timeout: 5) else {
+            XCTFail("The tasting screen must open quick recording")
+            return
+        }
+        beginRecord.tap()
     }
 
     @MainActor
@@ -341,11 +374,14 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func openCandidateReview(recording: Bool = false) -> XCUIApplication {
+    private func openCandidateReview(recording: Bool = false, hasPreviousRecord: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
         if recording {
             app.launchEnvironment["VINOSTORIA_RECORD_UI_TEST"] = "1"
+        }
+        if hasPreviousRecord {
+            app.launchEnvironment["VINOSTORIA_DISCOVERY_UI_TEST"] = "returning"
         }
         app.launch()
 

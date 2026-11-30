@@ -19,6 +19,8 @@ struct AppServices {
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
+    let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
+    let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -28,7 +30,9 @@ struct AppServices {
         #if DEBUG && targetEnvironment(simulator)
         if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
             let isTestingRecords = CandidateScanUITestFixture.isEnabled && environment["VINOSTORIA_RECORD_UI_TEST"] == "1"
-            let testStore = isTestingRecords ? CandidateRecordUITestStore() : nil
+            let testStore = isTestingRecords
+                ? CandidateRecordUITestStore(hasPreviousRecord: environment["VINOSTORIA_DISCOVERY_UI_TEST"] == "returning")
+                : nil
             return AppServices(
                 authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: testStore?.owner)),
                 identification: CandidateScanUITestFixture.isEnabled
@@ -38,6 +42,14 @@ struct AppServices {
                 saveRecord: { request, authorization in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.save(request, authorization: authorization)
+                },
+                discover: { record in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.discovery(for: record)
+                },
+                loadBottlePhoto: { path, ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.photo(path: path, ownerID: ownerID)
                 }
             )
         }
@@ -58,17 +70,22 @@ struct AppServices {
                 authentication: AuthenticationSession(backend: UnconfiguredAuthenticationBackend()),
                 identification: unavailableCatalog,
                 loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
-                saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable }
+                saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                discover: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadBottlePhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
         let writer = WineRecordWriter(configuration: configuration, authentication: backend)
+        let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
             identification: WineIdentificationService(lookup: catalog.lookup),
             loadStory: catalog.story,
-            saveRecord: writer.save
+            saveRecord: writer.save,
+            discover: discovery.discover,
+            loadBottlePhoto: discovery.photo
         )
     }
 }
@@ -76,7 +93,14 @@ struct AppServices {
 #if DEBUG && targetEnvironment(simulator)
 private actor CandidateRecordUITestStore {
     let owner = AuthOwner(id: UUID(), isAnonymous: false)
+    private let hasPreviousRecord: Bool
+    private let previousID = UUID()
     private var failedRecords: Set<UUID> = []
+    private var savedRecords: Set<UUID> = []
+
+    init(hasPreviousRecord: Bool) {
+        self.hasPreviousRecord = hasPreviousRecord
+    }
 
     func save(_ request: WineRecordRequest, authorization: RecordSaveAuthorization) throws -> WineRecord {
         guard authorization.ownerID == owner.id,
@@ -84,10 +108,44 @@ private actor CandidateRecordUITestStore {
               let record = WineRecord(request: request, ownerID: authorization.ownerID) else {
             throw AuthenticationFailure.saveFailed
         }
-        if failedRecords.insert(record.id).inserted {
+        if !hasPreviousRecord, failedRecords.insert(record.id).inserted {
             throw AuthenticationFailure.serviceUnavailable
         }
+        savedRecords.insert(record.id)
         return record
+    }
+
+    func discovery(for record: WineRecord) throws -> WineRecordDiscovery {
+        guard record.ownerID == owner.id, savedRecords.contains(record.id) else {
+            throw WineRecordDiscoveryClient.Failure.recordUnavailable
+        }
+        let connection = hasPreviousRecord
+            ? WineRecordDiscovery.Connection(
+                recordID: previousID,
+                photoPath: BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID),
+                tastedOn: "2026-11-27",
+                producer: "ルイ・ジャド",
+                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+                harvestYear: 2020,
+                kind: .sameCuvee,
+                commonName: nil,
+                difference: .init(kind: .vintage, previous: "2020", current: "2021")
+            )
+            : nil
+        let newCountry = record.cuveeID != nil && !hasPreviousRecord
+        return WineRecordDiscovery(
+            isFirstRecord: !hasPreviousRecord,
+            connection: connection,
+            newCountry: newCountry ? .init(code: "FR", name: "フランス") : nil,
+            newRegion: newCountry ? .init(id: UUID(), countryCode: "FR", name: "ブルゴーニュ") : nil
+        )
+    }
+
+    func photo(path: String, ownerID: UUID) async throws -> Data {
+        guard ownerID == owner.id, path == BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID) else {
+            throw BottlePhotoStorage.AccessError.ownerMismatch
+        }
+        return await CandidateScanUITestFixture.photoData()
     }
 }
 

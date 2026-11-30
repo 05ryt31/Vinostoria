@@ -77,7 +77,13 @@ struct AppShell: View {
                 identification: services.identification,
                 loadStory: services.loadStory,
                 authentication: services.authentication,
-                saveRecord: services.saveRecord
+                saveRecord: services.saveRecord,
+                discover: services.discover,
+                loadBottlePhoto: services.loadBottlePhoto,
+                onShowMap: {
+                    selection = .worldMap
+                    scanRoute = .idle
+                }
             )
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
