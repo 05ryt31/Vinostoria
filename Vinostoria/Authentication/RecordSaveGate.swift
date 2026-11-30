@@ -9,6 +9,11 @@ struct RecordSaveDraft: Equatable, Sendable {
 struct RecordSaveAuthorization: Equatable, Sendable {
     let draft: RecordSaveDraft
     let ownerID: UUID
+
+    fileprivate init(draft: RecordSaveDraft, ownerID: UUID) {
+        self.draft = draft
+        self.ownerID = ownerID
+    }
 }
 
 @MainActor

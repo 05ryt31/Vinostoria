@@ -83,7 +83,8 @@ final class AuthenticationTests: XCTestCase {
 
         XCTAssertNil(gate.prompt)
         XCTAssertNil(gate.failure)
-        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: guest.id)])
+        XCTAssertEqual(saved.map(\.draft), [draft])
+        XCTAssertEqual(saved.map(\.ownerID), [guest.id])
         let links = await backend.links
         XCTAssertEqual(links, 1)
     }
@@ -144,7 +145,8 @@ final class AuthenticationTests: XCTestCase {
         async let second: Void = gate.authorize(signIn, with: .freshTest)
         _ = await (first, second)
 
-        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertEqual(saved.map(\.draft), [draft])
+        XCTAssertEqual(saved.map(\.ownerID), [member.id])
         XCTAssertNil(gate.failure)
         XCTAssertNil(gate.prompt)
         let switches = await backend.appleSignIns
@@ -196,7 +198,8 @@ final class AuthenticationTests: XCTestCase {
         let retry = AppleIdentity(token: "retry", nonce: "retry", appleUserID: .testAppleUserID)
         await gate.authorize(signIn, with: retry)
 
-        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertEqual(saved.map(\.draft), [draft])
+        XCTAssertEqual(saved.map(\.ownerID), [member.id])
         XCTAssertNil(gate.failure)
     }
 
@@ -218,7 +221,8 @@ final class AuthenticationTests: XCTestCase {
         var saved: [RecordSaveAuthorization] = []
         await gate.requestSave(draft: draft) { saved.append($0) }
 
-        XCTAssertEqual(saved, [RecordSaveAuthorization(draft: draft, ownerID: member.id)])
+        XCTAssertEqual(saved.map(\.draft), [draft])
+        XCTAssertEqual(saved.map(\.ownerID), [member.id])
         XCTAssertNil(gate.prompt)
         XCTAssertNil(gate.failure)
         let signIns = await backend.appleSignIns
@@ -409,7 +413,7 @@ private extension String {
     static let testAppleUserID = "apple-user"
 }
 
-private actor TestAuthenticationBackend: AuthenticationBackend {
+actor TestAuthenticationBackend: AuthenticationBackend {
     enum Failure: Error {
         case network
     }
