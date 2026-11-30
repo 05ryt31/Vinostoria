@@ -329,7 +329,16 @@ final class NavigationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["discovery.map"].exists)
         app.buttons["discovery.record"].tap()
         XCTAssertTrue(app.staticTexts["record.detail"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["record.detailName"].exists)
+        let reread = app.buttons["record.reread"]
+        XCTAssertTrue(reread.waitForExistence(timeout: 5))
+        for _ in 1...3 where !reread.isHittable { app.swipeUp() }
+        reread.tap()
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        XCTAssertFalse(app.buttons["story.taste"].exists)
+        app.buttons["record.closeReplay"].tap()
+        XCTAssertTrue(reread.waitForExistence(timeout: 5))
     }
 
     @MainActor

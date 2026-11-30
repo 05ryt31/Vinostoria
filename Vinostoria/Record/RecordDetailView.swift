@@ -283,7 +283,7 @@ private struct SavedStoryReplay: View {
         .safeAreaInset(edge: .top) {
             HStack {
                 Spacer()
-                ScanCloseButton(action: onClose)
+                ScanCloseButton(identifier: "record.closeReplay", action: onClose)
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 12)

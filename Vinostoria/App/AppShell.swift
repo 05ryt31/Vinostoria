@@ -80,6 +80,8 @@ struct AppShell: View {
                 saveRecord: services.saveRecord,
                 discover: services.discover,
                 loadBottlePhoto: services.loadBottlePhoto,
+                loadRecordDetail: services.loadRecordDetail,
+                loadSavedStory: services.loadSavedStory,
                 onShowMap: {
                     selection = .worldMap
                     scanRoute = .idle

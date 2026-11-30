@@ -32,6 +32,8 @@ struct BottleScanFlow: View {
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
+    let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
     let onShowMap: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -192,29 +194,41 @@ struct BottleScanFlow: View {
                 )
             }
         case .recordDetail(let handoff, let record):
-            page("記録詳細", id: "record.detail") {
-                ScannedBottleImage(photo: handoff.photo)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 224)
-                ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
-                Text("自分の星評価：\(record.stars, format: .number) / 5")
-                    .font(.headline)
+            RecordDetailView(
+                recordID: record.id,
+                ownerID: record.ownerID,
+                scanPhoto: handoff.photo,
+                loadDetail: loadRecordDetail,
+                loadStory: loadSavedStory,
+                loadPhoto: loadBottlePhoto,
+                discover: discover
+            )
+            .safeAreaInset(edge: .top) {
+                navigationBar(
+                    back: { phase = .saved(handoff, record) },
+                    backLabel: "保存結果に戻る",
+                    backID: "record.backToDiscovery"
+                )
             }
         }
     }
 
-    private func navigationBar(backToCandidates: (() -> Void)? = nil) -> some View {
+    private func navigationBar(
+        back: (() -> Void)? = nil,
+        backLabel: LocalizedStringKey = "候補に戻る",
+        backID: String = "scan.backToCandidates"
+    ) -> some View {
         HStack {
-            if let backToCandidates {
-                Button(action: backToCandidates) {
+            if let back {
+                Button(action: back) {
                     Image(systemName: "chevron.backward")
                         .font(.body.weight(.semibold))
                         .frame(width: 44, height: 44)
                         .glassEffect(.regular.interactive(), in: .circle)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("候補に戻る")
-                .accessibilityIdentifier("scan.backToCandidates")
+                .accessibilityLabel(backLabel)
+                .accessibilityIdentifier(backID)
             }
             Spacer()
             ScanCloseButton { dismiss() }
@@ -244,7 +258,7 @@ struct BottleScanFlow: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .top) { navigationBar(backToCandidates: backToCandidates) }
+        .safeAreaInset(edge: .top) { navigationBar(back: backToCandidates) }
         .foregroundStyle(Brand.primaryInk)
         .background(Brand.canvas.ignoresSafeArea())
     }

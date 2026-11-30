@@ -374,6 +374,7 @@ struct ScannedBottleImage: View {
 }
 
 struct ScanCloseButton: View {
+    var identifier = "scan.close"
     let action: () -> Void
 
     var body: some View {
@@ -385,7 +386,7 @@ struct ScanCloseButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("閉じる")
-        .accessibilityIdentifier("scan.close")
+        .accessibilityIdentifier(identifier)
     }
 }
 

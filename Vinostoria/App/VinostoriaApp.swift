@@ -21,6 +21,8 @@ struct AppServices {
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
+    let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -50,6 +52,14 @@ struct AppServices {
                 loadBottlePhoto: { path, ownerID in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.photo(path: path, ownerID: ownerID)
+                },
+                loadRecordDetail: { recordID, ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.detail(recordID: recordID, ownerID: ownerID)
+                },
+                loadSavedStory: { record in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.story(for: record)
                 }
             )
         }
@@ -72,20 +82,25 @@ struct AppServices {
                 loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
                 saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 discover: { _ in throw AuthenticationFailure.configurationUnavailable },
-                loadBottlePhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable }
+                loadBottlePhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadRecordDetail: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadSavedStory: { _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
         let writer = WineRecordWriter(configuration: configuration, authentication: backend)
         let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
+        let records = WineRecordDetailClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
             identification: WineIdentificationService(lookup: catalog.lookup),
             loadStory: catalog.story,
             saveRecord: writer.save,
             discover: discovery.discover,
-            loadBottlePhoto: discovery.photo
+            loadBottlePhoto: discovery.photo,
+            loadRecordDetail: records.detail,
+            loadSavedStory: records.savedStory
         )
     }
 }
@@ -96,7 +111,7 @@ private actor CandidateRecordUITestStore {
     private let hasPreviousRecord: Bool
     private let previousID = UUID()
     private var failedRecords: Set<UUID> = []
-    private var savedRecords: Set<UUID> = []
+    private var savedDetails: [UUID: WineRecordDetail] = [:]
 
     init(hasPreviousRecord: Bool) {
         self.hasPreviousRecord = hasPreviousRecord
@@ -111,12 +126,25 @@ private actor CandidateRecordUITestStore {
         if !hasPreviousRecord, failedRecords.insert(record.id).inserted {
             throw AuthenticationFailure.serviceUnavailable
         }
-        savedRecords.insert(record.id)
+        let knownEdition = record.wineID != nil
+        let principalRegionID = knownEdition ? Self.testRegionID : nil
+        savedDetails[record.id] = WineRecordDetail(
+            record: record,
+            producer: record.manualProducerName ?? "ルイ・ジャド",
+            wineName: record.manualWineName ?? "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+            regionID: principalRegionID,
+            regionName: knownEdition ? "ブルゴーニュ" : nil,
+            principalRegionID: principalRegionID,
+            principalRegionName: knownEdition ? "ブルゴーニュ" : nil,
+            countryCode: knownEdition ? "FR" : nil,
+            countryName: knownEdition ? "フランス" : nil,
+            grapes: knownEdition ? ["ピノ・ノワール"] : []
+        )
         return record
     }
 
     func discovery(for record: WineRecord) throws -> WineRecordDiscovery {
-        guard record.ownerID == owner.id, savedRecords.contains(record.id) else {
+        guard record.ownerID == owner.id, savedDetails[record.id] != nil else {
             throw WineRecordDiscoveryClient.Failure.recordUnavailable
         }
         let connection = hasPreviousRecord
@@ -137,12 +165,33 @@ private actor CandidateRecordUITestStore {
             isFirstRecord: !hasPreviousRecord,
             connection: connection,
             newCountry: newCountry ? .init(code: "FR", name: "フランス") : nil,
-            newRegion: newCountry ? .init(id: UUID(), countryCode: "FR", name: "ブルゴーニュ") : nil
+            newRegion: newCountry ? .init(id: Self.testRegionID, countryCode: "FR", name: "ブルゴーニュ") : nil
         )
     }
 
+    private static let testRegionID = UUID()
+
+    func detail(recordID: UUID, ownerID: UUID) throws -> WineRecordDetail {
+        guard ownerID == owner.id, let detail = savedDetails[recordID] else {
+            throw WineRecordDetailClient.Failure.recordUnavailable
+        }
+        return detail
+    }
+
+    func story(for record: WineRecord) throws -> WineStoryEdition? {
+        let detail = try detail(recordID: record.id, ownerID: record.ownerID)
+        guard let storyID = detail.record.storyID, let cuveeID = detail.record.cuveeID else { return nil }
+        let story = try CandidateScanUITestFixture.loadStory(
+            WineStoryLookup(cuveeID: cuveeID, wineID: detail.record.wineID, ownerID: record.ownerID)
+        )
+        guard story?.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
+        return story
+    }
+
     func photo(path: String, ownerID: UUID) async throws -> Data {
-        guard ownerID == owner.id, path == BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID) else {
+        let isPreviousPhoto = path == BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID)
+        let isSavedPhoto = savedDetails.values.contains { $0.record.photoPath == path }
+        guard ownerID == owner.id, isPreviousPhoto || isSavedPhoto else {
             throw BottlePhotoStorage.AccessError.ownerMismatch
         }
         return await CandidateScanUITestFixture.photoData()
