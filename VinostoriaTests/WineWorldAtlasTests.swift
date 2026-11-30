@@ -10,9 +10,10 @@ final class WineWorldAtlasTests: XCTestCase {
     func testCountryTapsUseBundledOutlinesAndVisitedState() throws {
         let map = try XCTUnwrap(WineWorldGeography.bundled)
         let projection = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
-        let visited: Set<String> = ["FR", "US", "JP", "ZA"]
+        let visited: Set<String> = ["FR", "US", "JP", "TW", "ZA"]
 
-        for (longitude, latitude, code) in [(2.35, 48.86, "FR"), (-98.58, 39.83, "US"), (138.57, 35.66, "JP")] {
+        let knownLand = [(2.35, 48.86, "FR"), (-98.58, 39.83, "US"), (138.57, 35.66, "JP"), (120.96, 23.70, "TW")]
+        for (longitude, latitude, code) in knownLand {
             let point = CGPoint(x: longitude, y: -latitude).applying(projection)
             XCTAssertEqual(map.visitedCountry(at: point, in: size, focusedCountry: nil, visited: visited), code)
         }
