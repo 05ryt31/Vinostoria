@@ -42,9 +42,17 @@ struct AppShell: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab(value: .home) {
-                HomeShell()
-                    .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-                    .toolbarVisibility(.hidden, for: .tabBar)
+                HomeDashboard(
+                    readRevision: readRevision,
+                    resolveOwner: authentication.currentOwner,
+                    loadRecords: services.loadCollection,
+                    loadFilters: services.loadCollectionFilters,
+                    loadPhoto: services.loadBottlePhoto,
+                    startScan: beginScan,
+                    openMap: { selection = .worldMap },
+                    detail: recordDetail
+                )
+                .toolbarVisibility(.hidden, for: .tabBar)
             }
             Tab(value: .worldMap) {
                 WorldMapView(
@@ -54,14 +62,7 @@ struct AppShell: View {
                     records: services.loadMapRecords,
                     loadPhoto: services.loadBottlePhoto
                 ) { summary in
-                    RecordDetailView(
-                        recordID: summary.id,
-                        ownerID: summary.record.ownerID,
-                        loadDetail: services.loadRecordDetail,
-                        loadStory: services.loadSavedStory,
-                        loadPhoto: services.loadBottlePhoto,
-                        discover: services.discover
-                    )
+                    recordDetail(recordID: summary.id, ownerID: summary.record.ownerID, opensStory: false)
                 }
             }
             Tab(value: .encyclopedia) {
@@ -155,6 +156,18 @@ struct AppShell: View {
         }
     }
 
+    private func recordDetail(recordID: UUID, ownerID: UUID, opensStory: Bool) -> some View {
+        RecordDetailView(
+            recordID: recordID,
+            ownerID: ownerID,
+            opensStory: opensStory,
+            loadDetail: services.loadRecordDetail,
+            loadStory: services.loadSavedStory,
+            loadPhoto: services.loadBottlePhoto,
+            discover: services.discover
+        )
+    }
+
     private func emptyTab(_ tab: AppTab, description: LocalizedStringKey) -> some View {
         VStack(spacing: 12) {
             Text(tab.title)
@@ -173,46 +186,6 @@ struct AppShell: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Brand.canvas, ignoresSafeAreaEdges: .all)
         .toolbarVisibility(.hidden, for: .tabBar)
-    }
-}
-
-private struct HomeShell: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                VStack(spacing: 12) {
-                    Image(.wordmark)
-                        .resizable()
-                        .scaledToFit()
-                        .accessibilityLabel("Vinostoria")
-
-                    Rectangle()
-                        .aspectRatio(1.35, contentMode: .fit)
-                        .overlay {
-                            GeometryReader { geometry in
-                                Image(.storybook)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: geometry.size.width, height: geometry.size.height)
-                            }
-                        }
-                        .clipShape(.rect(cornerRadius: 16))
-                        .accessibilityHidden(true)
-                }
-
-                Text("その一杯には、まだ知らない物語がある。")
-                    .font(Brand.heading(.title2))
-                    .foregroundStyle(Brand.primaryInk)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("screen.home")
-                Text("スキャンしたワインの記録がここに並びます。")
-                    .foregroundStyle(Brand.mutedInk)
-            }
-            .frame(maxWidth: 520)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
-            .frame(maxWidth: .infinity)
-        }
     }
 }
 

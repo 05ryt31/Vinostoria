@@ -11,6 +11,7 @@ struct RecordDetailView: View {
     let recordID: UUID
     let ownerID: UUID
     var scanPhoto: ScanPhoto? = nil
+    var opensStory = false
     let loadDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
@@ -40,7 +41,7 @@ struct RecordDetailView: View {
                     }
                     metadata(for: detail)
                     tasting(detail.record)
-                    SavedStorySection(record: detail.record, loadStory: loadStory)
+                    SavedStorySection(record: detail.record, loadStory: loadStory, opensStory: opensStory)
                     DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)
                 case .failed:
                     Text("記録を読み込めませんでした。")
@@ -209,11 +210,13 @@ private struct SavedBottlePhoto: View {
 private struct SavedStorySection: View {
     let record: WineRecord
     let loadStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let opensStory: Bool
 
     @State private var story: WineStoryEdition?
     @State private var loading = true
     @State private var failed = false
     @State private var replay = false
+    @State private var openedAutomatically = false
     @State private var attempts = 0
 
     var body: some View {
@@ -244,6 +247,10 @@ private struct SavedStorySection: View {
                 try Task.checkCancellation()
                 story = edition
                 loading = false
+                if opensStory, edition != nil, !openedAutomatically {
+                    openedAutomatically = true
+                    replay = true
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 failed = true

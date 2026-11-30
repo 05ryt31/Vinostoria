@@ -53,6 +53,7 @@
 		A02A00000000000000000011 /* WineRecordDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02A00000000000000000001 /* WineRecordDetail.swift */; };
 		A02A00000000000000000012 /* RecordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02A00000000000000000002 /* RecordDetailView.swift */; };
 		A02C00000000000000000011 /* WineCollectionClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02C00000000000000000001 /* WineCollectionClient.swift */; };
+		A02C00000000000000000012 /* HomeDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02C00000000000000000002 /* HomeDashboard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,6 +127,7 @@
 		A02A00000000000000000001 /* WineRecordDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordDetail.swift; sourceTree = "<group>"; };
 		A02A00000000000000000002 /* RecordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordDetailView.swift; sourceTree = "<group>"; };
 		A02C00000000000000000001 /* WineCollectionClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineCollectionClient.swift; sourceTree = "<group>"; };
+		A02C00000000000000000002 /* HomeDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -180,6 +182,7 @@
 			isa = PBXGroup;
 			children = (
 				68532C039B999CCFB99604C5 /* AppShell.swift */,
+				A02C00000000000000000002 /* HomeDashboard.swift */,
 				3967CC45207290F99C70CBBB /* VinostoriaApp.swift */,
 			);
 			path = App;
@@ -457,6 +460,7 @@
 				A02A00000000000000000011 /* WineRecordDetail.swift in Sources */,
 				A02A00000000000000000012 /* RecordDetailView.swift in Sources */,
 				A02C00000000000000000011 /* WineCollectionClient.swift in Sources */,
+				A02C00000000000000000012 /* HomeDashboard.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

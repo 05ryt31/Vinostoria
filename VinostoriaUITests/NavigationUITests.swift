@@ -358,6 +358,49 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testHomeShowsLatestWineAndSearchesOnlyTheSavedCollection() {
+        let app = openCandidateReview(recording: true, hasPreviousRecord: true, startAtHome: true)
+        openQuickRecord(in: app)
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["4つ星"].tap()
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
+        app.buttons["scan.close"].tap()
+
+        let latestStory = app.buttons["home.latestStory"]
+        XCTAssertTrue(latestStory.waitForExistence(timeout: 8))
+        if !latestStory.isHittable { app.swipeUp() }
+        latestStory.tap()
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        app.buttons["record.closeReplay"].tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+
+        let search = app.textFields["home.collectionSearch"]
+        for _ in 1...3 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.regionFilter"].exists)
+        XCTAssertTrue(app.buttons["home.grapeFilter"].exists)
+        search.tap()
+        search.typeText("VinostoriaMissing")
+        XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
+        app.buttons["検索をクリア"].tap()
+        search.tap()
+        search.typeText("2021")
+
+        let record = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "home.record.")).firstMatch
+        XCTAssertTrue(record.waitForExistence(timeout: 5))
+        if !record.isHittable { app.swipeUp() }
+        record.tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     private func openQuickRecord(in app: XCUIApplication) {
         let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
             .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
@@ -402,7 +445,8 @@ final class NavigationUITests: XCTestCase {
     private func openCandidateReview(
         recording: Bool = false,
         hasPreviousRecord: Bool = false,
-        verifyEmptyMap: Bool = false
+        verifyEmptyMap: Bool = false,
+        startAtHome: Bool = false
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
@@ -419,7 +463,17 @@ final class NavigationUITests: XCTestCase {
             XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
             XCTAssertFalse(app.buttons["map.country.FR"].exists)
         }
-        app.buttons["tab.scan"].tap()
+        if startAtHome {
+            XCTAssertTrue(app.staticTexts["screen.home"].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.staticTexts["ホーム"].exists)
+            XCTAssertFalse(app.buttons["home.latestStory"].exists)
+            XCTAssertFalse(app.textFields["home.collectionSearch"].exists)
+            let homeScan = app.buttons["home.scan"]
+            XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+            homeScan.tap()
+        } else {
+            app.buttons["tab.scan"].tap()
+        }
         let shutter = app.buttons["scan.shutter"]
         XCTAssertTrue(shutter.waitForExistence(timeout: 5))
         assertCloseOnRight(in: app)

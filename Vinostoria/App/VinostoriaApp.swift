@@ -25,6 +25,8 @@ struct AppServices {
     let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
     let loadMapProgress: @Sendable (UUID) async throws -> [VisitedWineCountry]
     let loadMapRecords: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let loadCollection: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
+    let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -70,6 +72,14 @@ struct AppServices {
                 loadMapRecords: { ownerID, regionID, offset in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.mapRecords(ownerID: ownerID, regionID: regionID, offset: offset)
+                },
+                loadCollection: { ownerID, query in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.collection(ownerID: ownerID, query: query)
+                },
+                loadCollectionFilters: { ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.collectionFilters(ownerID: ownerID)
                 }
             )
         }
@@ -96,7 +106,9 @@ struct AppServices {
                 loadRecordDetail: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadSavedStory: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadMapProgress: { _ in throw AuthenticationFailure.configurationUnavailable },
-                loadMapRecords: { _, _, _ in throw AuthenticationFailure.configurationUnavailable }
+                loadMapRecords: { _, _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadCollection: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
@@ -105,6 +117,7 @@ struct AppServices {
         let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
         let records = WineRecordDetailClient(configuration: configuration, authentication: backend)
         let map = WineWorldMapClient(configuration: configuration, authentication: backend)
+        let collection = WineCollectionClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
             identification: WineIdentificationService(lookup: catalog.lookup),
@@ -117,7 +130,9 @@ struct AppServices {
             loadMapProgress: map.progress,
             loadMapRecords: { ownerID, regionID, offset in
                 try await map.records(regionID: regionID, ownerID: ownerID, offset: offset)
-            }
+            },
+            loadCollection: collection.records,
+            loadCollectionFilters: collection.filters
         )
     }
 }
@@ -224,6 +239,29 @@ private actor CandidateRecordUITestStore {
             .sorted { ($0.record.tastedOn, $0.id.uuidString) > ($1.record.tastedOn, $1.id.uuidString) }
             .dropFirst(offset)
             .prefix(WineWorldMapClient.pageSize))
+    }
+
+    func collection(ownerID: UUID, query: WineCollectionQuery) throws -> WineCollectionPage {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let search = query.search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let records = savedDetails.values
+            .filter { detail in
+                let names = [detail.producer, detail.wineName, detail.regionName, detail.record.harvestYear.map(String.init)]
+                let matchesSearch = search.isEmpty || names.compactMap { $0 }.contains { $0.localizedCaseInsensitiveContains(search) }
+                return matchesSearch
+                    && (query.regionID == nil || query.regionID == detail.principalRegionID)
+                    && (query.grape == nil || detail.grapes.contains(query.grape ?? ""))
+            }
+            .sorted { ($0.record.tastedOn, $0.id.uuidString) > ($1.record.tastedOn, $1.id.uuidString) }
+        return WineCollectionPage(records: records, next: nil)
+    }
+
+    func collectionFilters(ownerID: UUID) throws -> WineCollectionFilters {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let hasRegion = savedDetails.values.contains { $0.principalRegionID == Self.testRegionID }
+        let regions = hasRegion ? [WineCollectionFilters.Region(id: Self.testRegionID, name: "ブルゴーニュ")] : []
+        let grapes = Set(savedDetails.values.flatMap(\.grapes)).sorted()
+        return WineCollectionFilters(regions: regions, grapes: grapes)
     }
 
     func photo(path: String, ownerID: UUID) async throws -> Data {

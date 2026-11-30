@@ -86,6 +86,7 @@ struct HomeDashboard<Detail: View>: View {
                 .padding(.vertical, 20)
                 .frame(maxWidth: .infinity)
             }
+            .scrollDismissesKeyboard(.interactively)
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(item: $destination) { destination in
                 detail(destination.recordID, destination.ownerID, destination.opensStory)
