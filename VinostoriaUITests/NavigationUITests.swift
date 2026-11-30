@@ -406,9 +406,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["home.regionFilter"].exists)
         XCTAssertTrue(app.buttons["home.grapeFilter"].exists)
-        enter("VinostoriaMissing", in: search)
-        search.typeText("\n")
-        assertText("VinostoriaMissing", in: search)
+        enter("VinostoriaMissing", in: search, submit: true)
         XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
         app.swipeDown()
         app.buttons["tab.myPage"].tap()
@@ -537,26 +535,26 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+    private func enter(
+        _ text: String, in field: XCUIElement, submit: Bool = false,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
         let keyboard = XCUIApplication().keyboards.firstMatch
         field.tap()
         if !keyboard.waitForExistence(timeout: 3) {
             field.tap()
         }
         field.typeText(text)
+        if submit { field.typeText("\n") }
         assertText(text, in: field, file: file, line: line)
     }
 
     @MainActor
     private func assertText(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
-        XCTAssertEqual(
-            XCTWaiter.wait(for: [entered], timeout: 5),
-            .completed,
-            "Expected \(text) but saw \(String(describing: field.value))",
-            file: file,
-            line: line
-        )
+        if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
+            XCTAssertEqual(field.value as? String, text, file: file, line: line)
+        }
     }
 
     @MainActor
