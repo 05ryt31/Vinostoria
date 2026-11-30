@@ -388,6 +388,12 @@ final class NavigationUITests: XCTestCase {
         search.tap()
         search.typeText("VinostoriaMissing")
         XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
+        app.swipeDown()
+        app.buttons["tab.myPage"].tap()
+        app.buttons["tab.home"].tap()
+        for _ in 1...3 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
+        XCTAssertEqual(search.value as? String, "VinostoriaMissing")
         app.buttons["検索をクリア"].tap()
         search.tap()
         search.typeText("2021")

@@ -46,6 +46,7 @@ struct HomeDashboard<Detail: View>: View {
     @State private var page = WineCollectionPage(records: [], next: nil)
     @State private var options = WineCollectionFilters(regions: [], grapes: [])
     @State private var loadedRevision: Int?
+    @State private var loadedOwnerID: UUID?
     @State private var activeLoad: Request?
     @State private var destination: Destination?
     @State private var loadAttempt = 0
@@ -315,16 +316,28 @@ struct HomeDashboard<Detail: View>: View {
                 latest = nil
                 page = WineCollectionPage(records: [], next: nil)
                 options = WineCollectionFilters(regions: [], grapes: [])
-                guard let owner = try await resolveOwner(), !owner.isAnonymous else {
-                    try Task.checkCancellation()
+                let owner = try await resolveOwner()
+                let ownerID = owner.flatMap { $0.isAnonymous ? nil : $0.id }
+                try Task.checkCancellation()
+                guard activeLoad == request else { return }
+
+                if loadedOwnerID != ownerID {
+                    loadedOwnerID = ownerID
+                    loadedRevision = nil
+                    if filter != Filter() {
+                        filter = Filter()
+                        return
+                    }
+                }
+                guard let ownerID else {
                     loadedRevision = key.revision
                     return
                 }
 
-                async let availableFilters = loadFilters(owner.id)
-                let recent = try await loadRecords(owner.id, .init())
+                async let availableFilters = loadFilters(ownerID)
+                let recent = try await loadRecords(ownerID, .init())
                 let filterOptions = try? await availableFilters
-                let matches = key.filter.isActive ? try await loadRecords(owner.id, key.filter.query()) : recent
+                let matches = key.filter.isActive ? try await loadRecords(ownerID, key.filter.query()) : recent
                 try Task.checkCancellation()
                 guard activeLoad == request else { return }
                 latest = recent.records.first
