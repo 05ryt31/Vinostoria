@@ -292,6 +292,7 @@ private final class ImportedScanPhoto: Transferable, Sendable {
 
 struct ScanPhotoReview: View {
     let photo: ScanPhoto
+    let identify: () -> Void
     let retake: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -306,6 +307,13 @@ struct ScanPhotoReview: View {
                 ScannedBottleImage(photo: photo)
                     .frame(width: geometry.size.width, height: geometry.size.height)
             }
+            Button(action: identify) {
+                Text("この写真で特定する")
+                    .foregroundStyle(Brand.burgundy)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(Brand.gold)
+            .accessibilityIdentifier("scan.identify")
             Button("撮り直す", systemImage: "arrow.counterclockwise", action: retake)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.retake")
@@ -342,7 +350,7 @@ struct ScannedBottleImage: View {
     }
 }
 
-private struct ScanCloseButton: View {
+struct ScanCloseButton: View {
     let action: () -> Void
 
     var body: some View {

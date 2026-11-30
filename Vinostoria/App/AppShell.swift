@@ -33,7 +33,8 @@ struct AppShell: View {
         case failed(AuthenticationFailure)
     }
 
-    let authentication: AuthenticationSession
+    let services: AppServices
+    private var authentication: AuthenticationSession { services.authentication }
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
 
@@ -71,7 +72,7 @@ struct AppShell: View {
             }
         }
         .fullScreenCover(item: scanOwner) { owner in
-            BottleScanFlow(ownerID: owner.id)
+            BottleScanFlow(ownerID: owner.id, identification: services.identification)
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }
@@ -181,20 +182,6 @@ private struct HomeShell: View {
     }
 }
 
-private struct BottleScanFlow: View {
-    let ownerID: UUID
-    @State private var mode: ScanMode = .bottle
-    @State private var photo: ScanPhoto?
-
-    var body: some View {
-        if let photo {
-            ScanPhotoReview(photo: photo) { self.photo = nil }
-        } else {
-            ScanScreen(ownerID: ownerID, mode: $mode) { photo = $0 }
-        }
-    }
-}
-
 #Preview("ホーム") {
-    AppShell(authentication: .configured())
+    AppShell(services: .configured())
 }

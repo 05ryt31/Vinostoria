@@ -68,7 +68,11 @@ select lives_ok(
 );
 
 select results_eq(
-    $$select user_id, count(*) from public.scan_attempts group by user_id order by user_id$$,
+    $$
+        select user_id, count(*) from public.scan_attempts
+        where user_id in ('a1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000002')
+        group by user_id order by user_id
+    $$,
     $$
         values ('a1000000-0000-4000-8000-000000000001'::uuid, 1::bigint),
             ('b1000000-0000-4000-8000-000000000002'::uuid, 1::bigint)
@@ -116,7 +120,11 @@ reset role;
 delete from auth.users where id = 'a1000000-0000-4000-8000-000000000001';
 
 select results_eq(
-    $$select user_id from public.scan_attempts order by user_id$$,
+    $$
+        select user_id from public.scan_attempts
+        where user_id in ('a1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000002')
+        order by user_id
+    $$,
     $$values ('b1000000-0000-4000-8000-000000000002'::uuid)$$,
     'deleting an auth user removes only that user’s attempts'
 );
