@@ -184,6 +184,7 @@ struct StoryPager: View {
                                     topic: topic(for: card),
                                     explanation: card.body,
                                     plainWording: card.plainWording,
+                                    landRegion: edition.landRegion,
                                     source: card.source.label,
                                     sourceURL: card.source.linkURL
                                 )

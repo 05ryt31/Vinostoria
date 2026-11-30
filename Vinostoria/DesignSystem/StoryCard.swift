@@ -69,6 +69,7 @@ struct StoryCard: View {
     let explanation: String
     var plainWording: String? = nil
     var illustration: Image? = nil
+    var landRegion: WineStoryEdition.LandRegion? = nil
     let source: String
     var sourceURL: URL? = nil
 
@@ -99,6 +100,18 @@ struct StoryCard: View {
                     .scaledToFit()
                     .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: 8))
+            }
+            if let landRegion, topic.theme == .land {
+                VStack(alignment: .leading, spacing: 6) {
+                    WineWorldAtlas(visited: [landRegion.countryCode], focusedCountry: landRegion.countryCode)
+                        .frame(height: 92)
+                        .padding(8)
+                        .background(Brand.canvas, in: .rect(cornerRadius: 8))
+                    Text("\(landRegion.name)のある国")
+                        .font(.caption)
+                        .foregroundStyle(Brand.mutedInk)
+                        .accessibilityIdentifier("story.landMap")
+                }
             }
             highlight
 

@@ -232,6 +232,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(pager.exists)
         pager.swipeLeft()
         assertStoryCard("land", number: 2, source: "土地の資料", in: app)
+        XCTAssertEqual(app.staticTexts["story.landMap"].label, "ブルゴーニュのある国")
         app.buttons["story.next"].tap()
         assertStoryCard("maker", number: 3, source: "造り手の資料", in: app)
         app.buttons["story.next"].tap()
@@ -276,7 +277,7 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     func testStarOnlyRecordCanRetryAndSaveTheSameBottle() {
-        let app = openCandidateReview(recording: true)
+        let app = openCandidateReview(recording: true, verifyEmptyMap: true)
         openQuickRecord(in: app)
         let beginRecord = app.buttons["scan.beginRecord"]
         assertCloseOnRight(in: app)
@@ -308,6 +309,18 @@ final class NavigationUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
         app.buttons["discovery.map"].tap()
         XCTAssertTrue(app.staticTexts["screen.worldMap"].waitForExistence(timeout: 5))
+        let france = app.buttons["map.country.FR"]
+        XCTAssertTrue(france.waitForExistence(timeout: 5))
+        france.tap()
+        let burgundy = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.region.")).firstMatch
+        XCTAssertTrue(burgundy.waitForExistence(timeout: 5))
+        XCTAssertTrue(burgundy.label.contains("ブルゴーニュ"))
+        burgundy.tap()
+        let bottle = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.record.")).firstMatch
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        bottle.tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -386,7 +399,11 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func openCandidateReview(recording: Bool = false, hasPreviousRecord: Bool = false) -> XCUIApplication {
+    private func openCandidateReview(
+        recording: Bool = false,
+        hasPreviousRecord: Bool = false,
+        verifyEmptyMap: Bool = false
+    ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
         if recording {
@@ -397,6 +414,11 @@ final class NavigationUITests: XCTestCase {
         }
         app.launch()
 
+        if verifyEmptyMap {
+            app.buttons["tab.worldMap"].tap()
+            XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.buttons["map.country.FR"].exists)
+        }
         app.buttons["tab.scan"].tap()
         let shutter = app.buttons["scan.shutter"]
         XCTAssertTrue(shutter.waitForExistence(timeout: 5))

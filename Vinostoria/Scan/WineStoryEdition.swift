@@ -51,8 +51,23 @@ struct WineStoryEdition: Decodable, Sendable {
         }
     }
 
+    struct LandRegion: Decodable, Sendable {
+        let countryCode: String
+        let name: String
+
+        private enum CodingKeys: String, CodingKey {
+            case countryCode = "country_code"
+            case name = "name_ja"
+        }
+    }
+
+    private struct StoryWine: Decodable {
+        let region: LandRegion?
+    }
+
     let id: UUID
     let cards: [Card]
+    let landRegion: LandRegion?
 
     var discoveries: [Discovery] {
         cards.compactMap(\.discovery).sorted { $0.id < $1.id }
@@ -63,6 +78,7 @@ struct WineStoryEdition: Decodable, Sendable {
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)
+        landRegion = try container.decodeIfPresent(StoryWine.self, forKey: .wine)?.region
         cards = try container.decode([Card].self, forKey: .cards)
             .sorted { $0.theme.number < $1.theme.number }
         let numbers = cards.compactMap(\.discoveryNumber)
@@ -81,7 +97,7 @@ struct WineStoryEdition: Decodable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id
+        case id, wine
         case cards = "wine_story_cards"
     }
 }

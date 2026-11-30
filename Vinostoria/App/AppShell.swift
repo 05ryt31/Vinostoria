@@ -37,6 +37,7 @@ struct AppShell: View {
     private var authentication: AuthenticationSession { services.authentication }
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
+    @State private var readRevision = 0
 
     var body: some View {
         TabView(selection: $selection) {
@@ -46,7 +47,22 @@ struct AppShell: View {
                     .toolbarVisibility(.hidden, for: .tabBar)
             }
             Tab(value: .worldMap) {
-                emptyTab(.worldMap, description: "記録したワインの産地が地図に広がります。")
+                WorldMapView(
+                    readRevision: readRevision,
+                    resolveOwner: authentication.currentOwner,
+                    progress: services.loadMapProgress,
+                    records: services.loadMapRecords,
+                    loadPhoto: services.loadBottlePhoto
+                ) { summary in
+                    RecordDetailView(
+                        recordID: summary.id,
+                        ownerID: summary.record.ownerID,
+                        loadDetail: services.loadRecordDetail,
+                        loadStory: services.loadSavedStory,
+                        loadPhoto: services.loadBottlePhoto,
+                        discover: services.discover
+                    )
+                }
             }
             Tab(value: .encyclopedia) {
                 emptyTab(.encyclopedia, description: "ぶどうの品種やワイン用語を調べられる場所です。")
@@ -56,6 +72,9 @@ struct AppShell: View {
             }
         }
         .tabViewStyle(.tabBarOnly)
+        .onChange(of: selection) { previous, _ in
+            if previous == .myPage { readRevision += 1 }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             TabBar(selection: $selection) {
                 beginScan()
@@ -82,6 +101,7 @@ struct AppShell: View {
                 loadBottlePhoto: services.loadBottlePhoto,
                 loadRecordDetail: services.loadRecordDetail,
                 loadSavedStory: services.loadSavedStory,
+                onRecordSaved: { readRevision += 1 },
                 onShowMap: {
                     selection = .worldMap
                     scanRoute = .idle

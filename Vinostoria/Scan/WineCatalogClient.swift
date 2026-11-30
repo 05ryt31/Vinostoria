@@ -6,7 +6,7 @@ struct WineCatalogClient: Sendable {
     let authentication: SupabaseAuthenticationBackend
 
     static let storyFields = """
-        id,wine_story_cards(
+        id,wine:wines(region:regions(country_code,name_ja)),wine_story_cards(
             theme,body,plain_wording,discovery_number,discovery_text,tasting_focus,
             sources(title,publisher,url)
         )

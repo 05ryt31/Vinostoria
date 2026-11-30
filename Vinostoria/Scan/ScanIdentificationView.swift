@@ -34,6 +34,7 @@ struct BottleScanFlow: View {
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let onRecordSaved: () -> Void
     let onShowMap: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -177,7 +178,10 @@ struct BottleScanFlow: View {
                 storyID: handoff.storyID,
                 draft: draft,
                 save: saveRecord,
-                onSaved: { record in phase = .saved(handoff, record) },
+                onSaved: { record in
+                    onRecordSaved()
+                    phase = .saved(handoff, record)
+                },
                 onBack: { phase = .tasting(handoff, draft) },
                 onClose: { dismiss() }
             )
