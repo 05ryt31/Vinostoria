@@ -33,6 +33,9 @@
 		A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000005 /* ScanPhotoTests.swift */; };
 		A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */; };
 		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
+		A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000001 /* ScanIdentificationView.swift */; };
+		A01F00000000000000000012 /* WineIdentification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000002 /* WineIdentification.swift */; };
+		A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000003 /* WineIdentificationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +89,9 @@
 		A01C00000000000000000002 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
 		A01C00000000000000000003 /* Info-Simulator-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Simulator-Debug.plist"; sourceTree = "<group>"; };
 		A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSessionRecoveryTests.swift; sourceTree = "<group>"; };
+		A01F00000000000000000001 /* ScanIdentificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanIdentificationView.swift; sourceTree = "<group>"; };
+		A01F00000000000000000002 /* WineIdentification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentification.swift; sourceTree = "<group>"; };
+		A01F00000000000000000003 /* WineIdentificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentificationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -194,6 +200,7 @@
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
 				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
 				A01E00000000000000000005 /* ScanPhotoTests.swift */,
+				A01F00000000000000000003 /* WineIdentificationTests.swift */,
 				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
 			);
 			path = VinostoriaTests;
@@ -206,6 +213,8 @@
 				A01E00000000000000000001 /* ScanCamera.swift */,
 				A01E00000000000000000003 /* ScanPhoto.swift */,
 				A01E00000000000000000002 /* ScanScreen.swift */,
+				A01F00000000000000000002 /* WineIdentification.swift */,
+				A01F00000000000000000001 /* ScanIdentificationView.swift */,
 			);
 			path = Scan;
 			sourceTree = "<group>";
@@ -364,6 +373,8 @@
 				A01E00000000000000000011 /* ScanCamera.swift in Sources */,
 				A01E00000000000000000013 /* ScanPhoto.swift in Sources */,
 				A01E00000000000000000012 /* ScanScreen.swift in Sources */,
+				A01F00000000000000000012 /* WineIdentification.swift in Sources */,
+				A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -375,6 +386,7 @@
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
 				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
 				A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */,
+				A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */,
 				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

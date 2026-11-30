@@ -289,6 +289,7 @@ private final class ImportedScanPhoto: Transferable, Sendable {
 
 struct ScanPhotoReview: View {
     let photo: ScanPhoto
+    let identify: () -> Void
     let retake: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -300,15 +301,13 @@ struct ScanPhotoReview: View {
                 Spacer()
             }
             GeometryReader { geometry in
-                if let image = UIImage(data: photo.jpegData) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: geometry.size.width, height: geometry.size.height)
-                        .accessibilityLabel("ボトルの写真")
-                        .accessibilityIdentifier("scan.preview")
-                }
+                ScannedBottleImage(photo: photo)
+                    .frame(width: geometry.size.width, height: geometry.size.height)
             }
+            Button("この写真で特定する", action: identify)
+                .buttonStyle(.glassProminent)
+                .tint(Brand.gold)
+                .accessibilityIdentifier("scan.identify")
             Button("撮り直す", systemImage: "arrow.counterclockwise", action: retake)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.retake")
@@ -321,7 +320,7 @@ struct ScanPhotoReview: View {
     }
 }
 
-private struct ScanCloseButton: View {
+struct ScanCloseButton: View {
     let action: () -> Void
 
     var body: some View {

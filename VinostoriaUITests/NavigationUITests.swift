@@ -72,6 +72,73 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testImportedLabelOpensMatchingStoryCover() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["VINOSTORIA_IDENTIFICATION_UI_TEST"] == "1",
+              let url = environment["VINOSTORIA_LIVE_TEST_URL"],
+              let key = environment["VINOSTORIA_LIVE_TEST_PUBLISHABLE_KEY"] else {
+            throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label and a local wine catalog.")
+        }
+
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
+        app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
+        app.launch()
+
+        openImportedLabel(in: app)
+
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+    }
+
+    @MainActor
+    func testImportedLabelCanContinueWhenCatalogIsUnavailable() throws {
+        guard ProcessInfo.processInfo.environment["VINOSTORIA_IDENTIFICATION_UI_TEST"] == "1" else {
+            throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label.")
+        }
+
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launch()
+
+        openImportedLabel(in: app)
+
+        XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
+        let wineName = "Test Pinot"
+        let wine = app.textFields["scan.wineName"]
+        wine.tap()
+        wine.typeText(wineName)
+        let producer = app.textFields["scan.producer"]
+        producer.tap()
+        producer.typeText("Test Maison")
+        XCTAssertEqual(wine.value as? String, wineName)
+        XCTAssertEqual(producer.value as? String, "Test Maison")
+        app.buttons["scan.confirmManual"].tap()
+
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", wineName)).firstMatch.exists)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+    }
+
+    @MainActor
+    private func openImportedLabel(in app: XCUIApplication) {
+        app.buttons["tab.scan"].tap()
+        let library = app.buttons["scan.library"]
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        library.tap()
+        let fixture = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        XCTAssertTrue(fixture.waitForExistence(timeout: 10))
+        fixture.tap()
+        let identify = app.buttons["scan.identify"]
+        XCTAssertTrue(identify.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        identify.tap()
+    }
+
+    @MainActor
     func testLocalSupabaseGuestSurvivesRelaunch() throws {
         let environment = ProcessInfo.processInfo.environment
         guard let url = environment["VINOSTORIA_LIVE_TEST_URL"],

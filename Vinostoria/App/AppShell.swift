@@ -71,7 +71,9 @@ struct AppShell: View {
             }
         }
         .fullScreenCover(item: scanOwner) { owner in
-            BottleScanFlow(ownerID: owner.id)
+            BottleScanFlow(ownerID: owner.id, identification: .init { [authentication] reading, ownerID in
+                try await authentication.matchWineLabel(reading, ownerID: ownerID)
+            })
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }
@@ -177,20 +179,6 @@ private struct HomeShell: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 20)
             .frame(maxWidth: .infinity)
-        }
-    }
-}
-
-private struct BottleScanFlow: View {
-    let ownerID: UUID
-    @State private var mode: ScanMode = .bottle
-    @State private var photo: ScanPhoto?
-
-    var body: some View {
-        if let photo {
-            ScanPhotoReview(photo: photo) { self.photo = nil }
-        } else {
-            ScanScreen(ownerID: ownerID, mode: $mode) { photo = $0 }
         }
     }
 }

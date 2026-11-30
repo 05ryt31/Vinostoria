@@ -112,6 +112,18 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         throw AuthenticationFailure.serviceUnavailable
     }
 
+    func matchWineLabel(_ reading: WineLabelReading, ownerID: UUID) async throws -> [WineCatalogMatch] {
+        guard let owner = try await currentOwner() else { throw AuthenticationFailure.ownerUnavailable }
+        guard owner.id == ownerID else { throw AuthenticationFailure.ownerChanged }
+        try Task.checkCancellation()
+        let matches: [WineCatalogMatch] = try await client.functions.invoke(
+            "identify-wine-label",
+            options: .init(body: reading, timeoutInterval: 12)
+        )
+        guard client.auth.currentSession?.user.id == ownerID else { throw AuthenticationFailure.ownerChanged }
+        return matches
+    }
+
     func signOut(expectedOwnerID: UUID?) async throws {
         do {
             // Let the SDK migrate any older session format before checking the slot.

@@ -55,6 +55,13 @@ protocol AuthenticationBackend: Sendable {
     func signInApple(_ identity: AppleIdentity) async throws -> AuthOwner
     func linkApple(_ identity: AppleIdentity, to ownerID: UUID) async throws -> AuthOwner
     func signOut(expectedOwnerID: UUID?) async throws
+    func matchWineLabel(_ reading: WineLabelReading, ownerID: UUID) async throws -> [WineCatalogMatch]
+}
+
+extension AuthenticationBackend {
+    func matchWineLabel(_ reading: WineLabelReading, ownerID: UUID) async throws -> [WineCatalogMatch] {
+        throw AuthenticationFailure.configurationUnavailable
+    }
 }
 
 actor AuthenticationSession {
@@ -120,6 +127,11 @@ actor AuthenticationSession {
             _ = try await inFlight.result.value
         }
         return try await Self.requireOwner(id, from: backend)
+    }
+
+    func matchWineLabel(_ reading: WineLabelReading, ownerID: UUID) async throws -> [WineCatalogMatch] {
+        guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
+        return try await backend.matchWineLabel(reading, ownerID: ownerID)
     }
 
     func linkApple(_ identity: AppleIdentity, to id: UUID) async throws -> AuthOwner {
