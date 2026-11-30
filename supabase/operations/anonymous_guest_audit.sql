@@ -1,11 +1,16 @@
 \set ON_ERROR_STOP on
 begin read only;
 
+\if :{?inactive_before}
+\else
+select current_timestamp - interval '90 days' as inactive_before \gset
+\endif
+
 with inactive_guests as (
     select guest.id
     from auth.users as guest
     where guest.is_anonymous is true
-        and greatest(guest.created_at, guest.last_sign_in_at) < :'inactive_before'::timestamptz
+        and greatest(guest.created_at, guest.last_sign_in_at) <= :'inactive_before'::timestamptz
 ), activity as (
     select
         guest.id,
