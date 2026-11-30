@@ -70,15 +70,19 @@ enum CandidateScanUITestFixture {
     private static let cuveeID = UUID()
 
     static let identification: WineIdentificationService = {
-        let candidates = [2021, 2020].map { vintage in
+        let wines = [
+            (name: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ", vintage: 2021, cuveeID: cuveeID),
+            (name: "ブルゴーニュ ピノ・ノワール ラフォーレ", vintage: 2020, cuveeID: UUID())
+        ]
+        let candidates = wines.map { wine in
             WineCatalogMatch(
                 id: UUID(),
                 producer: "ルイ・ジャド",
-                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
-                vintage: vintage,
+                wineName: wine.name,
+                vintage: wine.vintage,
                 region: "ブルゴーニュ",
                 isExact: false,
-                cuveeID: cuveeID
+                cuveeID: wine.cuveeID
             )
         }
         return WineIdentificationService(
