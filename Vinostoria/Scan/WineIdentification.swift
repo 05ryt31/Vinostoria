@@ -27,8 +27,12 @@ struct WineLabelReading: Equatable, Sendable {
                     && !$0.utf8.contains(0) && $0.rangeOfCharacter(from: .alphanumerics) != nil
             }
             .prefix(32))
-        let years = Set(self.lines.flatMap { line in
-            line.precomposedStringWithCompatibilityMapping
+        let years = Set(self.lines.flatMap { line -> [Int] in
+            let normalized = line.precomposedStringWithCompatibilityMapping
+            guard normalized.wholeMatch(of: #/(?i)(?:en|depuis|since|est\.?|established|founded)\s+[0-9]{4}/#) == nil else {
+                return []
+            }
+            return normalized
                 .split { !$0.isASCII || !$0.isNumber }
                 .compactMap { digits -> Int? in
                     guard digits.count == 4, let year = Int(digits), (1800...2099).contains(year) else { return nil }

@@ -34,6 +34,15 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertEqual(payload["label_vintage"] as? Int, 2021)
     }
 
+    func testEstablishmentYearIsNotUsedAsTheHarvestYear() {
+        let label = ["LOUIS JADOT", "EN 1809", "COUVENT DES JACOBINS", "BOURGOGNE"]
+        let yearMissing = WineLabelReading(lines: label)
+        XCTAssertNil(yearMissing.vintage)
+        XCTAssertEqual(yearMissing.lines, label)
+        XCTAssertEqual(WineLabelReading(lines: label + ["2023"]).vintage, 2023)
+        XCTAssertEqual(WineLabelReading(lines: ["Depuis 1870", "２０２２年"]).vintage, 2022)
+    }
+
     func testExactResultUsesTheCapturedPhotoOwnerAndSameAttemptOnRetry() async throws {
         let photo = try await labeledPhoto()
         let wine = WineCatalogMatch(id: UUID(), producer: "Louis Jadot", wineName: "Couvent des Jacobins",
