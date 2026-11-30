@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(14);
+select plan(15);
 
 insert into auth.users (id, email)
 values ('b1250000-0000-4000-8000-000000000001', 'cuvee-test@example.invalid');
@@ -12,7 +12,8 @@ insert into public.wines (cuvee_id, producer_id, region_id, slug, name, vintage,
 select wine.cuvee_id, wine.producer_id, wine.region_id, wine.slug, wine.name,
     variants.vintage, variants.is_non_vintage
 from public.wines as wine
-cross join (values (2020::smallint, false), (null, false), (null, true)) as variants(vintage, is_non_vintage)
+cross join (values (2020::smallint, false), (2022, false), (2023, false), (null, false), (null, true))
+    as variants(vintage, is_non_vintage)
 where wine.slug = 'bourgogne-couvent-des-jacobins-rouge' and wine.vintage = 2021;
 
 select is(
@@ -30,7 +31,7 @@ select results_eq(
 
 select throws_ok(
     $$insert into public.wines (cuvee_id, producer_id, region_id, slug, name, vintage)
-      select cuvee_id, producer_id, region_id, 'wrong-wine', name, 2023
+      select cuvee_id, producer_id, region_id, 'wrong-wine', name, 2024
       from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
     '23503', null,
     'a variant cannot refer to the parent of a different producer or slug'
@@ -62,6 +63,15 @@ select results_eq(
     $$select cuvee_id, false from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
     'v2 returns the parent cuvee of each identified vintage'
 );
+
+select ok((
+    select array_agg(m.vintage order by m.vintage desc) = array[2023, 2022, 2021]::smallint[]
+        and bool_and(coalesce(to_jsonb(m)->'available_vintages' @> jsonb_build_array(jsonb_build_object(
+            'id', (select id from public.wines where cuvee_id = m.cuvee_id and vintage = 2020),
+            'vintage', 2020, 'is_non_vintage', false, 'region', 'ブルゴーニュ'
+        )), false))
+    from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge']) m
+), 'v2 keeps three choices and carries an older exact vintage from the same cuvee');
 
 select lives_ok(
     $$insert into public.wine_records (cuvee_id, harvest_year, photo_path, stars, tasted_on)

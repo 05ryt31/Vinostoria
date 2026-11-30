@@ -83,7 +83,8 @@ returns table (
     region text,
     is_exact boolean,
     cuvee_id uuid,
-    is_non_vintage boolean
+    is_non_vintage boolean,
+    available_vintages jsonb
 )
 language sql
 stable
@@ -91,11 +92,29 @@ security invoker
 set search_path = ''
 rows 3
 as $$
-    select matched.id, matched.producer, matched.wine_name, matched.vintage, matched.region,
-        matched.is_exact, wine.cuvee_id, wine.is_non_vintage
-    from public.match_wine_label(label_lines, label_vintage) with ordinality as matched
-    join public.wines as wine on wine.id = matched.id
-    order by matched.ordinality;
+    with candidates as materialized (
+        select matched.*, wine.cuvee_id, wine.is_non_vintage
+        from public.match_wine_label(label_lines, label_vintage) with ordinality as matched
+        join public.wines as wine on wine.id = matched.id
+    ), variants as (
+        select wine.cuvee_id, jsonb_agg(jsonb_build_object(
+            'id', wine.id,
+            'vintage', wine.vintage,
+            'is_non_vintage', wine.is_non_vintage,
+            'region', coalesce(region.name_ja, region.name)
+        ) order by wine.vintage_key desc) as available_vintages
+        from (select distinct cuvee_id from candidates) as selected
+        join public.wines as wine on wine.cuvee_id = selected.cuvee_id
+        join public.regions as region on region.id = wine.region_id
+        where wine.vintage is not null or wine.is_non_vintage
+        group by wine.cuvee_id
+    )
+    select candidate.id, candidate.producer, candidate.wine_name, candidate.vintage, candidate.region,
+        candidate.is_exact, candidate.cuvee_id, candidate.is_non_vintage,
+        coalesce(variants.available_vintages, '[]'::jsonb)
+    from candidates as candidate
+    left join variants on variants.cuvee_id = candidate.cuvee_id
+    order by candidate.ordinality;
 $$;
 
 revoke all on function public.match_wine_label_v2(text[], smallint)
