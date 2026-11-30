@@ -145,11 +145,6 @@ private struct HomeShell: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                Text("ホーム")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Brand.mutedInk)
-                    .accessibilityIdentifier("screen.home")
-
                 VStack(spacing: 12) {
                     Image(.wordmark)
                         .resizable()
@@ -174,6 +169,7 @@ private struct HomeShell: View {
                     .font(Brand.heading(.title2))
                     .foregroundStyle(Brand.primaryInk)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("screen.home")
                 Text("スキャンしたワインの記録がここに並びます。")
                     .foregroundStyle(Brand.mutedInk)
             }

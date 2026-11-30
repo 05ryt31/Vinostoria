@@ -20,6 +20,7 @@ final class NavigationUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.staticTexts["screen.home"].exists)
+        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label == %@", "ホーム")).firstMatch.exists)
 
         for tab in ["worldMap", "encyclopedia", "myPage", "home", "worldMap"] {
             app.buttons["tab.\(tab)"].tap()
