@@ -1,6 +1,56 @@
 import SwiftUI
 
-struct MyPageSignInSection: View {
+struct MyPageScreen: View {
+    let authentication: AuthenticationSession
+    let scanOwnerID: UUID?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Text(AppTab.myPage.title)
+                    .font(Brand.heading(.title))
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("screen.myPage")
+
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("アカウント")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                    MyPageSignInSection(authentication: authentication, scanOwnerID: scanOwnerID)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+
+                VStack(spacing: 12) {
+                    statusRow("年齢確認", value: "未確認")
+                        .accessibilityIdentifier("account.ageVerification")
+                    Divider()
+                    statusRow("サブスクリプション", value: "未導入")
+                }
+                .padding(16)
+                .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+            }
+            .foregroundStyle(Brand.primaryInk)
+            .frame(maxWidth: 520)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 20)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func statusRow(_ title: LocalizedStringKey, value: LocalizedStringKey) -> some View {
+        LabeledContent(title) {
+            Text(value)
+                .foregroundStyle(Brand.mutedInk)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(value))
+    }
+}
+
+private struct MyPageSignInSection: View {
     private struct GuestSwitch: Hashable {
         let guestID: UUID
         let appleUserID: String
@@ -49,7 +99,7 @@ struct MyPageSignInSection: View {
     @State private var signsIn = false
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 12) {
             switch state {
             case .loading:
                 ProgressView("利用状況を確認しています")
@@ -73,6 +123,7 @@ struct MyPageSignInSection: View {
                     failureMessage(failure)
                     Button("ログアウト") { sessionEndConfirmation = .logOut(owner.id) }
                         .buttonStyle(.glass)
+                        .controlSize(.large)
                         .accessibilityIdentifier("account.signOut")
                 }
             case .confirmSwitch(let attempt):
@@ -98,7 +149,6 @@ struct MyPageSignInSection: View {
                 }
             }
         }
-        .multilineTextAlignment(.center)
         .task(id: scanOwnerID) { await refresh() }
         .confirmationDialog(
             "この端末のサインインを終了しますか？",
