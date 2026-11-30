@@ -1,0 +1,310 @@
+import SwiftUI
+
+struct WorldMapView<Detail: View>: View {
+    let readRevision: Int
+    let resolveOwner: @Sendable () async throws -> AuthOwner?
+    let progress: @Sendable (UUID) async throws -> [VisitedWineCountry]
+    let records: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    @ViewBuilder let detail: (WineRecordDetail) -> Detail
+
+    @State private var state: LoadState = .loading
+    @State private var path: [Destination] = []
+    @State private var retry = 0
+
+    private enum LoadState {
+        case loading
+        case failed
+        case loaded(Snapshot)
+    }
+
+    private struct Snapshot {
+        let revision: Int
+        let ownerID: UUID?
+        let countries: [VisitedWineCountry]
+    }
+
+    private struct ProgressRequest: Hashable {
+        let revision: Int
+        let retry: Int
+    }
+
+    private enum Destination: Hashable {
+        case country(String)
+        case region(String, UUID)
+        case record(MapRecordDestination)
+    }
+
+    private var snapshot: Snapshot? {
+        guard case .loaded(let snapshot) = state, snapshot.revision == readRevision else { return nil }
+        return snapshot
+    }
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            WineMapPage {
+                Text("ワイン世界地図")
+                    .font(Brand.heading(.title))
+                    .foregroundStyle(Brand.primaryInk)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("screen.worldMap")
+
+                WineWorldAtlas(visited: Set((snapshot?.countries ?? []).map(\.code))) { code in
+                    path.append(.country(code))
+                }
+                .aspectRatio(1.85, contentMode: .fit)
+
+                mapProgress
+            }
+            .toolbarVisibility(.hidden, for: .navigationBar)
+            .navigationDestination(for: Destination.self, destination: destination)
+        }
+        .toolbarVisibility(.hidden, for: .tabBar)
+        .task(id: ProgressRequest(revision: readRevision, retry: retry)) {
+            await loadProgress()
+        }
+    }
+
+    @ViewBuilder
+    private var mapProgress: some View {
+        if let snapshot {
+            if snapshot.countries.isEmpty {
+                Text("ワインを記録すると、産地が色づいていきます。")
+                    .foregroundStyle(Brand.mutedInk)
+                    .accessibilityIdentifier("map.empty")
+            } else {
+                Label {
+                    Text("記録のある国・地域")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Brand.primaryInk)
+                } icon: {
+                    Image(systemName: "circle.fill")
+                        .font(.caption2)
+                        .foregroundStyle(WineWorldAtlas.visitedFill)
+                        .accessibilityHidden(true)
+                }
+                .accessibilityAddTraits(.isHeader)
+
+                ForEach(snapshot.countries) { country in
+                    NavigationLink(value: Destination.country(country.code)) {
+                        WineMapProgressRow(name: country.name, recordCount: country.recordCount)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("map.country.\(country.code)")
+                }
+            }
+        } else if case .failed = state {
+            Text("地図を読み込めませんでした。")
+                .foregroundStyle(Brand.mutedInk)
+                .accessibilityIdentifier("map.error")
+            Button("再試行") { retry += 1 }
+                .buttonStyle(.glass)
+                .accessibilityIdentifier("map.retry")
+        } else {
+            ProgressView("地図を読み込み中")
+                .foregroundStyle(Brand.mutedInk)
+        }
+    }
+
+    @ViewBuilder
+    private func destination(_ destination: Destination) -> some View {
+        if let snapshot, let ownerID = snapshot.ownerID {
+            switch destination {
+            case .country(let code):
+                if let country = snapshot.countries.first(where: { $0.code == code }) {
+                    countryPage(country)
+                }
+            case .region(let code, let regionID):
+                if let country = snapshot.countries.first(where: { $0.code == code }),
+                   let region = country.regions.first(where: { $0.id == regionID }) {
+                    WineMapRegionPage(ownerID: ownerID, region: region, records: records, loadPhoto: loadPhoto) { record in
+                        path.append(.record(MapRecordDestination(detail: record)))
+                    }
+                }
+            case .record(let record):
+                if record.detail.record.ownerID == ownerID {
+                    detail(record.detail)
+                }
+            }
+        }
+    }
+
+    private func countryPage(_ country: VisitedWineCountry) -> some View {
+        WineMapPage {
+            WineWorldAtlas(visited: [country.code], focusedCountry: country.code)
+                .aspectRatio(1.65, contentMode: .fit)
+
+            Text("主要産地")
+                .font(Brand.heading(.title3))
+                .foregroundStyle(Brand.primaryInk)
+                .accessibilityAddTraits(.isHeader)
+
+            ForEach(country.regions) { region in
+                NavigationLink(value: Destination.region(country.code, region.id)) {
+                    WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
+            }
+        }
+        .navigationTitle(country.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+    }
+
+    private func loadProgress() async {
+        path.removeAll()
+        state = .loading
+        do {
+            let owner = try await resolveOwner()
+            try Task.checkCancellation()
+
+            var countries: [VisitedWineCountry] = []
+            if let owner {
+                countries = try await progress(owner.id)
+            }
+
+            try Task.checkCancellation()
+            state = .loaded(Snapshot(revision: readRevision, ownerID: owner?.id, countries: countries))
+        } catch {
+            guard !Task.isCancelled else { return }
+            state = .failed
+        }
+    }
+}
+
+private struct MapRecordDestination: Hashable {
+    let detail: WineRecordDetail
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.detail.id == rhs.detail.id && lhs.detail.record.ownerID == rhs.detail.record.ownerID
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(detail.id)
+        hasher.combine(detail.record.ownerID)
+    }
+}
+
+private struct WineMapRegionPage: View {
+    let ownerID: UUID
+    let region: VisitedWineRegion
+    let records: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let openRecord: (WineRecordDetail) -> Void
+
+    @State private var items: [WineRecordDetail] = []
+    @State private var state: PageState = .loading
+    @State private var offset = 0
+    @State private var pageRequest = 0
+
+    private enum PageState {
+        case loading
+        case moreAvailable
+        case failed
+        case complete
+    }
+
+    var body: some View {
+        WineMapPage {
+            ForEach(items) { record in
+                Button { openRecord(record) } label: {
+                    SavedBottleRecordRow(record: record, loadPhoto: loadPhoto)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("map.record.\(record.id.uuidString.lowercased())")
+            }
+
+            switch state {
+            case .loading:
+                ProgressView("記録を読み込み中")
+                    .foregroundStyle(Brand.mutedInk)
+            case .moreAvailable:
+                Button("さらに表示", action: requestPage)
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("map.moreRecords")
+            case .failed:
+                Text("記録を読み込めませんでした。")
+                    .foregroundStyle(Brand.mutedInk)
+                Button("再試行", action: requestPage)
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("map.retryRecords")
+            case .complete:
+                if items.isEmpty {
+                    Text("この産地の記録はまだありません。")
+                        .foregroundStyle(Brand.mutedInk)
+                        .accessibilityIdentifier("map.regionEmpty")
+                }
+            }
+        }
+        .navigationTitle(region.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .task(id: pageRequest) {
+            await loadPage()
+        }
+    }
+
+    private func requestPage() {
+        guard state == .moreAvailable || state == .failed else { return }
+        state = .loading
+        pageRequest += 1
+    }
+
+    private func loadPage() async {
+        guard state == .loading else { return }
+        do {
+            let page = try await records(ownerID, region.id, offset)
+            try Task.checkCancellation()
+            let existingIDs = Set(items.map(\.id))
+            items += page.filter {
+                $0.record.ownerID == ownerID && $0.principalRegionID == region.id && !existingIDs.contains($0.id)
+            }
+            offset += page.count
+            state = page.count < WineWorldMapClient.pageSize ? .complete : .moreAvailable
+        } catch {
+            guard !Task.isCancelled else { return }
+            state = .failed
+        }
+    }
+}
+
+private struct WineMapPage<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 16, content: content)
+                .frame(maxWidth: 600, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity)
+        }
+        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+    }
+}
+
+private struct WineMapProgressRow: View {
+    let name: String
+    let recordCount: Int
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(name)
+                .font(.body.weight(.medium))
+                .foregroundStyle(Brand.primaryInk)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text("\(recordCount)本")
+                .font(.subheadline)
+                .foregroundStyle(Brand.mutedInk)
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Brand.mutedInk)
+                .accessibilityHidden(true)
+        }
+        .frame(minHeight: 48)
+        .padding(.horizontal, 14)
+        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+    }
+}

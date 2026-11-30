@@ -27,6 +27,16 @@ struct VisitedWineRegion: Decodable, Hashable, Identifiable, Sendable {
 }
 
 struct WineWorldMapClient: Sendable {
+    static let pageSize = 24
+
+    private static let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.timeoutIntervalForRequest = 12
+        configuration.timeoutIntervalForResource = 30
+        return URLSession(configuration: configuration)
+    }()
+
     let configuration: SupabaseAuthConfiguration
     let authentication: SupabaseAuthenticationBackend
 
@@ -37,7 +47,7 @@ struct WineWorldMapClient: Sendable {
         return countries
     }
 
-    func records(regionID: UUID, ownerID: UUID, limit: Int) async throws -> [WineRecordDetail] {
+    func records(regionID: UUID, ownerID: UUID, offset: Int) async throws -> [WineRecordDetail] {
         let client = try await client(ownerID: ownerID)
         let records: [WineRecordDetail] = try await client.from("wine_record_details")
             .select()
@@ -46,9 +56,12 @@ struct WineWorldMapClient: Sendable {
             .order("tasted_on", ascending: false)
             .order("created_at", ascending: false)
             .order("id", ascending: false)
-            .limit(limit)
+            .range(from: offset, to: offset + Self.pageSize - 1)
             .execute().value
         try await validateOwner(ownerID)
+        guard records.allSatisfy({ $0.record.ownerID == ownerID && $0.principalRegionID == regionID }) else {
+            throw WineRecordDetailClient.Failure.recordUnavailable
+        }
         return records
     }
 
@@ -59,11 +72,7 @@ struct WineWorldMapClient: Sendable {
         return PostgrestClient(
             url: configuration.url.appendingPathComponent("rest/v1"),
             headers: ["apikey": configuration.publishableKey, "Authorization": "Bearer \(token)"],
-            fetch: { request in
-                var request = request
-                request.timeoutInterval = 12
-                return try await URLSession.shared.data(for: request)
-            },
+            fetch: { try await Self.session.data(for: $0) },
             retryEnabled: false
         )
     }

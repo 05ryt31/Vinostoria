@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A02B00000000000000000015 /* SavedBottleRecordRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02B00000000000000000005 /* SavedBottleRecordRow.swift */; };
+		A02B00000000000000000014 /* WorldMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02B00000000000000000004 /* WorldMapView.swift */; };
+		A02B00000000000000000013 /* WineWorldMapClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02B00000000000000000003 /* WineWorldMapClient.swift */; };
 		A02B00000000000000000011 /* WineWorldAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02B00000000000000000001 /* WineWorldAtlas.swift */; };
 		A02B00000000000000000012 /* WineWorldAtlasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02B00000000000000000002 /* WineWorldAtlasTests.swift */; };
 		0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */; };
@@ -69,6 +72,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A02B00000000000000000005 /* SavedBottleRecordRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedBottleRecordRow.swift; sourceTree = "<group>"; };
+		A02B00000000000000000004 /* WorldMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMapView.swift; sourceTree = "<group>"; };
+		A02B00000000000000000003 /* WineWorldMapClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineWorldMapClient.swift; sourceTree = "<group>"; };
 		A02B00000000000000000001 /* WineWorldAtlas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineWorldAtlas.swift; sourceTree = "<group>"; };
 		A02B00000000000000000002 /* WineWorldAtlasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineWorldAtlasTests.swift; sourceTree = "<group>"; };
 		24BDA171420F22A277306DAA /* NavigationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationUITests.swift; sourceTree = "<group>"; };
@@ -136,6 +142,8 @@
 			isa = PBXGroup;
 			children = (
 				A02B00000000000000000001 /* WineWorldAtlas.swift */,
+				A02B00000000000000000004 /* WorldMapView.swift */,
+				A02B00000000000000000003 /* WineWorldMapClient.swift */,
 			);
 			path = Map;
 			sourceTree = "<group>";
@@ -279,6 +287,7 @@
 				A02900000000000000000002 /* DiscoveryResultView.swift */,
 				A02A00000000000000000001 /* WineRecordDetail.swift */,
 				A02A00000000000000000002 /* RecordDetailView.swift */,
+				A02B00000000000000000005 /* SavedBottleRecordRow.swift */,
 			);
 			path = Record;
 			sourceTree = "<group>";
@@ -425,6 +434,9 @@
 				0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */,
 				62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */,
 				A02B00000000000000000011 /* WineWorldAtlas.swift in Sources */,
+				A02B00000000000000000015 /* SavedBottleRecordRow.swift in Sources */,
+				A02B00000000000000000014 /* WorldMapView.swift in Sources */,
+				A02B00000000000000000013 /* WineWorldMapClient.swift in Sources */,
 				A01E00000000000000000014 /* BottlePhotoStorage.swift in Sources */,
 				A01E00000000000000000011 /* ScanCamera.swift in Sources */,
 				A01E00000000000000000013 /* ScanPhoto.swift in Sources */,
