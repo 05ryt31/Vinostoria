@@ -250,12 +250,26 @@ set search_path = ''
 rows 3
 as $$
     with strict_matches as materialized (
-        select matched.id, matched.is_exact, matched.ordinality, wine.cuvee_id
+        select matched.id, matched.is_exact, matched.ordinality, wine.cuvee_id,
+            wine.normalized_name, wine.normalized_name_ja
         from public.match_wine_label(label_lines, label_vintage) with ordinality as matched
         join public.wines as wine on wine.id = matched.id
     ), fallback as (
         select count(*) as strict_count,
-            case when bool_or(is_exact) then 0 else 3 - count(*)::integer end as slots,
+            case
+                when bool_or(is_exact) then 0
+                when count(*) between 1 and 2 and exists (
+                    select 1
+                    from strict_matches as strict
+                    cross join (
+                        select ' ' || string_agg(lines.line, ' ' order by lines.line_number) || ' ' as phrase
+                        from vinostoria_private.normalized_wine_label_lines(label_lines, label_vintage) as lines
+                    ) as label
+                    where strpos(label.phrase, ' ' || strict.normalized_name || ' ') > 0
+                        or strpos(label.phrase, ' ' || strict.normalized_name_ja || ' ') > 0
+                ) then 0
+                else 3 - count(*)::integer
+            end as slots,
             coalesce(array_agg(cuvee_id), '{}'::uuid[]) as excluded_cuvees
         from strict_matches
     ), candidates as materialized (

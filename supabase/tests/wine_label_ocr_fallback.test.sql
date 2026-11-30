@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(20);
+select plan(21);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"role":"authenticated","is_anonymous":true}';
@@ -98,6 +98,14 @@ select results_eq(
       with ordinality order by ordinality$$,
     $$values (2019::smallint, false), (2021::smallint, false), (2020::smallint, false)$$,
     'even across many cuvees the candidate fallback respects the vintage and caps results at three'
+);
+
+select results_eq(
+    $$select id, is_exact
+      from public.match_wine_label_v2(array['LOUIS JAD0T', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint)
+      with ordinality order by ordinality$$,
+    $$select id, false from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
+    'a literal cuvee name keeps fuzzy producer guesses for other cuvees out'
 );
 
 reset role;
