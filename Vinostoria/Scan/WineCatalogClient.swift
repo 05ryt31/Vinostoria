@@ -5,6 +5,13 @@ struct WineCatalogClient: Sendable {
     let configuration: SupabaseAuthConfiguration
     let authentication: SupabaseAuthenticationBackend
 
+    static let storyFields = """
+        id,wine_story_cards(
+            theme,body,plain_wording,discovery_number,discovery_text,tasting_focus,
+            sources(title,publisher,url)
+        )
+        """
+
     func lookup(_ request: WineLabelLookup) async throws -> [WineCatalogMatch] {
         try Task.checkCancellation()
         let token = try await authentication.accessToken(for: request.ownerID)
@@ -37,12 +44,7 @@ struct WineCatalogClient: Sendable {
             retryEnabled: false
         )
         let query = client.from("wine_stories")
-            .select("""
-                id,wine_story_cards(
-                    theme,body,plain_wording,discovery_number,discovery_text,tasting_focus,
-                    sources(title,publisher,url)
-                )
-                """)
+            .select(Self.storyFields)
             .eq("cuvee_id", value: request.cuveeID)
             .not("published_at", operator: .is, value: "null")
         let scopedQuery = if let wineID = request.wineID {
