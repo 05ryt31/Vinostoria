@@ -125,8 +125,8 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    func testCandidateSelectionKeepsTheImportedPhotoOnTheStoryCover() throws {
-        let app = try openCandidateReview()
+    func testCandidateSelectionKeepsTheScanPhotoOnTheStoryCover() {
+        let app = openCandidateReview()
         let candidates = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
         let candidate = candidates.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch
         XCTAssertTrue(candidate.waitForExistence(timeout: 5))
@@ -138,18 +138,20 @@ final class NavigationUITests: XCTestCase {
         candidate.tap()
 
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
     }
 
     @MainActor
-    func testManualEntryCanReopenCandidatesAndKeepItsDraft() throws {
-        let app = try openCandidateReview()
+    func testManualEntryCanReopenCandidatesAndKeepItsDraft() {
+        let app = openCandidateReview()
         let manual = app.buttons["scan.manual"]
         manual.tap()
 
         XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
         let name = app.textFields["scan.wineName"]
         let producer = app.textFields["scan.producer"]
         let vintage = app.textFields["scan.vintage"]
@@ -166,8 +168,10 @@ final class NavigationUITests: XCTestCase {
             XCTFail("The manual form did not offer a return to its candidates.")
             return
         }
+        XCTAssertLessThan(back.frame.midX, app.frame.midX)
         back.tap()
         XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         manual.tap()
 
@@ -185,24 +189,66 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func openCandidateReview() throws -> XCUIApplication {
-        let environment = ProcessInfo.processInfo.environment
-        guard environment["VINOSTORIA_CANDIDATE_UI_TEST"] == "1",
-              let url = environment["VINOSTORIA_LIVE_TEST_URL"],
-              let key = environment["VINOSTORIA_LIVE_TEST_PUBLISHABLE_KEY"] else {
-            throw XCTSkip("Seed a disposable simulator with a label showing only Louis Jadot and the year 2021, and use the local seeded catalog.")
-        }
+    func testDifferentVintageKeepsItsDraftSeparateFromUnmatchedEntry() {
+        let app = openCandidateReview()
+        let name = app.textFields["scan.wineName"]
+        let manual = app.buttons["scan.manual"]
+        let back = app.buttons["scan.backToCandidates"]
 
+        manual.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        name.typeText("Test Pinot")
+        back.tap()
+
+        let differentVintage = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+            "scan.candidate.", "2020"
+        )).firstMatch
+        XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        differentVintage.tap()
+
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
+        back.tap()
+
+        XCTAssertTrue(manual.waitForExistence(timeout: 5))
+        manual.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, "Test Pinot")
+    }
+
+    @MainActor
+    private func openCandidateReview() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
-        app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
+        app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
         app.launch()
 
-        openImportedLabel(in: app)
+        app.buttons["tab.scan"].tap()
+        let shutter = app.buttons["scan.shutter"]
+        XCTAssertTrue(shutter.waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(shutter.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        shutter.tap()
+
+        let identify = app.buttons["scan.identify"]
+        XCTAssertTrue(identify.waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        identify.tap()
 
         XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 20))
+        assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         return app
+    }
+
+    @MainActor
+    private func assertCloseOnRight(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let close = app.buttons["scan.close"]
+        XCTAssertTrue(close.exists, file: file, line: line)
+        XCTAssertGreaterThan(close.frame.midX, app.frame.midX, file: file, line: line)
     }
 
     @MainActor

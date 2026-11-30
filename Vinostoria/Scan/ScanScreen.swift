@@ -43,8 +43,17 @@ struct ScanScreen: View {
         }
     }
 
+    private var usesTestCapture: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        CandidateScanUITestFixture.isEnabled
+        #else
+        false
+        #endif
+    }
+
     private var cameraTask: CameraTask {
-        let active = scenePhase == .active && !showsLibrary && !didHandOffPhoto && acquisition?.usesLibrary != true
+        let active = !usesTestCapture && scenePhase == .active && !showsLibrary
+            && !didHandOffPhoto && acquisition?.usesLibrary != true
         return CameraTask(active: active, retry: retry)
     }
 
@@ -84,6 +93,10 @@ struct ScanScreen: View {
             selectedPhoto = nil
         }
         .task(id: cameraTask) {
+            if usesTestCapture {
+                availability = .running
+                return
+            }
             guard cameraTask.active else {
                 camera.stop()
                 return
@@ -192,7 +205,7 @@ struct ScanScreen: View {
     }
 
     private var captureControls: some View {
-        let canCapture = availability == .running && cameraTask.active && acquisition == nil
+        let canCapture = acquisition == nil && (usesTestCapture || (availability == .running && cameraTask.active))
 
         return ZStack(alignment: .leading) {
             Button {
@@ -243,7 +256,7 @@ struct ScanScreen: View {
             let photo: ScanPhoto
             switch request.source {
             case .camera:
-                let data = try await camera.capture()
+                let data = try await captureData()
                 photo = try await ScanPhoto.prepare(data, ownerID: ownerID, mode: request.mode)
             case .library(let item):
                 guard let imported = try await item.loadTransferable(type: ImportedScanPhoto.self) else {
@@ -260,6 +273,16 @@ struct ScanScreen: View {
         } catch {
             if !Task.isCancelled, acquisition?.id == request.id { showsPhotoError = true }
         }
+    }
+
+    @MainActor
+    private func captureData() async throws -> Data {
+        #if DEBUG && targetEnvironment(simulator)
+        if usesTestCapture {
+            return CandidateScanUITestFixture.photoData()
+        }
+        #endif
+        return try await camera.capture()
     }
 }
 

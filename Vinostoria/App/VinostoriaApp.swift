@@ -1,4 +1,7 @@
 import SwiftUI
+#if DEBUG && targetEnvironment(simulator)
+import UIKit
+#endif
 
 @main
 struct VinostoriaApp: App {
@@ -21,10 +24,12 @@ struct AppServices {
             throw AuthenticationFailure.configurationUnavailable
         }
         #if DEBUG && targetEnvironment(simulator)
-        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" {
+        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
             return AppServices(
                 authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend()),
-                identification: unavailableCatalog
+                identification: CandidateScanUITestFixture.isEnabled
+                    ? CandidateScanUITestFixture.identification
+                    : unavailableCatalog
             )
         }
         #endif
@@ -53,3 +58,39 @@ struct AppServices {
         )
     }
 }
+
+#if DEBUG && targetEnvironment(simulator)
+enum CandidateScanUITestFixture {
+    static let isEnabled = ProcessInfo.processInfo.environment["VINOSTORIA_CANDIDATE_UI_TEST"] == "1"
+
+    static let identification: WineIdentificationService = {
+        let candidates = [2021, 2020].map { vintage in
+            WineCatalogMatch(
+                id: UUID(),
+                producer: "ルイ・ジャド",
+                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+                vintage: vintage,
+                region: "ブルゴーニュ",
+                isExact: false
+            )
+        }
+        return WineIdentificationService(
+            recognize: { _ in WineLabelReading(lines: ["Louis Jadot", "2021"]) },
+            lookup: { _ in candidates }
+        )
+    }()
+
+    @MainActor
+    static func photoData() -> Data {
+        let size = CGSize(width: 180, height: 240)
+        return UIGraphicsImageRenderer(size: size).jpegData(withCompressionQuality: 0.9) { context in
+            UIColor(white: 0.94, alpha: 1).setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            ("Louis Jadot\n2021" as NSString).draw(
+                at: CGPoint(x: 18, y: 92),
+                withAttributes: [.font: UIFont.systemFont(ofSize: 24), .foregroundColor: UIColor.black]
+            )
+        }
+    }
+}
+#endif
