@@ -138,7 +138,8 @@ private actor CandidateRecordUITestStore {
             principalRegionName: knownEdition ? "ブルゴーニュ" : nil,
             countryCode: knownEdition ? "FR" : nil,
             countryName: knownEdition ? "フランス" : nil,
-            grapes: knownEdition ? ["ピノ・ノワール"] : []
+            grapes: knownEdition ? ["ピノ・ノワール"] : [],
+            style: knownEdition ? .red : nil
         )
         return record
     }

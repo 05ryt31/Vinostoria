@@ -331,6 +331,9 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["record.detail"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["record.detailName"].exists)
+        let style = app.descendants(matching: .any)["record.style"].firstMatch
+        XCTAssertTrue(style.waitForExistence(timeout: 5))
+        XCTAssertEqual(style.value as? String, "赤")
         let reread = app.buttons["record.reread"]
         XCTAssertTrue(reread.waitForExistence(timeout: 5))
         for _ in 1...3 where !reread.isHittable { app.swipeUp() }

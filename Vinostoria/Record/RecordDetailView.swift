@@ -84,6 +84,9 @@ struct RecordDetailView: View {
             }
             if let style = detail.style {
                 LabeledContent("スタイル", value: style.label)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("スタイル")
+                    .accessibilityValue(style.label)
                     .accessibilityIdentifier("record.style")
             }
         }
