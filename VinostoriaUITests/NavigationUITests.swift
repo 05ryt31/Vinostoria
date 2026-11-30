@@ -156,12 +156,8 @@ final class NavigationUITests: XCTestCase {
         let producer = app.textFields["scan.producer"]
         let vintage = app.textFields["scan.vintage"]
         XCTAssertEqual(vintage.value as? String, "2021")
-        name.tap()
-        name.typeText("Test Pinot")
-        producer.tap()
-        producer.typeText("Test Maison")
-        XCTAssertEqual(name.value as? String, "Test Pinot")
-        XCTAssertEqual(producer.value as? String, "Test Maison")
+        enter("Test Pinot", in: name)
+        enter("Test Maison", in: producer)
 
         let back = app.buttons["scan.backToCandidates"]
         guard back.waitForExistence(timeout: 5) else {
@@ -197,8 +193,7 @@ final class NavigationUITests: XCTestCase {
 
         manual.tap()
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        name.tap()
-        name.typeText("Test Pinot")
+        enter("Test Pinot", in: name)
         back.tap()
 
         let differentVintage = app.buttons.matching(NSPredicate(
@@ -249,6 +244,14 @@ final class NavigationUITests: XCTestCase {
         let close = app.buttons["scan.close"]
         XCTAssertTrue(close.exists, file: file, line: line)
         XCTAssertGreaterThan(close.frame.midX, app.frame.midX, file: file, line: line)
+    }
+
+    @MainActor
+    private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        field.tap()
+        field.typeText(text)
+        let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 5), .completed, file: file, line: line)
     }
 
     @MainActor
