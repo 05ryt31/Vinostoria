@@ -1,14 +1,9 @@
 import Foundation
 import Vision
 
-struct WineLabelReading: Encodable, Equatable, Sendable {
+struct WineLabelReading: Equatable, Sendable {
     let lines: [String]
     let vintage: Int?
-
-    private enum CodingKeys: String, CodingKey {
-        case lines = "label_lines"
-        case vintage = "label_vintage"
-    }
 
     init(lines: [String]) {
         self.lines = Array(lines.lazy
@@ -27,6 +22,34 @@ struct WineLabelReading: Encodable, Equatable, Sendable {
                 }
         })
         vintage = years.count == 1 ? years.first : nil
+    }
+
+    var nameHints: [String] {
+        var seen = Set<String>()
+        return Array(lines.filter { line in
+            line.rangeOfCharacter(from: .letters) != nil
+                && line.precomposedStringWithCompatibilityMapping.wholeMatch(of: /[0-9]{4}\s*年?/) == nil
+                && seen.insert(line).inserted
+        }.prefix(3))
+    }
+}
+
+struct WineLabelLookup: Encodable, Sendable {
+    let reading: WineLabelReading
+    let attemptID: UUID
+    let ownerID: UUID
+
+    private enum CodingKeys: String, CodingKey {
+        case attemptID = "attempt_id"
+        case lines = "label_lines"
+        case vintage = "label_vintage"
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(attemptID.uuidString.lowercased(), forKey: .attemptID)
+        try container.encode(reading.lines, forKey: .lines)
+        try container.encodeIfPresent(reading.vintage, forKey: .vintage)
     }
 }
 
@@ -56,8 +79,23 @@ struct WineIdentificationFallback: Equatable, Sendable {
     }
 
     let candidates: [WineCatalogMatch]
-    let vintage: Int?
+    let reading: WineLabelReading?
     let reason: Reason
+
+    var manualDraft: ManualScanWineDraft {
+        ManualScanWineDraft(vintage: reading?.vintage)
+    }
+
+    func draftForDifferentVintage(from candidate: WineCatalogMatch) -> ManualScanWineDraft? {
+        guard let vintage = reading?.vintage, candidate.vintage != vintage else { return nil }
+        return ManualScanWineDraft(wineName: candidate.wineName, producer: candidate.producer, vintage: vintage)
+    }
+}
+
+struct ManualScanWineDraft: Equatable {
+    var wineName = ""
+    var producer = ""
+    var vintage: Int?
 }
 
 enum WineIdentificationResult: Equatable, Sendable {
@@ -67,7 +105,7 @@ enum WineIdentificationResult: Equatable, Sendable {
 
 struct WineIdentificationService: Sendable {
     var recognize: @Sendable (Data) async throws -> WineLabelReading = VisionWineLabelReader.recognize
-    let lookup: @Sendable (WineLabelReading, UUID) async throws -> [WineCatalogMatch]
+    let lookup: @Sendable (WineLabelLookup) async throws -> [WineCatalogMatch]
 
     func identify(_ photo: ScanPhoto) async throws -> WineIdentificationResult {
         let reading: WineLabelReading
@@ -78,25 +116,26 @@ struct WineIdentificationService: Sendable {
         } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
-            return .needsInput(.init(candidates: [], vintage: nil, reason: .unreadable))
+            return .needsInput(.init(candidates: [], reading: nil, reason: .unreadable))
         }
 
         guard !reading.lines.isEmpty else {
-            return .needsInput(.init(candidates: [], vintage: nil, reason: .unreadable))
+            return .needsInput(.init(candidates: [], reading: nil, reason: .unreadable))
         }
 
         do {
-            let matches = try await lookup(reading, photo.ownerID)
+            let request = WineLabelLookup(reading: reading, attemptID: photo.id, ownerID: photo.ownerID)
+            let matches = try await lookup(request)
             try Task.checkCancellation()
             let exact = matches.filter(\.isExact)
-            if exact.count == 1, let match = exact.first {
+            if exact.count == 1, let match = exact.first, let vintage = reading.vintage, match.vintage == vintage {
                 return .exact(match)
             }
-            return .needsInput(.init(candidates: Array(matches.prefix(3)), vintage: reading.vintage, reason: .uncertain))
+            return .needsInput(.init(candidates: Array(matches.prefix(3)), reading: reading, reason: .uncertain))
         } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
-            return .needsInput(.init(candidates: [], vintage: reading.vintage, reason: .unavailable))
+            return .needsInput(.init(candidates: [], reading: reading, reason: .unavailable))
         }
     }
 }

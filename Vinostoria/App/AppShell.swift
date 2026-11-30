@@ -33,7 +33,8 @@ struct AppShell: View {
         case failed(AuthenticationFailure)
     }
 
-    let authentication: AuthenticationSession
+    let services: AppServices
+    private var authentication: AuthenticationSession { services.authentication }
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
 
@@ -71,9 +72,7 @@ struct AppShell: View {
             }
         }
         .fullScreenCover(item: scanOwner) { owner in
-            BottleScanFlow(ownerID: owner.id, identification: .init { [authentication] reading, ownerID in
-                try await authentication.matchWineLabel(reading, ownerID: ownerID)
-            })
+            BottleScanFlow(ownerID: owner.id, identification: services.identification)
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }
@@ -184,5 +183,5 @@ private struct HomeShell: View {
 }
 
 #Preview("ホーム") {
-    AppShell(authentication: .configured())
+    AppShell(services: .configured())
 }

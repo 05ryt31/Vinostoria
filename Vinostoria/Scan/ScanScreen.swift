@@ -307,10 +307,13 @@ struct ScanPhotoReview: View {
                 ScannedBottleImage(photo: photo)
                     .frame(width: geometry.size.width, height: geometry.size.height)
             }
-            Button("この写真で特定する", action: identify)
-                .buttonStyle(.glassProminent)
-                .tint(Brand.gold)
-                .accessibilityIdentifier("scan.identify")
+            Button(action: identify) {
+                Text("この写真で特定する")
+                    .foregroundStyle(Brand.burgundy)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(Brand.gold)
+            .accessibilityIdentifier("scan.identify")
             Button("撮り直す", systemImage: "arrow.counterclockwise", action: retake)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.retake")

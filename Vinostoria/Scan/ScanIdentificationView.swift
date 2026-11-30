@@ -6,7 +6,7 @@ struct BottleScanFlow: View {
         case reviewing(ScanPhoto)
         case identifying(ScanPhoto)
         case choosing(ScanPhoto, WineIdentificationFallback)
-        case entering(ScanPhoto, WineIdentificationFallback)
+        case entering(ScanPhoto, WineIdentificationFallback, suggestedDraft: ManualScanWineDraft?)
         case story(ScanPhoto, ScannedWineIdentity)
     }
 
@@ -38,11 +38,23 @@ struct BottleScanFlow: View {
             page("ワインの候補", id: "scan.candidates") {
                 bottleImage(photo)
                 ForEach(fallback.candidates) { candidate in
+                    let suggestedDraft = fallback.draftForDifferentVintage(from: candidate)
                     Button {
-                        phase = .story(photo, .catalog(candidate))
+                        if let suggestedDraft {
+                            phase = .entering(photo, fallback, suggestedDraft: suggestedDraft)
+                        } else {
+                            phase = .story(photo, .catalog(candidate))
+                        }
                     } label: {
                         HStack(spacing: 12) {
-                            ScanWineDetails(wine: .catalog(candidate), titleStyle: .headline)
+                            VStack(alignment: .leading, spacing: 6) {
+                                ScanWineDetails(wine: .catalog(candidate), titleStyle: .headline)
+                                if let year = suggestedDraft?.vintage {
+                                    Text("読み取った年は\(year, format: .number.grouping(.never))年")
+                                        .font(.footnote)
+                                        .foregroundStyle(Brand.mutedInk)
+                                }
+                            }
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(Brand.mutedInk)
@@ -57,12 +69,12 @@ struct BottleScanFlow: View {
                     .accessibilityIdentifier("scan.candidate.\(candidate.id.uuidString.lowercased())")
                 }
                 Button("どれも違う（手入力する）") {
-                    phase = .entering(photo, fallback)
+                    phase = .entering(photo, fallback, suggestedDraft: nil)
                 }
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.manual")
             }
-        case .entering(let photo, let fallback):
+        case .entering(let photo, let fallback, let suggestedDraft):
             page("ワインの名前を入力", id: "scan.manualEntry") {
                 switch fallback.reason {
                 case .uncertain where fallback.candidates.isEmpty:
@@ -74,11 +86,17 @@ struct BottleScanFlow: View {
                 case .unavailable:
                     Text("ワインを照合できませんでした。写真を見ながら入力できます。")
                         .foregroundStyle(Brand.mutedInk)
+                case .uncertain where suggestedDraft != nil:
+                    Text("ラベルから読み取った年と、候補の年が異なります。写真を見ながら確認してください。")
+                        .foregroundStyle(Brand.mutedInk)
                 case .uncertain:
                     EmptyView()
                 }
                 bottleImage(photo)
-                ManualScanWineForm(vintage: fallback.vintage) { wine in
+                ManualScanWineForm(
+                    draft: suggestedDraft ?? fallback.manualDraft,
+                    nameHints: fallback.reading?.nameHints ?? []
+                ) { wine in
                     phase = .story(photo, .manual(wine))
                 }
             }
@@ -139,7 +157,9 @@ struct BottleScanFlow: View {
         case .exact(let wine):
             phase = .story(photo, .catalog(wine))
         case .needsInput(let fallback):
-            phase = fallback.candidates.isEmpty ? .entering(photo, fallback) : .choosing(photo, fallback)
+            phase = fallback.candidates.isEmpty
+                ? .entering(photo, fallback, suggestedDraft: nil)
+                : .choosing(photo, fallback)
         }
     }
 }
@@ -202,14 +222,18 @@ struct ManualScanWine: Equatable {
 }
 
 private struct ManualScanWineForm: View {
+    let nameHints: [String]
     let confirm: (ManualScanWine) -> Void
 
-    @State private var name = ""
-    @State private var producer = ""
+    @State private var name: String
+    @State private var producer: String
     @State private var vintage: String
 
-    init(vintage: Int?, confirm: @escaping (ManualScanWine) -> Void) {
-        _vintage = State(initialValue: vintage.map(String.init) ?? "")
+    init(draft: ManualScanWineDraft, nameHints: [String], confirm: @escaping (ManualScanWine) -> Void) {
+        _name = State(initialValue: draft.wineName)
+        _producer = State(initialValue: draft.producer)
+        _vintage = State(initialValue: draft.vintage.map(String.init) ?? "")
+        self.nameHints = nameHints
         self.confirm = confirm
     }
 
@@ -223,8 +247,23 @@ private struct ManualScanWineForm: View {
             TextField("収穫年（任意）", text: $vintage)
                 .keyboardType(.numberPad)
                 .accessibilityIdentifier("scan.vintage")
-            Button("このワインで続ける") {
+            if !nameHints.isEmpty {
+                Menu("ラベルで読み取れた文字") {
+                    ForEach(nameHints, id: \.self) { hint in
+                        Menu(hint) {
+                            Button("ワイン名に入れる") { name = hint }
+                            Button("生産者に入れる") { producer = hint }
+                        }
+                    }
+                }
+                .font(.subheadline)
+                .accessibilityIdentifier("scan.ocrSuggestions")
+            }
+            Button {
                 if let wine { confirm(wine) }
+            } label: {
+                Text("このワインで続ける")
+                    .foregroundStyle(Brand.burgundy)
             }
             .buttonStyle(.glassProminent)
             .tint(Brand.gold)

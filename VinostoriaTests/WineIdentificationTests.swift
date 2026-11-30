@@ -25,58 +25,66 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertNil(WineLabelReading(lines: ["2018", "2020"]).vintage)
         XCTAssertNil(WineLabelReading(lines: ["2100", "750"]).vintage)
 
-        let payload = try JSONSerialization.jsonObject(with: JSONEncoder().encode(reading)) as? [String: Any]
-        XCTAssertEqual(payload?["label_lines"] as? [String], reading.lines)
-        XCTAssertEqual(payload?["label_vintage"] as? Int, 2021)
+        let request = WineLabelLookup(reading: reading, attemptID: UUID(), ownerID: UUID())
+        let encoded = try JSONEncoder().encode(request)
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        XCTAssertEqual(Set(payload.keys), ["attempt_id", "label_lines", "label_vintage"])
+        XCTAssertEqual(payload["attempt_id"] as? String, request.attemptID.uuidString.lowercased())
+        XCTAssertEqual(payload["label_lines"] as? [String], reading.lines)
+        XCTAssertEqual(payload["label_vintage"] as? Int, 2021)
     }
 
-    func testExactResultUsesTheCapturedPhotoOwner() async throws {
+    func testExactResultUsesTheCapturedPhotoOwnerAndSameAttemptOnRetry() async throws {
         let photo = try await labeledPhoto()
         let wine = WineCatalogMatch(id: UUID(), producer: "Louis Jadot", wineName: "Couvent des Jacobins",
             vintage: 2021, region: "Bourgogne", isExact: true)
         let service = WineIdentificationService(recognize: { data in
             XCTAssertEqual(data, photo.jpegData)
             return .init(lines: ["LOUIS JADOT", "2021"])
-        }) { reading, ownerID in
-            XCTAssertEqual(ownerID, photo.ownerID)
-            XCTAssertEqual(reading.vintage, 2021)
+        }) { request in
+            XCTAssertEqual(request.ownerID, photo.ownerID)
+            XCTAssertEqual(request.attemptID, photo.id)
+            XCTAssertEqual(request.reading.vintage, 2021)
             return [wine]
         }
 
         let result = try await service.identify(photo)
         XCTAssertEqual(result, .exact(wine))
+        let retry = try await service.identify(photo)
+        XCTAssertEqual(retry, result)
     }
 
     func testUnreadablePhotoSkipsLookup() async throws {
         let photo = try await labeledPhoto()
-        let service = WineIdentificationService(recognize: { _ in .init(lines: []) }) { _, _ in
+        let service = WineIdentificationService(recognize: { _ in .init(lines: []) }) { _ in
             XCTFail("No label text should make a network request.")
             return []
         }
 
         let result = try await service.identify(photo)
-        XCTAssertEqual(result, .needsInput(.init(candidates: [], vintage: nil, reason: .unreadable)))
+        XCTAssertEqual(result, .needsInput(.init(candidates: [], reading: nil, reason: .unreadable)))
     }
 
     func testLookupFailureAndAmbiguityPreserveTheRecognizedVintage() async throws {
         let photo = try await labeledPhoto()
-        let recognized: @Sendable (Data) async throws -> WineLabelReading = { _ in .init(lines: ["2021"]) }
+        let reading = WineLabelReading(lines: ["2021", "LOUIS JADOT"])
+        let recognized: @Sendable (Data) async throws -> WineLabelReading = { _ in reading }
         let candidates = (0..<4).map { index in
             WineCatalogMatch(id: UUID(), producer: "生産者", wineName: "候補 \(index)",
                 vintage: 2021, region: "産地", isExact: index < 2)
         }
-        let uncertain = WineIdentificationService(recognize: recognized) { _, _ in candidates }
-        let offline = WineIdentificationService(recognize: recognized) { _, _ in throw URLError(.notConnectedToInternet) }
+        let uncertain = WineIdentificationService(recognize: recognized) { _ in candidates }
+        let offline = WineIdentificationService(recognize: recognized) { _ in throw URLError(.notConnectedToInternet) }
 
         let uncertainResult = try await uncertain.identify(photo)
         let offlineResult = try await offline.identify(photo)
-        XCTAssertEqual(uncertainResult, .needsInput(.init(candidates: Array(candidates.prefix(3)), vintage: 2021, reason: .uncertain)))
-        XCTAssertEqual(offlineResult, .needsInput(.init(candidates: [], vintage: 2021, reason: .unavailable)))
+        XCTAssertEqual(uncertainResult, .needsInput(.init(candidates: Array(candidates.prefix(3)), reading: reading, reason: .uncertain)))
+        XCTAssertEqual(offlineResult, .needsInput(.init(candidates: [], reading: reading, reason: .unavailable)))
     }
 
     func testCancellationIsNotARequestForManualInput() async throws {
         let photo = try await labeledPhoto()
-        let service = WineIdentificationService(recognize: { _ in throw CancellationError() }) { _, _ in
+        let service = WineIdentificationService(recognize: { _ in throw CancellationError() }) { _ in
             XCTFail("Cancelled text recognition should not start a lookup.")
             return []
         }
@@ -84,6 +92,34 @@ final class WineIdentificationTests: XCTestCase {
             _ = try await service.identify(photo)
             XCTFail("Cancellation should propagate to the dismissed scan.")
         } catch is CancellationError {}
+    }
+
+    func testDifferentVintageRequiresManualConfirmationWithTheRecognizedYear() async throws {
+        let photo = try await labeledPhoto()
+        let reading = WineLabelReading(lines: ["LOUIS JADOT", "2022"])
+        let candidate = WineCatalogMatch(id: UUID(), producer: "Louis Jadot", wineName: "Couvent des Jacobins",
+            vintage: 2021, region: "Bourgogne", isExact: true)
+        let service = WineIdentificationService(recognize: { _ in reading }) { _ in [candidate] }
+
+        guard case .needsInput(let fallback) = try await service.identify(photo) else {
+            return XCTFail("A candidate from a different vintage cannot be selected as an exact match.")
+        }
+
+        XCTAssertEqual(fallback.draftForDifferentVintage(from: candidate),
+            ManualScanWineDraft(wineName: candidate.wineName, producer: candidate.producer, vintage: 2022))
+        XCTAssertEqual(fallback.manualDraft, ManualScanWineDraft(vintage: 2022))
+        let unreadYear = WineIdentificationFallback(candidates: [candidate],
+            reading: WineLabelReading(lines: ["LOUIS JADOT"]), reason: .uncertain)
+        XCTAssertNil(unreadYear.draftForDifferentVintage(from: candidate))
+    }
+
+    func testNameHintsExcludeYearsAndRemainSeparateFromManualFields() {
+        let reading = WineLabelReading(lines: ["2022", "２０２２ 年", "Louis Jadot", "Louis Jadot",
+            "750", "Couvent des Jacobins", "Bourgogne", "France"])
+        let fallback = WineIdentificationFallback(candidates: [], reading: reading, reason: .uncertain)
+
+        XCTAssertEqual(reading.nameHints, ["Louis Jadot", "Couvent des Jacobins", "Bourgogne"])
+        XCTAssertEqual(fallback.manualDraft, ManualScanWineDraft(vintage: 2022))
     }
 
     func testManualIdentityTrimsNamesAndKeepsVintageOptional() throws {

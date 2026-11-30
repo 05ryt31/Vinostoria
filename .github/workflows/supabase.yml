@@ -15,6 +15,20 @@ permissions:
   contents: read
 
 jobs:
+  edge-functions:
+    name: Edge Function checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.8
+      - run: deno check supabase/functions/*/index.ts
+      - run: deno lint supabase/functions
+
   database:
     name: Database tests
     runs-on: ubuntu-latest

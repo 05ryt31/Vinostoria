@@ -35,6 +35,7 @@
 		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
 		A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000001 /* ScanIdentificationView.swift */; };
 		A01F00000000000000000012 /* WineIdentification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000002 /* WineIdentification.swift */; };
+		A01F00000000000000000014 /* WineCatalogClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000004 /* WineCatalogClient.swift */; };
 		A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000003 /* WineIdentificationTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -92,6 +93,7 @@
 		A01F00000000000000000001 /* ScanIdentificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanIdentificationView.swift; sourceTree = "<group>"; };
 		A01F00000000000000000002 /* WineIdentification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentification.swift; sourceTree = "<group>"; };
 		A01F00000000000000000003 /* WineIdentificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentificationTests.swift; sourceTree = "<group>"; };
+		A01F00000000000000000004 /* WineCatalogClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineCatalogClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -213,6 +215,7 @@
 				A01E00000000000000000001 /* ScanCamera.swift */,
 				A01E00000000000000000003 /* ScanPhoto.swift */,
 				A01E00000000000000000002 /* ScanScreen.swift */,
+				A01F00000000000000000004 /* WineCatalogClient.swift */,
 				A01F00000000000000000002 /* WineIdentification.swift */,
 				A01F00000000000000000001 /* ScanIdentificationView.swift */,
 			);
@@ -374,6 +377,7 @@
 				A01E00000000000000000013 /* ScanPhoto.swift in Sources */,
 				A01E00000000000000000012 /* ScanScreen.swift in Sources */,
 				A01F00000000000000000012 /* WineIdentification.swift in Sources */,
+				A01F00000000000000000014 /* WineCatalogClient.swift in Sources */,
 				A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);

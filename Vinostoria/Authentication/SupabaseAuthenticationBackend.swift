@@ -46,32 +46,6 @@ struct SupabaseAuthConfiguration: Sendable {
     }
 }
 
-extension AuthenticationSession {
-    static func configured() -> AuthenticationSession {
-        let environment = ProcessInfo.processInfo.environment
-        #if DEBUG && targetEnvironment(simulator)
-        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" {
-            return AuthenticationSession(backend: NavigationTestAuthenticationBackend())
-        }
-        #endif
-
-        func setting(_ name: String) -> String {
-            #if DEBUG && targetEnvironment(simulator)
-            if let value = environment[name] { return value }
-            #endif
-            return Bundle.main.object(forInfoDictionaryKey: name) as? String ?? ""
-        }
-
-        guard let configuration = SupabaseAuthConfiguration(
-            url: setting("VINOSTORIA_SUPABASE_URL"),
-            publishableKey: setting("VINOSTORIA_SUPABASE_PUBLISHABLE_KEY")
-        ) else {
-            return AuthenticationSession(backend: UnconfiguredAuthenticationBackend())
-        }
-        return AuthenticationSession(backend: SupabaseAuthenticationBackend(configuration: configuration))
-    }
-}
-
 actor SupabaseAuthenticationBackend: AuthenticationBackend {
     private let configuration: SupabaseAuthConfiguration
     private let storage: ScopedSessionStorage
@@ -112,16 +86,16 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         throw AuthenticationFailure.serviceUnavailable
     }
 
-    func matchWineLabel(_ reading: WineLabelReading, ownerID: UUID) async throws -> [WineCatalogMatch] {
+    func accessToken(for ownerID: UUID) async throws -> String {
         guard let owner = try await currentOwner() else { throw AuthenticationFailure.ownerUnavailable }
-        guard owner.id == ownerID else { throw AuthenticationFailure.ownerChanged }
-        try Task.checkCancellation()
-        let matches: [WineCatalogMatch] = try await client.functions.invoke(
-            "identify-wine-label",
-            options: .init(body: reading, timeoutInterval: 12)
-        )
-        guard client.auth.currentSession?.user.id == ownerID else { throw AuthenticationFailure.ownerChanged }
-        return matches
+        guard owner.id == ownerID, let session = client.auth.currentSession, session.user.id == ownerID else {
+            throw AuthenticationFailure.ownerChanged
+        }
+        return session.accessToken
+    }
+
+    func isCurrentOwner(_ ownerID: UUID) -> Bool {
+        client.auth.currentSession?.user.id == ownerID
     }
 
     func signOut(expectedOwnerID: UUID?) async throws {
@@ -323,7 +297,7 @@ private extension Session {
     }
 }
 
-private struct UnconfiguredAuthenticationBackend: AuthenticationBackend {
+struct UnconfiguredAuthenticationBackend: AuthenticationBackend {
     func currentOwner() async throws -> AuthOwner? { throw AuthenticationFailure.configurationUnavailable }
     func signInGuest() async throws -> AuthOwner { throw AuthenticationFailure.configurationUnavailable }
     func signInApple(_ identity: AppleIdentity) async throws -> AuthOwner { throw AuthenticationFailure.configurationUnavailable }
@@ -332,7 +306,7 @@ private struct UnconfiguredAuthenticationBackend: AuthenticationBackend {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-private actor NavigationTestAuthenticationBackend: AuthenticationBackend {
+actor NavigationTestAuthenticationBackend: AuthenticationBackend {
     private var owner: AuthOwner?
 
     func currentOwner() async throws -> AuthOwner? { owner }
