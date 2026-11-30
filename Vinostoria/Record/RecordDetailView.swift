@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 struct RecordDetailView: View {
-    private enum State {
+    private enum LoadState {
         case loading
         case loaded(WineRecordDetail)
         case failed
@@ -16,7 +16,7 @@ struct RecordDetailView: View {
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
 
-    @State private var state: State = .loading
+    @State private var state: LoadState = .loading
     @State private var request = 0
 
     var body: some View {
