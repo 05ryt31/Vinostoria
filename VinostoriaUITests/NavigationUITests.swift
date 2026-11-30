@@ -37,8 +37,35 @@ final class NavigationUITests: XCTestCase {
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+        let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
+        XCTAssertEqual(ageVerification.label, "年齢確認")
+        XCTAssertEqual(ageVerification.value as? String, "未確認")
+        XCTAssertFalse(app.buttons["account.signOut"].exists)
         let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testMyPageShowsMemberStatusAndSignsOut() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
+        app.launch()
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
+        let memberStatus = app.staticTexts["account.member"]
+        XCTAssertTrue(memberStatus.waitForExistence(timeout: 5))
+        XCTAssertEqual(memberStatus.label, "Appleでサインイン済みです。")
+
+        app.buttons["account.signOut"].tap()
+        let confirmation = app.sheets.firstMatch.buttons["ログアウト"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.tap()
+
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        XCTAssertFalse(memberStatus.exists)
+        XCTAssertFalse(app.buttons["account.signOut"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["auth.apple"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor
