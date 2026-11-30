@@ -385,18 +385,16 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["home.regionFilter"].exists)
         XCTAssertTrue(app.buttons["home.grapeFilter"].exists)
-        search.tap()
-        search.typeText("VinostoriaMissing")
+        enter("VinostoriaMissing", in: search)
         XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
         app.swipeDown()
         app.buttons["tab.myPage"].tap()
         app.buttons["tab.home"].tap()
         for _ in 1...3 where !search.isHittable { app.swipeUp() }
         XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
-        XCTAssertEqual(search.value as? String, "VinostoriaMissing")
+        assertText("VinostoriaMissing", in: search)
         app.buttons["検索をクリア"].tap()
-        search.tap()
-        search.typeText("2021")
+        enter("2021", in: search)
 
         let record = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "home.record.")).firstMatch
         XCTAssertTrue(record.waitForExistence(timeout: 5))
