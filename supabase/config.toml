@@ -37,3 +37,6 @@ enabled = false
 
 [functions.identify-wine-label]
 verify_jwt = true
+
+[functions.install-mvp-catalog]
+verify_jwt = false

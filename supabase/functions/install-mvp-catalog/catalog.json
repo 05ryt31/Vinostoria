@@ -1,0 +1,584 @@
+[
+  {
+    "producerSlug": "louis-jadot",
+    "producer": "Louis Jadot",
+    "producerJa": "ルイ・ジャド",
+    "slug": "bourgogne-couvent-des-jacobins-rouge",
+    "name": "Bourgogne Couvent des Jacobins Rouge",
+    "nameJa": "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2023,
+    "sources": [
+      {
+        "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1313-bourgogne-couvent-des-jacobins-rouge.pdf",
+        "title": "Bourgogne Couvent des Jacobins Rouge 技術資料",
+        "publisher": "ルイ・ジャド"
+      },
+      {
+        "url": "https://shop.louisjadot.com/produit/bourgogne-2015/",
+        "title": "Bourgogne Couvent des Jacobins Rouge 2023",
+        "publisher": "ルイ・ジャド"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この赤ワインに使われているのはピノ・ノワールです。造り手は、コート・シャロネーズを中心に、このぶどうから造ったワインを選んで合わせます。",
+        "discovery": "いくつかの畑で育ったピノ・ノワールを、ひとつの赤に。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "使われるワインは、主にブルゴーニュのコート・シャロネーズに由来します。いくつかのワインを選んで合わせています。",
+        "discovery": "主な産地はブルゴーニュのコート・シャロネーズ。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "ワインを木の樽やステンレスのタンクで育て、瓶に詰める前に合わせます。造り手の資料では、育てる期間は8〜10か月です。",
+        "discovery": "樽とタンクで育てたワインを、瓶に詰める前に合わせる。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、みずみずしい香りの中に赤い果実を感じ取っています。グラスでも、その香りから味わいをたどれます。",
+        "focus": "グラスを近づけて、赤い果実を思わせる香りがあるか確かめてみましょう。",
+        "sourceIndex": 1
+      }
+    ],
+    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2023/01/bourgoge-couvent-rouge.png"
+  },
+  {
+    "producerSlug": "joseph-drouhin",
+    "producer": "Joseph Drouhin",
+    "producerJa": "ジョゼフ・ドルーアン",
+    "slug": "laforet-bourgogne-pinot-noir",
+    "name": "Bourgogne Pinot Noir Laforêt",
+    "nameJa": "ブルゴーニュ ラフォーレ ピノ・ノワール",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://www.drouhin.com/en_US/wine/laforet-bourgogne-pinot-noir/2022",
+        "title": "Laforêt Bourgogne Pinot Noir 2022",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "ピノ・ノワールだけで造る赤ワインです。造り手はラズベリーなど、赤い果実を思わせる香りを紹介しています。",
+        "discovery": "ピノ・ノワールだけで、赤い果実が香る。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "粘土や石灰岩の土がある、ブルゴーニュの複数の畑のぶどうを使います。「ラフォーレ」はフランス語で森。森に近い斜面の畑を選んだことが名前の由来です。",
+        "discovery": "「ラフォーレ」の名には、森に近い斜面の風景が残る。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "造り手はぶどうを手で摘み、粒を枝から外して仕込みます。ぶどうの皮を果汁に浸しながら、1〜2週間かけて発酵させます。",
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。",
+        "discovery": "手で摘んだぶどうを、枝を外してから仕込む。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手によると、口に含むと果実の風味があり、渋みは穏やか。香りの華やかさと口当たりを一緒に楽しめます。",
+        "focus": "ひと口飲んで、果実の風味のあとに渋みがどれくらい残るか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/84/2c/4bc7b0e92065e0455b04dba90042.jpg"
+  },
+  {
+    "producerSlug": "joseph-drouhin",
+    "producer": "Joseph Drouhin",
+    "producerJa": "ジョゼフ・ドルーアン",
+    "slug": "gevrey-chambertin",
+    "name": "Gevrey-Chambertin",
+    "nameJa": "ジュヴレ・シャンベルタン",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://www.drouhin.com/en_US/wine/gevrey-chambertin/2022",
+        "title": "Gevrey-Chambertin 2022",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "ぶどうはピノ・ノワールです。造り手は、黒いさくらんぼや野生のブラックベリーを思わせる香りを挙げています。",
+        "discovery": "同じピノ・ノワールでも、黒い果実を思わせる香りがある。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "畑はブルゴーニュのコート・ド・ニュイ北部にあります。薄い石灰質の土を、粘土を含む赤茶色の地層が覆っています。",
+        "discovery": "コート・ド・ニュイ北部の畑には、赤茶色の土が重なる。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "フランス産のオークで作った木の樽で、14〜16か月かけてワインを育てます。新しい樽を使うのは全体の約2割です。",
+        "plainWording": "オークは、ワインを育てる木の樽によく使われる木です。",
+        "discovery": "新しい木の樽を使うのは約2割。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、果実の香りにそっと重なる木の香りを挙げています。飲んだあとにも、最初に感じた果実の香りが戻ってくるといいます。",
+        "focus": "最初に感じた黒い果実の香りが、ひと口飲んだあとにも戻ってくるか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/d5/06/4559ecb3989c11c22a32893a4f15.png"
+  },
+  {
+    "producerSlug": "louis-jadot",
+    "producer": "Louis Jadot",
+    "producerJa": "ルイ・ジャド",
+    "slug": "bourgogne-couvent-des-jacobins-blanc",
+    "name": "Bourgogne Couvent des Jacobins Blanc",
+    "nameJa": "ブルゴーニュ クーヴァン・デ・ジャコバン ブラン",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2025,
+    "sources": [
+      {
+        "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1316-bourgogne-couvent-des-jacobins-blanc.pdf",
+        "title": "Bourgogne Couvent des Jacobins Blanc 技術資料",
+        "publisher": "ルイ・ジャド"
+      },
+      {
+        "url": "https://shop.louisjadot.com/produit/bourgogne-couvent-des-jacobins-2025/",
+        "title": "Bourgogne Couvent des Jacobins Blanc 2025",
+        "publisher": "ルイ・ジャド"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この白はシャルドネから造られます。同じ「クーヴァン・デ・ジャコバン」の名前でも、白い方にはこのぶどうが使われます。",
+        "discovery": "「クーヴァン・デ・ジャコバン」の白はシャルドネ。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "ぶどうが主に育つのは、ブルゴーニュのコート・シャロネーズとマコネです。造り手は、ぶどうを集める土地に近いジヴリでワインを造っています。",
+        "discovery": "ブルゴーニュの2つの産地が、この白ワインを支える。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "ワインを木の樽とステンレスのタンクに分けて育て、瓶に詰める前に合わせます。造り手によると、タンクは果実の香りとみずみずしさを、樽は味わいの丸みをもたらします。",
+        "discovery": "樽の丸みと、タンクのみずみずしさを合わせる。",
+        "sourceIndex": 1
+      },
+      {
+        "theme": "glass",
+        "body": "果実の香りと丸みのある口当たりは、造り手が紹介するこのワインの楽しみどころです。",
+        "focus": "香りをかいでから口に含み、果実の香りと口当たりの丸さをそれぞれ確かめてみましょう。",
+        "sourceIndex": 1
+      }
+    ],
+    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2020/11/bourg-couvent-blc.png"
+  },
+  {
+    "producerSlug": "joseph-drouhin",
+    "producer": "Joseph Drouhin",
+    "producerJa": "ジョゼフ・ドルーアン",
+    "slug": "pouilly-fuisse",
+    "name": "Pouilly-Fuissé",
+    "nameJa": "プイィ・フュイッセ",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2023,
+    "sources": [
+      {
+        "url": "https://www.drouhin.com/en_US/wine/pouilly-fuisse/2023",
+        "title": "Pouilly-Fuissé 2023",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この白はシャルドネから造られます。造り手によると、このワインでは熟したぶどうやアーモンドを思わせる香りが感じられます。",
+        "discovery": "熟したぶどうに、アーモンドを思わせる香りも重なる。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "畑はソリュトレとヴェルジソンの岩山の斜面に広がっています。土には粘土や石灰岩が多く含まれます。",
+        "discovery": "2つの岩山の斜面に、シャルドネの畑が広がる。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "しぼった果汁は、およそ3分の2をステンレスのタンク、3分の1を木の樽に分けて発酵させます。",
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。",
+        "discovery": "果汁の3分の1は木の樽で発酵する。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、軽やかな口当たりと、飲んだあとに続くさわやかさをこのワインの特徴に挙げています。",
+        "focus": "ひと口飲んで、軽やかな口当たりのあとにさわやかさが続くか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/80/67/bc4ff36465c0f85fb0a43df7f83e.png"
+  },
+  {
+    "producerSlug": "william-fevre",
+    "producer": "Domaine William Fèvre",
+    "producerJa": "ドメーヌ・ウィリアム・フェーヴル",
+    "slug": "chablis-domaine",
+    "name": "Chablis Domaine",
+    "nameJa": "シャブリ ドメーヌ",
+    "country": "FR",
+    "region": "bourgogne",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2024,
+    "sources": [
+      {
+        "url": "https://lafite.vin.co/8ZV2HE/get/tech-sheet/543PF3VXDN",
+        "title": "Chablis Domaine 2024 技術資料",
+        "publisher": "ドメーヌ・ウィリアム・フェーヴル"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "このシャブリのぶどうは、すべてシャルドネです。造り手は、かんきつや白い果肉の果物を思わせる香りを挙げています。",
+        "discovery": "シャブリのこの一本は、すべてシャルドネ。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "シャブリの畑は、スラン川の両岸に広がっています。約1億5000万年前にできた地層には、石灰質の岩やカキの化石が含まれています。",
+        "discovery": "シャブリには、カキの化石を含む地層がある。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "しぼった果汁を移すときはポンプを使わず、上から下に流します。ワインの多くは、小さなステンレスのタンクで育てます。",
+        "discovery": "果汁を移すのに、自然に下へ流れる力を使う。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、かんきつの香りと、みずみずしくしなやかな口当たりを挙げています。",
+        "focus": "かんきつを思わせる香りを探して、ひと口のさわやかさとつながるか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://cdn.vin.co/_clients_folder/DBRLafite/Chablis_2024_Domaine_William_Fevre_1746461114_640.png"
+  },
+  {
+    "producerSlug": "au-bon-climat",
+    "producer": "Au Bon Climat",
+    "producerJa": "オー・ボン・クリマ",
+    "slug": "santa-barbara-county-pinot-noir",
+    "name": "Santa Barbara County Pinot Noir",
+    "nameJa": "サンタ・バーバラ・カウンティ ピノ・ノワール",
+    "country": "US",
+    "region": "california",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://media.aubonclimat.com/content/uploads/2023/08/31175504/AuBonClimat-PNO22D-2022-PinotNoir-SBCounty.pdf",
+        "title": "2022 Pinot Noir, Santa Barbara County: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この赤ワインはピノ・ノワールだけで造られています。造り手は、いちごやクランベリーのような香りを挙げています。",
+        "discovery": "品種はピノ・ノワール100％。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "カリフォルニアのサンタ・バーバラ・カウンティのワインです。2022年は、ビエン・ナシードやロス・アラモスを含む六つの畑のぶどうを合わせています。",
+        "discovery": "一本の中に六つの畑のぶどう。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "ぶどうは手で摘み、小分けにして発酵させます。その後、フランス産の木で造った樽で12か月寝かせました。",
+        "discovery": "小分けで発酵し、樽で12か月。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、口に含むとプラムや黒いさくらんぼを思わせる風味が出ると紹介しています。",
+        "focus": "ひと口目は、香りで感じた赤い果実と、口に広がる果実の印象を比べてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://media.aubonclimat.com/content/uploads/2023/08/31175326/PNO22D.jpeg"
+  },
+  {
+    "producerSlug": "au-bon-climat",
+    "producer": "Au Bon Climat",
+    "producerJa": "オー・ボン・クリマ",
+    "slug": "isabelle-pinot-noir",
+    "name": "Pinot Noir Isabelle",
+    "nameJa": "イザベル ピノ・ノワール",
+    "country": "US",
+    "region": "california",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://media.aubonclimat.com/content/uploads/2025/02/06144531/AuBonClimat-PNI22D-2022-PinotNoir-Isabelle.pdf",
+        "title": "2022 Pinot Noir, Isabelle: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "イザベルのぶどうは、すべてピノ・ノワールです。この名前は造り手のジム・クレンデネンの娘にちなんでいます。",
+        "discovery": "「イザベル」は娘の名前にちなんだ銘柄。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "この年はカリフォルニアの四つの産地から、六つの畑のぶどうが選ばれました。ビエン・ナシードやロス・アラモスもその一部です。",
+        "discovery": "六つの畑のぶどうを一つのワインに。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "畑ごとのワインを小分けにして発酵・熟成させます。何か月もかけて味を見ながら、最後にどの樽を合わせるかを決めました。",
+        "discovery": "仕上がりを見ながら樽を選び直す。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、赤い果実の香りに続いて、白こしょうやジャスミンを思わせる香りが出ると紹介しています。",
+        "focus": "少し時間をおいて、果実の香りの奥に別の香りが現れるか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://media.aubonclimat.com/content/uploads/2025/02/06150212/PNI22D-1.png"
+  },
+  {
+    "producerSlug": "goldeneye",
+    "producer": "Goldeneye",
+    "producerJa": "ゴールデンアイ",
+    "slug": "anderson-valley-pinot-noir",
+    "name": "Anderson Valley Pinot Noir",
+    "nameJa": "アンダーソン・ヴァレー ピノ・ノワール",
+    "country": "US",
+    "region": "california",
+    "grape": "pinot-noir",
+    "style": "red",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://www.duckhornportfolio.com/assets/images/contentblock/files/GE2275-updated.pdf",
+        "title": "2022 Goldeneye Anderson Valley Pinot Noir: technical sheet",
+        "publisher": "Goldeneye / The Duckhorn Portfolio"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "このワインはピノ・ノワール100％です。造り手は、熟れたさくらんぼのような香りを挙げています。",
+        "discovery": "ぶどうはピノ・ノワール一品種。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "アンダーソン・ヴァレーは、霧や風の影響を受ける谷です。2022年は穏やかな夏の中で、ぶどうがゆっくり熟しました。",
+        "discovery": "2022年の夏は、ぶどうがゆっくり熟した。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "収穫日や畑の区画などでぶどうを分け、小さな単位で発酵させます。フランス産の木で造った樽で16か月寝かせました。",
+        "discovery": "収穫日や区画ごとに発酵。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、ブラックベリーのような果実味に、紅茶を思わせる風味とさわやかな酸味が重なると紹介しています。",
+        "focus": "飲み込んだあと、果実の風味と紅茶のような香りがどちらから残るか感じてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://www.duckhornportfolio.com/assets/images/contentblock/files/TheDuckhornPortfolio-Goldeneye-PinotNoir-AndersonValley-2022-Low.jpg"
+  },
+  {
+    "producerSlug": "au-bon-climat",
+    "producer": "Au Bon Climat",
+    "producerJa": "オー・ボン・クリマ",
+    "slug": "santa-barbara-county-chardonnay",
+    "name": "Santa Barbara County Chardonnay",
+    "nameJa": "サンタ・バーバラ・カウンティ シャルドネ",
+    "country": "US",
+    "region": "california",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://media.aubonclimat.com/content/uploads/2023/08/02104421/AuBonClimat-CHA22D-2022-Chardonnay-SBCounty.pdf",
+        "title": "2022 Chardonnay, Santa Barbara County: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この白ワインにはシャルドネだけを使っています。造り手が挙げる香りには、柑橘と、桃のように種の大きな果実があります。",
+        "discovery": "シャルドネ100％の白ワイン。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "2022年は、サンタ・バーバラ・カウンティにある五つの畑のぶどうを使いました。9月に何回かに分けて手で収穫しています。",
+        "discovery": "五つの畑から摘んだぶどうを合わせた。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "使い込んだ樽で、発酵でできた細かい沈殿物と一緒に8か月寝かせました。造り手は、この間にほのかなスパイスの香りが加わると説明しています。",
+        "discovery": "樽でゆっくり8か月、かすかなスパイスの香り。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、最後にレモンやライムの皮を思わせる柑橘の香りが残ると紹介しています。",
+        "focus": "ひと口飲んで、最後に残る香りが果汁と果皮のどちらに近いか考えてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://media.aubonclimat.com/content/uploads/2023/08/31174129/CHA22D.jpeg"
+  },
+  {
+    "producerSlug": "au-bon-climat",
+    "producer": "Au Bon Climat",
+    "producerJa": "オー・ボン・クリマ",
+    "slug": "bien-nacido-vineyard-chardonnay",
+    "name": "Chardonnay Bien Nacido Vineyard",
+    "nameJa": "ビエン・ナシード・ヴィンヤード シャルドネ",
+    "country": "US",
+    "region": "california",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://media.aubonclimat.com/content/uploads/2025/02/06144529/AuBonClimat-CHRHV22D-2022-Chardonnay-Bien_Nacido.pdf",
+        "title": "2022 Chardonnay, Bien Nacido Vineyard: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "この白ワインにはシャルドネだけを使っています。1973年や1990年代に植えられた古い樹と、2006年に植えた若い樹のぶどうが入っています。",
+        "discovery": "同じ品種でも、樹齢の異なるぶどうを合わせている。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "ビエン・ナシードはサンタ・マリア・ヴァレーにある涼しい畑です。造り手は1989年から、この畑のシャルドネでワインを造っています。",
+        "discovery": "冷涼なひとつの畑で育ったシャルドネ。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "ぶどうを房ごと搾り、新しいフランス産の木樽で発酵させました。18か月寝かせてから、ろ過をせずに瓶に詰めています。",
+        "discovery": "房ごと搾り、新しい木樽で発酵。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、黄りんごやオレンジの皮の香りに、ほのかな樽の香りが重なると紹介しています。",
+        "focus": "ひと口目は、果実の香りのあとに木のような香りが残るか確かめてみましょう。",
+        "sourceIndex": 0
+      }
+    ],
+    "imageUrl": "https://media.aubonclimat.com/content/uploads/2025/02/06145103/CHRHV22D-1.png"
+  },
+  {
+    "producerSlug": "ridge-vineyards",
+    "producer": "Ridge Vineyards",
+    "producerJa": "リッジ・ヴィンヤーズ",
+    "slug": "estate-chardonnay",
+    "name": "Estate Chardonnay",
+    "nameJa": "エステート シャルドネ",
+    "country": "US",
+    "region": "california",
+    "grape": "chardonnay",
+    "style": "white",
+    "vintage": 2022,
+    "sources": [
+      {
+        "url": "https://www.ridgewine.com/wp-content/uploads/2024/02/22HRE.pdf",
+        "title": "2022 Estate Chardonnay: technical sheet",
+        "publisher": "Ridge Vineyards"
+      },
+      {
+        "url": "https://www.ridgewine.com/wines/2022-estate-chardonnay/",
+        "title": "2022 Estate Chardonnay: producer tasting notes",
+        "publisher": "Ridge Vineyards"
+      }
+    ],
+    "cards": [
+      {
+        "theme": "grape",
+        "body": "モンテ・ベッロの自社畑で収穫したシャルドネ100％です。ボトルの「エステート」は、ここでは造り手自身がぶどうを育てたことを示しています。",
+        "discovery": "造り手の自社畑で育てたシャルドネ。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "land",
+        "body": "畑はカリフォルニアのサンタ・クルーズ山地にあり、地下には割れ目のある石灰岩が広がります。2022年は乾いて暖かく、例年より粒が小さめだったと造り手は記録しています。",
+        "discovery": "乾いた年に、小さめの粒が育った。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "maker",
+        "body": "九つの区画から採ったぶどうを、別々に搾って樽で発酵させました。翌年の夏に、それぞれのワインを合わせています。",
+        "discovery": "九つの区画を別々に発酵させてから合わせた。",
+        "sourceIndex": 0
+      },
+      {
+        "theme": "glass",
+        "body": "造り手は、やわらかな口あたりに果実味と酸味が重なり、すっきりした余韻が続くと紹介しています。",
+        "focus": "口に含んだときの丸みと、飲み込んだあとに残るすっきり感を比べてみましょう。",
+        "sourceIndex": 1
+      }
+    ],
+    "imageUrl": "https://www.ridgewine.com/wp-content/uploads/2024/02/22HRE.jpg"
+  }
+]
