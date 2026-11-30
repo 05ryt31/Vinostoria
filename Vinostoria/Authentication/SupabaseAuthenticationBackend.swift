@@ -313,6 +313,10 @@ struct UnconfiguredAuthenticationBackend: AuthenticationBackend {
 actor NavigationTestAuthenticationBackend: AuthenticationBackend {
     private var owner: AuthOwner?
 
+    init(owner: AuthOwner? = nil) {
+        self.owner = owner
+    }
+
     func currentOwner() async throws -> AuthOwner? { owner }
 
     func signInGuest() async throws -> AuthOwner {

@@ -9,7 +9,9 @@ struct BottleScanFlow: View {
         case choosing(ScanPhoto, WineIdentificationFallback)
         case entering(ScanPhoto, WineIdentificationFallback, route: ManualEntryRoute)
         case story(ScanPhoto, ScannedWineIdentity)
-        case tasting(ScanTastingHandoff)
+        case tasting(ScanTastingHandoff, QuickRecordDraft)
+        case recording(ScanTastingHandoff, QuickRecordDraft)
+        case saved(ScanTastingHandoff, WineRecord)
     }
 
     private enum ManualEntryRoute: Hashable {
@@ -25,6 +27,8 @@ struct BottleScanFlow: View {
     let ownerID: UUID
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
+    let authentication: AuthenticationSession
+    let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
 
     @Environment(\.dismiss) private var dismiss
     @State private var mode: ScanMode = .bottle
@@ -138,17 +142,43 @@ struct BottleScanFlow: View {
             }
         case .story(let photo, let wine):
             ScanStoryReader(photo: photo, wine: wine, loadStory: loadStory) { handoff in
-                phase = .tasting(handoff)
+                phase = .tasting(handoff, QuickRecordDraft(authentication: authentication))
             }
             .safeAreaInset(edge: .top) { navigationBar() }
             .background(Brand.canvas.ignoresSafeArea())
-        case .tasting(let handoff):
+        case .tasting(let handoff, let draft):
             page("飲んでみる", id: "scan.tasting") {
                 bottleImage(handoff.photo)
                 ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
                 if let focus = handoff.tastingFocus {
                     TastingFocusCard(text: focus)
                 }
+                Button {
+                    phase = .recording(handoff, draft)
+                } label: {
+                    Text("記録する")
+                        .foregroundStyle(Brand.burgundy)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Brand.gold)
+                .accessibilityIdentifier("scan.beginRecord")
+            }
+        case .recording(let handoff, let draft):
+            QuickRecordView(
+                photo: handoff.photo,
+                wine: handoff.wine,
+                storyID: handoff.storyID,
+                draft: draft,
+                save: saveRecord,
+                onSaved: { record in phase = .saved(handoff, record) },
+                onBack: { phase = .tasting(handoff, draft) },
+                onClose: { dismiss() }
+            )
+        case .saved(let handoff, _):
+            page("記録しました", id: "record.saved") {
+                bottleImage(handoff.photo)
+                ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
             }
         }
     }

@@ -18,6 +18,7 @@ struct AppServices {
     let authentication: AuthenticationSession
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
+    let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -26,12 +27,18 @@ struct AppServices {
         }
         #if DEBUG && targetEnvironment(simulator)
         if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
+            let isTestingRecords = CandidateScanUITestFixture.isEnabled && environment["VINOSTORIA_RECORD_UI_TEST"] == "1"
+            let testStore = isTestingRecords ? CandidateRecordUITestStore() : nil
             return AppServices(
-                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend()),
+                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: testStore?.owner)),
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
-                loadStory: CandidateScanUITestFixture.loadStory
+                loadStory: CandidateScanUITestFixture.loadStory,
+                saveRecord: { request, authorization in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.save(request, authorization: authorization)
+                }
             )
         }
         #endif
@@ -50,20 +57,40 @@ struct AppServices {
             return AppServices(
                 authentication: AuthenticationSession(backend: UnconfiguredAuthenticationBackend()),
                 identification: unavailableCatalog,
-                loadStory: { _ in throw AuthenticationFailure.configurationUnavailable }
+                loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
+                saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
+        let writer = WineRecordWriter(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
             identification: WineIdentificationService(lookup: catalog.lookup),
-            loadStory: catalog.story
+            loadStory: catalog.story,
+            saveRecord: writer.save
         )
     }
 }
 
 #if DEBUG && targetEnvironment(simulator)
+private actor CandidateRecordUITestStore {
+    let owner = AuthOwner(id: UUID(), isAnonymous: false)
+    private var failedRecords: Set<UUID> = []
+
+    func save(_ request: WineRecordRequest, authorization: RecordSaveAuthorization) throws -> WineRecord {
+        guard authorization.ownerID == owner.id,
+              authorization.draft == request.photo.saveDraft,
+              let record = WineRecord(request: request, ownerID: authorization.ownerID) else {
+            throw AuthenticationFailure.saveFailed
+        }
+        if failedRecords.insert(record.id).inserted {
+            throw AuthenticationFailure.serviceUnavailable
+        }
+        return record
+    }
+}
+
 enum CandidateScanUITestFixture {
     static let isEnabled = ProcessInfo.processInfo.environment["VINOSTORIA_CANDIDATE_UI_TEST"] == "1"
 

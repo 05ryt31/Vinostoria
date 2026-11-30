@@ -275,6 +275,58 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testStarOnlyRecordCanRetryAndSaveTheSameBottle() {
+        let app = openCandidateReview(recording: true)
+        let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+            .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        candidate.tap()
+
+        let read = app.buttons["story.read"]
+        XCTAssertTrue(read.waitForExistence(timeout: 5))
+        read.tap()
+        for _ in 1...4 {
+            let next = app.buttons["story.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            next.tap()
+        }
+        let taste = app.buttons["story.taste"]
+        XCTAssertTrue(taste.waitForExistence(timeout: 5))
+        taste.tap()
+
+        let beginRecord = app.buttons["scan.beginRecord"]
+        guard beginRecord.waitForExistence(timeout: 5) else {
+            XCTFail("The tasting screen must open quick recording")
+            return
+        }
+        beginRecord.tap()
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertFalse(save.isEnabled)
+        app.buttons["4つ星"].tap()
+        XCTAssertTrue(save.isEnabled)
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+
+        let failure = app.alerts["記録を保存できませんでした"]
+        XCTAssertTrue(failure.waitForExistence(timeout: 5))
+        failure.buttons["閉じる"].tap()
+        let back = app.buttons["record.back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        XCTAssertTrue(beginRecord.waitForExistence(timeout: 5))
+        beginRecord.tap()
+        XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        assertCloseOnRight(in: app)
+    }
+
+    @MainActor
     private func assertStoryCard(
         _ theme: String, number: Int, source: String, in app: XCUIApplication,
         file: StaticString = #filePath, line: UInt = #line
@@ -289,9 +341,12 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func openCandidateReview() -> XCUIApplication {
+    private func openCandidateReview(recording: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
+        if recording {
+            app.launchEnvironment["VINOSTORIA_RECORD_UI_TEST"] = "1"
+        }
         app.launch()
 
         app.buttons["tab.scan"].tap()
