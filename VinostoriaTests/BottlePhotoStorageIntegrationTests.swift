@@ -1,0 +1,180 @@
+import Supabase
+import UIKit
+import XCTest
+@testable import Vinostoria
+
+final class BottlePhotoStorageIntegrationTests: XCTestCase {
+    @MainActor
+    func testPrivatePhotoCanBeSavedAndReadThroughItsWineRecord() async throws {
+        let fixture = try await authenticatedFixtures()
+        let photo = try await makePhoto(ownerID: fixture.owner.id)
+        let repository = BottlePhotoStorage(client: fixture.ownerClient)
+        let backend = TestAuthenticationBackend(current: fixture.owner)
+        let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
+        var uploadedPath: String?
+
+        await gate.requestSave(draft: photo.saveDraft) { authorization in
+            uploadedPath = try await repository.upload(photo, authorization: authorization)
+        }
+
+        XCTAssertNil(gate.failure)
+        let path = try XCTUnwrap(uploadedPath)
+        XCTAssertEqual(path, BottlePhotoStorage.path(ownerID: fixture.owner.id, recordID: photo.id))
+
+        let inserted = FixtureRecord(id: photo.id, photoPath: path)
+        try await fixture.ownerClient.from("wine_records").insert(inserted).execute()
+        let record: SavedPhoto = try await fixture.ownerClient.from("wine_records")
+            .select("photo_path").eq("id", value: photo.id.uuidString).single().execute().value
+        let downloaded = try await repository.download(path: record.photoPath)
+        XCTAssertEqual(downloaded, photo.jpegData)
+        XCTAssertNotNil(UIImage(data: downloaded))
+
+        do {
+            _ = try await fixture.readerClient.storage.from("bottle-photos").download(path: record.photoPath)
+            XCTFail("The private bucket returned the photo to a different user.")
+        } catch is StorageError {
+        }
+    }
+
+    @MainActor
+    func testConfirmedSwitchSavesOnlyTheOriginalGuestPhotoUnderTheNewOwner() async throws {
+        let fixture = try await authenticatedFixtures()
+        let guest = AuthOwner(id: UUID(), isAnonymous: true)
+        let photo = try await makePhoto(ownerID: guest.id)
+        let repository = BottlePhotoStorage(client: fixture.ownerClient)
+        let backend = TestAuthenticationBackend(current: guest)
+        let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
+        await backend.failNextLink()
+        await backend.setLinkedOwner(fixture.owner)
+
+        var saved: (authorization: RecordSaveAuthorization, path: String)?
+        await gate.requestSave(draft: photo.saveDraft) { authorization in
+            let path = try await repository.upload(photo, authorization: authorization)
+            let record = FixtureRecord(id: authorization.draft.id, photoPath: path)
+            try await fixture.ownerClient.from("wine_records").insert(record).execute()
+            saved = (authorization, path)
+        }
+        let link = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(link.step, .linkApple)
+        await gate.authorize(link, with: AppleIdentity(token: "link", nonce: "link", appleUserID: "existing-account"))
+        let confirmation = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(confirmation.step, .confirmExistingAccount)
+        XCTAssertNil(saved)
+
+        gate.confirmExistingAccount(confirmation)
+        let signIn = try XCTUnwrap(gate.prompt)
+        XCTAssertEqual(signIn.step, .signInExistingAccount)
+        await gate.authorize(signIn, with: AppleIdentity(token: "sign-in", nonce: "sign-in", appleUserID: "existing-account"))
+
+        XCTAssertNil(gate.failure)
+        let (authorization, path) = try XCTUnwrap(saved)
+        XCTAssertEqual(path, BottlePhotoStorage.path(ownerID: fixture.owner.id, recordID: photo.id))
+        let retriedPath = try await repository.upload(photo, authorization: authorization)
+        XCTAssertEqual(retriedPath, path)
+        let record: SavedPhoto = try await fixture.ownerClient.from("wine_records").select("photo_path")
+            .eq("id", value: photo.id.uuidString).eq("user_id", value: fixture.owner.id.uuidString).single().execute().value
+        XCTAssertEqual(record.photoPath, path)
+        let downloaded = try await repository.download(path: record.photoPath)
+        XCTAssertEqual(downloaded, photo.jpegData)
+
+        let otherPhoto = try await makePhoto(ownerID: guest.id)
+        do {
+            _ = try await repository.upload(otherPhoto, authorization: authorization)
+            XCTFail("The approval covered only the original photo draft.")
+        } catch let error as BottlePhotoStorage.AccessError {
+            XCTAssertEqual(error, .draftMismatch)
+        }
+
+        let readerRepository = BottlePhotoStorage(client: fixture.readerClient)
+        do {
+            _ = try await readerRepository.upload(photo, authorization: authorization)
+            XCTFail("The approval cannot be reused from a different session.")
+        } catch let error as BottlePhotoStorage.AccessError {
+            XCTAssertEqual(error, .ownerMismatch)
+        }
+
+        let misattributedDraft = RecordSaveDraft(id: photo.id, ownerID: fixture.owner.id)
+        var wrongAuthorization: RecordSaveAuthorization?
+        await gate.requestSave(draft: misattributedDraft) { wrongAuthorization = $0 }
+        let issuedForOtherSource = try XCTUnwrap(wrongAuthorization)
+        do {
+            _ = try await repository.upload(photo, authorization: issuedForOtherSource)
+            XCTFail("A matching draft ID cannot approve a different original owner.")
+        } catch let error as BottlePhotoStorage.AccessError {
+            XCTAssertEqual(error, .draftMismatch)
+        }
+    }
+
+    @MainActor
+    private func authenticatedFixtures() async throws -> FixtureClients {
+        let settings = ProcessInfo.processInfo.environment
+        guard let rawURL = settings["VINOSTORIA_STORAGE_TEST_URL"],
+              let url = URL(string: rawURL), url.scheme == "http", url.host == "127.0.0.1",
+              let key = settings["VINOSTORIA_STORAGE_TEST_KEY"], key.hasPrefix("sb_publishable_"),
+              let email = settings["VINOSTORIA_STORAGE_TEST_EMAIL"],
+              let password = settings["VINOSTORIA_STORAGE_TEST_PASSWORD"],
+              let readerEmail = settings["VINOSTORIA_STORAGE_TEST_READER_EMAIL"],
+              let readerPassword = settings["VINOSTORIA_STORAGE_TEST_READER_PASSWORD"] else {
+            throw XCTSkip("Configure an isolated local Supabase with two password-authenticated fixture users.")
+        }
+
+        let ownerKey = UUID().uuidString
+        let readerKey = UUID().uuidString
+        let storage = SessionKeychainStorage()
+        addTeardownBlock {
+            try? storage.remove(key: ownerKey)
+            try? storage.remove(key: readerKey)
+        }
+        let ownerClient = SupabaseClient(
+            supabaseURL: url, supabaseKey: key,
+            options: .init(auth: .init(storage: storage, storageKey: ownerKey))
+        )
+        let readerClient = SupabaseClient(
+            supabaseURL: url, supabaseKey: key,
+            options: .init(auth: .init(storage: storage, storageKey: readerKey))
+        )
+        let owner = try await ownerClient.auth.signIn(email: email, password: password).user
+        _ = try await readerClient.auth.signIn(email: readerEmail, password: readerPassword)
+        return FixtureClients(owner: AuthOwner(id: owner.id, isAnonymous: owner.isAnonymous), ownerClient: ownerClient, readerClient: readerClient)
+    }
+
+    @MainActor
+    private func makePhoto(ownerID: UUID) async throws -> ScanPhoto {
+        let fixture = UIGraphicsImageRenderer(size: CGSize(width: 40, height: 88)).image { context in
+            UIColor.systemBlue.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 40, height: 88))
+        }
+        return try await ScanPhoto.prepare(try XCTUnwrap(fixture.pngData()), ownerID: ownerID, mode: .bottle)
+    }
+
+    private struct FixtureClients {
+        let owner: AuthOwner
+        let ownerClient: SupabaseClient
+        let readerClient: SupabaseClient
+    }
+
+    private struct FixtureRecord: Encodable {
+        let id: UUID
+        let photoPath: String
+        let wineName = "Photo storage fixture"
+        let producer = "Vinostoria test"
+        let stars = 3
+        let tastedOn = "2026-01-02"
+
+        enum CodingKeys: String, CodingKey {
+            case id, stars
+            case photoPath = "photo_path"
+            case wineName = "manual_wine_name"
+            case producer = "manual_producer_name"
+            case tastedOn = "tasted_on"
+        }
+    }
+
+    private struct SavedPhoto: Decodable {
+        let photoPath: String
+
+        enum CodingKeys: String, CodingKey {
+            case photoPath = "photo_path"
+        }
+    }
+}

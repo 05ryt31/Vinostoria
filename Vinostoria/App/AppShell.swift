@@ -70,8 +70,8 @@ struct AppShell: View {
                     .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
             }
         }
-        .fullScreenCover(item: scanOwner) { _ in
-            ScanShell()
+        .fullScreenCover(item: scanOwner) { owner in
+            BottleScanFlow(ownerID: owner.id)
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }
@@ -145,11 +145,6 @@ private struct HomeShell: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                Text("ホーム")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Brand.mutedInk)
-                    .accessibilityIdentifier("screen.home")
-
                 VStack(spacing: 12) {
                     Image(.wordmark)
                         .resizable()
@@ -174,6 +169,7 @@ private struct HomeShell: View {
                     .font(Brand.heading(.title2))
                     .foregroundStyle(Brand.primaryInk)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("screen.home")
                 Text("スキャンしたワインの記録がここに並びます。")
                     .foregroundStyle(Brand.mutedInk)
             }
@@ -185,28 +181,16 @@ private struct HomeShell: View {
     }
 }
 
-private struct ScanShell: View {
-    @Environment(\.dismiss) private var dismiss
+private struct BottleScanFlow: View {
+    let ownerID: UUID
+    @State private var mode: ScanMode = .bottle
+    @State private var photo: ScanPhoto?
 
     var body: some View {
-        NavigationStack {
-            ContentUnavailableView {
-                Label("ボトルスキャン", systemImage: "viewfinder")
-                    .accessibilityIdentifier("screen.scan")
-            } description: {
-                Text("ボトルを撮影するための画面です。")
-            }
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Label("閉じる", systemImage: "xmark")
-                            .labelStyle(.iconOnly)
-                    }
-                    .accessibilityIdentifier("scan.close")
-                }
-            }
+        if let photo {
+            ScanPhotoReview(photo: photo) { self.photo = nil }
+        } else {
+            ScanScreen(ownerID: ownerID, mode: $mode) { photo = $0 }
         }
     }
 }

@@ -26,6 +26,12 @@
 		A01D00000000000000000020 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A01D0000000000000000001F /* Supabase */; };
 		A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000006 /* AppleAuthorizationButton.swift */; };
 		A01D00000000000000000011 /* MyPageSignInSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000007 /* MyPageSignInSection.swift */; };
+		A01E00000000000000000011 /* ScanCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000001 /* ScanCamera.swift */; };
+		A01E00000000000000000012 /* ScanScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000002 /* ScanScreen.swift */; };
+		A01E00000000000000000013 /* ScanPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000003 /* ScanPhoto.swift */; };
+		A01E00000000000000000014 /* BottlePhotoStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000004 /* BottlePhotoStorage.swift */; };
+		A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000005 /* ScanPhotoTests.swift */; };
+		A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */; };
 		A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -70,6 +76,12 @@
 		A01D00000000000000000029 /* VinostoriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A01D00000000000000000006 /* AppleAuthorizationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleAuthorizationButton.swift; sourceTree = "<group>"; };
 		A01D00000000000000000007 /* MyPageSignInSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageSignInSection.swift; sourceTree = "<group>"; };
+		A01E00000000000000000001 /* ScanCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCamera.swift; sourceTree = "<group>"; };
+		A01E00000000000000000002 /* ScanScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanScreen.swift; sourceTree = "<group>"; };
+		A01E00000000000000000003 /* ScanPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPhoto.swift; sourceTree = "<group>"; };
+		A01E00000000000000000004 /* BottlePhotoStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottlePhotoStorage.swift; sourceTree = "<group>"; };
+		A01E00000000000000000005 /* ScanPhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPhotoTests.swift; sourceTree = "<group>"; };
+		A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottlePhotoStorageIntegrationTests.swift; sourceTree = "<group>"; };
 		A01C00000000000000000001 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		A01C00000000000000000002 /* Example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Example.xcconfig; sourceTree = "<group>"; };
 		A01C00000000000000000003 /* Info-Simulator-Debug.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-Simulator-Debug.plist"; sourceTree = "<group>"; };
@@ -96,6 +108,7 @@
 				A01D00000000000000000015 /* Authentication */,
 				A72A4B96CC4F3C65D7740865 /* DesignSystem */,
 				F205BB3A2264500437A2FF0C /* Previews */,
+				A01E00000000000000000021 /* Scan */,
 				A01D00000000000000000017 /* Info.plist */,
 				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
 				A01D00000000000000000018 /* Vinostoria.entitlements */,
@@ -179,9 +192,22 @@
 			isa = PBXGroup;
 			children = (
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
+				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
+				A01E00000000000000000005 /* ScanPhotoTests.swift */,
 				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
 			);
 			path = VinostoriaTests;
+			sourceTree = "<group>";
+		};
+		A01E00000000000000000021 /* Scan */ = {
+			isa = PBXGroup;
+			children = (
+				A01E00000000000000000004 /* BottlePhotoStorage.swift */,
+				A01E00000000000000000001 /* ScanCamera.swift */,
+				A01E00000000000000000003 /* ScanPhoto.swift */,
+				A01E00000000000000000002 /* ScanScreen.swift */,
+			);
+			path = Scan;
 			sourceTree = "<group>";
 		};
 		A01C00000000000000000010 /* Config */ = {
@@ -334,6 +360,10 @@
 				F598D27A382DDF3D3CDA8F31 /* SliderRow.swift in Sources */,
 				0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */,
 				62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */,
+				A01E00000000000000000014 /* BottlePhotoStorage.swift in Sources */,
+				A01E00000000000000000011 /* ScanCamera.swift in Sources */,
+				A01E00000000000000000013 /* ScanPhoto.swift in Sources */,
+				A01E00000000000000000012 /* ScanScreen.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -343,6 +373,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
+				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
+				A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */,
 				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

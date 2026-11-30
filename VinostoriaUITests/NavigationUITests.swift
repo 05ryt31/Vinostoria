@@ -20,6 +20,7 @@ final class NavigationUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.staticTexts["screen.home"].exists)
+        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label == %@", "ホーム")).firstMatch.exists)
 
         for tab in ["worldMap", "encyclopedia", "myPage", "home", "worldMap"] {
             app.buttons["tab.\(tab)"].tap()
@@ -38,6 +39,36 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
         let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testScanImportsPhotoFromSystemLibrary() throws {
+        guard ProcessInfo.processInfo.environment["VINOSTORIA_SCAN_PICKER_TEST"] == "1" else {
+            throw XCTSkip("Run on a disposable simulator seeded with one test image.")
+        }
+
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launch()
+        app.buttons["tab.scan"].tap()
+
+        let library = app.buttons["scan.library"]
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        app.buttons["ラベル"].tap()
+        XCTAssertEqual(app.staticTexts["screen.scan"].label, "ラベルを枠に合わせてください")
+        library.tap()
+
+        let fixture = app.images.matching(identifier: "PXGGridLayout-Info").firstMatch
+        guard fixture.waitForExistence(timeout: 10) else {
+            XCTFail("The system photo picker did not show an image on the disposable simulator.")
+            return
+        }
+        fixture.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["scan.preview"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["scan.retake"].tap()
+        XCTAssertTrue(library.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["screen.scan"].label, "ラベルを枠に合わせてください")
     }
 
     @MainActor
