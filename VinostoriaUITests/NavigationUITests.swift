@@ -536,7 +536,14 @@ final class NavigationUITests: XCTestCase {
         if !keyboard.waitForExistence(timeout: 3) {
             field.tap()
         }
-        field.typeText(text)
+        field.typeText(String(text.dropLast()))
+        let finalCharacter = String(text.suffix(1))
+        let finalKey = keyboard.keys[finalCharacter]
+        if finalKey.exists {
+            finalKey.tap()
+        } else {
+            field.typeText(finalCharacter)
+        }
         if submit { field.typeText("\n") }
         assertText(text, in: field, file: file, line: line)
     }
