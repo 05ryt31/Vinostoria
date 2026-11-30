@@ -72,7 +72,7 @@ struct AppShell: View {
             }
         }
         .fullScreenCover(item: scanOwner) { owner in
-            BottleScanFlow(ownerID: owner.id, identification: services.identification)
+            BottleScanFlow(ownerID: owner.id, identification: services.identification, loadStory: services.loadStory)
         }
         .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
             Button("再試行") { beginScan() }

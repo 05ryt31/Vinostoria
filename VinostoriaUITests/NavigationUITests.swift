@@ -215,6 +215,80 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testStoryCardsPageThroughSourcesAndContinueToTasting() {
+        let app = openCandidateReview()
+        let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+            .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        candidate.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertTrue(app.staticTexts["この1本の発見は3つ"].exists)
+        app.buttons["story.read"].tap()
+
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        let pager = app.scrollViews["story.pager"].firstMatch
+        XCTAssertTrue(pager.exists)
+        pager.swipeLeft()
+        assertStoryCard("land", number: 2, source: "土地の資料", in: app)
+        app.buttons["story.next"].tap()
+        assertStoryCard("maker", number: 3, source: "造り手の資料", in: app)
+        app.buttons["story.next"].tap()
+        assertStoryCard("glass", number: 4, source: "味わいの資料", in: app)
+        let focus = "最初の一口は、口に含んだときの軽さに注目。"
+        XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
+        assertCloseOnRight(in: app)
+
+        app.buttons["story.next"].tap()
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
+        ).count, 3)
+        app.buttons["story.taste"].tap()
+
+        XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        assertCloseOnRight(in: app)
+    }
+
+    @MainActor
+    func testManualWineWithoutStoryCanContinueToTasting() {
+        let app = openCandidateReview()
+        app.buttons["scan.manual"].tap()
+        let wine = app.textFields["scan.wineName"]
+        XCTAssertTrue(wine.waitForExistence(timeout: 5))
+        wine.tap()
+        wine.typeText("Test Pinot ")
+        let producer = app.textFields["scan.producer"]
+        producer.tap()
+        producer.typeText("Test Maison ")
+        app.buttons["scan.confirmManual"].tap()
+
+        XCTAssertTrue(app.staticTexts["story.unavailable"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["story.read"].exists)
+        app.buttons["story.taste"].tap()
+        XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["story.tastingFocus"].exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Test Pinot")).firstMatch.exists)
+    }
+
+    @MainActor
+    private func assertStoryCard(
+        _ theme: String, number: Int, source: String, in app: XCUIApplication,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let progress = app.staticTexts["story.progress.\(theme)"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertEqual(progress.label, "4枚中\(number)枚目", file: file, line: line)
+        let citation = app.descendants(matching: .any)["story.source.\(theme)"].firstMatch
+        XCTAssertTrue(citation.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(citation.label.contains(source), file: file, line: line)
+        XCTAssertFalse(app.pageIndicators.firstMatch.exists, file: file, line: line)
+    }
+
+    @MainActor
     private func openCandidateReview() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"

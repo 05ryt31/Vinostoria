@@ -9,6 +9,7 @@ struct BottleScanFlow: View {
         case choosing(ScanPhoto, WineIdentificationFallback)
         case entering(ScanPhoto, WineIdentificationFallback, route: ManualEntryRoute)
         case story(ScanPhoto, ScannedWineIdentity)
+        case tasting(ScanTastingHandoff)
     }
 
     private enum ManualEntryRoute: Hashable {
@@ -23,6 +24,7 @@ struct BottleScanFlow: View {
 
     let ownerID: UUID
     let identification: WineIdentificationService
+    let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
 
     @Environment(\.dismiss) private var dismiss
     @State private var mode: ScanMode = .bottle
@@ -135,11 +137,18 @@ struct BottleScanFlow: View {
                 applyManualAction(pendingManualAction)
             }
         case .story(let photo, let wine):
-            page("この1本の物語", id: "scan.storyCover") {
-                ScannedBottleImage(photo: photo)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 280)
-                ScanWineDetails(wine: wine, titleStyle: .title2)
+            ScanStoryReader(photo: photo, wine: wine, loadStory: loadStory) { handoff in
+                phase = .tasting(handoff)
+            }
+            .safeAreaInset(edge: .top) { navigationBar() }
+            .background(Brand.canvas.ignoresSafeArea())
+        case .tasting(let handoff):
+            page("飲んでみる", id: "scan.tasting") {
+                bottleImage(handoff.photo)
+                ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
+                if let focus = handoff.tastingFocus {
+                    TastingFocusCard(text: focus)
+                }
             }
         }
     }
@@ -251,7 +260,7 @@ struct BottleScanFlow: View {
     }
 }
 
-private struct ScanWineDetails: View {
+struct ScanWineDetails: View {
     let wine: ScannedWineIdentity
     let titleStyle: Font.TextStyle
 

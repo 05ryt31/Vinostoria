@@ -37,6 +37,8 @@
 		A01F00000000000000000012 /* WineIdentification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000002 /* WineIdentification.swift */; };
 		A01F00000000000000000014 /* WineCatalogClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000004 /* WineCatalogClient.swift */; };
 		A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000003 /* WineIdentificationTests.swift */; };
+		A02700000000000000000011 /* ScanStoryReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000001 /* ScanStoryReader.swift */; };
+		A02700000000000000000012 /* WineStoryEdition.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000002 /* WineStoryEdition.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -94,6 +96,8 @@
 		A01F00000000000000000002 /* WineIdentification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentification.swift; sourceTree = "<group>"; };
 		A01F00000000000000000003 /* WineIdentificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineIdentificationTests.swift; sourceTree = "<group>"; };
 		A01F00000000000000000004 /* WineCatalogClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineCatalogClient.swift; sourceTree = "<group>"; };
+		A02700000000000000000001 /* ScanStoryReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStoryReader.swift; sourceTree = "<group>"; };
+		A02700000000000000000002 /* WineStoryEdition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineStoryEdition.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -218,6 +222,8 @@
 				A01F00000000000000000004 /* WineCatalogClient.swift */,
 				A01F00000000000000000002 /* WineIdentification.swift */,
 				A01F00000000000000000001 /* ScanIdentificationView.swift */,
+				A02700000000000000000001 /* ScanStoryReader.swift */,
+				A02700000000000000000002 /* WineStoryEdition.swift */,
 			);
 			path = Scan;
 			sourceTree = "<group>";
@@ -379,6 +385,8 @@
 				A01F00000000000000000012 /* WineIdentification.swift in Sources */,
 				A01F00000000000000000014 /* WineCatalogClient.swift in Sources */,
 				A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */,
+				A02700000000000000000011 /* ScanStoryReader.swift in Sources */,
+				A02700000000000000000012 /* WineStoryEdition.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

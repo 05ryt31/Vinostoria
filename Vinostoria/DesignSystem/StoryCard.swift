@@ -1,10 +1,19 @@
 import SwiftUI
 
-enum StoryTheme: Int, CaseIterable {
-    case grape = 1
+enum StoryTheme: String, CaseIterable, Decodable, Sendable {
+    case grape
     case land
     case maker
     case glass
+
+    var number: Int {
+        switch self {
+        case .grape: 1
+        case .land: 2
+        case .maker: 3
+        case .glass: 4
+        }
+    }
 
     var title: LocalizedStringKey {
         switch self {
@@ -20,10 +29,11 @@ struct ProgressLabel: View {
     let theme: StoryTheme
 
     var body: some View {
-        Text("\(theme.rawValue) / \(StoryTheme.allCases.count)")
+        Text("\(theme.number) / \(StoryTheme.allCases.count)")
             .font(.subheadline.weight(.medium).monospacedDigit())
             .foregroundStyle(Brand.primaryInk)
-            .accessibilityLabel("\(StoryTheme.allCases.count)枚中\(theme.rawValue)枚目")
+            .accessibilityLabel("\(StoryTheme.allCases.count)枚中\(theme.number)枚目")
+            .accessibilityIdentifier("story.progress.\(theme.rawValue)")
     }
 }
 
@@ -60,6 +70,7 @@ struct StoryCard: View {
     var plainWording: String? = nil
     var illustration: Image? = nil
     let source: String
+    var sourceURL: URL? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -91,10 +102,18 @@ struct StoryCard: View {
             }
             highlight
 
-            Text("出典 ｜ \(source)")
-                .font(.caption)
-                .foregroundStyle(Brand.mutedInk)
-                .padding(.top, 4)
+            Group {
+                if let sourceURL {
+                    Link("出典 ｜ \(source)", destination: sourceURL)
+                        .frame(minHeight: 44, alignment: .leading)
+                } else {
+                    Text("出典 ｜ \(source)")
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(Brand.mutedInk)
+            .padding(.top, 4)
+            .accessibilityIdentifier("story.source.\(topic.theme.rawValue)")
         }
         .foregroundStyle(Brand.primaryInk)
         .padding(20)
@@ -127,20 +146,29 @@ struct StoryCard: View {
                 }
             }
         case let .glass(tastingFocus):
-            VStack(alignment: .leading, spacing: 6) {
-                Text("飲む前の注目ポイント")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Brand.gold)
-                Text(tastingFocus)
-                    .font(Brand.heading(.title3))
-                    .foregroundStyle(Brand.ivory)
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Brand.burgundy, in: .rect(cornerRadius: 8))
-            .overlay {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold.opacity(0.45))
-            }
+            TastingFocusCard(text: tastingFocus)
+        }
+    }
+}
+
+struct TastingFocusCard: View {
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("飲む前の注目ポイント")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Brand.gold)
+            Text(text)
+                .font(Brand.heading(.title3))
+                .foregroundStyle(Brand.ivory)
+                .accessibilityIdentifier("story.tastingFocus")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Brand.burgundy, in: .rect(cornerRadius: 8))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.gold.opacity(0.45))
         }
     }
 }
