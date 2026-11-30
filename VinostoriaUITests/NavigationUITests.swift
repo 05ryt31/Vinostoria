@@ -407,6 +407,8 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home.regionFilter"].exists)
         XCTAssertTrue(app.buttons["home.grapeFilter"].exists)
         enter("VinostoriaMissing", in: search)
+        search.typeText("\n")
+        assertText("VinostoriaMissing", in: search)
         XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
         app.swipeDown()
         app.buttons["tab.myPage"].tap()
