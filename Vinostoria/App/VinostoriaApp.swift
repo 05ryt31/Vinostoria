@@ -11,7 +11,18 @@ struct VinostoriaApp: App {
         WindowGroup {
             AppShell(services: services)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .defaultAppStorage(testDefaults)
+        #endif
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    private var testDefaults: UserDefaults {
+        guard let suite = ProcessInfo.processInfo.environment["VINOSTORIA_AGE_UI_TEST_SUITE"],
+              let defaults = UserDefaults(suiteName: suite) else { return .standard }
+        return defaults
+    }
+    #endif
 }
 
 struct AppServices {

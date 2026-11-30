@@ -15,7 +15,7 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     func testTabNavigationAndScanDismissal() {
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
 
@@ -39,10 +39,55 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
         let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
         XCTAssertEqual(ageVerification.label, "年齢確認")
-        XCTAssertEqual(ageVerification.value as? String, "未確認")
+        XCTAssertEqual(ageVerification.value as? String, "確認済み")
         XCTAssertFalse(app.buttons["account.signOut"].exists)
         let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFirstScanConfirmsAgeBeforeGuestAndPersistsOnThisDevice() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launchEnvironment["VINOSTORIA_AGE_UI_TEST_SUITE"] = "vinostoria.age-ui-test.\(UUID().uuidString)"
+        app.launch()
+
+        let homeScan = app.buttons["home.scan"]
+        let tabScan = app.buttons["tab.scan"]
+        let confirm = app.buttons["ageConfirmation.confirm"]
+        let cancel = app.buttons["ageConfirmation.cancel"]
+        let closeScanner = app.buttons["scan.close"]
+        let ageStatus = app.descendants(matching: .any)["account.ageVerification"].firstMatch
+
+        XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+        homeScan.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        XCTAssertFalse(closeScanner.exists)
+        let initialPrompt = XCTAttachment(screenshot: app.screenshot())
+        initialPrompt.name = "first-scan-age-confirmation"
+        initialPrompt.lifetime = .keepAlways
+        add(initialPrompt)
+        cancel.tap()
+        XCTAssertTrue(confirm.wait(for: \.exists, toEqual: false, timeout: 5))
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        XCTAssertEqual(ageStatus.value as? String, "未確認")
+
+        tabScan.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(closeScanner.waitForExistence(timeout: 5))
+        closeScanner.tap()
+        XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+        XCTAssertEqual(ageStatus.value as? String, "確認済み")
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+        homeScan.tap()
+        XCTAssertTrue(closeScanner.waitForExistence(timeout: 5))
+        XCTAssertFalse(confirm.exists)
     }
 
     @MainActor
@@ -74,7 +119,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a disposable simulator seeded with one test image.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
         app.buttons["tab.scan"].tap()
@@ -107,7 +152,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label and a local wine catalog.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
         app.launch()
@@ -125,7 +170,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
 
@@ -479,7 +524,7 @@ final class NavigationUITests: XCTestCase {
         verifyEmptyMap: Bool = false,
         startAtHome: Bool = false
     ) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
         if recording {
             app.launchEnvironment["VINOSTORIA_RECORD_UI_TEST"] = "1"
@@ -523,6 +568,13 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 20))
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        return app
+    }
+
+    @MainActor
+    private func applicationWithConfirmedAge() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
         return app
     }
 
@@ -579,7 +631,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Set the local Supabase test URL and publishable key to run this check.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
 

@@ -28,6 +28,8 @@ enum AppTab: String, Hashable {
 struct AppShell: View {
     private enum ScanRoute {
         case idle
+        case confirmingAge
+        case dismissingAgeConfirmation
         case opening
         case ready(AuthOwner)
         case failed(AuthenticationFailure)
@@ -35,6 +37,7 @@ struct AppShell: View {
 
     let services: AppServices
     private var authentication: AuthenticationSession { services.authentication }
+    @AppStorage("vinostoria.minimumAgeConfirmed") private var hasConfirmedAge = false
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
     @State private var readRevision = 0
@@ -69,9 +72,13 @@ struct AppShell: View {
                 emptyTab(.encyclopedia, description: "ぶどうの品種やワイン用語を調べられる場所です。")
             }
             Tab(value: .myPage) {
-                MyPageScreen(authentication: authentication, scanOwnerID: scanOwner.wrappedValue?.id)
-                    .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-                    .toolbarVisibility(.hidden, for: .tabBar)
+                MyPageScreen(
+                    authentication: authentication,
+                    scanOwnerID: scanOwner.wrappedValue?.id,
+                    hasConfirmedAge: hasConfirmedAge
+                )
+                .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+                .toolbarVisibility(.hidden, for: .tabBar)
             }
         }
         .tabViewStyle(.tabBarOnly)
@@ -92,6 +99,11 @@ struct AppShell: View {
                     .padding(16)
                     .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
             }
+        }
+        .sheet(isPresented: showsAgeConfirmation, onDismiss: {
+            if case .dismissingAgeConfirmation = scanRoute { openScan() }
+        }) {
+            ageConfirmationSheet
         }
         .fullScreenCover(item: scanOwner) { owner in
             BottleScanFlow(
@@ -119,6 +131,54 @@ struct AppShell: View {
         }
     }
 
+    private var showsAgeConfirmation: Binding<Bool> {
+        Binding(
+            get: {
+                if case .confirmingAge = scanRoute { return true }
+                return false
+            },
+            set: {
+                if !$0, case .confirmingAge = scanRoute { scanRoute = .idle }
+            }
+        )
+    }
+
+    private var ageConfirmationSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("ワインをスキャンする前に、20歳以上であることを確認してください。")
+                        .foregroundStyle(Brand.primaryInk)
+                    Button {
+                        hasConfirmedAge = true
+                        scanRoute = .dismissingAgeConfirmation
+                    } label: {
+                        Text("20歳以上です")
+                            .foregroundStyle(Brand.burgundy)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(Brand.gold)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("ageConfirmation.confirm")
+                }
+                .padding(24)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+            }
+            .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+            .navigationTitle("年齢確認")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("キャンセル") { scanRoute = .idle }
+                        .accessibilityIdentifier("ageConfirmation.cancel")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
     private var scanOwner: Binding<AuthOwner?> {
         Binding(
             get: {
@@ -144,11 +204,20 @@ struct AppShell: View {
     private func beginScan() {
         switch scanRoute {
         case .idle, .failed:
-            scanRoute = .opening
-        case .opening, .ready:
+            break
+        case .confirmingAge, .dismissingAgeConfirmation, .opening, .ready:
             return
         }
 
+        guard hasConfirmedAge else {
+            scanRoute = .confirmingAge
+            return
+        }
+        openScan()
+    }
+
+    private func openScan() {
+        scanRoute = .opening
         Task {
             do {
                 scanRoute = .ready(try await authentication.ownerForScan())

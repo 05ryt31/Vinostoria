@@ -3,6 +3,7 @@ import SwiftUI
 struct MyPageScreen: View {
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
+    let hasConfirmedAge: Bool
 
     var body: some View {
         ScrollView {
@@ -23,7 +24,7 @@ struct MyPageScreen: View {
                 .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
 
                 VStack(spacing: 12) {
-                    statusRow("年齢確認", value: "未確認")
+                    statusRow("年齢確認", value: hasConfirmedAge ? "確認済み" : "未確認")
                         .accessibilityIdentifier("account.ageVerification")
                     Divider()
                     statusRow("サブスクリプション", value: "未導入")

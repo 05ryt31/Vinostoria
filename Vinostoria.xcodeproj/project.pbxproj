@@ -22,6 +22,7 @@
 		B8036505F1793E2081DBC23E /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68532C039B999CCFB99604C5 /* AppShell.swift */; };
 		D7D683142529FE2069D6E44F /* RatingStars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA4208E8CE5A73D8366C576 /* RatingStars.swift */; };
 		E16DF96F0B02EEB318530ACD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */; };
+		A02D00000000000000000011 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A02D00000000000000000001 /* PrivacyInfo.xcprivacy */; };
 		F598D27A382DDF3D3CDA8F31 /* SliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4812AD87765AE7B9786848B3 /* SliderRow.swift */; };
 		A01D0000000000000000000B /* AuthenticationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000001 /* AuthenticationSession.swift */; };
 		A01D0000000000000000000C /* RecordSaveGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000002 /* RecordSaveGate.swift */; };
@@ -89,6 +90,7 @@
 		A9170CB17A1F8C41F540E6E9 /* DesignSystemPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemPreviews.swift; sourceTree = "<group>"; };
 		B6BBEC600DC8B46891EA7767 /* VinostoriaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAEADBC7AF0B844C63EB8DEC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A02D00000000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C99C31BD2B2BA8B2AA17C6AB /* StoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCard.swift; sourceTree = "<group>"; };
 		D22F934BFAE04934A17C0BF4 /* BottleCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleCards.swift; sourceTree = "<group>"; };
 		F6CADA1B88F45194EF87C673 /* Vinostoria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vinostoria.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -165,6 +167,7 @@
 				A01E00000000000000000021 /* Scan */,
 				A01D00000000000000000017 /* Info.plist */,
 				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
+				A02D00000000000000000001 /* PrivacyInfo.xcprivacy */,
 				A01D00000000000000000018 /* Vinostoria.entitlements */,
 			);
 			path = Vinostoria;
@@ -407,6 +410,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E16DF96F0B02EEB318530ACD /* Assets.xcassets in Resources */,
+				A02D00000000000000000011 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
