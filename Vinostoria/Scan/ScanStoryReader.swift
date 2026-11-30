@@ -87,20 +87,7 @@ struct ScanStoryReader: View {
             .font(Brand.heading(.title))
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("story.summary")
-        ForEach(edition.discoveries) { discovery in
-            VStack(alignment: .leading, spacing: 6) {
-                Text("発見 \(discovery.id)")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Brand.accentInk)
-                Text(discovery.text)
-                    .font(.body)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("story.discovery.\(discovery.id)")
-        }
+        StoryDiscoveries(edition: edition)
         tasteAction(edition: edition)
         Button("カードに戻る") {
             stage = .reading(edition, startAt: .glass)
@@ -146,7 +133,28 @@ struct ScanStoryReader: View {
     }
 }
 
-private struct StoryPager: View {
+struct StoryDiscoveries: View {
+    let edition: WineStoryEdition
+
+    var body: some View {
+        ForEach(edition.discoveries) { discovery in
+            VStack(alignment: .leading, spacing: 6) {
+                Text("発見 \(discovery.id)")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Brand.accentInk)
+                Text(discovery.text)
+                    .font(.body)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("story.discovery.\(discovery.id)")
+        }
+    }
+}
+
+struct StoryPager: View {
     let edition: WineStoryEdition
     let onBack: () -> Void
     let onFinish: () -> Void
