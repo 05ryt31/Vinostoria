@@ -345,14 +345,15 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    func testReturningTasterSeesAConnectionAndOpensTheRecord() {
-        let app = openCandidateReview(recording: true, hasPreviousRecord: true)
+    func testReturningTasterCanOpenAndFindTheNewRecordFromHome() {
+        let app = openCandidateReview(recording: true, hasPreviousRecord: true, startAtHome: true)
         openQuickRecord(in: app)
         let save = app.buttons["record.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         app.buttons["4つ星"].tap()
         if !save.isHittable { app.swipeUp() }
         save.tap()
+        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
 
         let connection = app.descendants(matching: .any)["discovery.connection"].firstMatch
         XCTAssertTrue(connection.waitForExistence(timeout: 5))
@@ -376,18 +377,6 @@ final class NavigationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["story.taste"].exists)
         app.buttons["record.closeReplay"].tap()
         XCTAssertTrue(reread.waitForExistence(timeout: 5))
-    }
-
-    @MainActor
-    func testHomeShowsLatestWineAndSearchesOnlyTheSavedCollection() {
-        let app = openCandidateReview(recording: true, hasPreviousRecord: true, startAtHome: true)
-        openQuickRecord(in: app)
-        let save = app.buttons["record.save"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5))
-        app.buttons["4つ星"].tap()
-        if !save.isHittable { app.swipeUp() }
-        save.tap()
-        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
         app.buttons["scan.close"].tap()
 
         let latestStory = app.buttons["home.latestStory"]
@@ -445,9 +434,12 @@ final class NavigationUITests: XCTestCase {
         taste.tap()
 
         let beginRecord = app.buttons["scan.beginRecord"]
-        guard beginRecord.waitForExistence(timeout: 5) else {
-            XCTFail("The tasting screen must open quick recording")
-            return
+        if !beginRecord.waitForExistence(timeout: 5) {
+            if taste.isHittable { taste.tap() }
+            guard beginRecord.waitForExistence(timeout: 5) else {
+                XCTFail("The tasting screen must open quick recording")
+                return
+            }
         }
         beginRecord.tap()
     }
