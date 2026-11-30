@@ -11,16 +11,23 @@ values ('b1050000-0000-4000-8000-000000000001', 'ZZ', 'label-match-fixture', 'La
 insert into public.producers (id, slug, name, name_ja)
 values ('b1050000-0000-4000-8000-000000000002', 'label-match-fixture', 'Domaine des Amandières', 'ドメーヌ・デ・ザマンディエール');
 
-insert into public.wines (id, producer_id, region_id, slug, name, name_ja, vintage)
-select wine.id::uuid, 'b1050000-0000-4000-8000-000000000002', 'b1050000-0000-4000-8000-000000000001',
-    wine.slug, wine.name, wine.name_ja, wine.vintage
-from (values
-    ('b1050000-0000-4000-8000-000000000010', 'amandes', 'Cuvée des Amandes', 'キュヴェ・デ・ザマンド', 2021),
-    ('b1050000-0000-4000-8000-000000000011', 'amandes', 'Cuvée des Amandes', null, 2020),
-    ('b1050000-0000-4000-8000-000000000012', 'orme', 'Clos d''Orme', null, 2022),
-    ('b1050000-0000-4000-8000-000000000013', 'rives', 'Les Rives', null, 2023),
-    ('b1050000-0000-4000-8000-000000000014', 'terrasses', 'Les Terrasses', null, null)
-) as wine(id, slug, name, name_ja, vintage);
+with fixture (id, slug, name, name_ja, vintage) as (
+    values
+        ('b1050000-0000-4000-8000-000000000010', 'amandes', 'Cuvée des Amandes', 'キュヴェ・デ・ザマンド', 2021),
+        ('b1050000-0000-4000-8000-000000000011', 'amandes', 'Cuvée des Amandes', null, 2020),
+        ('b1050000-0000-4000-8000-000000000012', 'orme', 'Clos d''Orme', null, 2022),
+        ('b1050000-0000-4000-8000-000000000013', 'rives', 'Les Rives', null, 2023),
+        ('b1050000-0000-4000-8000-000000000014', 'terrasses', 'Les Terrasses', null, null)
+), cuvees as (
+    insert into public.wine_cuvees (producer_id, slug, name, name_ja)
+    select distinct on (slug) 'b1050000-0000-4000-8000-000000000002', slug, name, name_ja
+    from fixture order by slug, vintage desc nulls last
+    returning id, producer_id, slug
+)
+insert into public.wines (id, cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
+select fixture.id::uuid, cuvees.id, cuvees.producer_id, 'b1050000-0000-4000-8000-000000000001',
+    fixture.slug, fixture.name, fixture.name_ja, fixture.vintage
+from fixture join cuvees using (slug);
 
 select ok(
     (select not prosecdef from pg_catalog.pg_proc where oid = 'public.match_wine_label(text[],smallint)'::regprocedure),
@@ -135,9 +142,14 @@ select is_empty(
 
 reset role;
 
-insert into public.wines (producer_id, region_id, slug, name, vintage)
-values ('b1050000-0000-4000-8000-000000000002', 'b1050000-0000-4000-8000-000000000001',
-    'amandes-reserve', 'Cuvée des Amandes Réserve', 2021);
+with cuvee as (
+    insert into public.wine_cuvees (producer_id, slug, name)
+    values ('b1050000-0000-4000-8000-000000000002', 'amandes-reserve', 'Cuvée des Amandes Réserve')
+    returning id, producer_id, slug, name
+)
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, vintage)
+select id, producer_id, 'b1050000-0000-4000-8000-000000000001', slug, name, 2021
+from cuvee;
 
 set local role authenticated;
 

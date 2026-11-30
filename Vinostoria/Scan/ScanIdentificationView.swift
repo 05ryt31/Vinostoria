@@ -13,7 +13,7 @@ struct BottleScanFlow: View {
 
     private enum ManualEntryRoute: Hashable {
         case unmatched
-        case differentVintage(UUID)
+        case confirmingCandidate(UUID)
     }
 
     let ownerID: UUID
@@ -50,10 +50,10 @@ struct BottleScanFlow: View {
                     .foregroundStyle(Brand.mutedInk)
                 bottleImage(photo)
                 ForEach(fallback.candidates) { candidate in
-                    let suggestedDraft = fallback.draftForDifferentVintage(from: candidate)
+                    let suggestedDraft = fallback.draftForVintageConfirmation(from: candidate)
                     Button {
                         if let suggestedDraft {
-                            openManualEntry(photo, fallback, route: .differentVintage(candidate.id), prefill: suggestedDraft)
+                            openManualEntry(photo, fallback, route: .confirmingCandidate(candidate.id), prefill: suggestedDraft)
                         } else {
                             phase = .story(photo, .catalog(candidate))
                         }
@@ -101,9 +101,14 @@ struct BottleScanFlow: View {
                 case (.unavailable, _):
                     Text("ワインを照合できませんでした。写真を見ながら入力できます。")
                         .foregroundStyle(Brand.mutedInk)
-                case (.uncertain, .differentVintage):
-                    Text("ラベルから読み取った年と、候補の年が異なります。写真を見ながら確認してください。")
-                        .foregroundStyle(Brand.mutedInk)
+                case (.uncertain, .confirmingCandidate):
+                    if fallback.reading?.vintage == nil {
+                        Text("ラベルを見て、収穫年が分かれば入力してください。")
+                            .foregroundStyle(Brand.mutedInk)
+                    } else {
+                        Text("ラベルから読み取った年と、候補の年が異なります。写真を見ながら確認してください。")
+                            .foregroundStyle(Brand.mutedInk)
+                    }
                 case (.uncertain, .unmatched):
                     EmptyView()
                 }
@@ -113,7 +118,14 @@ struct BottleScanFlow: View {
                         fields: fields,
                         nameHints: fallback.reading?.nameHints ?? []
                     ) { wine in
-                        phase = .story(photo, .manual(wine))
+                        let identity: ScannedWineIdentity
+                        switch route {
+                        case .unmatched:
+                            identity = .manual(wine)
+                        case .confirmingCandidate(let id):
+                            identity = fallback.confirm(wine, for: id)
+                        }
+                        phase = .story(photo, identity)
                     }
                 }
             }
@@ -208,60 +220,33 @@ struct BottleScanFlow: View {
     }
 }
 
-private enum ScannedWineIdentity {
-    case catalog(WineCatalogMatch)
-    case manual(ManualScanWine)
-
-    var label: (wineName: String, producer: String, vintage: Int?, region: String?) {
-        switch self {
-        case .catalog(let match):
-            (match.wineName, match.producer, match.vintage, match.region)
-        case .manual(let wine):
-            (wine.wineName, wine.producer, wine.vintage, nil)
-        }
-    }
-}
-
 private struct ScanWineDetails: View {
     let wine: ScannedWineIdentity
     let titleStyle: Font.TextStyle
 
     var body: some View {
-        let details = wine.label
         VStack(alignment: .leading, spacing: 6) {
-            Text(details.producer)
+            Text(wine.producer)
                 .font(.subheadline)
                 .foregroundStyle(Brand.mutedInk)
-            Text(details.wineName)
+            Text(wine.wineName)
                 .font(Brand.heading(titleStyle))
                 .foregroundStyle(Brand.primaryInk)
             HStack {
-                if let region = details.region { Text(region) }
-                if let year = details.vintage { Text("\(year, format: .number.grouping(.never))年") }
+                if let region = wine.region { Text(region) }
+                switch wine.vintage {
+                case .year(let year):
+                    Text("\(year, format: .number.grouping(.never))年")
+                case .nonVintage:
+                    Text("収穫年の表記なし")
+                case .unknown:
+                    EmptyView()
+                }
             }
             .font(.footnote)
             .foregroundStyle(Brand.mutedInk)
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-struct ManualScanWine: Equatable {
-    let wineName: String
-    let producer: String
-    let vintage: Int?
-
-    init?(wineName: String, producer: String, vintageText: String) {
-        let name = wineName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let maker = producer.trimmingCharacters(in: .whitespacesAndNewlines)
-        let year = vintageText.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        guard !name.isEmpty, !maker.isEmpty else { return nil }
-        let vintage = Int(year.precomposedStringWithCompatibilityMapping)
-        guard year.isEmpty || vintage.map({ (1...9999).contains($0) }) == true else { return nil }
-        self.wineName = name
-        self.producer = maker
-        self.vintage = vintage
     }
 }
 
@@ -271,6 +256,7 @@ private final class ManualScanWineFields {
     var wineName: String
     var producer: String
     var vintage: String
+    var isNonVintage = false
 
     init(_ draft: ManualScanWineDraft) {
         wineName = draft.wineName
@@ -285,12 +271,21 @@ private struct ManualScanWineForm: View {
     let confirm: (ManualScanWine) -> Void
 
     var body: some View {
-        let wine = ManualScanWine(wineName: fields.wineName, producer: fields.producer, vintageText: fields.vintage)
+        let wine = ManualScanWine(
+            wineName: fields.wineName,
+            producer: fields.producer,
+            vintageText: fields.vintage,
+            isNonVintage: fields.isNonVintage
+        )
         VStack(spacing: 12) {
             field("ワイン名", text: $fields.wineName, id: "scan.wineName")
             field("生産者", text: $fields.producer, id: "scan.producer")
-            field("収穫年（任意）", text: $fields.vintage, id: "scan.vintage")
-                .keyboardType(.numberPad)
+            if !fields.isNonVintage {
+                field("収穫年（任意）", text: $fields.vintage, id: "scan.vintage")
+                    .keyboardType(.numberPad)
+            }
+            Toggle("ラベルに収穫年の表記がない", isOn: $fields.isNonVintage)
+                .accessibilityIdentifier("scan.nonVintage")
             if !nameHints.isEmpty {
                 Menu("ラベルで読み取れた文字") {
                     ForEach(nameHints, id: \.self) { hint in

@@ -64,6 +64,7 @@ enum CandidateScanUITestFixture {
     static let isEnabled = ProcessInfo.processInfo.environment["VINOSTORIA_CANDIDATE_UI_TEST"] == "1"
 
     static let identification: WineIdentificationService = {
+        let cuveeID = UUID()
         let candidates = [2021, 2020].map { vintage in
             WineCatalogMatch(
                 id: UUID(),
@@ -71,7 +72,8 @@ enum CandidateScanUITestFixture {
                 wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
                 vintage: vintage,
                 region: "ブルゴーニュ",
-                isExact: false
+                isExact: false,
+                cuveeID: cuveeID
             )
         }
         return WineIdentificationService(

@@ -70,7 +70,7 @@ Deno.serve(async (request) => {
     }
 
     const match = await fetch(
-      new URL("/rest/v1/rpc/match_wine_label", project),
+      new URL("/rest/v1/rpc/match_wine_label_v2", project),
       {
         ...upstreamOptions,
         method: "POST",
