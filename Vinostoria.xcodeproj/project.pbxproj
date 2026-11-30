@@ -43,6 +43,7 @@
 		A02800000000000000000012 /* WineRecordWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000002 /* WineRecordWriter.swift */; };
 		A02800000000000000000013 /* QuickRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000003 /* QuickRecordView.swift */; };
 		A02800000000000000000014 /* WineRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000004 /* WineRecordTests.swift */; };
+		A02900000000000000000011 /* WineRecordDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02900000000000000000001 /* WineRecordDiscovery.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -106,6 +107,7 @@
 		A02800000000000000000002 /* WineRecordWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordWriter.swift; sourceTree = "<group>"; };
 		A02800000000000000000003 /* QuickRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordView.swift; sourceTree = "<group>"; };
 		A02800000000000000000004 /* WineRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordTests.swift; sourceTree = "<group>"; };
+		A02900000000000000000001 /* WineRecordDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordDiscovery.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -253,6 +255,7 @@
 				A02800000000000000000001 /* WineRecord.swift */,
 				A02800000000000000000002 /* WineRecordWriter.swift */,
 				A02800000000000000000003 /* QuickRecordView.swift */,
+				A02900000000000000000001 /* WineRecordDiscovery.swift */,
 			);
 			path = Record;
 			sourceTree = "<group>";
@@ -410,6 +413,7 @@
 				A02800000000000000000011 /* WineRecord.swift in Sources */,
 				A02800000000000000000012 /* WineRecordWriter.swift in Sources */,
 				A02800000000000000000013 /* QuickRecordView.swift in Sources */,
+				A02900000000000000000011 /* WineRecordDiscovery.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
