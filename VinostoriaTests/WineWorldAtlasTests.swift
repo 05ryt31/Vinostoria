@@ -1,0 +1,81 @@
+import SwiftUI
+import UIKit
+import XCTest
+@testable import Vinostoria
+
+@MainActor
+final class WineWorldAtlasTests: XCTestCase {
+    private let size = CGSize(width: 360, height: 184)
+
+    func testCountryTapsUseBundledOutlinesAndVisitedState() throws {
+        let map = try XCTUnwrap(WineWorldGeography.bundled)
+        let projection = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
+        let visited: Set<String> = ["FR", "US", "JP", "ZA"]
+
+        for (longitude, latitude, code) in [(2.35, 48.86, "FR"), (-98.58, 39.83, "US"), (138.57, 35.66, "JP")] {
+            let point = CGPoint(x: longitude, y: -latitude).applying(projection)
+            XCTAssertEqual(map.visitedCountry(at: point, in: size, focusedCountry: nil, visited: visited), code)
+        }
+
+        for (longitude, latitude) in [(-0.13, 51.51), (-30.0, 22.0), (28.4, -29.5)] {
+            let point = CGPoint(x: longitude, y: -latitude).applying(projection)
+            XCTAssertNil(map.visitedCountry(at: point, in: size, focusedCountry: nil, visited: visited))
+        }
+        XCTAssertNil(map.visitedCountry(at: .zero, in: .zero, focusedCountry: nil, visited: visited))
+    }
+
+    func testFocusFitsTheMainlandAndFallsBackForUnknownCountry() throws {
+        let map = try XCTUnwrap(WineWorldGeography.bundled)
+        let world = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
+        let france = try XCTUnwrap(map.projection(in: size, focusedCountry: "FR"))
+        let mainland = try XCTUnwrap(map.countries.first { $0.code == "FR" }).mainland
+
+        XCTAssertGreaterThan(france.a, world.a)
+        XCTAssertTrue(CGRect(origin: .zero, size: size).contains(mainland.applying(france)))
+        let paris = CGPoint(x: 2.35, y: -48.86).applying(france)
+        XCTAssertEqual(map.visitedCountry(at: paris, in: size, focusedCountry: "FR", visited: ["FR"]), "FR")
+        let frenchGuiana = CGPoint(x: -53.12, y: -3.94).applying(france)
+        XCTAssertFalse(CGRect(origin: .zero, size: size).contains(frenchGuiana))
+        XCTAssertEqual(map.projection(in: size, focusedCountry: "XX"), world)
+    }
+
+    func testCanvasRendersTheVisitedFillInBothAppearances() throws {
+        let map = try XCTUnwrap(WineWorldGeography.bundled)
+        let projection = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
+        let paris = CGPoint(x: 2.35, y: -48.86).applying(projection)
+        let britain = CGPoint(x: -2.7, y: -54.3).applying(projection)
+        let atlantic = CGPoint(x: -30, y: -22).applying(projection)
+
+        for scheme in [ColorScheme.light, .dark] {
+            let mapView = WineWorldAtlas(visited: ["FR", "US", "JP"])
+                .frame(width: size.width, height: size.height)
+                .background(Brand.canvas)
+                .environment(\.colorScheme, scheme)
+            let renderer = ImageRenderer(content: mapView)
+            let image = try XCTUnwrap(renderer.uiImage)
+            let bitmap = try XCTUnwrap(image.cgImage)
+
+            XCTAssertNotEqual(try pixel(in: bitmap, at: paris), try pixel(in: bitmap, at: britain))
+            XCTAssertNotEqual(try pixel(in: bitmap, at: britain), try pixel(in: bitmap, at: atlantic))
+            XCTAssertNotEqual(try pixel(in: bitmap, at: paris), try pixel(in: bitmap, at: atlantic))
+
+            let attachment = XCTAttachment(image: image)
+            attachment.name = scheme == .light ? "World atlas – light" : "World atlas – dark"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    private func pixel(in image: CGImage, at point: CGPoint) throws -> [UInt8] {
+        let sample = try XCTUnwrap(image.cropping(to: CGRect(x: point.x.rounded(), y: point.y.rounded(),
+                                                            width: 1, height: 1)))
+        var rgba = [UInt8](repeating: 0, count: 4)
+        try rgba.withUnsafeMutableBytes { bytes in
+            let context = try XCTUnwrap(CGContext(data: bytes.baseAddress, width: 1, height: 1, bitsPerComponent: 8,
+                                                   bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.draw(sample, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        }
+        return rgba
+    }
+}
