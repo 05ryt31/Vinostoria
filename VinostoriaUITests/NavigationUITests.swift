@@ -254,7 +254,14 @@ final class NavigationUITests: XCTestCase {
         if !keyboard.waitForExistence(timeout: 3) {
             field.tap()
         }
-        field.typeText(text)
+        field.typeText(String(text.dropLast()))
+        let finalCharacter = String(text.suffix(1))
+        let finalKey = keyboard.keys[finalCharacter]
+        if finalKey.exists {
+            finalKey.tap()
+        } else {
+            field.typeText(finalCharacter)
+        }
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
         if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
             XCTAssertEqual(field.value as? String, text, file: file, line: line)
