@@ -98,6 +98,10 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         client.auth.currentSession?.user.id == ownerID
     }
 
+    func uploadRecordPhoto(_ photo: ScanPhoto, authorization: RecordSaveAuthorization) async throws -> String {
+        try await BottlePhotoStorage(client: client).upload(photo, authorization: authorization)
+    }
+
     func signOut(expectedOwnerID: UUID?) async throws {
         do {
             // Let the SDK migrate any older session format before checking the slot.

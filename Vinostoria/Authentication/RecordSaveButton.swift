@@ -1,26 +1,23 @@
 import SwiftUI
 
 struct RecordSaveButton: View {
-    private let draft: RecordSaveDraft
-    private let save: @MainActor (RecordSaveAuthorization) async throws -> Void
-    @State private var gate: RecordSaveGate
-
-    init(
-        authentication: AuthenticationSession,
-        draft: RecordSaveDraft,
-        save: @escaping @MainActor (RecordSaveAuthorization) async throws -> Void
-    ) {
-        self.draft = draft
-        self.save = save
-        _gate = State(initialValue: RecordSaveGate(authentication: authentication))
-    }
+    let gate: RecordSaveGate
+    let draft: RecordSaveDraft
+    let isReady: Bool
+    let save: @MainActor (RecordSaveAuthorization) async throws -> Void
 
     var body: some View {
-        Button("記録を保存") {
+        Button {
             Task { await gate.requestSave(draft: draft, perform: save) }
+        } label: {
+            Text("保存する")
+                .foregroundStyle(Brand.burgundy)
+                .frame(maxWidth: .infinity)
         }
         .buttonStyle(.glassProminent)
-        .disabled(gate.isBusy)
+        .tint(Brand.gold)
+        .disabled(!isReady || gate.isBusy)
+        .accessibilityIdentifier("record.save")
         .sheet(item: prompt) { request in
             SaveLoginPrompt(gate: gate, promptID: request.id)
                 .interactiveDismissDisabled(gate.isAuthorizing)

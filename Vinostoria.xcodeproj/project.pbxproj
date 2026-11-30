@@ -39,6 +39,10 @@
 		A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01F00000000000000000003 /* WineIdentificationTests.swift */; };
 		A02700000000000000000011 /* ScanStoryReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000001 /* ScanStoryReader.swift */; };
 		A02700000000000000000012 /* WineStoryEdition.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000002 /* WineStoryEdition.swift */; };
+		A02800000000000000000011 /* WineRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000001 /* WineRecord.swift */; };
+		A02800000000000000000012 /* WineRecordWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000002 /* WineRecordWriter.swift */; };
+		A02800000000000000000013 /* QuickRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000003 /* QuickRecordView.swift */; };
+		A02800000000000000000014 /* WineRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02800000000000000000004 /* WineRecordTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,6 +102,10 @@
 		A01F00000000000000000004 /* WineCatalogClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineCatalogClient.swift; sourceTree = "<group>"; };
 		A02700000000000000000001 /* ScanStoryReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStoryReader.swift; sourceTree = "<group>"; };
 		A02700000000000000000002 /* WineStoryEdition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineStoryEdition.swift; sourceTree = "<group>"; };
+		A02800000000000000000001 /* WineRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecord.swift; sourceTree = "<group>"; };
+		A02800000000000000000002 /* WineRecordWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordWriter.swift; sourceTree = "<group>"; };
+		A02800000000000000000003 /* QuickRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickRecordView.swift; sourceTree = "<group>"; };
+		A02800000000000000000004 /* WineRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRecordTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,6 +128,7 @@
 				A01D00000000000000000015 /* Authentication */,
 				A72A4B96CC4F3C65D7740865 /* DesignSystem */,
 				F205BB3A2264500437A2FF0C /* Previews */,
+				A02800000000000000000020 /* Record */,
 				A01E00000000000000000021 /* Scan */,
 				A01D00000000000000000017 /* Info.plist */,
 				A01C00000000000000000003 /* Info-Simulator-Debug.plist */,
@@ -207,6 +216,7 @@
 				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
 				A01E00000000000000000005 /* ScanPhotoTests.swift */,
 				A01F00000000000000000003 /* WineIdentificationTests.swift */,
+				A02800000000000000000004 /* WineRecordTests.swift */,
 				A01C00000000000000000004 /* SupabaseSessionRecoveryTests.swift */,
 			);
 			path = VinostoriaTests;
@@ -235,6 +245,16 @@
 				A01C00000000000000000002 /* Example.xcconfig */,
 			);
 			path = Config;
+			sourceTree = "<group>";
+		};
+		A02800000000000000000020 /* Record */ = {
+			isa = PBXGroup;
+			children = (
+				A02800000000000000000001 /* WineRecord.swift */,
+				A02800000000000000000002 /* WineRecordWriter.swift */,
+				A02800000000000000000003 /* QuickRecordView.swift */,
+			);
+			path = Record;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -387,6 +407,9 @@
 				A01F00000000000000000011 /* ScanIdentificationView.swift in Sources */,
 				A02700000000000000000011 /* ScanStoryReader.swift in Sources */,
 				A02700000000000000000012 /* WineStoryEdition.swift in Sources */,
+				A02800000000000000000011 /* WineRecord.swift in Sources */,
+				A02800000000000000000012 /* WineRecordWriter.swift in Sources */,
+				A02800000000000000000013 /* QuickRecordView.swift in Sources */,
 				5A5ADE159F7B7600016722AA /* VinostoriaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -399,6 +422,7 @@
 				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
 				A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */,
 				A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */,
+				A02800000000000000000014 /* WineRecordTests.swift in Sources */,
 				A01C0000000000000000000C /* SupabaseSessionRecoveryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
