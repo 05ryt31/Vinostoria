@@ -1,6 +1,13 @@
-import { createRemoteJWKSet, customFetch, jwtVerify } from "npm:jose@6.2.18";
+import {
+  createRemoteJWKSet,
+  customFetch,
+  importPKCS8,
+  jwtVerify,
+  SignJWT,
+} from "npm:jose@6.2.18";
 
 const appleIssuer = "https://appleid.apple.com";
+const clientSecretLifetimeSeconds = 300;
 const timeoutMilliseconds = 5_000;
 
 type AppleRevocationFailure =
@@ -25,9 +32,11 @@ type AppleRevocationRequest = {
   expectedAppleSubject: string;
 };
 
-type AppleClientCredentials = {
+export type AppleClientCredentials = {
   clientID: string;
-  clientSecret: string;
+  teamID: string;
+  keyID: string;
+  privateKeyPEM: string;
 };
 
 type RevocableToken = {
@@ -35,37 +44,7 @@ type RevocableToken = {
   hint: "refresh_token" | "access_token";
 };
 
-export async function revokeAppleAuthorization(
-  request: AppleRevocationRequest,
-  credentials: AppleClientCredentials,
-  fetcher: typeof fetch = fetch,
-): Promise<void> {
-  if (
-    !request.authorizationCode.trim() ||
-    request.authorizationCode.length > 4_096 ||
-    !request.expectedAppleSubject.trim()
-  ) {
-    throw new AppleRevocationError("invalid_request");
-  }
-  if (!credentials.clientID.trim() || !credentials.clientSecret.trim()) {
-    throw new AppleRevocationError("invalid_configuration");
-  }
-
-  const client = {
-    client_id: credentials.clientID,
-    client_secret: credentials.clientSecret,
-  };
-  const exchange = await postToApple(
-    "token",
-    {
-      ...client,
-      code: request.authorizationCode,
-      grant_type: "authorization_code",
-    },
-    fetcher,
-  );
-  const { idToken, revocableToken } = await readTokenResponse(exchange);
-
+export function createAppleAuthorizationRevoker(fetcher: typeof fetch = fetch) {
   const keys = createRemoteJWKSet(new URL("/auth/keys", appleIssuer), {
     timeoutDuration: timeoutMilliseconds,
     [customFetch]: async (url, options) => {
@@ -78,31 +57,90 @@ export async function revokeAppleAuthorization(
     },
   });
 
-  const { payload } = await jwtVerify(idToken, keys, {
-    algorithms: ["RS256"],
-    issuer: appleIssuer,
-    audience: credentials.clientID,
-    requiredClaims: ["exp", "sub"],
-  }).catch((error: unknown) => {
-    if (error instanceof AppleRevocationError) throw error;
-    throw new AppleRevocationError("invalid_identity");
-  });
-  if (payload.aud !== credentials.clientID) {
-    throw new AppleRevocationError("invalid_identity");
-  }
-  if (payload.sub !== request.expectedAppleSubject) {
-    throw new AppleRevocationError("different_apple_account");
-  }
+  return async (
+    request: AppleRevocationRequest,
+    credentials: AppleClientCredentials,
+  ): Promise<void> => {
+    if (
+      !request.authorizationCode.trim() ||
+      request.authorizationCode.length > 4_096 ||
+      !request.expectedAppleSubject.trim()
+    ) {
+      throw new AppleRevocationError("invalid_request");
+    }
 
-  await postToApple(
-    "revoke",
-    {
-      ...client,
-      token: revocableToken.value,
-      token_type_hint: revocableToken.hint,
-    },
-    fetcher,
-  );
+    const client = {
+      client_id: credentials.clientID,
+      client_secret: await createAppleClientSecret(credentials),
+    };
+    const exchange = await postToApple(
+      "token",
+      {
+        ...client,
+        code: request.authorizationCode,
+        grant_type: "authorization_code",
+      },
+      fetcher,
+    );
+    const { idToken, revocableToken } = await readTokenResponse(exchange);
+
+    const { payload } = await jwtVerify(idToken, keys, {
+      algorithms: ["RS256"],
+      issuer: appleIssuer,
+      audience: credentials.clientID,
+      requiredClaims: ["exp", "sub"],
+    }).catch((error: unknown) => {
+      if (error instanceof AppleRevocationError) throw error;
+      throw new AppleRevocationError("invalid_identity");
+    });
+    if (payload.aud !== credentials.clientID) {
+      throw new AppleRevocationError("invalid_identity");
+    }
+    if (payload.sub !== request.expectedAppleSubject) {
+      throw new AppleRevocationError("different_apple_account");
+    }
+
+    await postToApple(
+      "revoke",
+      {
+        ...client,
+        token: revocableToken.value,
+        token_type_hint: revocableToken.hint,
+      },
+      fetcher,
+    );
+  };
+}
+
+export const revokeAppleAuthorization = createAppleAuthorizationRevoker();
+
+async function createAppleClientSecret({
+  clientID,
+  teamID,
+  keyID,
+  privateKeyPEM,
+}: AppleClientCredentials): Promise<string> {
+  if (
+    !clientID || !/^[A-Za-z0-9.-]+$/.test(clientID) ||
+    !/^[A-Z0-9]{10}$/.test(teamID) ||
+    !/^[A-Z0-9]{10}$/.test(keyID)
+  ) {
+    throw new AppleRevocationError("invalid_configuration");
+  }
+  try {
+    const key = await importPKCS8(privateKeyPEM.trim(), "ES256");
+    const issuedAt = Math.floor(Date.now() / 1_000);
+    return await new SignJWT()
+      .setProtectedHeader({ alg: "ES256", kid: keyID })
+      .setIssuer(teamID)
+      .setSubject(clientID)
+      .setAudience(appleIssuer)
+      .setIssuedAt(issuedAt)
+      .setExpirationTime(issuedAt + clientSecretLifetimeSeconds)
+      .sign(key);
+  } catch {
+    throw new AppleRevocationError("invalid_configuration");
+  }
 }
 
 async function postToApple(

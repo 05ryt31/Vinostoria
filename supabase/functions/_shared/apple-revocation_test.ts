@@ -1,15 +1,24 @@
 import assert from "node:assert/strict";
-import { exportJWK, generateKeyPair, SignJWT } from "npm:jose@6.2.18";
+import {
+  exportJWK,
+  exportPKCS8,
+  generateKeyPair,
+  jwtVerify,
+  SignJWT,
+} from "npm:jose@6.2.18";
 import {
   AppleRevocationError,
-  revokeAppleAuthorization,
+  createAppleAuthorizationRevoker,
 } from "./apple-revocation.ts";
 
 const issuer = "https://appleid.apple.com";
 const signingKeyID = "test-signing-key";
+const clientKey = await generateKeyPair("ES256", { extractable: true });
 const credentials = {
   clientID: "test.example.app",
-  clientSecret: "fixture-only",
+  teamID: "TESTTEAM01",
+  keyID: "TESTKEY001",
+  privateKeyPEM: await exportPKCS8(clientKey.privateKey),
 };
 const request = {
   authorizationCode: "native-code-fixture",
@@ -73,7 +82,7 @@ function providerStub(
 
     switch (url.pathname) {
       case "/auth/token":
-        return Promise.resolve(exchange);
+        return Promise.resolve(exchange.clone());
       case "/auth/keys":
         return jwks instanceof Error
           ? Promise.reject(jwks)
@@ -86,7 +95,10 @@ function providerStub(
         return Promise.reject(new Error("Unexpected provider path"));
     }
   };
-  return { calls, fetcher };
+  return {
+    calls,
+    revokeAppleAuthorization: createAppleAuthorizationRevoker(fetcher),
+  };
 }
 
 function failure(code: AppleRevocationError["code"]) {
@@ -96,9 +108,32 @@ function failure(code: AppleRevocationError["code"]) {
 }
 
 Deno.test("revokes the linked account's refresh token after verification", async () => {
-  const { calls, fetcher } = providerStub(await exchangeResponse());
+  const { calls, revokeAppleAuthorization } = providerStub(
+    await exchangeResponse(),
+  );
+  const before = Math.floor(Date.now() / 1_000);
 
-  await revokeAppleAuthorization(request, credentials, fetcher);
+  await revokeAppleAuthorization(request, credentials);
+
+  const clientSecret = calls[0]?.body.client_secret;
+  assert.ok(clientSecret);
+  const { payload, protectedHeader } = await jwtVerify(
+    clientSecret,
+    clientKey.publicKey,
+    {
+      algorithms: ["ES256"],
+      issuer: credentials.teamID,
+      subject: credentials.clientID,
+      audience: issuer,
+      requiredClaims: ["iat", "exp"],
+    },
+  );
+  assert.deepEqual(protectedHeader, { alg: "ES256", kid: credentials.keyID });
+  assert.equal(payload.aud, issuer);
+  assert.ok(typeof payload.iat === "number");
+  assert.ok(payload.iat >= before);
+  assert.ok(payload.iat <= Math.floor(Date.now() / 1_000));
+  assert.equal(payload.exp, payload.iat + 300);
 
   assert.deepEqual(calls, [
     {
@@ -106,7 +141,7 @@ Deno.test("revokes the linked account's refresh token after verification", async
       method: "POST",
       body: {
         client_id: credentials.clientID,
-        client_secret: credentials.clientSecret,
+        client_secret: clientSecret,
         code: request.authorizationCode,
         grant_type: "authorization_code",
       },
@@ -117,7 +152,7 @@ Deno.test("revokes the linked account's refresh token after verification", async
       method: "POST",
       body: {
         client_id: credentials.clientID,
-        client_secret: credentials.clientSecret,
+        client_secret: clientSecret,
         token: "refresh-fixture",
         token_type_hint: "refresh_token",
       },
@@ -125,24 +160,64 @@ Deno.test("revokes the linked account's refresh token after verification", async
   ]);
 });
 
+Deno.test("reuses Apple's public keys across revocations", async () => {
+  const { calls, revokeAppleAuthorization } = providerStub(
+    await exchangeResponse(),
+  );
+
+  await revokeAppleAuthorization(request, credentials);
+  await revokeAppleAuthorization(
+    { ...request, authorizationCode: "another-code-fixture" },
+    credentials,
+  );
+
+  assert.deepEqual(calls.map(({ path }) => path), [
+    "/auth/token",
+    "/auth/keys",
+    "/auth/revoke",
+    "/auth/token",
+    "/auth/revoke",
+  ]);
+});
+
+Deno.test("invalid Apple signing configuration fails before any provider request", async () => {
+  const { calls, revokeAppleAuthorization } = providerStub(
+    await exchangeResponse(),
+  );
+  const fixtures = [
+    { clientID: "" },
+    { teamID: "not-a-team" },
+    { keyID: "not-a-key" },
+    { privateKeyPEM: "" },
+    { privateKeyPEM: "malformed-key" },
+  ];
+  for (const fixture of fixtures) {
+    await assert.rejects(
+      revokeAppleAuthorization(request, { ...credentials, ...fixture }),
+      failure("invalid_configuration"),
+    );
+  }
+  assert.deepEqual(calls, []);
+});
+
 Deno.test("uses the access token if Apple supplied no refresh token", async () => {
-  const { calls, fetcher } = providerStub(
+  const { calls, revokeAppleAuthorization } = providerStub(
     await exchangeResponse({}, { accessTokenOnly: true }),
   );
 
-  await revokeAppleAuthorization(request, credentials, fetcher);
+  await revokeAppleAuthorization(request, credentials);
 
   assert.equal(calls.at(-1)?.body.token, "access-fixture");
   assert.equal(calls.at(-1)?.body.token_type_hint, "access_token");
 });
 
 Deno.test("never revokes authorization for a different signed Apple account", async () => {
-  const { calls, fetcher } = providerStub(
+  const { calls, revokeAppleAuthorization } = providerStub(
     await exchangeResponse({ sub: "another-account" }),
   );
 
   await assert.rejects(
-    revokeAppleAuthorization(request, credentials, fetcher),
+    revokeAppleAuthorization(request, credentials),
     failure("different_apple_account"),
   );
   assert.deepEqual(calls.map((call) => call.path), [
@@ -164,12 +239,12 @@ Deno.test("never revokes authorization for an untrusted identity token", async (
   ];
   for (const { label, claims, fakeSignature } of fixtures) {
     await test.step(label, async () => {
-      const { calls, fetcher } = providerStub(
+      const { calls, revokeAppleAuthorization } = providerStub(
         await exchangeResponse(claims, { fakeSignature }),
       );
 
       await assert.rejects(
-        revokeAppleAuthorization(request, credentials, fetcher),
+        revokeAppleAuthorization(request, credentials),
         failure("invalid_identity"),
       );
       assert.ok(calls.some((call) => call.path === "/auth/keys"));
@@ -179,34 +254,39 @@ Deno.test("never revokes authorization for an untrusted identity token", async (
 });
 
 Deno.test("a rejected authorization code never proceeds to token revocation", async () => {
-  const { calls, fetcher } = providerStub(
+  const { calls, revokeAppleAuthorization } = providerStub(
     Response.json({ error: "invalid_grant" }, { status: 400 }),
   );
 
   await assert.rejects(
-    revokeAppleAuthorization(request, credentials, fetcher),
+    revokeAppleAuthorization(request, credentials),
     failure("authorization_rejected"),
   );
   assert.deepEqual(calls.map((call) => call.path), ["/auth/token"]);
 });
 
 Deno.test("an incomplete token response never proceeds to token revocation", async () => {
-  const { calls, fetcher } = providerStub(Response.json({ id_token: null }));
+  const { calls, revokeAppleAuthorization } = providerStub(
+    Response.json({ id_token: null }),
+  );
 
   await assert.rejects(
-    revokeAppleAuthorization(request, credentials, fetcher),
+    revokeAppleAuthorization(request, credentials),
     failure("invalid_token_response"),
   );
   assert.deepEqual(calls.map((call) => call.path), ["/auth/token"]);
 });
 
 Deno.test("a JWKS network failure stops before token revocation", async () => {
-  const { calls, fetcher } = providerStub(await exchangeResponse(), {
-    jwks: new Error("opaque provider error"),
-  });
+  const { calls, revokeAppleAuthorization } = providerStub(
+    await exchangeResponse(),
+    {
+      jwks: new Error("opaque provider error"),
+    },
+  );
 
   await assert.rejects(
-    revokeAppleAuthorization(request, credentials, fetcher),
+    revokeAppleAuthorization(request, credentials),
     failure("apple_unavailable"),
   );
   assert.deepEqual(calls.map((call) => call.path), [
@@ -225,12 +305,15 @@ Deno.test("Apple failure responses cannot be mistaken for successful revocation"
     ] as const
   ) {
     await test.step(String(status), async () => {
-      const { calls, fetcher } = providerStub(await exchangeResponse(), {
-        revoke: new Response("opaque provider response", { status }),
-      });
+      const { calls, revokeAppleAuthorization } = providerStub(
+        await exchangeResponse(),
+        {
+          revoke: new Response("opaque provider response", { status }),
+        },
+      );
 
       await assert.rejects(
-        revokeAppleAuthorization(request, credentials, fetcher),
+        revokeAppleAuthorization(request, credentials),
         failure(code),
       );
       assert.deepEqual(calls.map((call) => call.path), [
