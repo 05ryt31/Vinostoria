@@ -59,7 +59,7 @@ struct GrapeGuide: View {
         let attempt: Int
     }
 
-    private enum State {
+    private enum LoadState {
         case loading
         case loaded(Set<String>)
         case failed
@@ -71,10 +71,10 @@ struct GrapeGuide: View {
 
     @State private var attempt = 0
     @State private var loadedRequest: Request?
-    @State private var state: State = .loading
+    @State private var state: LoadState = .loading
 
     private var request: Request { Request(revision: readRevision, attempt: attempt) }
-    private var currentState: State { loadedRequest == request ? state : .loading }
+    private var currentState: LoadState { loadedRequest == request ? state : .loading }
 
     var body: some View {
         List {
