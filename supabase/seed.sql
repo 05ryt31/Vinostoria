@@ -24,22 +24,33 @@ insert into public.grape_varieties (slug, name, name_ja)
 values ('pinot-noir', 'Pinot Noir', 'ピノ・ノワール')
 on conflict (slug) do nothing;
 
-insert into public.wines (producer_id, region_id, slug, name, name_ja, vintage)
-select producer.id, region.id, 'bourgogne-couvent-des-jacobins-rouge',
-    'Bourgogne Couvent des Jacobins Rouge', 'ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ', 2021
-from public.producers as producer
-join public.regions as region on region.country_code = 'FR' and region.depth = 1 and region.slug = 'bourgogne'
-where producer.slug = 'louis-jadot'
-on conflict (producer_id, slug, vintage) do nothing;
+insert into public.wine_cuvees (producer_id, slug, name, name_ja)
+select producer.id, cuvee.slug, cuvee.name, cuvee.name_ja
+from (values
+    ('louis-jadot', 'bourgogne-couvent-des-jacobins-rouge',
+        'Bourgogne Couvent des Jacobins Rouge', 'ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ'),
+    ('au-bon-climat', 'santa-barbara-county-pinot-noir',
+        'Santa Barbara County Pinot Noir', 'サンタ・バーバラ・カウンティ ピノ・ノワール')
+) as cuvee(producer_slug, slug, name, name_ja)
+join public.producers as producer on producer.slug = cuvee.producer_slug
+on conflict (producer_id, slug) do nothing;
 
-insert into public.wines (producer_id, region_id, slug, name, name_ja, vintage)
-select producer.id, region.id, 'santa-barbara-county-pinot-noir',
-    'Santa Barbara County Pinot Noir', 'サンタ・バーバラ・カウンティ ピノ・ノワール', 2022
-from public.producers as producer
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2021
+from public.wine_cuvees as cuvee
+join public.regions as region on region.country_code = 'FR' and region.depth = 1 and region.slug = 'bourgogne'
+join public.producers as producer on producer.id = cuvee.producer_id and producer.slug = 'louis-jadot'
+where cuvee.slug = 'bourgogne-couvent-des-jacobins-rouge'
+on conflict (cuvee_id, vintage_key) do nothing;
+
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2022
+from public.wine_cuvees as cuvee
 join public.regions as root on root.country_code = 'US' and root.depth = 1 and root.slug = 'california'
 join public.regions as region on region.parent_region_id = root.id and region.slug = 'santa-barbara-county'
-where producer.slug = 'au-bon-climat'
-on conflict (producer_id, slug, vintage) do nothing;
+join public.producers as producer on producer.id = cuvee.producer_id and producer.slug = 'au-bon-climat'
+where cuvee.slug = 'santa-barbara-county-pinot-noir'
+on conflict (cuvee_id, vintage_key) do nothing;
 
 insert into public.wine_grapes (wine_id, grape_id)
 select wine.id, grape.id

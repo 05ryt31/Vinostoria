@@ -63,8 +63,8 @@ select throws_ok(
 
 select lives_ok(
     $$
-        insert into public.wine_records (wine_id, photo_path, stars, tasted_on)
-        select id, 'a0000000-0000-4000-8000-000000000001/catalog.jpg', 5, date '2026-11-28'
+        insert into public.wine_records (cuvee_id, wine_id, harvest_year, photo_path, stars, tasted_on)
+        select cuvee_id, id, vintage, 'a0000000-0000-4000-8000-000000000001/catalog.jpg', 5, date '2026-11-28'
         from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge'
     $$,
     'an authenticated guest can save their own identified wine with a star rating and no optional inputs'

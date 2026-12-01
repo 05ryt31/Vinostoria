@@ -1,6 +1,20 @@
 import Foundation
 import Vision
 
+enum WineVintage: Equatable, Sendable {
+    case unknown
+    case year(Int)
+    case nonVintage
+
+    init(catalogYear: Int?, isNonVintage: Bool) {
+        if let catalogYear {
+            self = .year(catalogYear)
+        } else {
+            self = isNonVintage ? .nonVintage : .unknown
+        }
+    }
+}
+
 struct WineLabelReading: Equatable, Sendable {
     let lines: [String]
     let vintage: Int?
@@ -60,6 +74,35 @@ struct WineCatalogMatch: Decodable, Equatable, Identifiable, Sendable {
     let vintage: Int?
     let region: String
     let isExact: Bool
+    let cuveeID: UUID?
+    let availableVintages: [AvailableWineVintage]?
+    private let nonVintage: Bool?
+
+    var wineVintage: WineVintage {
+        WineVintage(catalogYear: vintage, isNonVintage: nonVintage == true)
+    }
+
+    init(
+        id: UUID,
+        producer: String,
+        wineName: String,
+        vintage: Int?,
+        region: String,
+        isExact: Bool,
+        cuveeID: UUID? = nil,
+        isNonVintage: Bool? = nil,
+        availableVintages: [AvailableWineVintage]? = nil
+    ) {
+        self.id = id
+        self.producer = producer
+        self.wineName = wineName
+        self.vintage = vintage
+        self.region = region
+        self.isExact = isExact
+        self.cuveeID = cuveeID
+        self.availableVintages = availableVintages
+        nonVintage = isNonVintage
+    }
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -68,6 +111,25 @@ struct WineCatalogMatch: Decodable, Equatable, Identifiable, Sendable {
         case vintage
         case region
         case isExact = "is_exact"
+        case cuveeID = "cuvee_id"
+        case nonVintage = "is_non_vintage"
+        case availableVintages = "available_vintages"
+    }
+}
+
+struct AvailableWineVintage: Decodable, Equatable, Sendable {
+    let id: UUID
+    let vintage: Int?
+    let region: String
+    private let isNonVintage: Bool
+
+    var wineVintage: WineVintage {
+        WineVintage(catalogYear: vintage, isNonVintage: isNonVintage)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, vintage, region
+        case isNonVintage = "is_non_vintage"
     }
 }
 
@@ -86,9 +148,35 @@ struct WineIdentificationFallback: Equatable, Sendable {
         ManualScanWineDraft(vintage: reading?.vintage)
     }
 
-    func draftForDifferentVintage(from candidate: WineCatalogMatch) -> ManualScanWineDraft? {
-        guard let vintage = reading?.vintage, candidate.vintage != vintage else { return nil }
-        return ManualScanWineDraft(wineName: candidate.wineName, producer: candidate.producer, vintage: vintage)
+    func draftForVintageConfirmation(from candidate: WineCatalogMatch) -> ManualScanWineDraft? {
+        if let year = reading?.vintage, candidate.wineVintage == .year(year) { return nil }
+        return ManualScanWineDraft(wineName: candidate.wineName, producer: candidate.producer, vintage: reading?.vintage)
+    }
+
+    func confirm(_ wine: ManualScanWine, for candidateID: UUID) -> ScannedWineIdentity {
+        guard let selected = candidates.first(where: { $0.id == candidateID }),
+              let cuveeID = selected.cuveeID,
+              wine.wineName == selected.wineName.trimmingCharacters(in: .whitespacesAndNewlines),
+              wine.producer == selected.producer.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            return .manual(wine)
+        }
+
+        let exact: (id: UUID, region: String)?
+        if wine.vintage == .unknown {
+            exact = nil
+        } else if let variants = selected.availableVintages {
+            exact = variants.first { $0.wineVintage == wine.vintage }.map { ($0.id, $0.region) }
+        } else {
+            exact = candidates.first {
+                $0.cuveeID == cuveeID && $0.wineVintage == wine.vintage
+            }.map { ($0.id, $0.region) }
+        }
+        return ScannedWineIdentity(
+            wineName: wine.wineName,
+            producer: wine.producer,
+            region: exact?.region,
+            recordIdentity: .catalog(cuveeID: cuveeID, wineID: exact?.id, vintage: wine.vintage)
+        )
     }
 }
 
@@ -96,6 +184,68 @@ struct ManualScanWineDraft: Equatable {
     var wineName = ""
     var producer = ""
     var vintage: Int?
+}
+
+struct ManualScanWine: Equatable, Sendable {
+    let wineName: String
+    let producer: String
+    let vintage: WineVintage
+
+    init?(wineName: String, producer: String, vintageText: String, isNonVintage: Bool = false) {
+        let name = wineName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let maker = producer.trimmingCharacters(in: .whitespacesAndNewlines)
+        let year = vintageText.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard !name.isEmpty, !maker.isEmpty else { return nil }
+        self.wineName = name
+        self.producer = maker
+
+        if isNonVintage {
+            vintage = .nonVintage
+        } else if year.isEmpty {
+            vintage = .unknown
+        } else {
+            guard let value = Int(year.precomposedStringWithCompatibilityMapping),
+                  (1...9999).contains(value) else { return nil }
+            vintage = .year(value)
+        }
+    }
+}
+
+enum ScannedWineRecordIdentity: Equatable, Sendable {
+    case catalog(cuveeID: UUID, wineID: UUID?, vintage: WineVintage)
+    case manual(wineName: String, producer: String, vintage: WineVintage)
+
+    var vintage: WineVintage {
+        switch self {
+        case .catalog(_, _, let vintage), .manual(_, _, let vintage): vintage
+        }
+    }
+}
+
+struct ScannedWineIdentity: Equatable, Sendable {
+    let wineName: String
+    let producer: String
+    let region: String?
+    let recordIdentity: ScannedWineRecordIdentity
+
+    var vintage: WineVintage { recordIdentity.vintage }
+
+    static func catalog(_ match: WineCatalogMatch) -> Self {
+        let vintage = match.wineVintage
+        let identity: ScannedWineRecordIdentity
+        if let cuveeID = match.cuveeID {
+            identity = .catalog(cuveeID: cuveeID, wineID: vintage == .unknown ? nil : match.id, vintage: vintage)
+        } else {
+            identity = .manual(wineName: match.wineName, producer: match.producer, vintage: vintage)
+        }
+        return Self(wineName: match.wineName, producer: match.producer, region: match.region, recordIdentity: identity)
+    }
+
+    static func manual(_ wine: ManualScanWine) -> Self {
+        Self(wineName: wine.wineName, producer: wine.producer, region: nil,
+            recordIdentity: .manual(wineName: wine.wineName, producer: wine.producer, vintage: wine.vintage))
+    }
 }
 
 enum WineIdentificationResult: Equatable, Sendable {

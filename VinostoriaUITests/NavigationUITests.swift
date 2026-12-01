@@ -183,12 +183,8 @@ final class NavigationUITests: XCTestCase {
         let producer = app.textFields["scan.producer"]
         let vintage = app.textFields["scan.vintage"]
         XCTAssertEqual(vintage.value as? String, "2021")
-        name.tap()
-        name.typeText("Test Pinot")
-        producer.tap()
-        producer.typeText("Test Maison")
-        XCTAssertEqual(name.value as? String, "Test Pinot")
-        XCTAssertEqual(producer.value as? String, "Test Maison")
+        enter("Test Pinot", in: name)
+        enter("Test Maison", in: producer)
 
         let back = app.buttons["scan.backToCandidates"]
         guard back.waitForExistence(timeout: 5) else {
@@ -224,19 +220,19 @@ final class NavigationUITests: XCTestCase {
 
         manual.tap()
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        name.tap()
-        name.typeText("Test Pinot")
+        enter("Test Pinot", in: name)
         back.tap()
 
         let differentVintage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-            "scan.candidate.", "2020"
+            "scan.candidate.", "ラフォーレ"
         )).firstMatch
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
 
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        XCTAssertEqual(name.value as? String, "ブルゴーニュ ピノ・ノワール ラフォーレ")
         XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
         back.tap()
 
@@ -276,6 +272,27 @@ final class NavigationUITests: XCTestCase {
         let close = app.buttons["scan.close"]
         XCTAssertTrue(close.exists, file: file, line: line)
         XCTAssertGreaterThan(close.frame.midX, app.frame.midX, file: file, line: line)
+    }
+
+    @MainActor
+    private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let keyboard = XCUIApplication().keyboards.firstMatch
+        field.tap()
+        if !keyboard.waitForExistence(timeout: 3) {
+            field.tap()
+        }
+        field.typeText(String(text.dropLast()))
+        let finalCharacter = String(text.suffix(1))
+        let finalKey = keyboard.keys[finalCharacter]
+        if finalKey.exists {
+            finalKey.tap()
+        } else {
+            field.typeText(finalCharacter)
+        }
+        let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
+        if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
+            XCTAssertEqual(field.value as? String, text, file: file, line: line)
+        }
     }
 
     @MainActor

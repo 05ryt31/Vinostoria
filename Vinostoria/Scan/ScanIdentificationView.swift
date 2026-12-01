@@ -13,7 +13,12 @@ struct BottleScanFlow: View {
 
     private enum ManualEntryRoute: Hashable {
         case unmatched
-        case differentVintage(UUID)
+        case confirmingCandidate(UUID)
+    }
+
+    private enum ManualEntryAction {
+        case backToCandidates
+        case confirm
     }
 
     let ownerID: UUID
@@ -23,6 +28,8 @@ struct BottleScanFlow: View {
     @State private var mode: ScanMode = .bottle
     @State private var phase: Phase = .capturing
     @State private var manualFields: [ManualEntryRoute: ManualScanWineFields] = [:]
+    @FocusState private var focusedManualField: ManualEntryField?
+    @State private var pendingManualAction: ManualEntryAction?
 
     var body: some View {
         switch phase {
@@ -50,10 +57,10 @@ struct BottleScanFlow: View {
                     .foregroundStyle(Brand.mutedInk)
                 bottleImage(photo)
                 ForEach(fallback.candidates) { candidate in
-                    let suggestedDraft = fallback.draftForDifferentVintage(from: candidate)
+                    let suggestedDraft = fallback.draftForVintageConfirmation(from: candidate)
                     Button {
                         if let suggestedDraft {
-                            openManualEntry(photo, fallback, route: .differentVintage(candidate.id), prefill: suggestedDraft)
+                            openManualEntry(photo, fallback, route: .confirmingCandidate(candidate.id), prefill: suggestedDraft)
                         } else {
                             phase = .story(photo, .catalog(candidate))
                         }
@@ -88,7 +95,7 @@ struct BottleScanFlow: View {
             }
         case .entering(let photo, let fallback, let route):
             let backToCandidates: (() -> Void)? = fallback.candidates.isEmpty ? nil : {
-                phase = .choosing(photo, fallback)
+                finishManualEditing(with: .backToCandidates)
             }
             page("ワインの名前を入力", id: "scan.manualEntry", backToCandidates: backToCandidates) {
                 switch (fallback.reason, route) {
@@ -101,9 +108,14 @@ struct BottleScanFlow: View {
                 case (.unavailable, _):
                     Text("ワインを照合できませんでした。写真を見ながら入力できます。")
                         .foregroundStyle(Brand.mutedInk)
-                case (.uncertain, .differentVintage):
-                    Text("ラベルから読み取った年と、候補の年が異なります。写真を見ながら確認してください。")
-                        .foregroundStyle(Brand.mutedInk)
+                case (.uncertain, .confirmingCandidate):
+                    if fallback.reading?.vintage == nil {
+                        Text("ラベルを見て、収穫年が分かれば入力してください。")
+                            .foregroundStyle(Brand.mutedInk)
+                    } else {
+                        Text("ラベルから読み取った年と、候補の年が異なります。写真を見ながら確認してください。")
+                            .foregroundStyle(Brand.mutedInk)
+                    }
                 case (.uncertain, .unmatched):
                     EmptyView()
                 }
@@ -111,10 +123,18 @@ struct BottleScanFlow: View {
                 if let fields = manualFields[route] {
                     ManualScanWineForm(
                         fields: fields,
+                        focus: $focusedManualField,
                         nameHints: fallback.reading?.nameHints ?? []
-                    ) { wine in
-                        phase = .story(photo, .manual(wine))
+                    ) {
+                        finishManualEditing(with: .confirm)
                     }
+                }
+            }
+            .onChange(of: focusedManualField) { _, focusedField in
+                guard let pendingManualAction else { return }
+                self.pendingManualAction = nil
+                if focusedField == nil {
+                    applyManualAction(pendingManualAction)
                 }
             }
         case .story(let photo, let wine):
@@ -191,6 +211,31 @@ struct BottleScanFlow: View {
         phase = .entering(photo, fallback, route: route)
     }
 
+    private func finishManualEditing(with action: ManualEntryAction) {
+        guard pendingManualAction == nil else { return }
+        if focusedManualField == nil {
+            applyManualAction(action)
+        } else {
+            pendingManualAction = action
+            focusedManualField = nil
+        }
+    }
+
+    private func applyManualAction(_ action: ManualEntryAction) {
+        guard case .entering(let photo, let fallback, let route) = phase else { return }
+        switch action {
+        case .backToCandidates:
+            phase = .choosing(photo, fallback)
+        case .confirm:
+            guard let wine = manualFields[route]?.validatedWine else { return }
+            let identity: ScannedWineIdentity = switch route {
+            case .unmatched: .manual(wine)
+            case .confirmingCandidate(let id): fallback.confirm(wine, for: id)
+            }
+            phase = .story(photo, identity)
+        }
+    }
+
     private func identify(_ photo: ScanPhoto) async {
         guard let result = try? await identification.identify(photo), !Task.isCancelled,
               case .identifying(let active) = phase, active.id == photo.id else { return }
@@ -208,60 +253,33 @@ struct BottleScanFlow: View {
     }
 }
 
-private enum ScannedWineIdentity {
-    case catalog(WineCatalogMatch)
-    case manual(ManualScanWine)
-
-    var label: (wineName: String, producer: String, vintage: Int?, region: String?) {
-        switch self {
-        case .catalog(let match):
-            (match.wineName, match.producer, match.vintage, match.region)
-        case .manual(let wine):
-            (wine.wineName, wine.producer, wine.vintage, nil)
-        }
-    }
-}
-
 private struct ScanWineDetails: View {
     let wine: ScannedWineIdentity
     let titleStyle: Font.TextStyle
 
     var body: some View {
-        let details = wine.label
         VStack(alignment: .leading, spacing: 6) {
-            Text(details.producer)
+            Text(wine.producer)
                 .font(.subheadline)
                 .foregroundStyle(Brand.mutedInk)
-            Text(details.wineName)
+            Text(wine.wineName)
                 .font(Brand.heading(titleStyle))
                 .foregroundStyle(Brand.primaryInk)
             HStack {
-                if let region = details.region { Text(region) }
-                if let year = details.vintage { Text("\(year, format: .number.grouping(.never))年") }
+                if let region = wine.region { Text(region) }
+                switch wine.vintage {
+                case .year(let year):
+                    Text("\(year, format: .number.grouping(.never))年")
+                case .nonVintage:
+                    Text("収穫年の表記なし")
+                case .unknown:
+                    EmptyView()
+                }
             }
             .font(.footnote)
             .foregroundStyle(Brand.mutedInk)
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-struct ManualScanWine: Equatable {
-    let wineName: String
-    let producer: String
-    let vintage: Int?
-
-    init?(wineName: String, producer: String, vintageText: String) {
-        let name = wineName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let maker = producer.trimmingCharacters(in: .whitespacesAndNewlines)
-        let year = vintageText.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        guard !name.isEmpty, !maker.isEmpty else { return nil }
-        let vintage = Int(year.precomposedStringWithCompatibilityMapping)
-        guard year.isEmpty || vintage.map({ (1...9999).contains($0) }) == true else { return nil }
-        self.wineName = name
-        self.producer = maker
-        self.vintage = vintage
     }
 }
 
@@ -271,26 +289,44 @@ private final class ManualScanWineFields {
     var wineName: String
     var producer: String
     var vintage: String
+    var isNonVintage = false
 
     init(_ draft: ManualScanWineDraft) {
         wineName = draft.wineName
         producer = draft.producer
         vintage = draft.vintage.map(String.init) ?? ""
     }
+
+    var validatedWine: ManualScanWine? {
+        ManualScanWine(wineName: wineName, producer: producer, vintageText: vintage, isNonVintage: isNonVintage)
+    }
+}
+
+private enum ManualEntryField: Hashable {
+    case wineName
+    case producer
+    case vintage
 }
 
 private struct ManualScanWineForm: View {
     @Bindable var fields: ManualScanWineFields
+    let focus: FocusState<ManualEntryField?>.Binding
     let nameHints: [String]
-    let confirm: (ManualScanWine) -> Void
+    let confirm: () -> Void
 
     var body: some View {
-        let wine = ManualScanWine(wineName: fields.wineName, producer: fields.producer, vintageText: fields.vintage)
         VStack(spacing: 12) {
             field("ワイン名", text: $fields.wineName, id: "scan.wineName")
+                .focused(focus, equals: .wineName)
             field("生産者", text: $fields.producer, id: "scan.producer")
-            field("収穫年（任意）", text: $fields.vintage, id: "scan.vintage")
-                .keyboardType(.numberPad)
+                .focused(focus, equals: .producer)
+            if !fields.isNonVintage {
+                field("収穫年（任意）", text: $fields.vintage, id: "scan.vintage")
+                    .keyboardType(.numberPad)
+                    .focused(focus, equals: .vintage)
+            }
+            Toggle("ラベルに収穫年の表記がない", isOn: $fields.isNonVintage)
+                .accessibilityIdentifier("scan.nonVintage")
             if !nameHints.isEmpty {
                 Menu("ラベルで読み取れた文字") {
                     ForEach(nameHints, id: \.self) { hint in
@@ -303,15 +339,13 @@ private struct ManualScanWineForm: View {
                 .font(.subheadline)
                 .accessibilityIdentifier("scan.ocrSuggestions")
             }
-            Button {
-                if let wine { confirm(wine) }
-            } label: {
+            Button(action: confirm) {
                 Text("このワインで続ける")
                     .foregroundStyle(Brand.burgundy)
             }
             .buttonStyle(.glassProminent)
             .tint(Brand.gold)
-            .disabled(wine == nil)
+            .disabled(fields.validatedWine == nil)
             .accessibilityIdentifier("scan.confirmManual")
         }
         .textFieldStyle(.roundedBorder)

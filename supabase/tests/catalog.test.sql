@@ -137,11 +137,15 @@ select lives_ok(
             select code, 'fixture-region', 'Fixture region' from country returning id
         ), producer as (
             insert into public.producers (slug, name) values ('fixture-producer', 'Fixture producer') returning id
+        ), cuvee as (
+            insert into public.wine_cuvees (producer_id, slug, name)
+            select id, 'fixture-wine', 'Fixture wine' from producer
+            returning id, producer_id, slug, name
         ), grape as (
             insert into public.grape_varieties (slug, name) values ('fixture-grape', 'Fixture grape')
         )
-        insert into public.wines (producer_id, region_id, slug, name)
-        select producer.id, region.id, 'fixture-wine', 'Fixture wine' from producer cross join region
+        insert into public.wines (cuvee_id, producer_id, region_id, slug, name)
+        select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name from cuvee cross join region
     $$,
     'a catalog can store an original name before a Japanese translation is available'
 );
