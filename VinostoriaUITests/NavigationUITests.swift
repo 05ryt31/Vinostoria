@@ -37,8 +37,35 @@ final class NavigationUITests: XCTestCase {
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+        let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
+        XCTAssertEqual(ageVerification.label, "年齢確認")
+        XCTAssertEqual(ageVerification.value as? String, "未確認")
+        XCTAssertFalse(app.buttons["account.signOut"].exists)
         let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testMyPageShowsMemberStatusAndSignsOut() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
+        app.launch()
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
+        let memberStatus = app.staticTexts["account.member"]
+        XCTAssertTrue(memberStatus.waitForExistence(timeout: 5))
+        XCTAssertEqual(memberStatus.label, "Appleでサインイン済みです。")
+
+        app.buttons["account.signOut"].tap()
+        let confirmation = app.sheets.firstMatch.buttons["ログアウト"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.tap()
+
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        XCTAssertFalse(memberStatus.exists)
+        XCTAssertFalse(app.buttons["account.signOut"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["auth.apple"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -198,13 +225,14 @@ final class NavigationUITests: XCTestCase {
 
         let differentVintage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-            "scan.candidate.", "2020"
+            "scan.candidate.", "ラフォーレ"
         )).firstMatch
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
 
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        XCTAssertEqual(name.value as? String, "ブルゴーニュ ピノ・ノワール ラフォーレ")
         XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
         back.tap()
 
@@ -241,7 +269,9 @@ final class NavigationUITests: XCTestCase {
         assertCloseOnRight(in: app)
 
         app.buttons["story.next"].tap()
-        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        let summary = app.staticTexts["story.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "この1本の発見は3つ")
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
         ).count, 3)
@@ -413,10 +443,23 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let keyboard = XCUIApplication().keyboards.firstMatch
         field.tap()
-        field.typeText(text)
+        if !keyboard.waitForExistence(timeout: 3) {
+            field.tap()
+        }
+        field.typeText(String(text.dropLast()))
+        let finalCharacter = String(text.suffix(1))
+        let finalKey = keyboard.keys[finalCharacter]
+        if finalKey.exists {
+            finalKey.tap()
+        } else {
+            field.typeText(finalCharacter)
+        }
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 5), .completed, file: file, line: line)
+        if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
+            XCTAssertEqual(field.value as? String, text, file: file, line: line)
+        }
     }
 
     @MainActor
