@@ -6,7 +6,7 @@ struct WineStoryLookup: Sendable {
     let ownerID: UUID
 }
 
-struct WineStoryEdition: Decodable, Sendable {
+struct WineStoryEdition: Decodable, Identifiable, Sendable {
     struct Discovery: Identifiable, Sendable {
         let id: Int
         let text: String

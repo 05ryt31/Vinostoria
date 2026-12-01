@@ -22,7 +22,7 @@ struct AppServices {
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
-    let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -178,14 +178,14 @@ private actor CandidateRecordUITestStore {
         return detail
     }
 
-    func story(for record: WineRecord) throws -> WineStoryEdition? {
+    func story(for record: WineRecord) throws -> SavedWineStory? {
         let detail = try detail(recordID: record.id, ownerID: record.ownerID)
         guard let storyID = detail.record.storyID, let cuveeID = detail.record.cuveeID else { return nil }
         let story = try CandidateScanUITestFixture.loadStory(
             WineStoryLookup(cuveeID: cuveeID, wineID: detail.record.wineID, ownerID: record.ownerID)
         )
-        guard story?.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
-        return story
+        guard let story, story.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
+        return .original(story)
     }
 
     func photo(path: String, ownerID: UUID) async throws -> Data {

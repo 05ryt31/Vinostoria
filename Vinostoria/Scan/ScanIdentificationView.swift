@@ -33,7 +33,7 @@ struct BottleScanFlow: View {
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
-    let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let onShowMap: () -> Void
 
     @Environment(\.dismiss) private var dismiss
