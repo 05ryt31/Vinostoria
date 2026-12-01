@@ -25,9 +25,11 @@ struct AppServices {
             throw AuthenticationFailure.configurationUnavailable
         }
         #if DEBUG && targetEnvironment(simulator)
-        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
+        let simulatesMember = environment["VINOSTORIA_MEMBER_UI_TEST"] == "1"
+        if simulatesMember || environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
+            let owner = simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil
             return AppServices(
-                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend()),
+                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: owner)),
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
