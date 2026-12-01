@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct MyPageProfileHeader: View {
     private enum LoadState {
@@ -121,6 +122,7 @@ private struct DisplayNameEditor: View {
     let save: (AccountDisplayName) async throws -> Void
     @Environment(\.dismiss) private var dismiss
     @FocusState private var nameFocused: Bool
+    @State private var editingField: UITextField?
     @State private var draft: DisplayNameDraft
     @State private var saveAfterEditing = false
     @State private var saving = false
@@ -174,6 +176,13 @@ private struct DisplayNameEditor: View {
                 }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { event in
+            guard let field = event.object as? UITextField, field.textContentType == .nickname else { return }
+            editingField = field
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidEndEditingNotification)) { event in
+            if event.object as? UITextField === editingField { editingField = nil }
+        }
         .onChange(of: nameFocused) { _, focused in
             guard !focused, saveAfterEditing else { return }
             saveAfterEditing = false
@@ -184,7 +193,12 @@ private struct DisplayNameEditor: View {
 
     private func requestSave() {
         guard !isSubmitting else { return }
-        if nameFocused {
+        if nameFocused, let field = editingField {
+            field.unmarkText()
+            let input = field.text ?? draft.input
+            nameFocused = false
+            startSaving(input)
+        } else if nameFocused {
             saveAfterEditing = true
             nameFocused = false
         } else {
@@ -192,8 +206,9 @@ private struct DisplayNameEditor: View {
         }
     }
 
-    private func startSaving() {
-        guard let name = draft.validatedName else { return }
+    private func startSaving(_ committedInput: String? = nil) {
+        let input = committedInput ?? draft.input
+        guard let name = AccountDisplayName(input) else { return }
         failed = false
         saving = true
         Task {
@@ -202,6 +217,7 @@ private struct DisplayNameEditor: View {
                 try await save(name)
                 dismiss()
             } catch {
+                draft.input = input
                 failed = true
             }
         }

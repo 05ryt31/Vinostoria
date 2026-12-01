@@ -129,6 +129,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(input.waitForExistence(timeout: 5))
         input.tap()
         input.typeText("Misaki")
+        XCTAssertEqual(input.value as? String, "Misaki")
         saveName.tap()
         XCTAssertTrue(profileName.wait(for: \.label, toEqual: "Misaki", timeout: 5))
 
