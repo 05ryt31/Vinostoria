@@ -37,7 +37,7 @@ struct AppServices {
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let loadMapProgress: @Sendable (UUID) async throws -> [VisitedWineCountry]
-    let loadMapRecords: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let loadMapRecords: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadCollection: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
     let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
     let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
@@ -100,9 +100,9 @@ struct AppServices {
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.mapProgress(ownerID: ownerID)
                 },
-                loadMapRecords: { ownerID, regionID, offset in
+                loadMapRecords: { ownerID, region, offset in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
-                    return try await testStore.mapRecords(ownerID: ownerID, regionID: regionID, offset: offset)
+                    return try await testStore.mapRecords(ownerID: ownerID, region: region, offset: offset)
                 },
                 loadCollection: { ownerID, query in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
@@ -204,8 +204,8 @@ struct AppServices {
             loadRecordDetail: records.detail,
             loadSavedStory: records.savedStory,
             loadMapProgress: map.progress,
-            loadMapRecords: { ownerID, regionID, offset in
-                try await map.records(regionID: regionID, ownerID: ownerID, offset: offset)
+            loadMapRecords: { ownerID, region, offset in
+                try await map.records(in: region, ownerID: ownerID, offset: offset)
             },
             loadCollection: collection.records,
             loadCollectionFilters: collection.filters,
@@ -246,8 +246,8 @@ private actor CandidateRecordUITestStore {
             record: record,
             producer: record.manualProducerName ?? "ルイ・ジャド",
             wineName: record.manualWineName ?? "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
-            regionID: principalRegionID,
-            regionName: knownEdition ? "ブルゴーニュ" : nil,
+            regionID: knownEdition ? Self.testSubregionID : nil,
+            regionName: knownEdition ? "テスト下位産地" : nil,
             principalRegionID: principalRegionID,
             principalRegionName: knownEdition ? "ブルゴーニュ" : nil,
             countryCode: knownEdition ? "FR" : nil,
@@ -318,6 +318,7 @@ private actor CandidateRecordUITestStore {
     }
 
     private static let testRegionID = UUID()
+    private static let testSubregionID = UUID()
 
     func detail(recordID: UUID, ownerID: UUID) throws -> WineRecordDetail {
         guard ownerID == owner.id, let detail = savedDetails[recordID] else {
@@ -345,17 +346,19 @@ private actor CandidateRecordUITestStore {
         guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
         let count = savedDetails.values.filter { $0.principalRegionID == Self.testRegionID }.count
         guard count > 0 else { return [] }
-        return [
-            VisitedWineCountry(code: "FR", name: "フランス", recordCount: count, regions: [
-                VisitedWineRegion(id: Self.testRegionID, name: "ブルゴーニュ", recordCount: count)
-            ])
-        ]
+        let region = VisitedWineRegion(id: Self.testRegionID, name: "ブルゴーニュ", recordCount: count)
+        let subregion = VisitedWineRegion(
+            id: Self.testSubregionID, name: "テスト下位産地", recordCount: count, parentRegionID: region.id
+        )
+        return [VisitedWineCountry(
+            code: "FR", name: "フランス", recordCount: count, regions: [region], subregions: [subregion]
+        )]
     }
 
-    func mapRecords(ownerID: UUID, regionID: UUID, offset: Int) throws -> [WineRecordDetail] {
+    func mapRecords(ownerID: UUID, region: VisitedWineRegion, offset: Int) throws -> [WineRecordDetail] {
         guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
         return Array(savedDetails.values
-            .filter { $0.principalRegionID == regionID }
+            .filter { $0.principalRegionID == region.id || $0.regionID == region.id }
             .sorted { ($0.record.tastedOn, $0.id.uuidString) > ($1.record.tastedOn, $1.id.uuidString) }
             .dropFirst(offset)
             .prefix(WineWorldMapClient.pageSize))

@@ -440,6 +440,12 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
         app.buttons["tab.worldMap"].tap()
         XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        let subregion = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.region.")).firstMatch
+        XCTAssertTrue(subregion.waitForExistence(timeout: 5))
+        XCTAssertTrue(subregion.label.contains("テスト下位産地"))
+        subregion.tap()
+        XCTAssertTrue(app.navigationBars["テスト下位産地"].waitForExistence(timeout: 5))
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
         bottle.tap()
         XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
