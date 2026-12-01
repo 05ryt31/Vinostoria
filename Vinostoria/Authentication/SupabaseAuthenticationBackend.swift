@@ -98,6 +98,38 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         client.auth.currentSession?.user.id == ownerID
     }
 
+    func profileAccessToken(for expected: AuthOwner) async throws -> String {
+        guard let owner = try await currentOwner() else { throw AuthenticationFailure.ownerUnavailable }
+        guard owner == expected, let session = client.auth.currentSession, AuthOwner(session.user) == expected else {
+            throw AuthenticationFailure.ownerChanged
+        }
+        return session.accessToken
+    }
+
+    func isCurrentProfileOwner(_ owner: AuthOwner) -> Bool {
+        client.auth.currentSession.map { AuthOwner($0.user) } == owner
+    }
+
+    func refreshProfileSession(for owner: AuthOwner, displayName: AccountDisplayName) async throws {
+        let auth = client.auth
+        // An automatic refresh started before the profile write can return the previous metadata.
+        for attempt in 0...2 {
+            guard let session = auth.currentSession, AuthOwner(session.user) == owner else {
+                throw AuthenticationFailure.ownerChanged
+            }
+            if !session.isExpired, displayName.matches(session.user.userMetadata) { return }
+            guard attempt < 2 else { break }
+
+            do {
+                let refreshed = try await auth.refreshSession()
+                guard AuthOwner(refreshed.user) == owner else { throw AuthenticationFailure.ownerChanged }
+            } catch AuthError.refreshDiscarded {
+                continue
+            }
+        }
+        throw AuthenticationFailure.serviceUnavailable
+    }
+
     func uploadRecordPhoto(_ photo: ScanPhoto, authorization: RecordSaveAuthorization) async throws -> String {
         try await BottlePhotoStorage(client: client).upload(photo, authorization: authorization)
     }
@@ -312,12 +344,23 @@ struct UnconfiguredAuthenticationBackend: AuthenticationBackend {
 #if DEBUG && targetEnvironment(simulator)
 actor NavigationTestAuthenticationBackend: AuthenticationBackend {
     private var owner: AuthOwner?
+    private var displayName: String?
 
     init(owner: AuthOwner? = nil) {
         self.owner = owner
     }
 
     func currentOwner() async throws -> AuthOwner? { owner }
+
+    func profile(_ expectedOwner: AuthOwner, recordCount: Int) throws -> AccountProfile {
+        guard owner == expectedOwner else { throw AuthenticationFailure.ownerChanged }
+        return AccountProfile(displayName: expectedOwner.isAnonymous ? nil : displayName, recordCount: recordCount)
+    }
+
+    func saveDisplayName(_ expectedOwner: AuthOwner, _ name: AccountDisplayName) throws {
+        guard owner == expectedOwner, !expectedOwner.isAnonymous else { throw AuthenticationFailure.ownerChanged }
+        displayName = name.value
+    }
 
     func signInGuest() async throws -> AuthOwner {
         let guest = AuthOwner(id: UUID(), isAnonymous: true)
@@ -338,6 +381,7 @@ actor NavigationTestAuthenticationBackend: AuthenticationBackend {
             throw AuthenticationFailure.ownerChanged
         }
         owner = nil
+        displayName = nil
     }
 }
 #endif

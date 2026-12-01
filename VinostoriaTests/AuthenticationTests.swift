@@ -4,6 +4,155 @@ import XCTest
 @testable import Vinostoria
 
 final class AuthenticationTests: XCTestCase {
+    func testAccountProfileRequestsUseTheExpectedOwnerAndAnExactHeadCount() async throws {
+        let owner = AuthOwner(id: UUID(), isAnonymous: false)
+        let configuration = try XCTUnwrap(SupabaseAuthConfiguration(
+            url: "https://example.com", publishableKey: "sb_publishable_example"
+        ))
+        let refreshedSession = expectation(description: "Profile write synchronizes the session")
+        refreshedSession.expectedFulfillmentCount = 2
+        let profile = AccountProfileClient(
+            configuration: configuration,
+            accessToken: { expected in
+                XCTAssertEqual(expected, owner)
+                return "owner-token"
+            },
+            isCurrentOwner: { $0 == owner },
+            refreshSession: { currentOwner, name in
+                XCTAssertEqual(currentOwner, owner)
+                XCTAssertTrue(name.value == "花" || name.value == nil)
+                refreshedSession.fulfill()
+            },
+            fetch: { request in
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer owner-token")
+                let url = try XCTUnwrap(request.url)
+                if url.path == "/rest/v1/wine_records" {
+                    XCTAssertEqual(request.httpMethod, "HEAD")
+                    XCTAssertEqual(request.value(forHTTPHeaderField: "Prefer"), "count=exact")
+                    let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+                    XCTAssertEqual(
+                        query?.first { $0.name == "user_id" }?.value?.lowercased(),
+                        "eq.\(owner.id.uuidString.lowercased())"
+                    )
+                    let response = try XCTUnwrap(HTTPURLResponse(
+                        url: url, statusCode: 200, httpVersion: nil, headerFields: ["Content-Range": "*/12"]
+                    ))
+                    return (Data(), response)
+                }
+                XCTAssertEqual(url.path, "/auth/v1/user")
+                var metadata = ["display_name": "美咲", "full_name": "Apple Name"]
+                if request.httpMethod == "PUT" {
+                    let body = try XCTUnwrap(request.httpBody)
+                    let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+                    let data = try XCTUnwrap(payload["data"] as? [String: Any])
+                    XCTAssertEqual(Set(data.keys), ["display_name"])
+                    if let name = data["display_name"] as? String {
+                        XCTAssertEqual(name, "花")
+                        metadata["display_name"] = name
+                    } else {
+                        XCTAssertTrue(data["display_name"] is NSNull)
+                        metadata.removeValue(forKey: "display_name")
+                    }
+                } else {
+                    XCTAssertEqual(request.httpMethod, "GET")
+                }
+                let data = try JSONSerialization.data(withJSONObject: [
+                    "id": owner.id.uuidString, "is_anonymous": false, "user_metadata": metadata
+                ])
+                let response = try XCTUnwrap(HTTPURLResponse(
+                    url: url, statusCode: 200, httpVersion: nil, headerFields: nil
+                ))
+                return (data, response)
+            }
+        )
+
+        let loaded = try await profile.load(owner)
+        XCTAssertEqual(loaded, AccountProfile(displayName: "美咲", recordCount: 12))
+        try await profile.saveDisplayName(owner, try XCTUnwrap(AccountDisplayName("花")))
+        let empty = try XCTUnwrap(AccountDisplayName("　 "))
+        try await profile.saveDisplayName(owner, empty)
+        await fulfillment(of: [refreshedSession], timeout: 1)
+    }
+
+    func testAccountProfileDoesNotPublishDataAfterAnAccountSwitchOrWriteAsGuest() async throws {
+        let previous = AuthOwner(id: UUID(), isAnonymous: false)
+        let current = AuthOwner(id: UUID(), isAnonymous: false)
+        let guest = AuthOwner(id: current.id, isAnonymous: true)
+        let configuration = try XCTUnwrap(SupabaseAuthConfiguration(
+            url: "https://example.com", publishableKey: "sb_publishable_example"
+        ))
+        let profile = AccountProfileClient(
+            configuration: configuration,
+            accessToken: { owner in
+                XCTAssertEqual(owner, previous)
+                return "previous-owner-token"
+            },
+            isCurrentOwner: { $0 == current },
+            refreshSession: { _, _ in XCTFail("Cannot refresh a different owner's session.") },
+            fetch: { request in
+                let url = try XCTUnwrap(request.url)
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer previous-owner-token")
+                let countsRecords = url.path == "/rest/v1/wine_records"
+                let response = try XCTUnwrap(HTTPURLResponse(
+                    url: url, statusCode: 200, httpVersion: nil,
+                    headerFields: countsRecords ? ["Content-Range": "*/0"] : nil
+                ))
+                if countsRecords {
+                    XCTAssertEqual(request.httpMethod, "HEAD")
+                    return (Data(), response)
+                }
+                XCTAssertEqual(url.path, "/auth/v1/user")
+                let data = try JSONSerialization.data(withJSONObject: [
+                    "id": previous.id.uuidString, "is_anonymous": false, "user_metadata": ["display_name": "美咲"]
+                ])
+                return (data, response)
+            }
+        )
+
+        do {
+            _ = try await profile.load(previous)
+            XCTFail("An earlier member's profile should be discarded after switching accounts.")
+        } catch AuthenticationFailure.ownerChanged {
+        }
+
+        let name = try XCTUnwrap(AccountDisplayName("美咲"))
+        do {
+            try await profile.saveDisplayName(previous, name)
+            XCTFail("A stale profile update cannot refresh the new owner's session.")
+        } catch AuthenticationFailure.ownerChanged {
+        }
+
+        do {
+            _ = try await profile.load(guest)
+            XCTFail("Guests should not request profile metadata or counts.")
+        } catch AuthenticationFailure.ownerChanged {
+        }
+
+        do {
+            try await profile.saveDisplayName(guest, name)
+            XCTFail("Guests should not update profile metadata.")
+        } catch AuthenticationFailure.ownerChanged {
+        }
+    }
+
+    func testAccountProfileUpdateExcludesSignOutUntilTheSessionIsSynchronized() async throws {
+        let member = AuthOwner(id: UUID(), isAnonymous: false)
+        let backend = TestAuthenticationBackend(current: member)
+        let authentication = AuthenticationSession(backend: backend)
+
+        try await authentication.updateMemberProfile(for: member) {
+            do {
+                try await authentication.signOut(expectedOwnerID: member.id)
+                XCTFail("Sign-out cannot replace the session during a profile update.")
+            } catch AuthenticationFailure.operationInProgress {
+            }
+        }
+
+        try await authentication.signOut(expectedOwnerID: member.id)
+        let signOuts = await backend.signOuts
+        XCTAssertEqual(signOuts, 1)
+    }
+
     func testConcurrentScansShareTheGuestAndReuseIt() async throws {
         let backend = TestAuthenticationBackend()
         let authentication = AuthenticationSession(backend: backend)

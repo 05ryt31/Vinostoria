@@ -179,6 +179,44 @@ final class SupabaseSessionRecoveryTests: XCTestCase {
         XCTAssertEqual(try fixture.storedSession(), rotated)
     }
 
+    func testProfileRefreshPersistsSetAndClearedNamesInTheSDKSession() async throws {
+        let edits: [(String?, String?)] = [(nil, "美咲"), ("美咲", nil)]
+        for (previousName, newName) in edits {
+            var user = makeSession().user
+            user.userMetadata["full_name"] = .string("Apple Name")
+            user.userMetadata["display_name"] = previousName.map(AnyJSON.string)
+            let original = makeSession(owner: user)
+            user.userMetadata["display_name"] = newName.map(AnyJSON.string)
+            let remote = makeSession(owner: user, token: "refreshed")
+            let responseBody = try AuthClient.Configuration.jsonEncoder.encode(remote)
+            let fixture = try Fixture(session: original) { request in
+                XCTAssertEqual(request.httpMethod, "POST")
+                XCTAssertEqual(request.url?.path, "/auth/v1/token")
+                XCTAssertEqual(request.url?.query, "grant_type=refresh_token")
+                return .response(status: 200, body: responseBody)
+            }
+            defer { fixture.close() }
+            let owner = AuthOwner(id: user.id, isAnonymous: false)
+            let otherOwner = AuthOwner(id: UUID(), isAnonymous: false)
+            let edit = try XCTUnwrap(AccountDisplayName(newName ?? ""))
+
+            do {
+                try await fixture.backend.refreshProfileSession(for: otherOwner, displayName: edit)
+                XCTFail("Refreshing a stale profile must not target the current owner.")
+            } catch AuthenticationFailure.ownerChanged {
+            }
+            XCTAssertTrue(fixture.requests.values.isEmpty)
+
+            try await fixture.backend.refreshProfileSession(for: owner, displayName: edit)
+            let persisted = try XCTUnwrap(fixture.storedSession())
+            XCTAssertEqual(persisted.user.id, owner.id)
+            XCTAssertEqual(persisted.user.userMetadata["display_name"], newName.map(AnyJSON.string))
+            XCTAssertEqual(persisted.user.userMetadata["full_name"], .string("Apple Name"))
+            XCTAssertEqual(persisted.refreshToken, remote.refreshToken)
+            XCTAssertEqual(fixture.requests.values.count, 1)
+        }
+    }
+
     private func makeSession(
         owner: User? = nil,
         token: String = "original",

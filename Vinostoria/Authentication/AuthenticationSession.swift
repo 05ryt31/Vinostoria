@@ -1,6 +1,6 @@
 import Foundation
 
-struct AuthOwner: Equatable, Identifiable, Sendable {
+struct AuthOwner: Hashable, Identifiable, Sendable {
     let id: UUID
     let isAnonymous: Bool
 }
@@ -64,6 +64,7 @@ actor AuthenticationSession {
         case linkApple
         case switchAccount
         case signOut
+        case updateProfile
     }
 
     private struct InFlight {
@@ -163,6 +164,21 @@ actor AuthenticationSession {
         _ = try await run(.signOut) { [backend] in
             try await backend.signOut(expectedOwnerID: expectedOwnerID)
             return nil
+        }
+    }
+
+    func updateMemberProfile(
+        for expectedOwner: AuthOwner,
+        update: @escaping @Sendable () async throws -> Void
+    ) async throws {
+        guard !expectedOwner.isAnonymous else { throw AuthenticationFailure.ownerChanged }
+        guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
+
+        _ = try await runForOwner(.updateProfile) { [backend] in
+            let owner = try await Self.requireOwner(expectedOwner.id, from: backend)
+            guard owner == expectedOwner else { throw AuthenticationFailure.ownerChanged }
+            try await update()
+            return owner
         }
     }
 
