@@ -4,11 +4,15 @@ struct BottleRecordCard: View {
     let photo: Image?
     let name: String
     let producer: String
-    let region: String
+    let region: String?
     let grape: String?
     let vintage: String?
     let rating: WineRating
     let tastedOn: Date
+
+    private var metadata: String {
+        [region, grape, vintage].compactMap { $0 }.joined(separator: " ・ ")
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -21,9 +25,11 @@ struct BottleRecordCard: View {
                 Text(name)
                     .font(Brand.heading(.headline))
                     .foregroundStyle(Brand.primaryInk)
-                Text([region, grape, vintage].compactMap { $0 }.joined(separator: " ・ "))
-                    .font(.caption)
-                    .foregroundStyle(Brand.mutedInk)
+                if !metadata.isEmpty {
+                    Text(metadata)
+                        .font(.caption)
+                        .foregroundStyle(Brand.mutedInk)
+                }
                 ViewThatFits(in: .horizontal) {
                     HStack {
                         ratingSummary

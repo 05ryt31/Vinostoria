@@ -2,20 +2,8 @@ import XCTest
 
 final class NavigationUITests: XCTestCase {
     @MainActor
-    func testAppleButtonAppearsForSignedOutAccount() {
-        let app = XCUIApplication()
-        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
-        app.launch()
-
-        app.buttons["tab.myPage"].tap()
-        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
-        let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
-        XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")
-    }
-
-    @MainActor
     func testTabNavigationAndScanDismissal() {
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
 
@@ -27,6 +15,8 @@ final class NavigationUITests: XCTestCase {
             XCTAssertTrue(app.staticTexts["screen.\(tab)"].waitForExistence(timeout: 3))
             if tab == "myPage" {
                 XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+                let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+                XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")
             }
         }
 
@@ -39,10 +29,56 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
         let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
         XCTAssertEqual(ageVerification.label, "年齢確認")
-        XCTAssertEqual(ageVerification.value as? String, "未確認")
+        XCTAssertEqual(ageVerification.value as? String, "確認済み")
         XCTAssertFalse(app.buttons["account.signOut"].exists)
         let guestAppleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(guestAppleButton.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFirstScanConfirmsAgeBeforeGuestAndPersistsOnThisDevice() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launchEnvironment["VINOSTORIA_AGE_UI_TEST_SUITE"] = "vinostoria.age-ui-test.\(UUID().uuidString)"
+        app.launch()
+
+        let homeScan = app.buttons["home.scan"]
+        let tabScan = app.buttons["tab.scan"]
+        let confirm = app.buttons["ageConfirmation.confirm"]
+        let cancel = app.buttons["ageConfirmation.cancel"]
+        let closeScanner = app.buttons["scan.close"]
+        let ageStatus = app.descendants(matching: .any)["account.ageVerification"].firstMatch
+
+        XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+        homeScan.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        XCTAssertFalse(closeScanner.exists)
+        XCTAssertTrue(app.staticTexts["20歳未満の方はご利用いただけません。"].exists)
+        let initialPrompt = XCTAttachment(screenshot: app.screenshot())
+        initialPrompt.name = "first-scan-age-confirmation"
+        initialPrompt.lifetime = .keepAlways
+        add(initialPrompt)
+        cancel.tap()
+        XCTAssertTrue(confirm.wait(for: \.exists, toEqual: false, timeout: 5))
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        XCTAssertEqual(ageStatus.value as? String, "未確認")
+
+        tabScan.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(closeScanner.waitForExistence(timeout: 5))
+        closeScanner.tap()
+        XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+        XCTAssertEqual(ageStatus.value as? String, "確認済み")
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+        homeScan.tap()
+        XCTAssertTrue(closeScanner.waitForExistence(timeout: 5))
+        XCTAssertFalse(confirm.exists)
     }
 
     @MainActor
@@ -65,7 +101,8 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
         XCTAssertFalse(memberStatus.exists)
         XCTAssertFalse(app.buttons["account.signOut"].exists)
-        XCTAssertTrue(app.descendants(matching: .any)["auth.apple"].firstMatch.waitForExistence(timeout: 5))
+        let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+        XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")
     }
 
     @MainActor
@@ -74,7 +111,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a disposable simulator seeded with one test image.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
         app.buttons["tab.scan"].tap()
@@ -107,7 +144,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label and a local wine catalog.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
         app.launch()
@@ -125,7 +162,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Run on a simulator seeded with the Louis Jadot 2021 label.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launch()
 
@@ -143,7 +180,7 @@ final class NavigationUITests: XCTestCase {
         producer.tap()
         producer.typeText("Test Maison")
         XCTAssertEqual(wine.value as? String, wineName)
-        XCTAssertEqual(producer.value as? String, "Test Maison")
+        assertText("Test Maison", in: producer)
         app.buttons["scan.confirmManual"].tap()
 
         XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
@@ -152,26 +189,7 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    func testCandidateSelectionKeepsTheScanPhotoOnTheStoryCover() {
-        let app = openCandidateReview()
-        let candidates = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
-        let candidate = candidates.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch
-        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
-        XCTAssertLessThanOrEqual(candidates.count, 3)
-        XCTAssertTrue(candidate.label.contains("ルイ・ジャド"))
-        XCTAssertTrue(candidate.label.contains("2021"))
-        XCTAssertFalse(candidate.label.contains("%"))
-
-        candidate.tap()
-
-        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
-        assertCloseOnRight(in: app)
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
-        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
-    }
-
-    @MainActor
-    func testManualEntryCanReopenCandidatesAndKeepItsDraft() {
+    func testManualDraftsStaySeparateAndCanContinueToTastingWithoutAStory() {
         let app = openCandidateReview()
         let manual = app.buttons["scan.manual"]
         manual.tap()
@@ -182,7 +200,7 @@ final class NavigationUITests: XCTestCase {
         let name = app.textFields["scan.wineName"]
         let producer = app.textFields["scan.producer"]
         let vintage = app.textFields["scan.vintage"]
-        XCTAssertEqual(vintage.value as? String, "2021")
+        assertText("2021", in: vintage)
         enter("Test Pinot", in: name)
         enter("Test Maison", in: producer)
 
@@ -196,32 +214,6 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["scan.candidates"].waitForExistence(timeout: 5))
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
-        manual.tap()
-
-        XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "Test Pinot")
-        XCTAssertEqual(producer.value as? String, "Test Maison")
-        XCTAssertEqual(vintage.value as? String, "2021")
-        XCTAssertEqual(name.label, "ワイン名")
-        XCTAssertEqual(producer.label, "生産者")
-        XCTAssertEqual(vintage.label, "収穫年（任意）")
-        app.buttons["scan.confirmManual"].tap()
-        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Test Pinot")).firstMatch.exists)
-        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
-    }
-
-    @MainActor
-    func testDifferentVintageKeepsItsDraftSeparateFromUnmatchedEntry() {
-        let app = openCandidateReview()
-        let name = app.textFields["scan.wineName"]
-        let manual = app.buttons["scan.manual"]
-        let back = app.buttons["scan.backToCandidates"]
-
-        manual.tap()
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        enter("Test Pinot", in: name)
-        back.tap()
 
         let differentVintage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
@@ -230,33 +222,331 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
         XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
-
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "ブルゴーニュ ピノ・ノワール ラフォーレ")
-        XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
+        XCTAssertTrue(app.staticTexts["scan.confirmVintage"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertFalse(name.exists)
+        XCTAssertFalse(producer.exists)
+        let wheel = app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5))
+        XCTAssertEqual(wheel.value as? String, "2021年")
+        XCTAssertTrue(app.buttons["scan.unknownVintage"].exists)
+        XCTAssertTrue(app.buttons["scan.confirmNonVintage"].exists)
         back.tap()
 
         XCTAssertTrue(manual.waitForExistence(timeout: 5))
         manual.tap()
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "Test Pinot")
+
+        XCTAssertTrue(app.staticTexts["scan.manualEntry"].waitForExistence(timeout: 5))
+        assertText("Test Pinot", in: name)
+        assertText("Test Maison", in: producer)
+        assertText("2021", in: vintage)
+        XCTAssertEqual(name.label, "ワイン名")
+        XCTAssertEqual(producer.label, "生産者")
+        XCTAssertEqual(vintage.label, "収穫年（任意）")
+        app.buttons["scan.confirmManual"].tap()
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        let enteredWine = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Test Pinot")).firstMatch
+        XCTAssertTrue(enteredWine.exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+
+        XCTAssertTrue(app.staticTexts["story.unavailable"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["story.read"].exists)
+        app.buttons["story.taste"].tap()
+        XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["story.tastingFocus"].exists)
+        XCTAssertTrue(enteredWine.exists)
+
+        app.buttons["scan.beginRecord"].tap()
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["4つ星"].tap()
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+        XCTAssertTrue(appleButton.waitForExistence(timeout: 5))
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertFalse(app.staticTexts["record.saved"].exists)
     }
 
     @MainActor
-    private func openCandidateReview() -> XCUIApplication {
-        let app = XCUIApplication()
+    private func readAndVerifyScannedStory(in app: XCUIApplication) {
+        let candidates = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+        let candidate = candidates.matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(candidates.count, 3)
+        XCTAssertTrue(candidate.label.contains("ジャコバン"))
+        XCTAssertTrue(candidate.label.contains("ルイ・ジャド"))
+        XCTAssertFalse(candidate.label.contains("%"))
+        candidate.tap()
+
+        XCTAssertTrue(app.staticTexts["scan.storyCover"].waitForExistence(timeout: 5))
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["この1本の発見は3つ"].exists)
+        app.buttons["story.read"].tap()
+
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        let pager = app.scrollViews["story.pager"].firstMatch
+        XCTAssertTrue(pager.exists)
+        pager.swipeLeft()
+        assertStoryCard("land", number: 2, source: "土地の資料", in: app)
+        XCTAssertEqual(app.staticTexts["story.landMap"].label, "ブルゴーニュのある国")
+        app.buttons["story.next"].tap()
+        assertStoryCard("maker", number: 3, source: "造り手の資料", in: app)
+        app.buttons["story.next"].tap()
+        assertStoryCard("glass", number: 4, source: "味わいの資料", in: app)
+        let focus = "最初の一口は、口に含んだときの軽さに注目。"
+        XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
+        assertCloseOnRight(in: app)
+
+        app.buttons["story.next"].tap()
+        let summary = app.staticTexts["story.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "この1本の発見は3つ")
+        XCTAssertEqual(app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
+        ).count, 3)
+        app.buttons["story.taste"].tap()
+
+        XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        assertCloseOnRight(in: app)
+    }
+
+    @MainActor
+    func testScannedStoryLeadsToTastingSaveRetryAndMap() {
+        let app = openCandidateReview(recording: true, verifyEmptyMap: true)
+        readAndVerifyScannedStory(in: app)
+        let beginRecord = app.buttons["scan.beginRecord"]
+        XCTAssertTrue(beginRecord.waitForExistence(timeout: 5))
+        beginRecord.tap()
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertFalse(save.isEnabled)
+        app.buttons["4つ星"].tap()
+        XCTAssertTrue(save.isEnabled)
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+
+        let failure = app.alerts["記録を保存できませんでした"]
+        XCTAssertTrue(failure.waitForExistence(timeout: 5))
+        failure.buttons["閉じる"].tap()
+        let back = app.buttons["record.back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        let backToStory = app.buttons["scan.backToStory"]
+        XCTAssertTrue(backToStory.waitForExistence(timeout: 5))
+        backToStory.tap()
+        assertStoryCard("glass", number: 4, source: "味わいの資料", in: app)
+        app.buttons["story.next"].tap()
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        app.buttons["story.taste"].tap()
+        XCTAssertTrue(beginRecord.waitForExistence(timeout: 5))
+        beginRecord.tap()
+        XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        assertCloseOnRight(in: app)
+        XCTAssertTrue(app.staticTexts["discovery.firstRecord"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["discovery.newCountry"].label, "フランス")
+        XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
+        app.buttons["discovery.map"].tap()
+        XCTAssertTrue(app.staticTexts["screen.worldMap"].waitForExistence(timeout: 5))
+        let france = app.buttons["map.country.FR"]
+        XCTAssertTrue(france.waitForExistence(timeout: 5))
+        france.tap()
+        let burgundy = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.region.")).firstMatch
+        XCTAssertTrue(burgundy.waitForExistence(timeout: 5))
+        XCTAssertTrue(burgundy.label.contains("ブルゴーニュ"))
+        burgundy.tap()
+        let bottle = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.record.")).firstMatch
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
+        app.buttons["tab.worldMap"].tap()
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        bottle.tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
+
+        app.buttons["tab.home"].tap()
+        let latest = app.buttons["home.latestStory"]
+        XCTAssertTrue(latest.waitForExistence(timeout: 5))
+        app.buttons["tab.myPage"].tap()
+        let logOut = app.buttons["account.signOut"]
+        XCTAssertTrue(logOut.waitForExistence(timeout: 5))
+        logOut.tap()
+        let confirmation = app.sheets.firstMatch.buttons["ログアウト"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        app.buttons["tab.home"].tap()
+        XCTAssertTrue(latest.wait(for: \.exists, toEqual: false, timeout: 5))
+        app.buttons["tab.worldMap"].tap()
+        XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
+        XCTAssertFalse(france.exists)
+    }
+
+    @MainActor
+    func testReturningTasterCanOpenAndFindTheNewRecordFromHome() {
+        let app = openCandidateReview(recording: true, hasPreviousRecord: true, startAtHome: true)
+        openQuickRecord(in: app)
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["4つ星"].tap()
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
+
+        let connection = app.descendants(matching: .any)["discovery.connection"].firstMatch
+        XCTAssertTrue(connection.waitForExistence(timeout: 5))
+        XCTAssertTrue(connection.label.contains("同じ銘柄"))
+        XCTAssertTrue(connection.label.contains("2020年"))
+        XCTAssertTrue(connection.label.contains("2021年"))
+        XCTAssertFalse(app.staticTexts["discovery.firstRecord"].exists)
+        XCTAssertFalse(app.buttons["discovery.map"].exists)
+        app.buttons["discovery.record"].tap()
+        XCTAssertTrue(app.staticTexts["record.detail"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["record.detailName"].exists)
+        let style = app.descendants(matching: .any)["record.style"].firstMatch
+        XCTAssertTrue(style.waitForExistence(timeout: 5))
+        XCTAssertEqual(style.value as? String, "赤")
+        let reread = app.buttons["record.reread"]
+        XCTAssertTrue(reread.waitForExistence(timeout: 5))
+        for _ in 1...3 where !reread.isHittable { app.swipeUp() }
+        reread.tap()
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        XCTAssertFalse(app.buttons["story.taste"].exists)
+        app.buttons["record.closeReplay"].tap()
+        XCTAssertTrue(reread.waitForExistence(timeout: 5))
+        app.buttons["scan.close"].tap()
+
+        let latestStory = app.buttons["home.latestStory"]
+        XCTAssertTrue(latestStory.waitForExistence(timeout: 8))
+        if !latestStory.isHittable { app.swipeUp() }
+        latestStory.tap()
+        assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
+        app.buttons["record.closeReplay"].tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+
+        let search = app.textFields["home.collectionSearch"]
+        for _ in 1...3 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.regionFilter"].exists)
+        XCTAssertTrue(app.buttons["home.grapeFilter"].exists)
+        enter("VinostoriaMissing", in: search, submit: true)
+        XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
+        app.swipeDown()
+        app.buttons["tab.myPage"].tap()
+        app.buttons["tab.home"].tap()
+        for _ in 1...3 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["home.noResults"].waitForExistence(timeout: 5))
+        assertText("VinostoriaMissing", in: search)
+        app.buttons["検索をクリア"].tap()
+        enter("2021", in: search)
+
+        let record = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "home.record.")).firstMatch
+        XCTAssertTrue(record.waitForExistence(timeout: 5))
+        if !record.isHittable { app.swipeUp() }
+        record.tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func openQuickRecord(in app: XCUIApplication) {
+        let candidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
+            .matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
+        XCTAssertTrue(candidate.waitForExistence(timeout: 5))
+        candidate.tap()
+
+        let read = app.buttons["story.read"]
+        XCTAssertTrue(read.waitForExistence(timeout: 5))
+        read.tap()
+        for _ in 1...4 {
+            let next = app.buttons["story.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            next.tap()
+        }
+        let taste = app.buttons["story.taste"]
+        XCTAssertTrue(taste.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        taste.tap()
+
+        let beginRecord = app.buttons["scan.beginRecord"]
+        guard beginRecord.wait(for: \.isHittable, toEqual: true, timeout: 5) else {
+            XCTFail("The tasting screen must open quick recording")
+            return
+        }
+        beginRecord.tap()
+    }
+
+    @MainActor
+    private func assertStoryCard(
+        _ theme: String, number: Int, source: String, in app: XCUIApplication,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let progress = app.staticTexts["story.progress.\(theme)"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertEqual(progress.label, "4枚中\(number)枚目", file: file, line: line)
+        let citation = app.descendants(matching: .any)["story.source.\(theme)"].firstMatch
+        XCTAssertTrue(citation.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(citation.label.contains(source), file: file, line: line)
+        XCTAssertFalse(app.pageIndicators.firstMatch.exists, file: file, line: line)
+    }
+
+    @MainActor
+    private func openCandidateReview(
+        recording: Bool = false,
+        hasPreviousRecord: Bool = false,
+        verifyEmptyMap: Bool = false,
+        startAtHome: Bool = false
+    ) -> XCUIApplication {
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_CANDIDATE_UI_TEST"] = "1"
+        if recording {
+            app.launchEnvironment["VINOSTORIA_RECORD_UI_TEST"] = "1"
+        }
+        if hasPreviousRecord {
+            app.launchEnvironment["VINOSTORIA_DISCOVERY_UI_TEST"] = "returning"
+        }
         app.launch()
 
-        app.buttons["tab.scan"].tap()
+        if verifyEmptyMap {
+            app.buttons["tab.worldMap"].tap()
+            XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.buttons["map.country.FR"].exists)
+        }
+        if startAtHome {
+            XCTAssertTrue(app.staticTexts["screen.home"].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.staticTexts["ホーム"].exists)
+            XCTAssertFalse(app.buttons["home.latestStory"].exists)
+            XCTAssertFalse(app.textFields["home.collectionSearch"].exists)
+            let homeScan = app.buttons["home.scan"]
+            XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
+            homeScan.tap()
+        } else {
+            app.buttons["tab.scan"].tap()
+        }
         let shutter = app.buttons["scan.shutter"]
         XCTAssertTrue(shutter.waitForExistence(timeout: 5))
         assertCloseOnRight(in: app)
         XCTAssertTrue(shutter.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertTrue(shutter.wait(for: \.isHittable, toEqual: true, timeout: 5))
         shutter.tap()
 
         let identify = app.buttons["scan.identify"]
-        XCTAssertTrue(identify.waitForExistence(timeout: 5))
+        XCTAssertTrue(identify.wait(for: \.isHittable, toEqual: true, timeout: 15))
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         identify.tap()
@@ -268,6 +558,13 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    private func applicationWithConfirmedAge() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
+        return app
+    }
+
+    @MainActor
     private func assertCloseOnRight(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let close = app.buttons["scan.close"]
         XCTAssertTrue(close.exists, file: file, line: line)
@@ -275,7 +572,10 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    private func enter(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+    private func enter(
+        _ text: String, in field: XCUIElement, submit: Bool = false,
+        file: StaticString = #filePath, line: UInt = #line
+    ) {
         let keyboard = XCUIApplication().keyboards.firstMatch
         field.tap()
         if !keyboard.waitForExistence(timeout: 3) {
@@ -289,6 +589,12 @@ final class NavigationUITests: XCTestCase {
         } else {
             field.typeText(finalCharacter)
         }
+        if submit { field.typeText("\n") }
+        assertText(text, in: field, file: file, line: line)
+    }
+
+    @MainActor
+    private func assertText(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
         if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
             XCTAssertEqual(field.value as? String, text, file: file, line: line)
@@ -318,7 +624,7 @@ final class NavigationUITests: XCTestCase {
             throw XCTSkip("Set the local Supabase test URL and publishable key to run this check.")
         }
 
-        let app = XCUIApplication()
+        let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
 

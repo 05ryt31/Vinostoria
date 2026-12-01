@@ -35,19 +35,18 @@ from (values
 join public.producers as producer on producer.slug = cuvee.producer_slug
 on conflict (producer_id, slug) do nothing;
 
-insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
-select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2021
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage, style)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2021, 'red'
 from public.wine_cuvees as cuvee
 join public.regions as region on region.country_code = 'FR' and region.depth = 1 and region.slug = 'bourgogne'
 join public.producers as producer on producer.id = cuvee.producer_id and producer.slug = 'louis-jadot'
 where cuvee.slug = 'bourgogne-couvent-des-jacobins-rouge'
 on conflict (cuvee_id, vintage_key) do nothing;
 
-insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
-select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2022
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, name_ja, vintage, style)
+select cuvee.id, cuvee.producer_id, region.id, cuvee.slug, cuvee.name, cuvee.name_ja, 2022, 'red'
 from public.wine_cuvees as cuvee
-join public.regions as root on root.country_code = 'US' and root.depth = 1 and root.slug = 'california'
-join public.regions as region on region.parent_region_id = root.id and region.slug = 'santa-barbara-county'
+join public.regions as region on region.country_code = 'US' and region.depth = 1 and region.slug = 'california'
 join public.producers as producer on producer.id = cuvee.producer_id and producer.slug = 'au-bon-climat'
 where cuvee.slug = 'santa-barbara-county-pinot-noir'
 on conflict (cuvee_id, vintage_key) do nothing;
@@ -67,7 +66,7 @@ with sample_sources (producer_slug, wine_slug, vintage, url, title, publisher) a
     values
         ('louis-jadot', 'bourgogne-couvent-des-jacobins-rouge', 2021,
             'https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1313-bourgogne-couvent-des-jacobins-rouge.pdf',
-            'Bourgogne Couvent des Jacobins Rouge: product sheet', 'Louis Jadot'),
+            'Bourgogne Couvent des Jacobins Rouge 技術資料', 'Louis Jadot'),
         ('au-bon-climat', 'santa-barbara-county-pinot-noir', 2022,
             'https://media.aubonclimat.com/content/uploads/2023/08/31175504/AuBonClimat-PNO22D-2022-PinotNoir-SBCounty.pdf',
             '2022 Pinot Noir, Santa Barbara County: technical sheet', 'Au Bon Climat')

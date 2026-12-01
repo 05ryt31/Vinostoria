@@ -83,8 +83,12 @@ struct SliderRow: View {
     }
 
     private var accessibilityReading: Text {
-        switch accessibilityStep {
-        case nil: Text("未設定")
+        guard let normalizedValue else { return Text("未設定") }
+        return Self.reading(value: normalizedValue, lowerLabel: lowerLabel, upperLabel: upperLabel)
+    }
+
+    static func reading(value: Double, lowerLabel: LocalizedStringKey, upperLabel: LocalizedStringKey) -> Text {
+        switch Int((value * 4).rounded()) {
         case 0: Text(lowerLabel)
         case 1: Text("\(Text(lowerLabel))寄り")
         case 3: Text("\(Text(upperLabel))寄り")

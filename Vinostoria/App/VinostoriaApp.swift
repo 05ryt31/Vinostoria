@@ -11,12 +11,33 @@ struct VinostoriaApp: App {
         WindowGroup {
             AppShell(services: services)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .defaultAppStorage(testDefaults)
+        #endif
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    private var testDefaults: UserDefaults {
+        guard let suite = ProcessInfo.processInfo.environment["VINOSTORIA_AGE_UI_TEST_SUITE"],
+              let defaults = UserDefaults(suiteName: suite) else { return .standard }
+        return defaults
+    }
+    #endif
 }
 
 struct AppServices {
     let authentication: AuthenticationSession
     let identification: WineIdentificationService
+    let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
+    let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
+    let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
+    let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
+    let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
+    let loadMapProgress: @Sendable (UUID) async throws -> [VisitedWineCountry]
+    let loadMapRecords: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let loadCollection: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
+    let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -26,12 +47,53 @@ struct AppServices {
         #if DEBUG && targetEnvironment(simulator)
         let simulatesMember = environment["VINOSTORIA_MEMBER_UI_TEST"] == "1"
         if simulatesMember || environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
-            let owner = simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil
+            let isTestingRecords = CandidateScanUITestFixture.isEnabled && environment["VINOSTORIA_RECORD_UI_TEST"] == "1"
+            let testStore = isTestingRecords
+                ? CandidateRecordUITestStore(hasPreviousRecord: environment["VINOSTORIA_DISCOVERY_UI_TEST"] == "returning")
+                : nil
+            let owner = testStore?.owner ?? (simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil)
             return AppServices(
                 authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: owner)),
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
-                    : unavailableCatalog
+                    : unavailableCatalog,
+                loadStory: CandidateScanUITestFixture.loadStory,
+                saveRecord: { request, authorization in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.save(request, authorization: authorization)
+                },
+                discover: { record in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.discovery(for: record)
+                },
+                loadBottlePhoto: { path, ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.photo(path: path, ownerID: ownerID)
+                },
+                loadRecordDetail: { recordID, ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.detail(recordID: recordID, ownerID: ownerID)
+                },
+                loadSavedStory: { record in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.story(for: record)
+                },
+                loadMapProgress: { ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.mapProgress(ownerID: ownerID)
+                },
+                loadMapRecords: { ownerID, regionID, offset in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.mapRecords(ownerID: ownerID, regionID: regionID, offset: offset)
+                },
+                loadCollection: { ownerID, query in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.collection(ownerID: ownerID, query: query)
+                },
+                loadCollectionFilters: { ownerID in
+                    guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
+                    return try await testStore.collectionFilters(ownerID: ownerID)
+                }
             )
         }
         #endif
@@ -49,25 +111,190 @@ struct AppServices {
         ) else {
             return AppServices(
                 authentication: AuthenticationSession(backend: UnconfiguredAuthenticationBackend()),
-                identification: unavailableCatalog
+                identification: unavailableCatalog,
+                loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
+                saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                discover: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadBottlePhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadRecordDetail: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadSavedStory: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadMapProgress: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadMapRecords: { _, _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadCollection: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
+        let writer = WineRecordWriter(configuration: configuration, authentication: backend)
+        let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
+        let records = WineRecordDetailClient(configuration: configuration, authentication: backend)
+        let map = WineWorldMapClient(configuration: configuration, authentication: backend)
+        let collection = WineCollectionClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
-            identification: WineIdentificationService(lookup: catalog.lookup)
+            identification: WineIdentificationService(lookup: catalog.lookup),
+            loadStory: catalog.story,
+            saveRecord: writer.save,
+            discover: discovery.discover,
+            loadBottlePhoto: discovery.photo,
+            loadRecordDetail: records.detail,
+            loadSavedStory: records.savedStory,
+            loadMapProgress: map.progress,
+            loadMapRecords: { ownerID, regionID, offset in
+                try await map.records(regionID: regionID, ownerID: ownerID, offset: offset)
+            },
+            loadCollection: collection.records,
+            loadCollectionFilters: collection.filters
         )
     }
 }
 
 #if DEBUG && targetEnvironment(simulator)
+private actor CandidateRecordUITestStore {
+    let owner = AuthOwner(id: UUID(), isAnonymous: false)
+    private let hasPreviousRecord: Bool
+    private let previousID = UUID()
+    private var failedRecords: Set<UUID> = []
+    private var savedDetails: [UUID: WineRecordDetail] = [:]
+
+    init(hasPreviousRecord: Bool) {
+        self.hasPreviousRecord = hasPreviousRecord
+    }
+
+    func save(_ request: WineRecordRequest, authorization: RecordSaveAuthorization) throws -> WineRecord {
+        guard authorization.ownerID == owner.id,
+              authorization.draft == request.photo.saveDraft,
+              let record = WineRecord(request: request, ownerID: authorization.ownerID) else {
+            throw AuthenticationFailure.saveFailed
+        }
+        if !hasPreviousRecord, failedRecords.insert(record.id).inserted {
+            throw AuthenticationFailure.serviceUnavailable
+        }
+        let knownEdition = record.wineID != nil
+        let principalRegionID = knownEdition ? Self.testRegionID : nil
+        savedDetails[record.id] = WineRecordDetail(
+            record: record,
+            producer: record.manualProducerName ?? "ルイ・ジャド",
+            wineName: record.manualWineName ?? "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+            regionID: principalRegionID,
+            regionName: knownEdition ? "ブルゴーニュ" : nil,
+            principalRegionID: principalRegionID,
+            principalRegionName: knownEdition ? "ブルゴーニュ" : nil,
+            countryCode: knownEdition ? "FR" : nil,
+            countryName: knownEdition ? "フランス" : nil,
+            grapes: knownEdition ? ["ピノ・ノワール"] : [],
+            style: knownEdition ? .red : nil
+        )
+        return record
+    }
+
+    func discovery(for record: WineRecord) throws -> WineRecordDiscovery {
+        guard record.ownerID == owner.id, savedDetails[record.id] != nil else {
+            throw WineRecordDiscoveryClient.Failure.recordUnavailable
+        }
+        let connection = hasPreviousRecord
+            ? WineRecordDiscovery.Connection(
+                recordID: previousID,
+                photoPath: BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID),
+                tastedOn: "2026-11-27",
+                producer: "ルイ・ジャド",
+                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
+                harvestYear: 2020,
+                kind: .sameCuvee,
+                commonName: nil,
+                difference: .init(kind: .vintage, previous: "2020", current: "2021")
+            )
+            : nil
+        let newCountry = record.cuveeID != nil && !hasPreviousRecord
+        return WineRecordDiscovery(
+            isFirstRecord: !hasPreviousRecord,
+            connection: connection,
+            newCountry: newCountry ? .init(code: "FR", name: "フランス") : nil,
+            newRegion: newCountry ? .init(id: Self.testRegionID, countryCode: "FR", name: "ブルゴーニュ") : nil
+        )
+    }
+
+    private static let testRegionID = UUID()
+
+    func detail(recordID: UUID, ownerID: UUID) throws -> WineRecordDetail {
+        guard ownerID == owner.id, let detail = savedDetails[recordID] else {
+            throw WineRecordDetailClient.Failure.recordUnavailable
+        }
+        return detail
+    }
+
+    func story(for record: WineRecord) throws -> SavedWineStory? {
+        let detail = try detail(recordID: record.id, ownerID: record.ownerID)
+        guard let storyID = detail.record.storyID, let cuveeID = detail.record.cuveeID else { return nil }
+        let story = try CandidateScanUITestFixture.loadStory(
+            WineStoryLookup(cuveeID: cuveeID, wineID: detail.record.wineID, ownerID: record.ownerID)
+        )
+        guard let story, story.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
+        return .original(story)
+    }
+
+    func mapProgress(ownerID: UUID) throws -> [VisitedWineCountry] {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let count = savedDetails.values.filter { $0.principalRegionID == Self.testRegionID }.count
+        guard count > 0 else { return [] }
+        return [
+            VisitedWineCountry(code: "FR", name: "フランス", recordCount: count, regions: [
+                VisitedWineRegion(id: Self.testRegionID, name: "ブルゴーニュ", recordCount: count)
+            ])
+        ]
+    }
+
+    func mapRecords(ownerID: UUID, regionID: UUID, offset: Int) throws -> [WineRecordDetail] {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        return Array(savedDetails.values
+            .filter { $0.principalRegionID == regionID }
+            .sorted { ($0.record.tastedOn, $0.id.uuidString) > ($1.record.tastedOn, $1.id.uuidString) }
+            .dropFirst(offset)
+            .prefix(WineWorldMapClient.pageSize))
+    }
+
+    func collection(ownerID: UUID, query: WineCollectionQuery) throws -> WineCollectionPage {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let search = query.search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let records = savedDetails.values
+            .filter { detail in
+                let names = [detail.producer, detail.wineName, detail.regionName, detail.record.harvestYear.map(String.init)]
+                let matchesSearch = search.isEmpty || names.compactMap { $0 }.contains { $0.localizedCaseInsensitiveContains(search) }
+                return matchesSearch
+                    && (query.regionID == nil || query.regionID == detail.principalRegionID)
+                    && (query.grape == nil || detail.grapes.contains(query.grape ?? ""))
+            }
+            .sorted { ($0.record.tastedOn, $0.id.uuidString) > ($1.record.tastedOn, $1.id.uuidString) }
+        return WineCollectionPage(records: records, next: nil)
+    }
+
+    func collectionFilters(ownerID: UUID) throws -> WineCollectionFilters {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let hasRegion = savedDetails.values.contains { $0.principalRegionID == Self.testRegionID }
+        let regions = hasRegion ? [WineCollectionFilters.Region(id: Self.testRegionID, name: "ブルゴーニュ")] : []
+        let grapes = Set(savedDetails.values.flatMap(\.grapes)).sorted()
+        return WineCollectionFilters(regions: regions, grapes: grapes)
+    }
+
+    func photo(path: String, ownerID: UUID) async throws -> Data {
+        let isPreviousPhoto = path == BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID)
+        let isSavedPhoto = savedDetails.values.contains { $0.record.photoPath == path }
+        guard ownerID == owner.id, isPreviousPhoto || isSavedPhoto else {
+            throw BottlePhotoStorage.AccessError.ownerMismatch
+        }
+        return await CandidateScanUITestFixture.photoData()
+    }
+}
+
 enum CandidateScanUITestFixture {
     static let isEnabled = ProcessInfo.processInfo.environment["VINOSTORIA_CANDIDATE_UI_TEST"] == "1"
 
+    private static let cuveeID = UUID()
+
     static let identification: WineIdentificationService = {
         let wines = [
-            (name: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ", vintage: 2021, cuveeID: UUID()),
+            (name: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ", vintage: 2021, cuveeID: cuveeID),
             (name: "ブルゴーニュ ピノ・ノワール ラフォーレ", vintage: 2020, cuveeID: UUID())
         ]
         let candidates = wines.map { wine in
@@ -86,6 +313,56 @@ enum CandidateScanUITestFixture {
             lookup: { _ in candidates }
         )
     }()
+
+    static func loadStory(_ lookup: WineStoryLookup) throws -> WineStoryEdition? {
+        guard isEnabled, lookup.cuveeID == cuveeID else { return nil }
+        let landWine = lookup.wineID == nil
+            ? "null"
+            : #"{"region":{"country_code":"FR","name_ja":"ブルゴーニュ"}}"#
+        let story = """
+            {
+                "id": "c2600000-0000-4000-8000-000000000007",
+                "wine": \(landWine),
+                "wine_story_cards": [
+                    {
+                        "theme": "grape", "body": "この赤ワインにはピノ・ノワールが使われています。",
+                        "plain_wording": "ピノ・ノワールは、ぶどうの品種名です。",
+                        "discovery_number": 1, "discovery_text": "赤ワインのぶどうはピノ・ノワール。",
+                        "sources": {
+                            "title": "ぶどうの資料", "publisher": "テスト用出典",
+                            "url": "https://example.com/grape"
+                        }
+                    },
+                    {
+                        "theme": "land", "body": "コート・シャロネーズのワインを中心に合わせています。",
+                        "plain_wording": "コート・シャロネーズはブルゴーニュの一部です。",
+                        "discovery_number": 2, "discovery_text": "ブルゴーニュの一角から集まったワイン。",
+                        "sources": {
+                            "title": "土地の資料", "publisher": "テスト用出典",
+                            "url": "https://example.com/land"
+                        }
+                    },
+                    {
+                        "theme": "maker", "body": "ルイ・ジャドは瓶に詰める前にワインを合わせます。",
+                        "discovery_number": 3, "discovery_text": "いくつかのワインを合わせて仕上げる。",
+                        "sources": {
+                            "title": "造り手の資料", "publisher": "テスト用出典",
+                            "url": "https://example.com/maker"
+                        }
+                    },
+                    {
+                        "theme": "glass", "body": "香りを確かめてから、一口目をゆっくり味わってみましょう。",
+                        "tasting_focus": "最初の一口は、口に含んだときの軽さに注目。",
+                        "sources": {
+                            "title": "味わいの資料", "publisher": "テスト用出典",
+                            "url": "https://example.com/glass"
+                        }
+                    }
+                ]
+            }
+            """
+        return try JSONDecoder().decode(WineStoryEdition.self, from: Data(story.utf8))
+    }
 
     @MainActor
     static func photoData() -> Data {

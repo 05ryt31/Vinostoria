@@ -1,10 +1,18 @@
 import Foundation
 import Vision
 
-enum WineVintage: Equatable, Sendable {
+enum WineVintage: Hashable, Sendable {
     case unknown
     case year(Int)
     case nonVintage
+
+    static let acceptedYears = 1800...2099
+
+    static func parseEnteredYear(_ text: String) -> Int? {
+        guard let year = Int(text.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCompatibilityMapping),
+              acceptedYears.contains(year) else { return nil }
+        return year
+    }
 
     init(catalogYear: Int?, isNonVintage: Bool) {
         if let catalogYear {
@@ -27,11 +35,15 @@ struct WineLabelReading: Equatable, Sendable {
                     && !$0.utf8.contains(0) && $0.rangeOfCharacter(from: .alphanumerics) != nil
             }
             .prefix(32))
-        let years = Set(self.lines.flatMap { line in
-            line.precomposedStringWithCompatibilityMapping
+        let years = Set(self.lines.flatMap { line -> [Int] in
+            let normalized = line.precomposedStringWithCompatibilityMapping
+            guard normalized.wholeMatch(of: #/(?i)(?:en|depuis|since|est\.?|established|founded)\s+[0-9]{4}/#) == nil else {
+                return []
+            }
+            return normalized
                 .split { !$0.isASCII || !$0.isNumber }
                 .compactMap { digits -> Int? in
-                    guard digits.count == 4, let year = Int(digits), (1800...2099).contains(year) else { return nil }
+                    guard digits.count == 4, let year = Int(digits), WineVintage.acceptedYears.contains(year) else { return nil }
                     return year
                 }
         })
@@ -148,35 +160,56 @@ struct WineIdentificationFallback: Equatable, Sendable {
         ManualScanWineDraft(vintage: reading?.vintage)
     }
 
-    func draftForVintageConfirmation(from candidate: WineCatalogMatch) -> ManualScanWineDraft? {
+    func vintageForConfirmation(from candidate: WineCatalogMatch) -> WineVintage? {
         if let year = reading?.vintage, candidate.wineVintage == .year(year) { return nil }
-        return ManualScanWineDraft(wineName: candidate.wineName, producer: candidate.producer, vintage: reading?.vintage)
+        return reading?.vintage.map(WineVintage.year) ?? .unknown
     }
 
-    func confirm(_ wine: ManualScanWine, for candidateID: UUID) -> ScannedWineIdentity {
-        guard let selected = candidates.first(where: { $0.id == candidateID }),
-              let cuveeID = selected.cuveeID,
-              wine.wineName == selected.wineName.trimmingCharacters(in: .whitespacesAndNewlines),
-              wine.producer == selected.producer.trimmingCharacters(in: .whitespacesAndNewlines) else {
-            return .manual(wine)
+    func confirm(_ vintage: WineVintage, for selected: WineCatalogMatch) -> ScannedWineIdentity {
+        guard let cuveeID = selected.cuveeID else {
+            return ScannedWineIdentity(wineName: selected.wineName, producer: selected.producer, region: nil,
+                recordIdentity: .manual(wineName: selected.wineName, producer: selected.producer, vintage: vintage))
         }
 
         let exact: (id: UUID, region: String)?
-        if wine.vintage == .unknown {
+        if vintage == .unknown {
             exact = nil
+        } else if selected.wineVintage == vintage {
+            exact = (selected.id, selected.region)
         } else if let variants = selected.availableVintages {
-            exact = variants.first { $0.wineVintage == wine.vintage }.map { ($0.id, $0.region) }
+            exact = variants.first { $0.wineVintage == vintage }.map { ($0.id, $0.region) }
         } else {
             exact = candidates.first {
-                $0.cuveeID == cuveeID && $0.wineVintage == wine.vintage
+                $0.cuveeID == cuveeID && $0.wineVintage == vintage
             }.map { ($0.id, $0.region) }
         }
         return ScannedWineIdentity(
-            wineName: wine.wineName,
-            producer: wine.producer,
+            wineName: selected.wineName,
+            producer: selected.producer,
             region: exact?.region,
-            recordIdentity: .catalog(cuveeID: cuveeID, wineID: exact?.id, vintage: wine.vintage)
+            recordIdentity: .catalog(cuveeID: cuveeID, wineID: exact?.id, vintage: vintage)
         )
+    }
+}
+
+struct CandidateVintageDraft {
+    static let wheelYears = 1950...2027
+
+    var selection = 2026
+    var otherYear: String?
+
+    init(suggestedVintage: WineVintage = .unknown) {
+        guard case .year(let year) = suggestedVintage else { return }
+        if Self.wheelYears.contains(year) {
+            selection = year
+        } else if WineVintage.acceptedYears.contains(year) {
+            otherYear = String(year)
+        }
+    }
+
+    var confirmedYear: Int? {
+        if let otherYear { return WineVintage.parseEnteredYear(otherYear) }
+        return selection
     }
 }
 
@@ -205,8 +238,7 @@ struct ManualScanWine: Equatable, Sendable {
         } else if year.isEmpty {
             vintage = .unknown
         } else {
-            guard let value = Int(year.precomposedStringWithCompatibilityMapping),
-                  (1...9999).contains(value) else { return nil }
+            guard let value = WineVintage.parseEnteredYear(year) else { return nil }
             vintage = .year(value)
         }
     }
