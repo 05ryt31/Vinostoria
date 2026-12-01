@@ -151,19 +151,18 @@ final class WineIdentificationTests: XCTestCase {
             .manual(wineName: "New cuvée name", producer: original.producer, vintage: .year(2021)))
     }
 
-    func testConfirmedOlderYearOutsideTheCandidateLimitKeepsItsExactVariant() throws {
+    func testConfirmedOlderYearUsesAvailableVintageOfTheSelectedCuvee() throws {
         let cuveeID = UUID()
         let olderID = UUID()
-        let matches = try [2023, 2022, 2021].map { year in
-            let payload = """
-                {"id":"\(UUID())","producer":"Louis Jadot","wine_name":"Couvent des Jacobins",
-                "vintage":\(year),"region":"Recent region","is_exact":false,"cuvee_id":"\(cuveeID)",
-                "available_vintages":[{"id":"\(olderID)","vintage":2020,"is_non_vintage":false,"region":"Older region"}]}
-                """
-            return try JSONDecoder().decode(WineCatalogMatch.self, from: Data(payload.utf8))
-        }
-        let chosen = try XCTUnwrap(matches.first)
-        let fallback = WineIdentificationFallback(candidates: matches, reading: nil, reason: .uncertain)
+        let payload = """
+            {"id":"\(UUID())","producer":"Louis Jadot","wine_name":"Couvent des Jacobins",
+            "vintage":2023,"region":"Recent region","is_exact":false,"cuvee_id":"\(cuveeID)",
+            "available_vintages":[{"id":"\(olderID)","vintage":2020,"is_non_vintage":false,"region":"Older region"}]}
+            """
+        let chosen = try JSONDecoder().decode(WineCatalogMatch.self, from: Data(payload.utf8))
+        let other = WineCatalogMatch(id: UUID(), producer: chosen.producer, wineName: "Laforêt",
+            vintage: 2020, region: "Other region", isExact: false, cuveeID: UUID())
+        let fallback = WineIdentificationFallback(candidates: [chosen, other], reading: nil, reason: .uncertain)
         let reviewed = try XCTUnwrap(ManualScanWine(wineName: chosen.wineName, producer: chosen.producer, vintageText: "2020"))
         let confirmed = fallback.confirm(reviewed, for: chosen.id)
 

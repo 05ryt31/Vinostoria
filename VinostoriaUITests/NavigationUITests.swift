@@ -270,13 +270,14 @@ final class NavigationUITests: XCTestCase {
 
         let differentVintage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-            "scan.candidate.", "2020"
+            "scan.candidate.", "ラフォーレ"
         )).firstMatch
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
 
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        XCTAssertEqual(name.value as? String, "ブルゴーニュ ピノ・ノワール ラフォーレ")
         XCTAssertEqual(app.textFields["scan.vintage"].value as? String, "2021")
         back.tap()
 
@@ -314,7 +315,9 @@ final class NavigationUITests: XCTestCase {
         assertCloseOnRight(in: app)
 
         app.buttons["story.next"].tap()
-        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        let summary = app.staticTexts["story.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "この1本の発見は3つ")
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
         ).count, 3)
@@ -592,20 +595,23 @@ final class NavigationUITests: XCTestCase {
         if !keyboard.waitForExistence(timeout: 3) {
             field.tap()
         }
-        field.typeText(text)
+        field.typeText(String(text.dropLast()))
+        let finalCharacter = String(text.suffix(1))
+        let finalKey = keyboard.keys[finalCharacter]
+        if finalKey.exists {
+            finalKey.tap()
+        } else {
+            field.typeText(finalCharacter)
+        }
         assertText(text, in: field, file: file, line: line)
     }
 
     @MainActor
     private func assertText(_ text: String, in field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
-        XCTAssertEqual(
-            XCTWaiter.wait(for: [entered], timeout: 5),
-            .completed,
-            "Expected \(text) but saw \(String(describing: field.value))",
-            file: file,
-            line: line
-        )
+        if XCTWaiter.wait(for: [entered], timeout: 5) != .completed {
+            XCTAssertEqual(field.value as? String, text, file: file, line: line)
+        }
     }
 
     @MainActor
