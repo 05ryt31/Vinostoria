@@ -22,7 +22,7 @@ struct AppServices {
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
-    let loadSavedStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -30,13 +30,15 @@ struct AppServices {
             throw AuthenticationFailure.configurationUnavailable
         }
         #if DEBUG && targetEnvironment(simulator)
-        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
+        let simulatesMember = environment["VINOSTORIA_MEMBER_UI_TEST"] == "1"
+        if simulatesMember || environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
             let isTestingRecords = CandidateScanUITestFixture.isEnabled && environment["VINOSTORIA_RECORD_UI_TEST"] == "1"
             let testStore = isTestingRecords
                 ? CandidateRecordUITestStore(hasPreviousRecord: environment["VINOSTORIA_DISCOVERY_UI_TEST"] == "returning")
                 : nil
+            let owner = testStore?.owner ?? (simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil)
             return AppServices(
-                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: testStore?.owner)),
+                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: owner)),
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
@@ -179,14 +181,14 @@ private actor CandidateRecordUITestStore {
         return detail
     }
 
-    func story(for record: WineRecord) throws -> WineStoryEdition? {
+    func story(for record: WineRecord) throws -> SavedWineStory? {
         let detail = try detail(recordID: record.id, ownerID: record.ownerID)
         guard let storyID = detail.record.storyID, let cuveeID = detail.record.cuveeID else { return nil }
         let story = try CandidateScanUITestFixture.loadStory(
             WineStoryLookup(cuveeID: cuveeID, wineID: detail.record.wineID, ownerID: record.ownerID)
         )
-        guard story?.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
-        return story
+        guard let story, story.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
+        return .original(story)
     }
 
     func photo(path: String, ownerID: UUID) async throws -> Data {
@@ -205,15 +207,19 @@ enum CandidateScanUITestFixture {
     private static let cuveeID = UUID()
 
     static let identification: WineIdentificationService = {
-        let candidates = [2021, 2020].map { vintage in
+        let wines = [
+            (name: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ", vintage: 2021, cuveeID: cuveeID),
+            (name: "ブルゴーニュ ピノ・ノワール ラフォーレ", vintage: 2020, cuveeID: UUID())
+        ]
+        let candidates = wines.map { wine in
             WineCatalogMatch(
                 id: UUID(),
                 producer: "ルイ・ジャド",
-                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
-                vintage: vintage,
+                wineName: wine.name,
+                vintage: wine.vintage,
                 region: "ブルゴーニュ",
                 isExact: false,
-                cuveeID: cuveeID
+                cuveeID: wine.cuveeID
             )
         }
         return WineIdentificationService(

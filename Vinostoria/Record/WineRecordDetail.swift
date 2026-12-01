@@ -62,6 +62,12 @@ extension WineRecordDetail: Decodable {
     }
 }
 
+enum SavedWineStory: Sendable {
+    case original(WineStoryEdition)
+    case updated(WineStoryEdition)
+    case withdrawn
+}
+
 struct WineRecordDetailClient: Sendable {
     enum Failure: Error {
         case recordUnavailable
@@ -69,14 +75,16 @@ struct WineRecordDetailClient: Sendable {
     }
 
     private struct StoryRow: Decodable {
-        let id: UUID
-        let ownerID: UUID
-        let story: WineStoryEdition?
+        enum Status: String, Decodable {
+            case original, updated, withdrawn
+        }
+
+        let editionID: UUID?
+        let status: Status
 
         enum CodingKeys: String, CodingKey {
-            case id
-            case ownerID = "user_id"
-            case story = "wine_stories"
+            case editionID = "edition_id"
+            case status
         }
     }
 
@@ -109,23 +117,35 @@ struct WineRecordDetailClient: Sendable {
         return detail
     }
 
-    func savedStory(_ record: WineRecord) async throws -> WineStoryEdition? {
+    func savedStory(_ record: WineRecord) async throws -> SavedWineStory? {
         guard let storyID = record.storyID else { return nil }
         let client = try await client(for: record.ownerID)
-        let rows: [StoryRow] = try await client.from("wine_records")
-            .select("id,user_id,wine_stories(\(WineCatalogClient.storyFields))")
-            .eq("id", value: record.id)
-            .eq("user_id", value: record.ownerID)
-            .eq("story_id", value: storyID)
+        let rows: [StoryRow] = try await client
+            .rpc("saved_wine_story", params: ["p_record_id": record.id])
+            .execute().value
+
+        try await validateOwner(record.ownerID)
+        guard let row = rows.first else { throw Failure.recordUnavailable }
+        if row.status == .withdrawn {
+            guard row.editionID == nil else { throw Failure.storyUnavailable }
+            return .withdrawn
+        }
+        guard let editionID = row.editionID,
+              (row.status == .original) == (editionID == storyID) else {
+            throw Failure.storyUnavailable
+        }
+
+        let editions: [WineStoryEdition] = try await client.from("wine_stories")
+            .select(WineCatalogClient.storyFields)
+            .eq("id", value: editionID)
             .limit(1)
             .execute().value
 
         try await validateOwner(record.ownerID)
-        guard let row = rows.first,
-              row.id == record.id,
-              row.ownerID == record.ownerID else { throw Failure.recordUnavailable }
-        guard let story = row.story, story.id == storyID else { throw Failure.storyUnavailable }
-        return story
+        guard let edition = editions.first, edition.id == editionID else {
+            throw Failure.storyUnavailable
+        }
+        return row.status == .original ? .original(edition) : .updated(edition)
     }
 
     private func client(for ownerID: UUID) async throws -> PostgrestClient {

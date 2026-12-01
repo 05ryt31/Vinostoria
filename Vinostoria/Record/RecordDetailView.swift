@@ -12,7 +12,7 @@ struct RecordDetailView: View {
     let ownerID: UUID
     var scanPhoto: ScanPhoto? = nil
     let loadDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
-    let loadStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
 
@@ -207,13 +207,17 @@ private struct SavedBottlePhoto: View {
 }
 
 private struct SavedStorySection: View {
-    let record: WineRecord
-    let loadStory: @Sendable (WineRecord) async throws -> WineStoryEdition?
+    private enum LoadState {
+        case loading
+        case loaded(SavedWineStory?)
+        case failed
+    }
 
-    @State private var story: WineStoryEdition?
-    @State private var loading = true
-    @State private var failed = false
-    @State private var replay = false
+    let record: WineRecord
+    let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
+
+    @State private var state: LoadState = .loading
+    @State private var replay: WineStoryEdition?
     @State private var attempts = 0
 
     var body: some View {
@@ -221,39 +225,44 @@ private struct SavedStorySection: View {
             Text("この1本のストーリー")
                 .font(Brand.heading(.title3))
                 .accessibilityAddTraits(.isHeader)
-            if let story {
+            switch state {
+            case .loaded(.original(let story)):
                 StoryDiscoveries(edition: story)
-                Button("ストーリーを読み返す") { replay = true }
+                Button("ストーリーを読み返す") { replay = story }
                     .buttonStyle(.glass)
                     .accessibilityIdentifier("record.reread")
-            } else if loading, record.storyID != nil {
+            case .loaded(.updated(let story)):
+                Text("ストーリーの内容が更新されました。")
+                    .foregroundStyle(Brand.mutedInk)
+                Button("訂正版を読む") { replay = story }
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("record.readCorrection")
+            case .loaded(.withdrawn):
+                Text("このストーリーは取り下げられました。")
+                    .foregroundStyle(Brand.mutedInk)
+            case .loading where record.storyID != nil:
                 ProgressView("ストーリーを読み込んでいます")
-            } else if failed {
+            case .failed:
                 Button("ストーリーを再読み込み") { attempts += 1 }
                     .buttonStyle(.glass)
-            } else {
+            case .loading, .loaded(nil):
                 Text("この記録に保存されたストーリーはありません。")
                     .foregroundStyle(Brand.mutedInk)
             }
         }
         .task(id: attempts) {
-            loading = true
-            failed = false
+            state = .loading
             do {
-                let edition = try await loadStory(record)
+                let savedStory = try await loadStory(record)
                 try Task.checkCancellation()
-                story = edition
-                loading = false
+                state = .loaded(savedStory)
             } catch {
                 guard !Task.isCancelled else { return }
-                failed = true
-                loading = false
+                state = .failed
             }
         }
-        .fullScreenCover(isPresented: $replay) {
-            if let story {
-                SavedStoryReplay(edition: story) { replay = false }
-            }
+        .fullScreenCover(item: $replay) { story in
+            SavedStoryReplay(edition: story) { replay = nil }
         }
     }
 }
