@@ -55,6 +55,7 @@ struct WineRecordRequest: Sendable {
     let storyID: UUID?
     let tasting: WineRecordTasting
     let day: WineRecordDay
+    let attempt: Int
 }
 
 struct WineRecord: Codable, Equatable, Identifiable, Sendable {

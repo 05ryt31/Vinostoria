@@ -195,6 +195,8 @@ final class RecordSaveGate {
         do {
             try await save.perform(authorization)
             if retryAuthorization == authorization { retryAuthorization = nil }
+        } catch let error as AuthenticationFailure {
+            failure = error
         } catch {
             failure = .saveFailed
         }

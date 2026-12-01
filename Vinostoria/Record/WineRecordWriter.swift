@@ -54,11 +54,9 @@ struct WineRecordWriter: Sendable {
 
         try Task.checkCancellation()
 
-        let inserted: [WineRecord]
+        let results: [WineRecord]
         do {
-            inserted = try await client.from("wine_records")
-                .upsert(record, onConflict: "id", ignoreDuplicates: true)
-                .select()
+            results = try await client.rpc("save_wine_record", params: Input(record: record, attempt: request.attempt))
                 .execute().value
         } catch {
             try Task.checkCancellation()
@@ -69,11 +67,25 @@ struct WineRecordWriter: Sendable {
             return try await receipt(saved, matching: record)
         }
 
-        if let saved = inserted.first {
-            return try await receipt(saved, matching: record)
+        let saved: WineRecord
+        if let written = results.first {
+            saved = written
+        } else if let existing = try await read(record, using: client) {
+            saved = existing
+        } else {
+            throw Failure.unexpectedReceipt
         }
-        guard let saved = try await read(record, using: client) else { throw Failure.unexpectedReceipt }
         return try await receipt(saved, matching: record)
+    }
+
+    private struct Input: Encodable {
+        let record: WineRecord
+        let attempt: Int
+
+        enum CodingKeys: String, CodingKey {
+            case record = "record_input"
+            case attempt = "attempt_number"
+        }
     }
 
     private func read(_ record: WineRecord, using client: PostgrestClient) async throws -> WineRecord? {
@@ -90,7 +102,13 @@ struct WineRecordWriter: Sendable {
         try Task.checkCancellation()
         guard await isCurrentOwner(record.ownerID) else { throw AuthenticationFailure.ownerChanged }
         try Task.checkCancellation()
-        guard saved.id == record.id, saved.ownerID == record.ownerID, saved.photoPath == record.photoPath else {
+        // A read after a lost response is only a receipt for these exact inputs.
+        guard saved.id == record.id, saved.ownerID == record.ownerID, saved.photoPath == record.photoPath,
+              saved.cuveeID == record.cuveeID, saved.wineID == record.wineID, saved.storyID == record.storyID,
+              saved.manualWineName == record.manualWineName, saved.manualProducerName == record.manualProducerName,
+              saved.harvestYear == record.harvestYear, saved.isNonVintage == record.isNonVintage,
+              saved.stars == record.stars, saved.note == record.note, saved.bodyWeight == record.bodyWeight,
+              saved.mouthfeel == record.mouthfeel, saved.acidity == record.acidity else {
             throw Failure.unexpectedReceipt
         }
         return saved

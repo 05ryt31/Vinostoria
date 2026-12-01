@@ -19,7 +19,7 @@ select results_eq(
     $$,
     $$
         values
-            ('au-bon-climat'::text, 2022::smallint, 'US'::text, 'santa-barbara-county'::text, 'pinot-noir'::text, 'Au Bon Climat'::text),
+            ('au-bon-climat'::text, 2022::smallint, 'US'::text, 'california'::text, 'pinot-noir'::text, 'Au Bon Climat'::text),
             ('louis-jadot'::text, 2021::smallint, 'FR'::text, 'bourgogne'::text, 'pinot-noir'::text, 'Louis Jadot'::text)
     $$,
     'the development wines join to their producers, vintages, regions, grapes, and official sources'

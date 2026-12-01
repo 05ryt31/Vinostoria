@@ -53,6 +53,7 @@ final class NavigationUITests: XCTestCase {
         homeScan.tap()
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         XCTAssertFalse(closeScanner.exists)
+        XCTAssertTrue(app.staticTexts["20歳未満の方はご利用いただけません。"].exists)
         let initialPrompt = XCTAttachment(screenshot: app.screenshot())
         initialPrompt.name = "first-scan-age-confirmation"
         initialPrompt.lifetime = .keepAlways
@@ -221,9 +222,15 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
         XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        assertText("ブルゴーニュ ピノ・ノワール ラフォーレ", in: name)
-        assertText("2021", in: vintage)
+        XCTAssertTrue(app.staticTexts["scan.confirmVintage"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.images["scan.preview"].exists)
+        XCTAssertFalse(name.exists)
+        XCTAssertFalse(producer.exists)
+        let wheel = app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5))
+        XCTAssertEqual(wheel.value as? String, "2021年")
+        XCTAssertTrue(app.buttons["scan.unknownVintage"].exists)
+        XCTAssertTrue(app.buttons["scan.confirmNonVintage"].exists)
         back.tap()
 
         XCTAssertTrue(manual.waitForExistence(timeout: 5))
@@ -248,6 +255,18 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["story.tastingFocus"].exists)
         XCTAssertTrue(enteredWine.exists)
+
+        app.buttons["scan.beginRecord"].tap()
+        let save = app.buttons["record.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["4つ星"].tap()
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
+        XCTAssertTrue(appleButton.waitForExistence(timeout: 5))
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertFalse(app.staticTexts["record.saved"].exists)
     }
 
     @MainActor
@@ -320,6 +339,13 @@ final class NavigationUITests: XCTestCase {
         let back = app.buttons["record.back"]
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
+        let backToStory = app.buttons["scan.backToStory"]
+        XCTAssertTrue(backToStory.waitForExistence(timeout: 5))
+        backToStory.tap()
+        assertStoryCard("glass", number: 4, source: "味わいの資料", in: app)
+        app.buttons["story.next"].tap()
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        app.buttons["story.taste"].tap()
         XCTAssertTrue(beginRecord.waitForExistence(timeout: 5))
         beginRecord.tap()
         XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
@@ -342,9 +368,30 @@ final class NavigationUITests: XCTestCase {
         burgundy.tap()
         let bottle = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.record.")).firstMatch
         XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
+        app.buttons["tab.worldMap"].tap()
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
         bottle.tap()
         XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
+
+        app.buttons["tab.home"].tap()
+        let latest = app.buttons["home.latestStory"]
+        XCTAssertTrue(latest.waitForExistence(timeout: 5))
+        app.buttons["tab.myPage"].tap()
+        let logOut = app.buttons["account.signOut"]
+        XCTAssertTrue(logOut.waitForExistence(timeout: 5))
+        logOut.tap()
+        let confirmation = app.sheets.firstMatch.buttons["ログアウト"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        app.buttons["tab.home"].tap()
+        XCTAssertTrue(latest.wait(for: \.exists, toEqual: false, timeout: 5))
+        app.buttons["tab.worldMap"].tap()
+        XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
+        XCTAssertFalse(france.exists)
     }
 
     @MainActor
@@ -433,16 +480,13 @@ final class NavigationUITests: XCTestCase {
             next.tap()
         }
         let taste = app.buttons["story.taste"]
-        XCTAssertTrue(taste.waitForExistence(timeout: 5))
+        XCTAssertTrue(taste.wait(for: \.isHittable, toEqual: true, timeout: 5))
         taste.tap()
 
         let beginRecord = app.buttons["scan.beginRecord"]
-        if !beginRecord.waitForExistence(timeout: 5) {
-            if taste.isHittable { taste.tap() }
-            guard beginRecord.waitForExistence(timeout: 5) else {
-                XCTFail("The tasting screen must open quick recording")
-                return
-            }
+        guard beginRecord.wait(for: \.isHittable, toEqual: true, timeout: 5) else {
+            XCTFail("The tasting screen must open quick recording")
+            return
         }
         beginRecord.tap()
     }
@@ -498,13 +542,11 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(shutter.waitForExistence(timeout: 5))
         assertCloseOnRight(in: app)
         XCTAssertTrue(shutter.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertTrue(shutter.wait(for: \.isHittable, toEqual: true, timeout: 5))
         shutter.tap()
 
         let identify = app.buttons["scan.identify"]
-        if !identify.waitForExistence(timeout: 5) {
-            if shutter.exists, shutter.isEnabled, shutter.isHittable { shutter.tap() }
-            XCTAssertTrue(identify.waitForExistence(timeout: 10))
-        }
+        XCTAssertTrue(identify.wait(for: \.isHittable, toEqual: true, timeout: 15))
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         identify.tap()

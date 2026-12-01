@@ -105,13 +105,8 @@ struct WineStoryEdition: Decodable, Identifiable, Sendable {
 struct ScanTastingHandoff {
     let photo: ScanPhoto
     let wine: ScannedWineIdentity
-    let storyID: UUID?
-    let tastingFocus: String?
+    let edition: WineStoryEdition?
 
-    init(photo: ScanPhoto, wine: ScannedWineIdentity, edition: WineStoryEdition?) {
-        self.photo = photo
-        self.wine = wine
-        storyID = edition?.id
-        tastingFocus = edition?.tastingFocus
-    }
+    var storyID: UUID? { edition?.id }
+    var tastingFocus: String? { edition?.tastingFocus }
 }

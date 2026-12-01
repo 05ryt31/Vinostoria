@@ -10,6 +10,10 @@ struct HomeDashboard<Detail: View>: View {
             WineCollectionQuery(search: search, regionID: regionID, grape: grape, after: after)
         }
 
+        var isSearchTooLong: Bool {
+            search.unicodeScalars.count > 160
+        }
+
         var isActive: Bool {
             !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || regionID != nil || grape != nil
         }
@@ -219,7 +223,11 @@ struct HomeDashboard<Detail: View>: View {
                 filters
             }
 
-            if loading {
+            if filter.isSearchTooLong {
+                Text("検索語は160文字以内で入力してください。")
+                    .font(.footnote)
+                    .foregroundStyle(Brand.mutedInk)
+            } else if loading {
                 ProgressView("記録を読み込んでいます")
             } else if failed {
                 retryButton
@@ -337,7 +345,9 @@ struct HomeDashboard<Detail: View>: View {
                 async let availableFilters = loadFilters(ownerID)
                 let recent = try await loadRecords(ownerID, .init())
                 let filterOptions = try? await availableFilters
-                let matches = key.filter.isActive ? try await loadRecords(ownerID, key.filter.query()) : recent
+                let matches = key.filter.isActive && !key.filter.isSearchTooLong
+                    ? try await loadRecords(ownerID, key.filter.query())
+                    : recent
                 try Task.checkCancellation()
                 guard activeLoad == request else { return }
                 latest = recent.records.first
@@ -347,7 +357,7 @@ struct HomeDashboard<Detail: View>: View {
                 return
             }
 
-            guard let ownerID = latest?.record.ownerID else { return }
+            guard !key.filter.isSearchTooLong, let ownerID = latest?.record.ownerID else { return }
             try await Task.sleep(for: .milliseconds(220))
             let matches = try await loadRecords(ownerID, key.filter.query())
             try Task.checkCancellation()

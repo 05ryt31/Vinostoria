@@ -173,7 +173,7 @@ struct TastingFocusCard: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Brand.gold)
             Text(text)
-                .font(Brand.heading(.title3))
+                .font(.title3.weight(.semibold))
                 .foregroundStyle(Brand.ivory)
                 .accessibilityIdentifier("story.tastingFocus")
         }

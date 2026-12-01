@@ -4,6 +4,8 @@ struct MyPageScreen: View {
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
     let hasConfirmedAge: Bool
+    let resolveOwner: () async throws -> AuthOwner?
+    let onOwnerResolved: (UUID?) -> Void
 
     var body: some View {
         ScrollView {
@@ -17,7 +19,12 @@ struct MyPageScreen: View {
                     Text("アカウント")
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    MyPageSignInSection(authentication: authentication, scanOwnerID: scanOwnerID)
+                    MyPageSignInSection(
+                        authentication: authentication,
+                        scanOwnerID: scanOwnerID,
+                        resolveOwner: resolveOwner,
+                        onOwnerResolved: onOwnerResolved
+                    )
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(16)
@@ -95,6 +102,8 @@ private struct MyPageSignInSection: View {
 
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
+    let resolveOwner: () async throws -> AuthOwner?
+    let onOwnerResolved: (UUID?) -> Void
     @State private var state: AccountState = .loading
     @State private var sessionEndConfirmation: SessionEnd?
     @State private var signsIn = false
@@ -212,7 +221,7 @@ private struct MyPageSignInSection: View {
 
     private func refresh(showing failure: AuthenticationFailure? = nil) async {
         do {
-            let owner = try await authentication.currentOwner()
+            let owner = try await resolveOwner()
             guard !Task.isCancelled else { return }
             state = owner.map { .owner($0, failure) } ?? .signedOut(failure)
         } catch {
@@ -249,6 +258,7 @@ private struct MyPageSignInSection: View {
                     owner = try await authentication.switchFromGuest(identity, guestID: attempt.guestID)
                 }
                 state = .owner(owner, nil)
+                onOwnerResolved(owner.id)
             } catch AuthenticationFailure.identityAlreadyLinked {
                 if case .linkGuest(let guestID) = intent, signInIntent == intent {
                     state = .confirmSwitch(GuestSwitch(guestID: guestID, appleUserID: identity.appleUserID))
@@ -281,6 +291,7 @@ private struct MyPageSignInSection: View {
                 try await authentication.signOut()
             }
             state = .signedOut(nil)
+            onOwnerResolved(nil)
         } catch {
             await refresh(showing: error as? AuthenticationFailure ?? .serviceUnavailable)
         }

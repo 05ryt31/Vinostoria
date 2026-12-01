@@ -15,12 +15,12 @@
       {
         "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1313-bourgogne-couvent-des-jacobins-rouge.pdf",
         "title": "Bourgogne Couvent des Jacobins Rouge 技術資料",
-        "publisher": "ルイ・ジャド"
+        "publisher": "Louis Jadot"
       },
       {
-        "url": "https://shop.louisjadot.com/produit/bourgogne-2015/",
-        "title": "Bourgogne Couvent des Jacobins Rouge 2023",
-        "publisher": "ルイ・ジャド"
+        "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/bourgogne,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjI2Jnw%3D",
+        "title": "ブルゴーニュの産地とワインの特徴",
+        "publisher": "ブルゴーニュワイン委員会"
       }
     ],
     "cards": [
@@ -39,17 +39,71 @@
       {
         "theme": "maker",
         "body": "ワインを木の樽やステンレスのタンクで育て、瓶に詰める前に合わせます。造り手の資料では、育てる期間は8〜10か月です。",
-        "discovery": "樽とタンクで育てたワインを、瓶に詰める前に合わせる。",
+        "discovery": "樽やタンクで育てたワインを、瓶に詰める前に合わせる。",
         "sourceIndex": 0
       },
       {
         "theme": "glass",
-        "body": "造り手は、みずみずしい香りの中に赤い果実を感じ取っています。グラスでも、その香りから味わいをたどれます。",
-        "focus": "グラスを近づけて、赤い果実を思わせる香りがあるか確かめてみましょう。",
+        "body": "産地の資料には、ブルゴーニュの赤にいちごなどの香りがよく現れるとあります。コート・シャロネーズを中心に選んだピノ・ノワールでも、その香りを探してみましょう。",
+        "focus": "最初のひと口は、いちごを思わせる香りに注目してみましょう。",
         "sourceIndex": 1
       }
     ],
-    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2023/01/bourgoge-couvent-rouge.png"
+    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2023/01/bourgoge-couvent-rouge.png",
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1313-bourgogne-couvent-des-jacobins-rouge.pdf",
+        "title": "Bourgogne Couvent des Jacobins Rouge 技術資料",
+        "publisher": "Louis Jadot"
+      }
+    },
+    "cuveeStory": {
+      "sources": [
+        {
+          "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1313-bourgogne-couvent-des-jacobins-rouge.pdf",
+          "title": "Bourgogne Couvent des Jacobins Rouge 技術資料",
+          "publisher": "Louis Jadot"
+        },
+        {
+          "url": "https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/bourgogne,2458,9253.html?args=Y29tcF9pZD0yMjc4JmFjdGlvbj12aWV3RmljaGUmaWQ9MjI2Jnw%3D",
+          "title": "ブルゴーニュの産地とワインの特徴",
+          "publisher": "ブルゴーニュワイン委員会"
+        }
+      ],
+      "cards": [
+        {
+          "theme": "grape",
+          "body": "この赤ワインに使われているのはピノ・ノワールです。造り手は、コート・シャロネーズを中心に、このぶどうから造ったワインを選んで合わせます。",
+          "discovery": "いくつかの畑で育ったピノ・ノワールを、ひとつの赤に。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "land",
+          "body": "使われるワインは、主にブルゴーニュのコート・シャロネーズに由来します。いくつかのワインを選んで合わせています。",
+          "discovery": "主な産地はブルゴーニュのコート・シャロネーズ。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "maker",
+          "body": "ルイ・ジャドは、ぶどうが育つ土地に近いジヴリで醸造します。木の樽やステンレスの容器で育てたワインを、瓶に詰める前に合わせます。",
+          "discovery": "樽やタンクで育てたワインを、瓶に詰める前に合わせる。",
+          "sourceIndex": 0,
+          "plainWording": "醸造は、ぶどうの果汁からワインを造ることです。"
+        },
+        {
+          "theme": "glass",
+          "body": "産地の資料には、ブルゴーニュの赤にいちごなどの香りがよく現れるとあります。コート・シャロネーズを中心に選んだピノ・ノワールでも、その香りを探してみましょう。",
+          "focus": "最初のひと口は、いちごを思わせる香りに注目してみましょう。",
+          "sourceIndex": 1
+        }
+      ]
+    }
   },
   {
     "producerSlug": "joseph-drouhin",
@@ -93,10 +147,58 @@
       {
         "theme": "glass",
         "body": "造り手によると、口に含むと果実の風味があり、渋みは穏やか。香りの華やかさと口当たりを一緒に楽しめます。",
-        "focus": "ひと口飲んで、果実の風味のあとに渋みがどれくらい残るか確かめてみましょう。",
+        "focus": "最初のひと口は、口に広がる赤い果実の風味に注目してみましょう。",
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://www.drouhin.com/en_US/wine/laforet-bourgogne-pinot-noir",
+        "title": "Laforêt Bourgogne Pinot Noir 銘柄紹介",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    },
+    "cuveeStory": {
+      "sources": [
+        {
+          "url": "https://www.drouhin.com/en_US/wine/laforet-bourgogne-pinot-noir",
+          "title": "Laforêt Bourgogne Pinot Noir 銘柄紹介",
+          "publisher": "ジョゼフ・ドルーアン"
+        }
+      ],
+      "cards": [
+        {
+          "theme": "grape",
+          "body": "ブルゴーニュの赤らしさを伝えたいと、造り手はピノ・ノワールだけでこのワインを造っています。",
+          "discovery": "ブルゴーニュの赤を伝えるピノ・ノワール。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "land",
+          "body": "「ラフォーレ」はフランス語で森。森に近い、斜面の高い場所にある畑を選んだことが、名前の由来です。",
+          "discovery": "名前に残る、森に近い斜面の風景。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "maker",
+          "body": "ぶどうを手で摘み、枝を外してから仕込みます。造り手はブルゴーニュの複数の産地からワインを選んで合わせます。",
+          "discovery": "いくつかの産地のワインを、ひとつの赤に。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "glass",
+          "body": "造り手は、いくつかの産地から選んだこのピノ・ノワールに、ラズベリーのような香りと穏やかな渋みを感じ取っています。",
+          "focus": "最初のひと口は、ラズベリーを思わせる香りに注目してみましょう。",
+          "sourceIndex": 0
+        }
+      ]
+    },
     "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/84/2c/4bc7b0e92065e0455b04dba90042.jpg"
   },
   {
@@ -141,10 +243,58 @@
       {
         "theme": "glass",
         "body": "造り手は、果実の香りにそっと重なる木の香りを挙げています。飲んだあとにも、最初に感じた果実の香りが戻ってくるといいます。",
-        "focus": "最初に感じた黒い果実の香りが、ひと口飲んだあとにも戻ってくるか確かめてみましょう。",
+        "focus": "ひと口のあと、黒いさくらんぼを思わせる香りに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://www.drouhin.com/en_US/wine/gevrey-chambertin",
+        "title": "Gevrey-Chambertin 銘柄紹介",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    },
+    "cuveeStory": {
+      "sources": [
+        {
+          "url": "https://www.drouhin.com/en_US/wine/gevrey-chambertin",
+          "title": "Gevrey-Chambertin 銘柄紹介",
+          "publisher": "ジョゼフ・ドルーアン"
+        }
+      ],
+      "cards": [
+        {
+          "theme": "grape",
+          "body": "この赤ワインはピノ・ノワールから造られます。造り手によると、黒いさくらんぼや野生のブラックベリーを思わせる香りが出ます。",
+          "discovery": "ピノ・ノワールから、黒い果実を思わせる香り。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "land",
+          "body": "畑はブルゴーニュのコート・ド・ニュイ北部。石灰を多く含む土の上に、粘土を含む赤茶色の土が重なっています。",
+          "discovery": "畑の表面を覆う、赤茶色の土。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "maker",
+          "body": "ぶどうを手で摘み、小さな容器で仕込みます。木の樽でワインを寝かせるとき、新しい樽を使うのは一部だけです。",
+          "discovery": "使う樽のすべてが新しいわけではない。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "glass",
+          "body": "造り手は、このピノ・ノワールの黒い果実の香りに、樽を思わせる香りがそっと重なると紹介しています。果実の香りは、ひと口飲んだあとにも戻ってくるそうです。",
+          "focus": "ひと口のあと、黒いさくらんぼを思わせる香りに注目してみましょう。",
+          "sourceIndex": 0
+        }
+      ]
+    },
     "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/d5/06/4559ecb3989c11c22a32893a4f15.png"
   },
   {
@@ -163,12 +313,7 @@
       {
         "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1316-bourgogne-couvent-des-jacobins-blanc.pdf",
         "title": "Bourgogne Couvent des Jacobins Blanc 技術資料",
-        "publisher": "ルイ・ジャド"
-      },
-      {
-        "url": "https://shop.louisjadot.com/produit/bourgogne-couvent-des-jacobins-2025/",
-        "title": "Bourgogne Couvent des Jacobins Blanc 2025",
-        "publisher": "ルイ・ジャド"
+        "publisher": "Louis Jadot"
       }
     ],
     "cards": [
@@ -188,16 +333,64 @@
         "theme": "maker",
         "body": "ワインを木の樽とステンレスのタンクに分けて育て、瓶に詰める前に合わせます。造り手によると、タンクは果実の香りとみずみずしさを、樽は味わいの丸みをもたらします。",
         "discovery": "樽の丸みと、タンクのみずみずしさを合わせる。",
-        "sourceIndex": 1
+        "sourceIndex": 0
       },
       {
         "theme": "glass",
-        "body": "果実の香りと丸みのある口当たりは、造り手が紹介するこのワインの楽しみどころです。",
-        "focus": "香りをかいでから口に含み、果実の香りと口当たりの丸さをそれぞれ確かめてみましょう。",
-        "sourceIndex": 1
+        "body": "造り手によると、木の樽で育てた分が、この白ワインの丸みをつくります。シャルドネを育てた容器の違いが、ひと口の印象にもつながります。",
+        "focus": "最初のひと口は、口あたりのやわらかさに注目してみましょう。",
+        "sourceIndex": 0
       }
     ],
-    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2020/11/bourg-couvent-blc.png"
+    "imageUrl": "https://shop.louisjadot.com/wp-content/uploads/2020/11/bourg-couvent-blc.png",
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1316-bourgogne-couvent-des-jacobins-blanc.pdf",
+        "title": "Bourgogne Couvent des Jacobins Blanc 技術資料",
+        "publisher": "Louis Jadot"
+      }
+    },
+    "cuveeStory": {
+      "sources": [
+        {
+          "url": "https://www.louisjadot.com/bo/wp-content/pdf/vins/vin-1316-bourgogne-couvent-des-jacobins-blanc.pdf",
+          "title": "Bourgogne Couvent des Jacobins Blanc 技術資料",
+          "publisher": "Louis Jadot"
+        }
+      ],
+      "cards": [
+        {
+          "theme": "grape",
+          "body": "この白はシャルドネから造られます。同じ「クーヴァン・デ・ジャコバン」の名前でも、白い方にはこのぶどうが使われます。",
+          "discovery": "「クーヴァン・デ・ジャコバン」の白はシャルドネ。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "land",
+          "body": "ぶどうが主に育つのは、ブルゴーニュのコート・シャロネーズとマコネです。造り手は、ぶどうを集める土地に近いジヴリでワインを造っています。",
+          "discovery": "ブルゴーニュの2つの産地が、この白ワインを支える。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "maker",
+          "body": "造り手はワインを木の樽とステンレスの容器に分けて育てます。果実の香りを残すタンクと、味わいを丸くする樽。それぞれの良さを一つにします。",
+          "discovery": "樽の丸みと、タンクのみずみずしさを合わせる。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "glass",
+          "body": "造り手によると、木の樽で育てた分が、この白ワインの丸みをつくります。シャルドネを育てた容器の違いが、ひと口の印象にもつながります。",
+          "focus": "最初のひと口は、口あたりのやわらかさに注目してみましょう。",
+          "sourceIndex": 0
+        }
+      ]
+    }
   },
   {
     "producerSlug": "joseph-drouhin",
@@ -241,10 +434,59 @@
       {
         "theme": "glass",
         "body": "造り手は、軽やかな口当たりと、飲んだあとに続くさわやかさをこのワインの特徴に挙げています。",
-        "focus": "ひと口飲んで、軽やかな口当たりのあとにさわやかさが続くか確かめてみましょう。",
+        "focus": "ひと口のあとに残る、さわやかさに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://www.drouhin.com/en_US/wine/pouilly-fuisse",
+        "title": "Pouilly-Fuissé 銘柄紹介",
+        "publisher": "ジョゼフ・ドルーアン"
+      }
+    },
+    "cuveeStory": {
+      "sources": [
+        {
+          "url": "https://www.drouhin.com/en_US/wine/pouilly-fuisse",
+          "title": "Pouilly-Fuissé 銘柄紹介",
+          "publisher": "ジョゼフ・ドルーアン"
+        }
+      ],
+      "cards": [
+        {
+          "theme": "grape",
+          "body": "シャルドネで造る白ワインです。造り手の試飲メモには、熟したぶどうやアーモンドのような香りが出てきます。",
+          "discovery": "シャルドネから、アーモンドを思わせる香り。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "land",
+          "body": "畑はブルゴーニュのソリュトレとヴェルジソン、二つの岩山の斜面にあります。粘土や石灰岩の多い土が広がります。",
+          "discovery": "二つの岩山の斜面で育つシャルドネ。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "maker",
+          "body": "しぼった果汁はステンレスの容器と木の樽に分けて発酵させます。造り手の資料では、木の樽に入れるのは約3分の1です。",
+          "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。",
+          "discovery": "果汁の約3分の1は木の樽に入れる。",
+          "sourceIndex": 0
+        },
+        {
+          "theme": "glass",
+          "body": "岩山の斜面で育ち、容器を分けて仕込んだシャルドネ。造り手はこの白に、軽やかな口あたりと、飲んだあとに続くさわやかさを挙げています。",
+          "focus": "ひと口のあとに残る、さわやかさに注目してみましょう。",
+          "sourceIndex": 0
+        }
+      ]
+    },
     "imageUrl": "https://www.drouhin.com/media/cache/resolve/bouteille/80/67/bc4ff36465c0f85fb0a43df7f83e.png"
   },
   {
@@ -288,7 +530,7 @@
       {
         "theme": "glass",
         "body": "造り手は、かんきつの香りと、みずみずしくしなやかな口当たりを挙げています。",
-        "focus": "かんきつを思わせる香りを探して、ひと口のさわやかさとつながるか確かめてみましょう。",
+        "focus": "最初のひと口は、かんきつを思わせる香りに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -330,12 +572,13 @@
         "theme": "maker",
         "body": "ぶどうは手で摘み、小分けにして発酵させます。その後、フランス産の木で造った樽で12か月寝かせました。",
         "discovery": "小分けで発酵し、樽で12か月。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。"
       },
       {
         "theme": "glass",
         "body": "造り手は、口に含むとプラムや黒いさくらんぼを思わせる風味が出ると紹介しています。",
-        "focus": "ひと口目は、香りで感じた赤い果実と、口に広がる果実の印象を比べてみましょう。",
+        "focus": "最初のひと口は、黒いさくらんぼを思わせる風味に注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -377,12 +620,13 @@
         "theme": "maker",
         "body": "畑ごとのワインを小分けにして発酵・熟成させます。何か月もかけて味を見ながら、最後にどの樽を合わせるかを決めました。",
         "discovery": "仕上がりを見ながら樽を選び直す。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。熟成は、ワインを寝かせて味わいを育てることです。"
       },
       {
         "theme": "glass",
         "body": "造り手は、赤い果実の香りに続いて、白こしょうやジャスミンを思わせる香りが出ると紹介しています。",
-        "focus": "少し時間をおいて、果実の香りの奥に別の香りが現れるか確かめてみましょう。",
+        "focus": "最初のひと口は、白こしょうを思わせる香りに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -424,12 +668,13 @@
         "theme": "maker",
         "body": "収穫日や畑の区画などでぶどうを分け、小さな単位で発酵させます。フランス産の木で造った樽で16か月寝かせました。",
         "discovery": "収穫日や区画ごとに発酵。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。"
       },
       {
         "theme": "glass",
         "body": "造り手は、ブラックベリーのような果実味に、紅茶を思わせる風味とさわやかな酸味が重なると紹介しています。",
-        "focus": "飲み込んだあと、果実の風味と紅茶のような香りがどちらから残るか感じてみましょう。",
+        "focus": "ひと口のあと、紅茶を思わせる風味に注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -471,12 +716,13 @@
         "theme": "maker",
         "body": "使い込んだ樽で、発酵でできた細かい沈殿物と一緒に8か月寝かせました。造り手は、この間にほのかなスパイスの香りが加わると説明しています。",
         "discovery": "樽でゆっくり8か月、かすかなスパイスの香り。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。"
       },
       {
         "theme": "glass",
         "body": "造り手は、最後にレモンやライムの皮を思わせる柑橘の香りが残ると紹介しています。",
-        "focus": "ひと口飲んで、最後に残る香りが果汁と果皮のどちらに近いか考えてみましょう。",
+        "focus": "ひと口のあと、レモンの皮を思わせる香りに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -506,7 +752,8 @@
         "theme": "grape",
         "body": "この白ワインにはシャルドネだけを使っています。1973年や1990年代に植えられた古い樹と、2006年に植えた若い樹のぶどうが入っています。",
         "discovery": "同じ品種でも、樹齢の異なるぶどうを合わせている。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "樹齢は、ぶどうの木が植えられてからの年数です。"
       },
       {
         "theme": "land",
@@ -518,12 +765,13 @@
         "theme": "maker",
         "body": "ぶどうを房ごと搾り、新しいフランス産の木樽で発酵させました。18か月寝かせてから、ろ過をせずに瓶に詰めています。",
         "discovery": "房ごと搾り、新しい木樽で発酵。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。ろ過は、細かい粒をこし取ることです。"
       },
       {
         "theme": "glass",
         "body": "造り手は、黄りんごやオレンジの皮の香りに、ほのかな樽の香りが重なると紹介しています。",
-        "focus": "ひと口目は、果実の香りのあとに木のような香りが残るか確かめてみましょう。",
+        "focus": "ひと口のあと、木の樽を思わせる香りに注目してみましょう。",
         "sourceIndex": 0
       }
     ],
@@ -570,13 +818,15 @@
         "theme": "maker",
         "body": "九つの区画から採ったぶどうを、別々に搾って樽で発酵させました。翌年の夏に、それぞれのワインを合わせています。",
         "discovery": "九つの区画を別々に発酵させてから合わせた。",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "plainWording": "発酵は、果汁の糖からアルコールが生まれる工程です。"
       },
       {
         "theme": "glass",
         "body": "造り手は、やわらかな口あたりに果実味と酸味が重なり、すっきりした余韻が続くと紹介しています。",
-        "focus": "口に含んだときの丸みと、飲み込んだあとに残るすっきり感を比べてみましょう。",
-        "sourceIndex": 1
+        "focus": "ひと口のあとに残る、すっきりした味わいに注目してみましょう。",
+        "sourceIndex": 1,
+        "plainWording": "余韻は、飲み込んだあとに残る香りや味わいです。"
       }
     ],
     "imageUrl": "https://www.ridgewine.com/wp-content/uploads/2024/02/22HRE.jpg"

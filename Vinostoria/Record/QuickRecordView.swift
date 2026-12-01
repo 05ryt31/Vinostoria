@@ -6,6 +6,7 @@ import SwiftUI
 final class QuickRecordDraft {
     let gate: RecordSaveGate
     let day = WineRecordDay()
+    @ObservationIgnored private var saveAttempt = 0
     var rating: WineRating?
     var bodyWeight: Double?
     var mouthfeel: Double?
@@ -14,6 +15,11 @@ final class QuickRecordDraft {
 
     init(authentication: AuthenticationSession) {
         gate = RecordSaveGate(authentication: authentication)
+    }
+
+    func nextSaveAttempt() -> Int {
+        saveAttempt += 1
+        return saveAttempt
     }
 
     var tasting: WineRecordTasting? {
@@ -27,9 +33,11 @@ struct QuickRecordView: View {
     let storyID: UUID?
     @Bindable var draft: QuickRecordDraft
     let save: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
+    let onOwnerAuthorized: (UUID) -> Void
     let onSaved: (WineRecord) -> Void
     let onBack: () -> Void
     let onClose: () -> Void
+    @State private var exceedingNoteLimit = false
 
     var body: some View {
         ScrollView {
@@ -40,8 +48,9 @@ struct QuickRecordView: View {
 
                 RecordSaveButton(gate: draft.gate, draft: photo.saveDraft, isReady: draft.tasting != nil) { authorization in
                     guard let tasting = draft.tasting else { throw AuthenticationFailure.saveFailed }
+                    onOwnerAuthorized(authorization.ownerID)
                     let request = WineRecordRequest(
-                        photo: photo, identity: wine.recordIdentity, storyID: storyID, tasting: tasting, day: draft.day
+                        photo: photo, identity: wine.recordIdentity, storyID: storyID, tasting: tasting, day: draft.day, attempt: draft.nextSaveAttempt()
                     )
                     let record = try await save(request, authorization)
                     onSaved(record)
@@ -92,10 +101,17 @@ struct QuickRecordView: View {
                 SliderRow(title: "酸味", lowerLabel: "弱い", upperLabel: "強い", value: $draft.acidity)
                 TextField("1行メモ", text: Binding(
                     get: { draft.note },
-                    set: { draft.note = WineRecordTasting.singleLineNote($0) }
+                    set: {
+                        draft.note = WineRecordTasting.singleLineNote($0)
+                        exceedingNoteLimit = $0.unicodeScalars.count > WineRecordTasting.noteLimit
+                            && $0.count > draft.note.count
+                    }
                 ))
                 .textFieldStyle(.roundedBorder)
                 .accessibilityIdentifier("record.note")
+                Text(exceedingNoteLimit ? "1行メモは\(WineRecordTasting.noteLimit)文字までです。" : "\(draft.note.unicodeScalars.count) / \(WineRecordTasting.noteLimit)文字")
+                    .font(.caption)
+                    .foregroundStyle(Brand.mutedInk)
             }
         }
     }

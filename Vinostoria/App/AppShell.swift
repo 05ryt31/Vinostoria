@@ -35,11 +35,17 @@ struct AppShell: View {
         case failed(AuthenticationFailure)
     }
 
+    private enum OwnerObservation: Equatable {
+        case unresolved
+        case resolved(UUID?)
+    }
+
     let services: AppServices
     private var authentication: AuthenticationSession { services.authentication }
     @AppStorage("vinostoria.minimumAgeConfirmed") private var hasConfirmedAge = false
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
+    @State private var ownerObservation: OwnerObservation = .unresolved
     @State private var readRevision = 0
 
     var body: some View {
@@ -47,7 +53,7 @@ struct AppShell: View {
             Tab(value: .home) {
                 HomeDashboard(
                     readRevision: readRevision,
-                    resolveOwner: authentication.currentOwner,
+                    resolveOwner: { try await resolveOwner() },
                     loadRecords: services.loadCollection,
                     loadFilters: services.loadCollectionFilters,
                     loadPhoto: services.loadBottlePhoto,
@@ -60,7 +66,7 @@ struct AppShell: View {
             Tab(value: .worldMap) {
                 WorldMapView(
                     readRevision: readRevision,
-                    resolveOwner: authentication.currentOwner,
+                    resolveOwner: { try await resolveOwner() },
                     progress: services.loadMapProgress,
                     records: services.loadMapRecords,
                     loadPhoto: services.loadBottlePhoto
@@ -75,16 +81,15 @@ struct AppShell: View {
                 MyPageScreen(
                     authentication: authentication,
                     scanOwnerID: scanOwner.wrappedValue?.id,
-                    hasConfirmedAge: hasConfirmedAge
+                    hasConfirmedAge: hasConfirmedAge,
+                    resolveOwner: resolveOwner,
+                    onOwnerResolved: observeOwner
                 )
                 .background(Brand.canvas, ignoresSafeAreaEdges: .all)
                 .toolbarVisibility(.hidden, for: .tabBar)
             }
         }
         .tabViewStyle(.tabBarOnly)
-        .onChange(of: selection) { previous, _ in
-            if previous == .myPage { readRevision += 1 }
-        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             TabBar(selection: $selection) {
                 beginScan()
@@ -116,6 +121,7 @@ struct AppShell: View {
                 loadBottlePhoto: services.loadBottlePhoto,
                 loadRecordDetail: services.loadRecordDetail,
                 loadSavedStory: services.loadSavedStory,
+                onAccountSwitch: { observeOwner($0) },
                 onRecordSaved: { readRevision += 1 },
                 onShowMap: {
                     selection = .worldMap
@@ -149,6 +155,9 @@ struct AppShell: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("ワインをスキャンする前に、20歳以上であることを確認してください。")
                         .foregroundStyle(Brand.primaryInk)
+                    Text("20歳未満の方はご利用いただけません。")
+                        .font(.subheadline)
+                        .foregroundStyle(Brand.mutedInk)
                     Button {
                         hasConfirmedAge = true
                         scanRoute = .dismissingAgeConfirmation
@@ -220,11 +229,27 @@ struct AppShell: View {
         scanRoute = .opening
         Task {
             do {
-                scanRoute = .ready(try await authentication.ownerForScan())
+                let owner = try await authentication.ownerForScan()
+                observeOwner(owner.id)
+                scanRoute = .ready(owner)
             } catch {
                 scanRoute = .failed(error as? AuthenticationFailure ?? .serviceUnavailable)
             }
         }
+    }
+
+    private func resolveOwner() async throws -> AuthOwner? {
+        let revision = readRevision
+        let owner = try await authentication.currentOwner()
+        try Task.checkCancellation()
+        if readRevision == revision { observeOwner(owner?.id) }
+        return owner
+    }
+
+    private func observeOwner(_ id: UUID?) {
+        let resolved = OwnerObservation.resolved(id)
+        if ownerObservation != .unresolved, ownerObservation != resolved { readRevision += 1 }
+        ownerObservation = resolved
     }
 
     private func recordDetail(recordID: UUID, ownerID: UUID, opensStory: Bool) -> some View {

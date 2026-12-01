@@ -37,7 +37,20 @@ Deno.serve(async (request) => {
         },
       });
     }
-  } catch {
+    const failure: unknown = await response.json().catch(() => null);
+    const databaseCode = failure && typeof failure === "object" &&
+        "code" in failure && typeof failure.code === "string" &&
+        /^[A-Z0-9]{5}$/.test(failure.code)
+      ? failure.code
+      : null;
+    console.error("MVP catalog import failed", {
+      status: response.status,
+      databaseCode,
+    });
+  } catch (error) {
+    console.error("MVP catalog import unavailable", {
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
     return Response.json({ error: "catalog_import_unavailable" }, {
       status: 502,
     });

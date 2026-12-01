@@ -94,7 +94,7 @@ final class WineRecordTests: XCTestCase {
         )
         let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
         let first = try makeRequest(photo: photo, rating: .four, bodyWeight: 0.25, note: "最初のメモ")
-        let retry = try makeRequest(photo: photo, rating: .five, day: WineRecordDay(at: .distantFuture))
+        let retry = try makeRequest(photo: photo, rating: .five, day: WineRecordDay(at: .distantFuture), attempt: 2)
         var saved: WineRecord?
 
         await gate.requestSave(draft: photo.saveDraft) { authorization in
@@ -150,13 +150,14 @@ final class WineRecordTests: XCTestCase {
         rating: WineRating = .four,
         bodyWeight: Double? = nil,
         note: String = "",
-        day: WineRecordDay = WineRecordDay()
+        day: WineRecordDay = WineRecordDay(),
+        attempt: Int = 1
     ) throws -> WineRecordRequest {
         let tasting = try XCTUnwrap(WineRecordTasting(
             rating: rating, bodyWeight: bodyWeight, mouthfeel: nil, acidity: nil, note: note
         ))
         return WineRecordRequest(
-            photo: photo, identity: identity, storyID: storyID, tasting: tasting, day: day
+            photo: photo, identity: identity, storyID: storyID, tasting: tasting, day: day, attempt: attempt
         )
     }
 }
@@ -165,26 +166,35 @@ private actor RecordTransport {
     private(set) var records: [UUID: WineRecord] = [:]
     private var hasLostRead = false
 
+    private struct Payload: Decodable {
+        let record_input: WineRecord
+        let attempt_number: Int
+    }
+
     func fetch(_ request: URLRequest) throws -> (Data, URLResponse) {
         let url = try XCTUnwrap(request.url)
-        XCTAssertEqual(url.path, "/rest/v1/wine_records")
         let data: Data
         if request.httpMethod == "POST" {
-            let incoming = try JSONDecoder().decode(WineRecord.self, from: XCTUnwrap(request.httpBody))
+            XCTAssertEqual(url.path, "/rest/v1/rpc/save_wine_record")
+            let payload = try JSONDecoder().decode(Payload.self, from: XCTUnwrap(request.httpBody))
+            let incoming = payload.record_input
             XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer \(incoming.ownerID)")
-            if records[incoming.id] != nil {
-                if request.value(forHTTPHeaderField: "Prefer")?.contains("resolution=ignore-duplicates") == true {
-                    data = try JSONEncoder().encode([WineRecord]())
-                } else {
-                    records[incoming.id] = incoming
-                    data = try JSONEncoder().encode([incoming])
-                }
-            } else {
+            guard let first = records[incoming.id] else {
+                XCTAssertEqual(payload.attempt_number, 1)
                 records[incoming.id] = incoming
                 throw URLError(.networkConnectionLost)
             }
+            XCTAssertEqual(payload.attempt_number, 2)
+            let body = try JSONEncoder().encode(incoming)
+            var row = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+            row["tasted_on"] = first.tastedOn
+            let retainedDate = try JSONSerialization.data(withJSONObject: row)
+            let saved = try JSONDecoder().decode(WineRecord.self, from: retainedDate)
+            records[saved.id] = saved
+            data = try JSONEncoder().encode([saved])
         } else {
             XCTAssertEqual(request.httpMethod, "GET")
+            XCTAssertEqual(url.path, "/rest/v1/wine_records")
             if !hasLostRead {
                 hasLostRead = true
                 throw URLError(.networkConnectionLost)

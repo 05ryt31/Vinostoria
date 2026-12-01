@@ -153,6 +153,7 @@ struct WorldMapView<Detail: View>: View {
     }
 
     private func loadProgress() async {
+        guard snapshot == nil else { return }
         path.removeAll()
         state = .loading
         do {

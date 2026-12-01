@@ -19,8 +19,22 @@ struct ScanStoryReader: View {
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let onTaste: (ScanTastingHandoff) -> Void
 
-    @State private var stage: Stage = .cover(.loading)
+    @State private var stage: Stage
     @State private var loadAttempt = 0
+
+    init(
+        photo: ScanPhoto,
+        wine: ScannedWineIdentity,
+        loadStory: @escaping @Sendable (WineStoryLookup) async throws -> WineStoryEdition?,
+        resumeEdition: WineStoryEdition? = nil,
+        onTaste: @escaping (ScanTastingHandoff) -> Void
+    ) {
+        self.photo = photo
+        self.wine = wine
+        self.loadStory = loadStory
+        self.onTaste = onTaste
+        _stage = State(initialValue: resumeEdition.map { .reading($0, startAt: .glass) } ?? .cover(.loading))
+    }
 
     var body: some View {
         Group {

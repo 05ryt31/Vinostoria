@@ -1,22 +1,22 @@
 # MVP受け入れ確認
 
-Phase 1のブランチを組み合わせ、iPhone 17 ProのiOS 27.0シミュレータとローカルSupabaseで確認した。Appleによる実機の認証は公開前の確認に含める。
+Phase 1の受け入れ条件を、機能ごとの確認方法と対応づける。iOS CIで実行するUIテストは6件。写真ライブラリ、実カタログ、ローカルSupabaseを使うUIテスト4件は、必要な設定と写真を用意した端末で実行する。
 
-## 確認範囲
+| Issue | 確認する操作 | テストと確認方法 |
+| --- | --- | --- |
+| #3・#4 | ゲストが写真を取り込み、初回保存時にAppleを案内。写真を本人だけが読める | `testManualDraftsStaySeparateAndCanContinueToTastingWithoutAStory` はiOS CI。 `testScanImportsPhotoFromSystemLibrary` と `testPrivatePhotoCanBeSavedAndReadThroughItsWineRecord` は写真を用意したシミュレータとローカルSupabase。 |
+| #5・#6・#25 | Visionでラベルを読む。候補を選び、収穫年だけ確認する。候補に戻っても下書きと写真が残る | `WineIdentificationTests` と上記候補UIテストはiOS CI。 `testImportedLabelOpensMatchingStoryCover` と `wine_label_match.test.sql` はローカルSupabase。 |
+| #7・#26 | 4テーマを順番に読む。発見と出典を確認し、グラスの注目ポイントを持って試飲へ進む | `testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_stories.test.sql` と `mvp_catalog.test.sql` は公開と訂正版を検証。 |
+| #8 | 星だけで保存できる。応答が途切れた場合も同じ1本に最新の評価とメモが入る | `testRetryReconcilesTheFirstRecordSavedAfterAnExplicitAccountSwitch` はiOS CI。 `save_wine_record.test.sql` は所有者とリクエストの前後関係を検証。 |
+| #9・#10・#11 | 初回と2本目の発見、同じ銘柄の別年、国から産地・記録詳細へ進む導線、年不明の産地表示 | `testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_record_discovery.test.sql`、`wine_map_progress.test.sql`、`wine_record_details.test.sql`、`wine_cuvee_metadata.test.sql` はローカルSupabase。 |
+| #12・#13 | 最新の1本、コレクション検索、マイページから戻ったときの表示、ログアウトによる記録と地図の消去 | `testReturningTasterCanOpenAndFindTheNewRecordFromHome`、`testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_collection.test.sql` はローカルSupabase。 |
+| #14・#33 | 初回スキャン前の年齢確認、ゲストセッションの再利用 | `testFirstScanConfirmsAgeBeforeGuestAndPersistsOnThisDevice` はiOS CI。 `testLocalSupabaseGuestSurvivesRelaunch` はローカルSupabase。 |
 
-実際のローカルSupabaseで、ワインの照合、ゲスト認証、写真の保存と再取得を確認した。保存後の画面遷移は、再現用の固定データでも確認した。UIテスト15件と単体・統合テスト54件が通過した。DB検証は `supabase test db` の195件とスキーマ検査が通過した。
+DBの検証は `supabase test db --local` と `supabase db lint --local --schema public,vinostoria_private --fail-on error` で実行する。Phase 1レビュー修正では14ファイル255件が通過した。
 
-| 操作 | 確認した挙動 |
-| --- | --- |
-| スキャンと特定 | 写真ライブラリから取り込み、端末のVisionで文字を読み、ローカルの照合関数を呼ぶ。候補から手入力へ進み、候補に戻っても写真と入力が残る。 |
-| ストーリーと保存 | ぶどう、土地、造り手、グラスの順で出典を確認する。試飲後は星だけで記録できる。通信失敗後に試飲へ戻っても、評価を持ったまま保存を再試行できる。 |
-| 発見と地図 | 初回は新しい国と主要産地を表示する。次の記録では、共通点がある過去の1本を表示する。国、主要産地、記録詳細の順に開く。 |
-| 本人の記録 | ホームの検索に本人の保存済み記録が出る。写真全体と保存時のストーリーを開ける。ログアウト後はホームの記録と世界地図の色づきを消す。 |
-| ゲストと写真 | ゲストセッションはアプリを開き直しても使える。削除済みのゲストは次のスキャンで復帰できる。非公開の写真は、記録の所有者が取得できる。 |
+## 2026-11-30の決定
 
-## 2026-11-30の決定と確認
-
-- 初回スキャン前の20歳以上の自己申告、確認済みの端末内保存、マイページの確認状況を確認した。ホームとタブ中央の両方から同じ確認画面を開く。
-- MVPではスキャンと記録を回数を問わず利用できる。ゲストの初回保存時にAppleサインインを案内する。シミュレータでシートをキャンセルし、写真・星評価・1行メモが残ることを確認した。 [Issue #14](https://github.com/05ryt31/Vinostoria/issues/14)
-- ブルゴーニュとカリフォルニアのピノ・ノワール、シャルドネを各3銘柄取り込んだ。ローカルのゲストは12銘柄の出典付きカード48枚を取得できた。同じデータで再実行した結果、追加は0件だった。 [初期カタログ](../supabase/functions/install-mvp-catalog/catalog.json)
-- MVP期間中は匿名アカウントを保持する。最終サインインから90日以上経ったゲストを集計する。公開環境の匿名サインインは、同一IPあたり毎時30回で開始する。 [Issue #33](https://github.com/05ryt31/Vinostoria/issues/33) [PR #48](https://github.com/05ryt31/Vinostoria/pull/48)
+- 初回スキャン前に20歳以上か自己申告し、確認状況を端末に保存する。スキャンと記録に回数制限を設けず、ゲストの初回保存時にAppleを案内する。 [Issue #14](https://github.com/05ryt31/Vinostoria/issues/14)
+- 初期カタログは、ブルゴーニュとカリフォルニアのピノ・ノワールとシャルドネを各3銘柄収録する。収穫年別12版と、年を問わず使える内容を公式資料で確認した5銘柄の共通版を収録する。 [初期カタログ](../supabase/functions/install-mvp-catalog/catalog.json)
+- MVP期間中は匿名アカウントを保持し、最終サインインから90日以上経ったゲストを集計する。公開環境の匿名サインインは、同一IPあたり毎時30回で開始する。 [Issue #33](https://github.com/05ryt31/Vinostoria/issues/33)
+- マイページから本人がアカウント削除を開始できる仕様を確定した。ゲストにも提供し、登録済み利用者のApple連携も取り消す。削除機能の確認、Apple認証成功の実機確認、アプリのデータ収集内容とApp Store Connectの申告の照合を公開前に行う。 [Issue #14](https://github.com/05ryt31/Vinostoria/issues/14) · [削除実装 #55](https://github.com/05ryt31/Vinostoria/issues/55) · [Appleのアカウント削除要件](https://developer.apple.com/go/?id=ar-ad-support)

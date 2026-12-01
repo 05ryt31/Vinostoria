@@ -74,7 +74,7 @@ struct RecordDetailView: View {
                     Text("\(harvestYear, format: .number.grouping(.never))年")
                 }
             } else if detail.record.isNonVintage {
-                LabeledContent("収穫年", value: "収穫年の指定なし")
+                LabeledContent("収穫年", value: "ラベルに年の表記なし")
             }
             let places = [detail.countryName, detail.regionName].compactMap { $0 }
             if !places.isEmpty {
@@ -318,25 +318,47 @@ private struct SavedStoryReplay: View {
 }
 
 private struct DetailConnectionSection: View {
+    private enum LoadState {
+        case loading
+        case loaded(WineRecordDiscovery.Connection?)
+        case failed
+    }
+
     let record: WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
 
-    @State private var connection: WineRecordDiscovery.Connection?
+    @State private var state: LoadState = .loading
+    @State private var attempt = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let connection {
+            switch state {
+            case .loading, .loaded(nil):
+                EmptyView()
+            case .loaded(let connection?):
                 Text("過去の1本とのつながり")
                     .font(Brand.heading(.title3))
                     .accessibilityAddTraits(.isHeader)
                 SavedWineConnectionCard(connection: connection, ownerID: record.ownerID, loadPhoto: loadPhoto)
+            case .failed:
+                Text("過去の1本とのつながりを読み込めませんでした。")
+                    .foregroundStyle(Brand.mutedInk)
+                Button("もう一度読み込む") { attempt += 1 }
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("record.connectionRetry")
             }
         }
-        .task(id: record.id) {
-            let result = try? await discover(record)
-            guard !Task.isCancelled else { return }
-            connection = result?.connection
+        .task(id: attempt) {
+            state = .loading
+            do {
+                let result = try await discover(record)
+                guard !Task.isCancelled else { return }
+                state = .loaded(result.connection)
+            } catch {
+                guard !Task.isCancelled else { return }
+                state = .failed
+            }
         }
     }
 }
