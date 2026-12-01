@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct EncyclopediaScreen: View {
+    let readRevision: Int
+    let resolveOwner: () async throws -> AuthOwner?
+    let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
     let loadWineTerms: @Sendable () async throws -> [WineTerm]
 
     var body: some View {
@@ -13,26 +16,16 @@ struct EncyclopediaScreen: View {
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("screen.encyclopedia")
 
-                    NavigationLink {
-                        WineTermsGuide(load: loadWineTerms)
-                    } label: {
-                        HStack {
-                            Text("ワイン用語")
-                                .font(.headline)
-                            Spacer(minLength: 12)
-                            Image(systemName: "chevron.forward")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Brand.mutedInk)
-                                .accessibilityHidden(true)
-                        }
-                        .foregroundStyle(Brand.primaryInk)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 14)
-                        .frame(minHeight: 44)
-                        .background(Brand.cardSurface, in: RoundedRectangle(cornerRadius: 16))
+                    destinationLink("ぶどう品種図鑑", id: "encyclopedia.grapeGuide") {
+                        GrapeGuide(
+                            readRevision: readRevision,
+                            resolveOwner: resolveOwner,
+                            loadDiscoveries: loadGrapeDiscoveries
+                        )
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("encyclopedia.wineTerms")
+                    destinationLink("ワイン用語", id: "encyclopedia.wineTerms") {
+                        WineTermsGuide(load: loadWineTerms)
+                    }
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 20)
@@ -44,6 +37,29 @@ struct EncyclopediaScreen: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
         .toolbarVisibility(.hidden, for: .tabBar)
+    }
+
+    private func destinationLink<Destination: View>(
+        _ title: LocalizedStringKey, id: String, @ViewBuilder destination: () -> Destination
+    ) -> some View {
+        NavigationLink(destination: destination) {
+            HStack {
+                Text(title)
+                    .font(.headline)
+                Spacer(minLength: 12)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.mutedInk)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Brand.primaryInk)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .frame(minHeight: 44)
+            .background(Brand.cardSurface, in: RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
     }
 }
 

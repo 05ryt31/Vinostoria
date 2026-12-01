@@ -425,6 +425,19 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
 
+        app.buttons["tab.encyclopedia"].tap()
+        let grapeGuide = app.buttons["encyclopedia.grapeGuide"]
+        XCTAssertTrue(grapeGuide.waitForExistence(timeout: 5))
+        grapeGuide.tap()
+        let progress = app.staticTexts["grapeGuide.progress"]
+        XCTAssertTrue(progress.wait(for: \.label, toEqual: "2品種のうち1品種を発見", timeout: 5))
+        let pinotNoir = app.buttons["grapeGuide.pinot-noir"]
+        XCTAssertTrue(pinotNoir.waitForExistence(timeout: 5))
+        pinotNoir.tap()
+        XCTAssertTrue(app.staticTexts["Pinot Noir"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["発見済み"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+
         app.buttons["tab.home"].tap()
         let latest = app.buttons["home.latestStory"]
         XCTAssertTrue(latest.waitForExistence(timeout: 5))
@@ -441,6 +454,9 @@ final class NavigationUITests: XCTestCase {
         app.buttons["tab.worldMap"].tap()
         XCTAssertTrue(app.staticTexts["map.empty"].waitForExistence(timeout: 5))
         XCTAssertFalse(france.exists)
+        app.buttons["tab.encyclopedia"].tap()
+        if grapeGuide.isHittable { grapeGuide.tap() }
+        XCTAssertTrue(progress.wait(for: \.label, toEqual: "2品種のうち0品種を発見", timeout: 5))
     }
 
     @MainActor

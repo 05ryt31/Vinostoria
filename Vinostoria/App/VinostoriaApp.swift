@@ -40,6 +40,7 @@ struct AppServices {
     let loadMapRecords: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
     let loadCollection: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
     let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
+    let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
     let loadWineTerms: @Sendable () async throws -> [WineTerm]
 
     static func configured() -> AppServices {
@@ -108,6 +109,10 @@ struct AppServices {
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.collectionFilters(ownerID: ownerID)
                 },
+                loadGrapeDiscoveries: { ownerID in
+                    guard let testStore else { return [] }
+                    return try await testStore.grapeDiscoveries(ownerID: ownerID)
+                },
                 loadWineTerms: {
                     [
                         WineTerm(
@@ -152,6 +157,7 @@ struct AppServices {
                 loadMapRecords: { _, _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadCollection: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadGrapeDiscoveries: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadWineTerms: { throw AuthenticationFailure.configurationUnavailable }
             )
         }
@@ -164,6 +170,7 @@ struct AppServices {
         let records = WineRecordDetailClient(configuration: configuration, authentication: backend)
         let map = WineWorldMapClient(configuration: configuration, authentication: backend)
         let collection = WineCollectionClient(configuration: configuration, authentication: backend)
+        let grapes = GrapeDiscoveryClient(configuration: configuration, authentication: backend)
         let terms = WineTermsClient(configuration: configuration)
         return AppServices(
             authentication: authentication,
@@ -186,6 +193,7 @@ struct AppServices {
             },
             loadCollection: collection.records,
             loadCollectionFilters: collection.filters,
+            loadGrapeDiscoveries: grapes.load,
             loadWineTerms: terms.load
         )
     }
@@ -228,6 +236,12 @@ private actor CandidateRecordUITestStore {
             style: knownEdition ? .red : nil
         )
         return record
+    }
+
+    func grapeDiscoveries(ownerID: UUID) throws -> Set<String> {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let containsPinotNoir = hasPreviousRecord || savedDetails.values.contains { $0.grapes.contains("ピノ・ノワール") }
+        return containsPinotNoir ? ["pinot-noir"] : []
     }
 
     func discovery(for record: WineRecord) throws -> WineRecordDiscovery {
