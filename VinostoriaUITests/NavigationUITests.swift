@@ -242,7 +242,9 @@ final class NavigationUITests: XCTestCase {
         assertCloseOnRight(in: app)
 
         app.buttons["story.next"].tap()
-        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        let summary = app.staticTexts["story.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "この1本の発見は3つ")
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
         ).count, 3)
