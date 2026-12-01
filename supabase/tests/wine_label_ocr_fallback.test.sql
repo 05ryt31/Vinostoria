@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(22);
+select plan(24);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"role":"authenticated","is_anonymous":true}';
@@ -28,6 +28,18 @@ select results_eq(
     $$select id, is_exact from public.match_wine_label_v2(array['ルイ ジャト'], 2021::smallint)$$,
     $$select id, false from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
     'a one-character Japanese producer OCR error yields only a candidate'
+);
+
+
+select results_eq(
+    $$select id, is_exact from public.match_wine_label_v2(array['ルイ ジヤド'], 2021::smallint)$$,
+    $$select id, false from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
+    'full-size kana in a complete Japanese producer name yields only a candidate'
+);
+
+select is_empty(
+    $$select * from public.match_wine_label_v2(array['ジヤド', '750 ml'], 2021::smallint)$$,
+    'the kana fallback does not match a short producer fragment'
 );
 
 select results_eq(

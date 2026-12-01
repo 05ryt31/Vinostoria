@@ -182,6 +182,17 @@ as $$
                 or matches.token = any(string_to_array(vinostoria_private.normalize_wine_label(vocabulary.name_ja), ' '))
                 or matches.token = any(string_to_array(vinostoria_private.normalize_wine_label(vocabulary.slug), ' '))
         )
+    ), katakana_probes as (
+        -- Compare the entire Japanese producer name even when OCR misreads small kana.
+        select line, translate(line, 'ァィゥェォッャュョヮ', 'アイウエオツヤユヨワ') as folded
+        from probe_lines
+        where line collate "C" ~ '^[ァ-ヺー]+( [ァ-ヺー]+)*$'
+    ), katakana_producer_evidence as (
+        select producer.id
+        from katakana_probes as probe
+        join public.producers as producer
+          on producer.normalized_name_ja <> probe.line
+         and translate(producer.normalized_name_ja, 'ァィゥェォッャュョヮ', 'アイウエオツヤユヨワ') = probe.folded
     ), producer_evidence as (
         select producer.id, greatest(
             extensions.similarity(producer.normalized_name, probe.line),
@@ -195,6 +206,8 @@ as $$
                 and strpos(' ' || producer.normalized_name_ja || ' ', ' ' || probe.line || ' ') = 0)
         union all
         select id, 0.55::real from optical_evidence
+        union all
+        select id, 0.55::real from katakana_producer_evidence
     ), producer_scores as (
         select id, max(score) as score
         from producer_evidence
