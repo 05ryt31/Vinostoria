@@ -1,14 +1,20 @@
 begin;
 
 set local search_path = public, extensions;
-select plan(10);
+select plan(11);
 
 set local role anon;
 
 select results_eq(
-    $$select slug from public.wine_terms where slug in ('terroir', 'vintage') order by slug$$,
-    $$values ('terroir'::text), ('vintage'::text)$$,
+    $$select slug, term from public.wine_terms order by slug$$,
+    $$values ('acidity'::text, '酸味'::text), ('body', 'ボディ'), ('finish', '余韻'),
+        ('grape-variety', '品種'), ('non-vintage', 'ノンヴィンテージ'), ('tannin', 'タンニン'),
+        ('terroir', 'テロワール'), ('vintage', 'ヴィンテージ')$$,
     'Signed-out visitors read all starter terms'
+);
+select is(
+    (select count(*) from public.wine_terms join public.sources on sources.id = wine_terms.source_id),
+    8::bigint, 'All eight terms have a source accessible to visitors'
 );
 select ok(
     (select definition like '%ぶどうの育て方%' from public.wine_terms where slug = 'terroir'),
@@ -38,8 +44,8 @@ select throws_ok(
 
 set local role service_role;
 
-delete from public.wine_terms where slug in ('terroir', 'vintage');
-select is(public.install_initial_wine_terms(), 2::bigint, 'The installer publishes two starter terms');
+delete from public.wine_terms;
+select is(public.install_initial_wine_terms(), 8::bigint, 'The installer publishes eight starter terms');
 select is(public.install_initial_wine_terms(), 0::bigint, 'Reinstalling does not create duplicates');
 
 update public.wine_terms set source_id = null where slug = 'vintage';
