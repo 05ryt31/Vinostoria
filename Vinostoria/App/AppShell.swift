@@ -69,7 +69,9 @@ struct AppShell: View {
                 emptyTab(.encyclopedia, description: "ぶどうの品種やワイン用語を調べられる場所です。")
             }
             Tab(value: .myPage) {
-                emptyTab(.myPage, description: "プロフィールや設定を確認できる場所です。")
+                MyPageScreen(authentication: authentication, scanOwnerID: scanOwner.wrappedValue?.id)
+                    .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+                    .toolbarVisibility(.hidden, for: .tabBar)
             }
         }
         .tabViewStyle(.tabBarOnly)
@@ -178,9 +180,6 @@ struct AppShell: View {
             Text(description)
                 .foregroundStyle(Brand.mutedInk)
                 .multilineTextAlignment(.center)
-            if tab == .myPage {
-                MyPageSignInSection(authentication: authentication, scanOwnerID: scanOwner.wrappedValue?.id)
-            }
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
