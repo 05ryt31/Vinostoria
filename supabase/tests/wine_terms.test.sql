@@ -1,7 +1,7 @@
 begin;
 
 set local search_path = public, extensions;
-select plan(8);
+select plan(10);
 
 set local role anon;
 
@@ -42,7 +42,12 @@ delete from public.wine_terms where slug in ('terroir', 'vintage');
 select is(public.install_initial_wine_terms(), 2::bigint, 'The installer publishes two starter terms');
 select is(public.install_initial_wine_terms(), 0::bigint, 'Reinstalling does not create duplicates');
 
-update public.wine_terms set definition = '編集済みの説明' where slug = 'vintage';
+update public.wine_terms set source_id = null where slug = 'vintage';
+select is(public.install_initial_wine_terms(), 1::bigint, 'The installer cites the matching Phase 1 term');
+select ok((select source_id is not null from public.wine_terms where slug = 'vintage'),
+    'The existing definition gains its source');
+
+update public.wine_terms set definition = '編集済みの説明', source_id = null where slug = 'vintage';
 select public.install_initial_wine_terms();
 select is(
     (select definition from public.wine_terms where slug = 'vintage'),

@@ -20,11 +20,13 @@ as $$
             ('vintage', 'ヴィンテージ', 'ワインに使ったぶどうを収穫した年のことです。',
                 'https://www.bourgogne-wines.com/food-and-wine-combinations/choosing-and-serving-wine/when-to-drink-my-wine/the-vintage,2449,11806.html')
     ), installed as (
-        insert into public.wine_terms (slug, term, definition, source_id)
+        insert into public.wine_terms as current_term (slug, term, definition, source_id)
         select terms.slug, terms.term, terms.definition, sources.id
         from terms
         join public.sources on sources.url = terms.source_url
-        on conflict (slug) do nothing
+        on conflict (slug) do update set source_id = excluded.source_id
+        where current_term.source_id is null
+            and (current_term.term, current_term.definition) = (excluded.term, excluded.definition)
         returning 1
     )
     select count(*) from installed;
