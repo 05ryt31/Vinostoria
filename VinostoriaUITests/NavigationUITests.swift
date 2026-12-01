@@ -216,12 +216,13 @@ final class NavigationUITests: XCTestCase {
 
         let differentVintage = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-            "scan.candidate.", "2020"
+            "scan.candidate.", "ラフォーレ"
         )).firstMatch
         XCTAssertTrue(differentVintage.waitForExistence(timeout: 5))
+        XCTAssertTrue(differentVintage.label.contains("2020"))
         differentVintage.tap()
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertTrue((name.value as? String)?.contains("ジャコバン") == true)
+        assertText("ブルゴーニュ ピノ・ノワール ラフォーレ", in: name)
         assertText("2021", in: vintage)
         back.tap()
 
@@ -282,7 +283,9 @@ final class NavigationUITests: XCTestCase {
         assertCloseOnRight(in: app)
 
         app.buttons["story.next"].tap()
-        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        let summary = app.staticTexts["story.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 5))
+        XCTAssertEqual(summary.label, "この1本の発見は3つ")
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
         ).count, 3)

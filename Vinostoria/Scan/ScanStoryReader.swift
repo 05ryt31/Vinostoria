@@ -83,7 +83,11 @@ struct ScanStoryReader: View {
 
     @ViewBuilder
     private func summaryPage(_ edition: WineStoryEdition) -> some View {
-        Text(edition.discoveries.isEmpty ? "ストーリーを読み終えました" : "この1本の発見")
+        Text(
+            edition.discoveries.isEmpty
+                ? "ストーリーを読み終えました"
+                : "この1本の発見は\(edition.discoveries.count)つ"
+        )
             .font(Brand.heading(.title))
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("story.summary")

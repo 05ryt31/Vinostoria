@@ -7,7 +7,6 @@ as $$
 declare
     entry jsonb;
     source_data jsonb;
-    card jsonb;
     country text;
     region uuid;
     grape uuid;
@@ -78,17 +77,16 @@ begin
         returning id into inserted_edition;
 
         if inserted_edition is not null then
-            for card in select jsonb_array_elements(entry->'cards') loop
-                insert into public.wine_story_cards (
-                    story_id, theme, body, plain_wording, discovery_number, discovery_text, tasting_focus, source_id
-                )
-                values (
-                    edition, card->>'theme', card->>'body', card->>'plainWording',
-                    case when card ? 'discovery' then case card->>'theme'
-                        when 'grape' then 1 when 'land' then 2 when 'maker' then 3 end end,
-                    card->>'discovery', card->>'focus', citations[(card->>'sourceIndex')::integer + 1]
-                );
-            end loop;
+            insert into public.wine_story_cards (
+                story_id, theme, body, plain_wording, discovery_number, discovery_text, tasting_focus, source_id
+            )
+            select edition, card->>'theme', card->>'body', card->>'plainWording',
+                case when card ? 'discovery' then row_number() over (
+                    partition by card ? 'discovery'
+                    order by array_position(array['grape', 'land', 'maker', 'glass'], card->>'theme')
+                )::smallint end,
+                card->>'discovery', card->>'focus', citations[(card->>'sourceIndex')::integer + 1]
+            from jsonb_array_elements(entry->'cards') as cards(card);
             update public.wine_stories set published_at = now() where id = edition;
             new_editions := new_editions + 1;
         end if;
