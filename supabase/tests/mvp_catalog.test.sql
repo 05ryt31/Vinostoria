@@ -60,7 +60,7 @@ select results_eq(
 
 select throws_ok(
     $$select public.install_mvp_catalog(jsonb_build_array(
-        (current_setting('test.catalog_fixture')::jsonb->0 - array['vintage', 'cards', 'sources'])
+        ((current_setting('test.catalog_fixture')::jsonb->0) - array['vintage', 'cards', 'sources'])
             || '{"subregion":{"slug":"unsourced-child","name":"Unsourced","nameJa":"未確認"}}'
     ))$$, '22023', null,
     'no subregion can be attached to an edition without a confirmed vintage or NV and a source'
