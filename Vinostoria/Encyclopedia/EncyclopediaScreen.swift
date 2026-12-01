@@ -77,6 +77,12 @@ private struct WineTermsGuide: View {
                             Text(term.definition)
                                 .font(.body)
                                 .foregroundStyle(Brand.primaryInk)
+                            if let source = term.source, let url = source.linkURL {
+                                Link("出典　\(source.label)", destination: url)
+                                    .font(.footnote)
+                                    .tint(Brand.mutedInk)
+                                    .accessibilityIdentifier("wineTerms.source.\(term.id)")
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
