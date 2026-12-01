@@ -17,6 +17,55 @@ final class SupabaseSessionRecoveryTests: XCTestCase {
         }
     }
 
+    func testDeletedGuestCanStartTheNextScanOnLocalSupabase() async throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let rawURL = environment["VINOSTORIA_RECOVERY_TEST_URL"],
+              let url = URL(string: rawURL), url.scheme == "http", url.host == "127.0.0.1",
+              let publishableKey = environment["VINOSTORIA_RECOVERY_TEST_KEY"],
+              let serviceRole = environment["VINOSTORIA_RECOVERY_TEST_SERVICE_ROLE"],
+              serviceRole.split(separator: ".").count == 3, serviceRole != publishableKey else {
+            throw XCTSkip("Configure a disposable local Supabase to test deletion and a real refresh.")
+        }
+        let configuration = try XCTUnwrap(SupabaseAuthConfiguration(url: rawURL, publishableKey: publishableKey))
+        let bootstrap = SupabaseClient(
+            supabaseURL: url,
+            supabaseKey: publishableKey,
+            options: .init(auth: .init(storage: RecoveryStorage(), autoRefreshToken: false))
+        )
+        let administrator = SupabaseClient(
+            supabaseURL: url,
+            supabaseKey: serviceRole,
+            options: .init(auth: .init(storage: RecoveryStorage(), autoRefreshToken: false))
+        )
+        let removed = try await bootstrap.auth.signInAnonymously()
+        XCTAssertTrue(removed.user.isAnonymous)
+        try await administrator.auth.admin.deleteUser(id: removed.user.id)
+
+        let expired = Session(
+            accessToken: removed.accessToken,
+            tokenType: removed.tokenType,
+            expiresIn: -60,
+            expiresAt: Date().timeIntervalSince1970 - 60,
+            refreshToken: removed.refreshToken,
+            user: removed.user
+        )
+        let storage = RecoveryStorage()
+        let key = "vinostoria-session-\(configuration.url.absoluteString)"
+        try storage.store(key: key, value: JSONEncoder().encode(expired))
+        let backend = SupabaseAuthenticationBackend(configuration: configuration, storage: storage)
+        let authentication = AuthenticationSession(backend: backend)
+
+        let recovered = try await authentication.currentOwner()
+        XCTAssertNil(recovered)
+        XCTAssertNil(storage.value(for: key))
+        let replacement = try await authentication.ownerForScan()
+        addTeardownBlock { try await administrator.auth.admin.deleteUser(id: replacement.id) }
+        XCTAssertTrue(replacement.isAnonymous)
+        XCTAssertNotEqual(replacement.id, removed.user.id)
+        let persisted = try await authentication.currentOwner()
+        XCTAssertEqual(persisted, replacement)
+    }
+
     func testConnectionFailureKeepsTheStoredSession() async throws {
         let cached = makeSession(expiryOffset: -60)
         let fixture = try Fixture(session: cached) { _ in
