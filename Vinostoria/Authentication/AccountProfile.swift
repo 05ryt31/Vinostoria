@@ -3,7 +3,10 @@ import Supabase
 
 struct AccountDisplayName: Equatable, Sendable {
     static let maxLength = 40
+    static let metadataKey = "display_name"
     let value: String?
+
+    var metadataValue: AnyJSON { value.map(AnyJSON.string) ?? .null }
 
     init?(_ input: String) {
         let name = input.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -13,6 +16,10 @@ struct AccountDisplayName: Equatable, Sendable {
                   !CharacterSet.newlines.contains($0) && $0.properties.generalCategory != .control
               }) else { return nil }
         value = name.isEmpty ? nil : name
+    }
+
+    func matches(_ metadata: [String: AnyJSON]?) -> Bool {
+        (metadata?[Self.metadataKey] ?? .null) == metadataValue
     }
 }
 
@@ -35,12 +42,11 @@ struct AccountProfileClient: Sendable {
 
         var owner: AuthOwner { AuthOwner(id: id, isAnonymous: isAnonymous) }
         var displayName: String? {
-            guard case .string(let name)? = userMetadata?[AccountProfileClient.displayNameKey] else { return nil }
+            guard case .string(let name)? = userMetadata?[AccountDisplayName.metadataKey] else { return nil }
             return AccountDisplayName(name)?.value
         }
     }
 
-    private static let displayNameKey = "display_name"
     private static let session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil
@@ -52,6 +58,7 @@ struct AccountProfileClient: Sendable {
     let configuration: SupabaseAuthConfiguration
     let accessToken: @Sendable (AuthOwner) async throws -> String
     let isCurrentOwner: @Sendable (AuthOwner) async -> Bool
+    let refreshSession: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
     let fetch: @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
     init(configuration: SupabaseAuthConfiguration, authentication: SupabaseAuthenticationBackend) {
@@ -59,6 +66,7 @@ struct AccountProfileClient: Sendable {
             configuration: configuration,
             accessToken: { try await authentication.profileAccessToken(for: $0) },
             isCurrentOwner: { await authentication.isCurrentProfileOwner($0) },
+            refreshSession: { try await authentication.refreshProfileSession(for: $0, displayName: $1) },
             fetch: { try await Self.session.data(for: $0) }
         )
     }
@@ -67,22 +75,22 @@ struct AccountProfileClient: Sendable {
         configuration: SupabaseAuthConfiguration,
         accessToken: @escaping @Sendable (AuthOwner) async throws -> String,
         isCurrentOwner: @escaping @Sendable (AuthOwner) async -> Bool,
+        refreshSession: @escaping @Sendable (AuthOwner, AccountDisplayName) async throws -> Void,
         fetch: @escaping @Sendable (URLRequest) async throws -> (Data, URLResponse)
     ) {
         self.configuration = configuration
         self.accessToken = accessToken
         self.isCurrentOwner = isCurrentOwner
+        self.refreshSession = refreshSession
         self.fetch = fetch
     }
 
     func load(_ owner: AuthOwner) async throws -> AccountProfile {
+        guard !owner.isAnonymous else { throw AuthenticationFailure.ownerChanged }
         let headers = try await headers(for: owner)
         async let count = recordCount(owner, headers: headers)
-        var displayName: String?
-        if !owner.isAnonymous {
-            displayName = try await user(owner, headers: headers).displayName
-        }
-        let profile = try await AccountProfile(displayName: displayName, recordCount: count)
+        async let profileUser = user(owner, headers: headers)
+        let profile = try await AccountProfile(displayName: profileUser.displayName, recordCount: count)
         try await validateOwner(owner)
         return profile
     }
@@ -90,10 +98,12 @@ struct AccountProfileClient: Sendable {
     func saveDisplayName(_ owner: AuthOwner, _ displayName: AccountDisplayName) async throws {
         guard !owner.isAnonymous else { throw AuthenticationFailure.ownerChanged }
         let headers = try await headers(for: owner)
-        let metadata = [Self.displayNameKey: displayName.value.map(AnyJSON.string) ?? .null]
+        let metadata = [AccountDisplayName.metadataKey: displayName.metadataValue]
         let body = try JSONEncoder().encode(UserAttributes(data: metadata))
         let updated = try await user(owner, headers: headers, body: body)
-        guard updated.displayName == displayName.value else { throw AuthenticationFailure.serviceUnavailable }
+        guard displayName.matches(updated.userMetadata) else { throw AuthenticationFailure.serviceUnavailable }
+        try await validateOwner(owner)
+        try await refreshSession(owner, displayName)
         try await validateOwner(owner)
     }
 

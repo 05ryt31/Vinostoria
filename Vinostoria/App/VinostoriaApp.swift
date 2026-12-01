@@ -55,13 +55,18 @@ struct AppServices {
                 : nil
             let owner = testStore?.owner ?? (simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil)
             let authenticationBackend = NavigationTestAuthenticationBackend(owner: owner)
+            let authentication = AuthenticationSession(backend: authenticationBackend)
             return AppServices(
-                authentication: AuthenticationSession(backend: authenticationBackend),
+                authentication: authentication,
                 loadAccountProfile: { owner in
                     let count = try await testStore?.profileRecordCount(ownerID: owner.id) ?? 0
                     return try await authenticationBackend.profile(owner, recordCount: count)
                 },
-                saveAccountDisplayName: { try await authenticationBackend.saveDisplayName($0, $1) },
+                saveAccountDisplayName: { owner, name in
+                    try await authentication.updateMemberProfile(for: owner) {
+                        try await authenticationBackend.saveDisplayName(owner, name)
+                    }
+                },
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
@@ -135,6 +140,7 @@ struct AppServices {
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
+        let authentication = AuthenticationSession(backend: backend)
         let profile = AccountProfileClient(configuration: configuration, authentication: backend)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
         let writer = WineRecordWriter(configuration: configuration, authentication: backend)
@@ -143,9 +149,13 @@ struct AppServices {
         let map = WineWorldMapClient(configuration: configuration, authentication: backend)
         let collection = WineCollectionClient(configuration: configuration, authentication: backend)
         return AppServices(
-            authentication: AuthenticationSession(backend: backend),
+            authentication: authentication,
             loadAccountProfile: profile.load,
-            saveAccountDisplayName: profile.saveDisplayName,
+            saveAccountDisplayName: { owner, name in
+                try await authentication.updateMemberProfile(for: owner) {
+                    try await profile.saveDisplayName(owner, name)
+                }
+            },
             identification: WineIdentificationService(lookup: catalog.lookup),
             loadStory: catalog.story,
             saveRecord: writer.save,

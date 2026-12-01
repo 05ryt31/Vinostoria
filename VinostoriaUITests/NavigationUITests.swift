@@ -27,9 +27,8 @@ final class NavigationUITests: XCTestCase {
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
-        let recordCount = app.staticTexts["account.recordCount"]
-        XCTAssertTrue(recordCount.waitForExistence(timeout: 5))
-        XCTAssertEqual(recordCount.label, "記録したワイン 0本")
+        XCTAssertTrue(app.staticTexts["account.profileName"].wait(for: \.label, toEqual: "ゲスト", timeout: 5))
+        XCTAssertFalse(app.staticTexts["account.recordCount"].exists)
         XCTAssertFalse(app.buttons["account.editDisplayName"].exists)
         let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
         XCTAssertEqual(ageVerification.label, "年齢確認")
@@ -104,6 +103,7 @@ final class NavigationUITests: XCTestCase {
         let saveName = app.buttons["account.saveDisplayName"]
         XCTAssertTrue(recordCount.waitForExistence(timeout: 5))
         XCTAssertEqual(recordCount.label, "記録したワイン 0本")
+        XCTAssertEqual(profileName.label, "名前は未設定")
 
         editName.tap()
         XCTAssertTrue(input.waitForExistence(timeout: 5))
@@ -118,7 +118,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(clearName.waitForExistence(timeout: 5))
         clearName.tap()
         saveName.tap()
-        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "プロフィール", timeout: 5))
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "名前は未設定", timeout: 5))
 
         app.buttons["account.signOut"].tap()
         let confirmation = app.sheets.firstMatch.buttons["ログアウト"]

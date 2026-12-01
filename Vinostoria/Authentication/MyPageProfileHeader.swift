@@ -38,7 +38,7 @@ struct MyPageProfileHeader: View {
                         .font(Brand.heading(.title2))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("account.profileName")
-                    if owner != nil {
+                    if owner?.isAnonymous == false {
                         switch state {
                         case .loading:
                             ProgressView()
@@ -87,12 +87,12 @@ struct MyPageProfileHeader: View {
 
     private var title: String {
         if owner?.isAnonymous == true { return "ゲスト" }
-        if case .loaded(let profile) = state, let name = profile.displayName { return name }
+        if case .loaded(let profile) = state { return profile.displayName ?? "名前は未設定" }
         return "プロフィール"
     }
 
     private func refresh() async {
-        guard let owner else { return }
+        guard let owner, !owner.isAnonymous else { return }
         state = .loading
         do {
             let profile = try await loadProfile(owner)
@@ -105,39 +105,57 @@ struct MyPageProfileHeader: View {
     }
 }
 
+@MainActor
+@Observable
+private final class DisplayNameDraft {
+    var input: String
+
+    init(_ displayName: String?) {
+        input = displayName ?? ""
+    }
+
+    var validatedName: AccountDisplayName? { AccountDisplayName(input) }
+}
+
 private struct DisplayNameEditor: View {
     let save: (AccountDisplayName) async throws -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var input: String
+    @FocusState private var nameFocused: Bool
+    @State private var draft: DisplayNameDraft
+    @State private var saveAfterEditing = false
     @State private var saving = false
     @State private var failed = false
 
+    private var isSubmitting: Bool { saving || saveAfterEditing }
+
     init(displayName: String?, save: @escaping (AccountDisplayName) async throws -> Void) {
         self.save = save
-        _input = State(initialValue: displayName ?? "")
+        _draft = State(initialValue: DisplayNameDraft(displayName))
     }
 
     var body: some View {
-        let name = AccountDisplayName(input)
+        @Bindable var draft = draft
         NavigationStack {
             Form {
                 Section {
-                    TextField("表示名", text: $input)
+                    TextField("表示名", text: $draft.input)
                         .textContentType(.nickname)
+                        .autocorrectionDisabled()
+                        .focused($nameFocused)
                         .submitLabel(.done)
                         .disabled(saving)
-                        .onSubmit { if let name { startSaving(name) } }
+                        .onSubmit(requestSave)
                         .accessibilityIdentifier("account.displayNameInput")
-                    if !input.isEmpty {
-                        Button("表示名を消す") { input = "" }
+                    if !draft.input.isEmpty {
+                        Button("表示名を消す") { draft.input = "" }
                             .disabled(saving)
                             .accessibilityIdentifier("account.clearDisplayName")
                     }
                 } footer: {
-                    Text(name == nil ? "表示名は1行、\(AccountDisplayName.maxLength)文字以内で入力してください。" : "表示名は任意です。")
+                    Text(draft.validatedName == nil ? "表示名は1行、\(AccountDisplayName.maxLength)文字以内で入力してください。" : "表示名は任意です。")
                 }
                 if failed {
-                    Text("表示名を保存できませんでした。もう一度お試しください。")
+                    Text("表示名の更新を確認できませんでした。もう一度お試しください。")
                         .font(.footnote)
                 }
             }
@@ -147,20 +165,35 @@ private struct DisplayNameEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("キャンセル") { dismiss() }
-                        .disabled(saving)
+                        .disabled(isSubmitting)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") { if let name { startSaving(name) } }
-                        .disabled(name == nil || saving)
+                    Button("保存", action: requestSave)
+                        .disabled(draft.validatedName == nil || isSubmitting)
                         .accessibilityIdentifier("account.saveDisplayName")
                 }
             }
         }
-        .interactiveDismissDisabled(saving)
+        .onChange(of: nameFocused) { _, focused in
+            guard !focused, saveAfterEditing else { return }
+            saveAfterEditing = false
+            startSaving()
+        }
+        .interactiveDismissDisabled(isSubmitting)
     }
 
-    private func startSaving(_ name: AccountDisplayName) {
-        guard !saving else { return }
+    private func requestSave() {
+        guard !isSubmitting else { return }
+        if nameFocused {
+            saveAfterEditing = true
+            nameFocused = false
+        } else {
+            startSaving()
+        }
+    }
+
+    private func startSaving() {
+        guard let name = draft.validatedName else { return }
         failed = false
         saving = true
         Task {

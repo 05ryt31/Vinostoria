@@ -110,6 +110,26 @@ actor SupabaseAuthenticationBackend: AuthenticationBackend {
         client.auth.currentSession.map { AuthOwner($0.user) } == owner
     }
 
+    func refreshProfileSession(for owner: AuthOwner, displayName: AccountDisplayName) async throws {
+        let auth = client.auth
+        // An automatic refresh started before the profile write can return the previous metadata.
+        for attempt in 0...2 {
+            guard let session = auth.currentSession, AuthOwner(session.user) == owner else {
+                throw AuthenticationFailure.ownerChanged
+            }
+            if !session.isExpired, displayName.matches(session.user.userMetadata) { return }
+            guard attempt < 2 else { break }
+
+            do {
+                let refreshed = try await auth.refreshSession()
+                guard AuthOwner(refreshed.user) == owner else { throw AuthenticationFailure.ownerChanged }
+            } catch AuthError.refreshDiscarded {
+                continue
+            }
+        }
+        throw AuthenticationFailure.serviceUnavailable
+    }
+
     func uploadRecordPhoto(_ photo: ScanPhoto, authorization: RecordSaveAuthorization) async throws -> String {
         try await BottlePhotoStorage(client: client).upload(photo, authorization: authorization)
     }
