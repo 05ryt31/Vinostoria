@@ -121,7 +121,12 @@ struct AppServices {
                         WineTerm(
                             slug: "terroir",
                             term: "テロワール",
-                            definition: "土地の気候や土、地形、ぶどうの育て方が合わさって、ワインにその土地らしさが生まれます。"
+                            definition: "土地の気候や土、地形、ぶどうの育て方が合わさって、ワインにその土地らしさが生まれます。",
+                            source: .init(
+                                title: "Definition of vitivinicultural terroir",
+                                publisher: "International Organisation of Vine and Wine",
+                                url: "https://www.oiv.int/index.php/node/3362"
+                            )
                         ),
                         WineTerm(
                             slug: "vintage",

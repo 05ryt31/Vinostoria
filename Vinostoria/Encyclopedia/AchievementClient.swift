@@ -187,10 +187,11 @@ final class StoryAchievement {
         case idle
         case submitting
         case awarded([AchievementBadge])
-        case failed(StoryReadRequest)
+        case failed
     }
 
     private var state: State = .idle
+    private var request: StoryReadRequest?
 
     var badges: [AchievementBadge] {
         if case .awarded(let badges) = state { return badges }
@@ -206,12 +207,23 @@ final class StoryAchievement {
         _ request: StoryReadRequest,
         using submit: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     ) {
-        guard case .idle = state else { return }
+        guard self.request == nil else { return }
+        self.request = request
         send(request, using: submit)
     }
 
+    func reassignAfterSave(
+        ownerID: UUID, storyID: UUID?,
+        using submit: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    ) {
+        guard let read = request, read.ownerID != ownerID, read.storyID == storyID else { return }
+        let reassigned = StoryReadRequest(ownerID: ownerID, storyID: read.storyID, vintage: read.vintage)
+        request = reassigned
+        send(reassigned, using: submit)
+    }
+
     func retry(using submit: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]) {
-        guard case .failed(let request) = state else { return }
+        guard case .failed = state, let request else { return }
         send(request, using: submit)
     }
 
@@ -221,13 +233,16 @@ final class StoryAchievement {
     ) {
         state = .submitting
         Task {
+            let result: State
             do {
-                state = .awarded(try await submit(request))
+                result = .awarded(try await submit(request))
             } catch AuthenticationFailure.ownerChanged {
-                state = .awarded([])
+                result = .awarded([])
             } catch {
-                state = .failed(request)
+                result = .failed
             }
+            guard self.request?.requestID == request.requestID else { return }
+            state = result
         }
     }
 }
