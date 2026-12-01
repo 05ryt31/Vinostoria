@@ -16,7 +16,10 @@ struct ScanStoryReader: View {
 
     let photo: ScanPhoto
     let wine: ScannedWineIdentity
+    let achievement: StoryAchievement
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let onShowAchievements: () -> Void
     let onTaste: (ScanTastingHandoff) -> Void
 
     @State private var stage: Stage
@@ -27,11 +30,17 @@ struct ScanStoryReader: View {
         wine: ScannedWineIdentity,
         loadStory: @escaping @Sendable (WineStoryLookup) async throws -> WineStoryEdition?,
         resumeEdition: WineStoryEdition? = nil,
+        achievement: StoryAchievement,
+        completeStory: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge],
+        onShowAchievements: @escaping () -> Void,
         onTaste: @escaping (ScanTastingHandoff) -> Void
     ) {
         self.photo = photo
         self.wine = wine
         self.loadStory = loadStory
+        self.achievement = achievement
+        self.completeStory = completeStory
+        self.onShowAchievements = onShowAchievements
         self.onTaste = onTaste
         _stage = State(initialValue: resumeEdition.map { .reading($0, startAt: .glass) } ?? .cover(.loading))
     }
@@ -44,6 +53,11 @@ struct ScanStoryReader: View {
             case .reading(let edition, let startAt):
                 StoryPager(edition: edition, startAt: startAt) {
                     stage = .cover(.published(edition))
+                } onReadAll: {
+                    achievement.complete(
+                        StoryReadRequest(ownerID: photo.ownerID, storyID: edition.id, vintage: wine.vintage),
+                        using: completeStory
+                    )
                 } onFinish: {
                     stage = .summary(edition)
                 }
@@ -105,6 +119,9 @@ struct ScanStoryReader: View {
             .font(Brand.heading(.title))
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("story.summary")
+        StoryAchievementNotice(
+            achievement: achievement, complete: completeStory, onShowAchievements: onShowAchievements
+        )
         StoryDiscoveries(edition: edition)
         tasteAction(edition: edition)
         Button("カードに戻る") {
@@ -175,14 +192,20 @@ struct StoryDiscoveries: View {
 struct StoryPager: View {
     let edition: WineStoryEdition
     let onBack: () -> Void
+    let onReadAll: () -> Void
     let onFinish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var visibleTheme: StoryTheme?
+    @State private var visitedThemes: Set<StoryTheme> = []
 
-    init(edition: WineStoryEdition, startAt: StoryTheme, onBack: @escaping () -> Void, onFinish: @escaping () -> Void) {
+    init(
+        edition: WineStoryEdition, startAt: StoryTheme,
+        onBack: @escaping () -> Void, onReadAll: @escaping () -> Void, onFinish: @escaping () -> Void
+    ) {
         self.edition = edition
         self.onBack = onBack
+        self.onReadAll = onReadAll
         self.onFinish = onFinish
         _visibleTheme = State(initialValue: startAt)
     }
@@ -218,6 +241,13 @@ struct StoryPager: View {
                 .contentMargins(.horizontal, margin, for: .scrollContent)
                 .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
                 .scrollPosition(id: $visibleTheme, anchor: .leading)
+                .onScrollTargetVisibilityChange(idType: StoryTheme.self, threshold: 0.65) { themes in
+                    let previousCount = visitedThemes.count
+                    visitedThemes.formUnion(themes)
+                    if previousCount < StoryTheme.allCases.count && visitedThemes.count == StoryTheme.allCases.count {
+                        onReadAll()
+                    }
+                }
                 .accessibilityIdentifier("story.pager")
             }
 

@@ -29,6 +29,9 @@ struct BottleScanFlow: View {
     let ownerID: UUID
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let loadRecordAwards: @Sendable (WineRecord) async throws -> [AchievementBadge]
     let authentication: AuthenticationSession
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
@@ -45,15 +48,29 @@ struct BottleScanFlow: View {
     @State private var manualFields: ManualScanWineFields?
     @State private var vintageDrafts: [UUID: CandidateVintageDraft] = [:]
     @State private var hasSwitchedAccount = false
+    @State private var showsAchievements = false
+    @State private var storyAchievement = StoryAchievement()
     @FocusState private var focusedManualField: ManualEntryField?
     @State private var pendingManualAction: ManualEntryAction?
 
     var body: some View {
+        currentPage
+            .sheet(isPresented: $showsAchievements) {
+                AchievementSheet(
+                    resolveOwnerID: { try await authentication.currentOwner()?.id },
+                    loadAchievements: loadAchievements
+                )
+            }
+    }
+
+    @ViewBuilder
+    private var currentPage: some View {
         switch phase {
         case .capturing:
             ScanScreen(ownerID: ownerID, mode: $mode) { photo in
                 manualFields = nil
                 vintageDrafts.removeAll()
+                storyAchievement = StoryAchievement()
                 phase = .reviewing(photo)
             }
         case .reviewing(let photo):
@@ -166,7 +183,11 @@ struct BottleScanFlow: View {
                 }
             }
         case .story(let photo, let wine, let resume):
-            ScanStoryReader(photo: photo, wine: wine, loadStory: loadStory, resumeEdition: resume?.edition) { handoff in
+            ScanStoryReader(
+                photo: photo, wine: wine, loadStory: loadStory, resumeEdition: resume?.edition,
+                achievement: storyAchievement, completeStory: completeStory,
+                onShowAchievements: { showsAchievements = true }
+            ) { handoff in
                 phase = .tasting(handoff, resume?.draft ?? QuickRecordDraft(authentication: authentication))
             }
             .safeAreaInset(edge: .top) { navigationBar() }
@@ -220,7 +241,9 @@ struct BottleScanFlow: View {
                 DiscoveryResultView(
                     record: record,
                     discover: discover,
+                    loadAwards: loadRecordAwards,
                     loadPhoto: loadBottlePhoto,
+                    onShowAchievements: { showsAchievements = true },
                     onShowRecord: { phase = .recordDetail(handoff, record) },
                     onShowMap: onShowMap
                 )
@@ -232,6 +255,8 @@ struct BottleScanFlow: View {
                 scanPhoto: handoff.photo,
                 loadDetail: loadRecordDetail,
                 loadStory: loadSavedStory,
+                completeStory: completeStory,
+                loadAchievements: loadAchievements,
                 loadPhoto: loadBottlePhoto,
                 discover: discover
             )

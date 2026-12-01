@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A18E00000000000000000011 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000001 /* AchievementsView.swift */; };
+		A18E00000000000000000012 /* AchievementClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000002 /* AchievementClient.swift */; };
 		A16E00000000000000000011 /* GrapeGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16E00000000000000000001 /* GrapeGuide.swift */; };
 		A17E00000000000000000011 /* EncyclopediaScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17E00000000000000000001 /* EncyclopediaScreen.swift */; };
 		A17E00000000000000000012 /* WineTermsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17E00000000000000000002 /* WineTermsClient.swift */; };
@@ -80,6 +82,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A18E00000000000000000001 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
+		A18E00000000000000000002 /* AchievementClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementClient.swift; sourceTree = "<group>"; };
 		A16E00000000000000000001 /* GrapeGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrapeGuide.swift; sourceTree = "<group>"; };
 		A17E00000000000000000001 /* EncyclopediaScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncyclopediaScreen.swift; sourceTree = "<group>"; };
 		A17E00000000000000000002 /* WineTermsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineTermsClient.swift; sourceTree = "<group>"; };
@@ -160,6 +164,8 @@
 				A17E00000000000000000001 /* EncyclopediaScreen.swift */,
 				A17E00000000000000000002 /* WineTermsClient.swift */,
 				A16E00000000000000000001 /* GrapeGuide.swift */,
+				A18E00000000000000000001 /* AchievementsView.swift */,
+				A18E00000000000000000002 /* AchievementClient.swift */,
 			);
 			path = Encyclopedia;
 			sourceTree = "<group>";
@@ -469,6 +475,8 @@
 				A17E00000000000000000011 /* EncyclopediaScreen.swift in Sources */,
 				A17E00000000000000000012 /* WineTermsClient.swift in Sources */,
 				A16E00000000000000000011 /* GrapeGuide.swift in Sources */,
+				A18E00000000000000000011 /* AchievementsView.swift in Sources */,
+				A18E00000000000000000012 /* AchievementClient.swift in Sources */,
 				0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */,
 				62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */,
 				A02B00000000000000000011 /* WineWorldAtlas.swift in Sources */,

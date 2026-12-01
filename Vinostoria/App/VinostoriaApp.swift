@@ -42,6 +42,9 @@ struct AppServices {
     let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
     let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
     let loadWineTerms: @Sendable () async throws -> [WineTerm]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let loadRecordAwards: @Sendable (WineRecord) async throws -> [AchievementBadge]
+    let completeStory: @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -126,6 +129,15 @@ struct AppServices {
                             definition: "ワインに使ったぶどうを収穫した年のことです。"
                         )
                     ]
+                },
+                loadAchievements: { ownerID in
+                    try await testStore?.achievements(ownerID: ownerID) ?? []
+                },
+                loadRecordAwards: { record in
+                    try await testStore?.recordAwards(record) ?? []
+                },
+                completeStory: { request in
+                    try await testStore?.completeStory(request) ?? []
                 }
             )
         }
@@ -158,7 +170,10 @@ struct AppServices {
                 loadCollection: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadGrapeDiscoveries: { _ in throw AuthenticationFailure.configurationUnavailable },
-                loadWineTerms: { throw AuthenticationFailure.configurationUnavailable }
+                loadWineTerms: { throw AuthenticationFailure.configurationUnavailable },
+                loadAchievements: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadRecordAwards: { _ in throw AuthenticationFailure.configurationUnavailable },
+                completeStory: { _ in throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
@@ -172,6 +187,7 @@ struct AppServices {
         let collection = WineCollectionClient(configuration: configuration, authentication: backend)
         let grapes = GrapeDiscoveryClient(configuration: configuration, authentication: backend)
         let terms = WineTermsClient(configuration: configuration)
+        let achievements = AchievementClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: authentication,
             loadAccountProfile: profile.load,
@@ -194,7 +210,10 @@ struct AppServices {
             loadCollection: collection.records,
             loadCollectionFilters: collection.filters,
             loadGrapeDiscoveries: grapes.load,
-            loadWineTerms: terms.load
+            loadWineTerms: terms.load,
+            loadAchievements: achievements.collection,
+            loadRecordAwards: achievements.awards,
+            completeStory: achievements.complete
         )
     }
 }
@@ -206,6 +225,7 @@ private actor CandidateRecordUITestStore {
     private let previousID = UUID()
     private var failedRecords: Set<UUID> = []
     private var savedDetails: [UUID: WineRecordDetail] = [:]
+    private var completedStories: Set<UUID> = []
 
     init(hasPreviousRecord: Bool) {
         self.hasPreviousRecord = hasPreviousRecord
@@ -242,6 +262,33 @@ private actor CandidateRecordUITestStore {
         guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
         let containsPinotNoir = hasPreviousRecord || savedDetails.values.contains { $0.grapes.contains("ピノ・ノワール") }
         return containsPinotNoir ? ["pinot-noir"] : []
+    }
+
+    func achievements(ownerID: UUID?) throws -> [AchievementBadge] {
+        if let ownerID, ownerID != owner.id { throw AuthenticationFailure.ownerChanged }
+        let hasRecord = ownerID != nil && (hasPreviousRecord || !savedDetails.isEmpty)
+        let hasStory = ownerID != nil && !completedStories.isEmpty
+        return [firstRecordBadge(earned: hasRecord), firstStoryBadge(earned: hasStory)]
+    }
+
+    func recordAwards(_ record: WineRecord) throws -> [AchievementBadge] {
+        guard record.ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        return savedDetails[record.id] == nil || hasPreviousRecord ? [] : [firstRecordBadge(earned: true)]
+    }
+
+    func completeStory(_ request: StoryReadRequest) throws -> [AchievementBadge] {
+        guard request.ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        let firstStory = completedStories.isEmpty
+        completedStories.insert(request.storyID)
+        return firstStory ? [firstStoryBadge(earned: true)] : []
+    }
+
+    private func firstRecordBadge(earned: Bool) -> AchievementBadge {
+        AchievementBadge(number: 1, name: "最初の一本", requirement: "初めてワインを1本記録する", earned: earned)
+    }
+
+    private func firstStoryBadge(earned: Bool) -> AchievementBadge {
+        AchievementBadge(number: 2, name: "物語のはじまり", requirement: "初めて4枚のストーリーを読み終える", earned: earned)
     }
 
     func discovery(for record: WineRecord) throws -> WineRecordDiscovery {

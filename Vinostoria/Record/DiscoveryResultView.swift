@@ -10,15 +10,26 @@ struct DiscoveryResultView: View {
 
     let record: WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
+    let loadAwards: @Sendable (WineRecord) async throws -> [AchievementBadge]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let onShowAchievements: () -> Void
     let onShowRecord: () -> Void
     let onShowMap: () -> Void
 
     @State private var state: LoadState = .loading
     @State private var attempts = 0
+    @State private var awards: [AchievementBadge] = []
+    @State private var awardLoadFailed = false
+    @State private var awardAttempt = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
+            if !awards.isEmpty {
+                EarnedBadgeNotice(badges: awards, onShowAchievements: onShowAchievements)
+            } else if awardLoadFailed {
+                Button("獲得した実績を再読み込み") { awardAttempt += 1 }
+                    .buttonStyle(.glass)
+            }
             switch state {
             case .loading:
                 ProgressView("発見を確認しています")
@@ -57,6 +68,17 @@ struct DiscoveryResultView: View {
             .buttonStyle(.glassProminent)
             .tint(Brand.gold)
             .accessibilityIdentifier("discovery.record")
+        }
+        .task(id: awardAttempt) {
+            awardLoadFailed = false
+            do {
+                let earned = try await loadAwards(record)
+                try Task.checkCancellation()
+                awards = earned
+            } catch {
+                guard !Task.isCancelled else { return }
+                awardLoadFailed = true
+            }
         }
         .task(id: attempts) {
             state = .loading

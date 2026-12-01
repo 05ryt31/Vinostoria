@@ -230,6 +230,7 @@ private struct AchievementBadgeDetail: View {
                     .buttonStyle(.glass)
                     .buttonBorderShape(.circle)
                     .accessibilityLabel("閉じる")
+                    .accessibilityIdentifier("achievements.detail.close")
                 }
 
                 AchievementBadgeArtwork(badge: badge)
