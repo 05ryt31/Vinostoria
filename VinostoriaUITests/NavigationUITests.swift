@@ -51,6 +51,7 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["テロワール"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["土地の気候や土、地形、ぶどうの育て方が合わさって、ワインにその土地らしさが生まれます。"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["wineTerms.source.terroir"].firstMatch.exists)
         XCTAssertTrue(app.staticTexts["ヴィンテージ"].exists)
         XCTAssertTrue(app.staticTexts["ワインに使ったぶどうを収穫した年のことです。"].exists)
 

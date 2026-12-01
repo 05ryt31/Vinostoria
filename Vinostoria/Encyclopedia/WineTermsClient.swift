@@ -5,8 +5,21 @@ struct WineTerm: Decodable, Identifiable, Sendable {
     let slug: String
     let term: String
     let definition: String
+    let source: WineStoryEdition.Source?
 
     var id: String { slug }
+
+    init(slug: String, term: String, definition: String, source: WineStoryEdition.Source? = nil) {
+        self.slug = slug
+        self.term = term
+        self.definition = definition
+        self.source = source
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case slug, term, definition
+        case source = "sources"
+    }
 }
 
 struct WineTermsClient: Sendable {
@@ -37,7 +50,7 @@ struct WineTermsClient: Sendable {
         while true {
             try Task.checkCancellation()
             let page: [WineTerm] = try await client.from("wine_terms")
-                .select("slug,term,definition")
+                .select("slug,term,definition,sources(title,publisher,url)")
                 .order("term")
                 .order("slug")
                 .range(from: terms.count, to: terms.count + Self.pageSize - 1)
