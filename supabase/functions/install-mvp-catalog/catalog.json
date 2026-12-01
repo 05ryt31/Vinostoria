@@ -534,6 +534,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "FR",
+      "region": "bourgogne",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://www.chablis-wines.com/discover/a-unique-territory-and-terroir/four-appellations-and-one-varietal/four-appellations-and-one-varietal%2C1807%2C7644.html",
+        "title": "シャブリの呼称とぶどう品種",
+        "publisher": "ブルゴーニュワイン委員会"
+      }
+    },
     "imageUrl": "https://cdn.vin.co/_clients_folder/DBRLafite/Chablis_2024_Domaine_William_Fevre_1746461114_640.png"
   },
   {
@@ -582,6 +595,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://media.aubonclimat.com/content/uploads/2023/08/31175504/AuBonClimat-PNO22D-2022-PinotNoir-SBCounty.pdf",
+        "title": "2022 Pinot Noir, Santa Barbara County: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    },
     "imageUrl": "https://media.aubonclimat.com/content/uploads/2023/08/31175326/PNO22D.jpeg"
   },
   {
@@ -630,6 +656,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://media.aubonclimat.com/content/uploads/2025/02/06144531/AuBonClimat-PNI22D-2022-PinotNoir-Isabelle.pdf",
+        "title": "2022 Pinot Noir, Isabelle: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    },
     "imageUrl": "https://media.aubonclimat.com/content/uploads/2025/02/06150212/PNI22D-1.png"
   },
   {
@@ -678,6 +717,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "red",
+      "grapes": [
+        "pinot-noir"
+      ],
+      "source": {
+        "url": "https://www.duckhornportfolio.com/assets/images/contentblock/files/GE2275-updated.pdf",
+        "title": "2022 Goldeneye Anderson Valley Pinot Noir: technical sheet",
+        "publisher": "Goldeneye / The Duckhorn Portfolio"
+      }
+    },
     "imageUrl": "https://www.duckhornportfolio.com/assets/images/contentblock/files/TheDuckhornPortfolio-Goldeneye-PinotNoir-AndersonValley-2022-Low.jpg"
   },
   {
@@ -726,6 +778,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://media.aubonclimat.com/content/uploads/2023/08/02104421/AuBonClimat-CHA22D-2022-Chardonnay-SBCounty.pdf",
+        "title": "2022 Chardonnay, Santa Barbara County: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    },
     "imageUrl": "https://media.aubonclimat.com/content/uploads/2023/08/31174129/CHA22D.jpeg"
   },
   {
@@ -775,6 +840,19 @@
         "sourceIndex": 0
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://media.aubonclimat.com/content/uploads/2025/02/06144529/AuBonClimat-CHRHV22D-2022-Chardonnay-Bien_Nacido.pdf",
+        "title": "2022 Chardonnay, Bien Nacido Vineyard: technical sheet",
+        "publisher": "Au Bon Climat"
+      }
+    },
     "imageUrl": "https://media.aubonclimat.com/content/uploads/2025/02/06145103/CHRHV22D-1.png"
   },
   {
@@ -829,6 +907,19 @@
         "plainWording": "余韻は、飲み込んだあとに残る香りや味わいです。"
       }
     ],
+    "cuveeProfile": {
+      "country": "US",
+      "region": "california",
+      "style": "white",
+      "grapes": [
+        "chardonnay"
+      ],
+      "source": {
+        "url": "https://www.ridgewine.com/about/explore/historic-monte-bello/",
+        "title": "Historic Monte Bello — Estate Chardonnay と畑の歴史",
+        "publisher": "Ridge Vineyards"
+      }
+    },
     "imageUrl": "https://www.ridgewine.com/wp-content/uploads/2024/02/22HRE.jpg"
   }
 ]

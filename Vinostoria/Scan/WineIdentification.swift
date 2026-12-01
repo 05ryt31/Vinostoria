@@ -6,8 +6,13 @@ enum WineVintage: Hashable, Sendable {
     case year(Int)
     case nonVintage
 
-    static let validYears = 1...9999
-    static let labelReadingYears = 1800...2099
+    static let acceptedYears = 1800...2099
+
+    static func parseEnteredYear(_ text: String) -> Int? {
+        guard let year = Int(text.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCompatibilityMapping),
+              acceptedYears.contains(year) else { return nil }
+        return year
+    }
 
     init(catalogYear: Int?, isNonVintage: Bool) {
         if let catalogYear {
@@ -38,7 +43,7 @@ struct WineLabelReading: Equatable, Sendable {
             return normalized
                 .split { !$0.isASCII || !$0.isNumber }
                 .compactMap { digits -> Int? in
-                    guard digits.count == 4, let year = Int(digits), WineVintage.labelReadingYears.contains(year) else { return nil }
+                    guard digits.count == 4, let year = Int(digits), WineVintage.acceptedYears.contains(year) else { return nil }
                     return year
                 }
         })
@@ -187,6 +192,27 @@ struct WineIdentificationFallback: Equatable, Sendable {
     }
 }
 
+struct CandidateVintageDraft {
+    static let wheelYears = 1950...2027
+
+    var selection = 2026
+    var otherYear: String?
+
+    init(suggestedVintage: WineVintage = .unknown) {
+        guard case .year(let year) = suggestedVintage else { return }
+        if Self.wheelYears.contains(year) {
+            selection = year
+        } else if WineVintage.acceptedYears.contains(year) {
+            otherYear = String(year)
+        }
+    }
+
+    var confirmedYear: Int? {
+        if let otherYear { return WineVintage.parseEnteredYear(otherYear) }
+        return selection
+    }
+}
+
 struct ManualScanWineDraft: Equatable {
     var wineName = ""
     var producer = ""
@@ -212,8 +238,7 @@ struct ManualScanWine: Equatable, Sendable {
         } else if year.isEmpty {
             vintage = .unknown
         } else {
-            guard let value = Int(year.precomposedStringWithCompatibilityMapping),
-                  WineVintage.validYears.contains(value) else { return nil }
+            guard let value = WineVintage.parseEnteredYear(year) else { return nil }
             vintage = .year(value)
         }
     }

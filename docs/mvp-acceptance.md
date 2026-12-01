@@ -17,6 +17,6 @@ DBの検証は `supabase test db --local` と `supabase db lint --local --schema
 ## 2026-11-30の決定
 
 - 初回スキャン前に20歳以上か自己申告し、確認状況を端末に保存する。スキャンと記録に回数制限を設けず、ゲストの初回保存時にAppleを案内する。 [Issue #14](https://github.com/05ryt31/Vinostoria/issues/14)
-- 初期カタログは、ブルゴーニュとカリフォルニアのピノ・ノワールとシャルドネを各3銘柄収録する。収穫年別12版と、年を問わず使える内容を公式資料で確認した5銘柄の共通版を収録する。 [初期カタログ](../supabase/functions/install-mvp-catalog/catalog.json)
+- 初期カタログは、ブルゴーニュとカリフォルニアのピノ・ノワールとシャルドネを各3銘柄収録する。12銘柄すべてに公式資料で確認した共通の産地・品種・スタイルを収録する。ストーリーは収穫年別12版と銘柄共通5版を収録する。 [初期カタログ](../supabase/functions/install-mvp-catalog/catalog.json)
 - MVP期間中は匿名アカウントを保持し、最終サインインから90日以上経ったゲストを集計する。公開環境の匿名サインインは、同一IPあたり毎時30回で開始する。 [Issue #33](https://github.com/05ryt31/Vinostoria/issues/33)
 - マイページから本人がアカウント削除を開始できる仕様を確定した。ゲストにも提供し、登録済み利用者のApple連携も取り消す。削除機能の確認、Apple認証成功の実機確認、アプリのデータ収集内容とApp Store Connectの申告の照合を公開前に行う。 [Issue #14](https://github.com/05ryt31/Vinostoria/issues/14) · [削除実装 #55](https://github.com/05ryt31/Vinostoria/issues/55) · [Appleのアカウント削除要件](https://developer.apple.com/go/?id=ar-ad-support)

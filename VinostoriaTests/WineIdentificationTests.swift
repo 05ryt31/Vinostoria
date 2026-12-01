@@ -23,6 +23,9 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertEqual(reading.lines.first, "２０２１")
         XCTAssertEqual(reading.vintage, 2021)
         XCTAssertNil(WineLabelReading(lines: ["2018", "2020"]).vintage)
+        XCTAssertNil(WineLabelReading(lines: ["1799"]).vintage)
+        XCTAssertEqual(WineLabelReading(lines: ["1800"]).vintage, 1800)
+        XCTAssertEqual(WineLabelReading(lines: ["2099"]).vintage, 2099)
         XCTAssertNil(WineLabelReading(lines: ["2100", "750"]).vintage)
 
         let request = WineLabelLookup(reading: reading, attemptID: UUID(), ownerID: UUID())
@@ -144,6 +147,33 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertEqual(confirmed.producer, original.producer)
     }
 
+    func testVintageDraftKeepsItsFixedWheelDefaultAndAllowsRecognizedYearsOutsideIt() {
+        XCTAssertEqual(CandidateVintageDraft.wheelYears, 1950...2027)
+        let unread = CandidateVintageDraft()
+        XCTAssertEqual(unread.confirmedYear, 2026)
+        XCTAssertNil(unread.otherYear)
+
+        for year in [1950, 2021, 2027] {
+            let draft = CandidateVintageDraft(suggestedVintage: .year(year))
+            XCTAssertEqual(draft.selection, year)
+            XCTAssertEqual(draft.confirmedYear, year)
+            XCTAssertNil(draft.otherYear)
+        }
+
+        for year in [1800, 1949, 2028, 2099] {
+            let draft = CandidateVintageDraft(suggestedVintage: .year(year))
+            XCTAssertEqual(draft.selection, 2026)
+            XCTAssertEqual(draft.otherYear, String(year))
+            XCTAssertEqual(draft.confirmedYear, year)
+        }
+
+        var draft = CandidateVintageDraft()
+        draft.otherYear = "2100"
+        XCTAssertNil(draft.confirmedYear)
+        draft.otherYear = "１８００"
+        XCTAssertEqual(draft.confirmedYear, 1800)
+    }
+
     func testConfirmedOlderYearUsesAvailableVintageOfTheSelectedCuvee() throws {
         let cuveeID = UUID()
         let olderID = UUID()
@@ -199,6 +229,12 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertEqual(withoutYear.producer, "生産者")
         XCTAssertEqual(withoutYear.vintage, .unknown)
         XCTAssertEqual(ManualScanWine(wineName: "銘柄", producer: "造り手", vintageText: "２０２１")?.vintage, .year(2021))
+        for year in [1800, 2099] {
+            XCTAssertEqual(ManualScanWine(wineName: "銘柄", producer: "造り手", vintageText: String(year))?.vintage, .year(year))
+        }
+        for year in [1799, 2100] {
+            XCTAssertNil(ManualScanWine(wineName: "銘柄", producer: "造り手", vintageText: String(year)))
+        }
         XCTAssertNil(ManualScanWine(wineName: "銘柄", producer: "造り手", vintageText: "20xx"))
         XCTAssertNil(ManualScanWine(wineName: "　", producer: "造り手", vintageText: ""))
     }

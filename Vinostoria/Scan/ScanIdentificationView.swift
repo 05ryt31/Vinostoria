@@ -79,7 +79,7 @@ struct BottleScanFlow: View {
                     Button {
                         if let suggestedVintage {
                             if vintageDrafts[candidate.id] == nil {
-                                vintageDrafts[candidate.id] = CandidateVintageDraft(selection: suggestedVintage)
+                                vintageDrafts[candidate.id] = CandidateVintageDraft(suggestedVintage: suggestedVintage)
                             }
                             phase = .confirmingVintage(photo, fallback, candidate)
                         } else {
@@ -122,10 +122,9 @@ struct BottleScanFlow: View {
                 ScanWineDetails(wine: .catalog(candidate), titleStyle: .title2, showsAttributes: false)
                 CandidateVintageForm(
                     draft: Binding(
-                        get: { vintageDrafts[candidate.id] ?? CandidateVintageDraft(selection: .unknown) },
+                        get: { vintageDrafts[candidate.id] ?? CandidateVintageDraft() },
                         set: { vintageDrafts[candidate.id] = $0 }
-                    ),
-                    recognizedYear: fallback.reading?.vintage
+                    )
                 ) { vintage in
                     phase = .story(photo, fallback.confirm(vintage, for: candidate))
                 }
@@ -382,47 +381,25 @@ struct ScanWineDetails: View {
     }
 }
 
-private struct CandidateVintageDraft {
-    var selection: WineVintage
-    var otherYear: String?
-}
-
 private struct CandidateVintageForm: View {
     @Binding var draft: CandidateVintageDraft
-    let recognizedYear: Int?
     let confirm: (WineVintage) -> Void
-
-    private var wheelYears: ClosedRange<Int> {
-        let possibleYears = WineVintage.labelReadingYears
-        let currentYear = Calendar(identifier: .gregorian).component(.year, from: .now)
-        let latestYear = max(possibleYears.lowerBound, currentYear, recognizedYear ?? currentYear)
-        return possibleYears.lowerBound...min(possibleYears.upperBound, latestYear)
-    }
-
-    private var confirmedYear: WineVintage? {
-        if let otherYear = draft.otherYear {
-            guard let year = Int(otherYear.trimmingCharacters(in: .whitespaces).precomposedStringWithCompatibilityMapping),
-                  WineVintage.validYears.contains(year) else { return nil }
-            return .year(year)
-        }
-        guard case .year = draft.selection else { return nil }
-        return draft.selection
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            let confirmedYear = draft.confirmedYear
             if draft.otherYear != nil {
                 TextField("収穫年", text: Binding(get: { draft.otherYear ?? "" }, set: { draft.otherYear = $0 }))
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("scan.otherVintageField")
+                VintageYearRangeHint()
                 Button("ホイールで年を選ぶ") { draft.otherYear = nil }
                     .buttonStyle(.glass)
             } else {
                 Picker("収穫年", selection: $draft.selection) {
-                    Text("年を選ぶ").tag(WineVintage.unknown)
-                    ForEach(wheelYears.reversed(), id: \.self) { year in
-                        Text("\(year, format: .number.grouping(.never))年").tag(WineVintage.year(year))
+                    ForEach(CandidateVintageDraft.wheelYears.reversed(), id: \.self) { year in
+                        Text("\(year, format: .number.grouping(.never))年").tag(year)
                     }
                 }
                 .pickerStyle(.wheel)
@@ -434,10 +411,16 @@ private struct CandidateVintageForm: View {
             }
 
             Button {
-                if let confirmedYear { confirm(confirmedYear) }
+                if let confirmedYear { confirm(.year(confirmedYear)) }
             } label: {
-                Text("この年で続ける")
-                    .foregroundStyle(Brand.burgundy)
+                Group {
+                    if let confirmedYear {
+                        Text("\(confirmedYear, format: .number.grouping(.never))年で続ける")
+                    } else {
+                        Text("この年で続ける")
+                    }
+                }
+                .foregroundStyle(Brand.burgundy)
             }
             .buttonStyle(.glassProminent)
             .tint(Brand.gold)
@@ -451,6 +434,16 @@ private struct CandidateVintageForm: View {
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("scan.confirmNonVintage")
         }
+    }
+}
+
+private struct VintageYearRangeHint: View {
+    var body: some View {
+        let years = WineVintage.acceptedYears
+        Text("\(years.lowerBound, format: .number.grouping(.never))〜\(years.upperBound, format: .number.grouping(.never))年を入力してください。")
+            .font(.footnote)
+            .foregroundStyle(Brand.mutedInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -495,6 +488,10 @@ private struct ManualScanWineForm: View {
                 field("収穫年（任意）", text: $fields.vintage, id: "scan.vintage")
                     .keyboardType(.numberPad)
                     .focused(focus, equals: .vintage)
+                if !fields.vintage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                   WineVintage.parseEnteredYear(fields.vintage) == nil {
+                    VintageYearRangeHint()
+                }
             }
             Toggle("ラベルに収穫年の表記がない", isOn: $fields.isNonVintage)
                 .accessibilityIdentifier("scan.nonVintage")

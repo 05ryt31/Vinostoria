@@ -15,7 +15,7 @@ as $$
     )
     select
         input.id, input.user_id, input.photo_path, input.cuvee_id, input.wine_id, input.story_id,
-        input.manual_wine_name, input.manual_producer_name, input.harvest_year, input.is_non_vintage,
+        input.manual_wine_name, input.manual_producer_name, input.harvest_year, coalesce(input.is_non_vintage, false),
         input.stars, input.body_weight, input.mouthfeel, input.acidity, input.note, input.tasted_on, attempt_number
     from jsonb_populate_record(null::public.wine_records, record_input) as input
     where input.user_id = (select auth.uid()) and attempt_number > 0
