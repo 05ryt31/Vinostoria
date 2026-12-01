@@ -17,17 +17,17 @@ set local "request.jwt.claims" = '{"sub":"af080000-0000-4000-8000-000000000001",
 
 select results_eq(
     $query$
-        select stars, note, tasted_on
+        select stars, note, tasted_on, is_non_vintage
         from public.save_wine_record('{
             "id": "af080000-0000-4000-8000-000000000003",
             "user_id": "af080000-0000-4000-8000-000000000001",
             "photo_path": "af080000-0000-4000-8000-000000000001/af080000-0000-4000-8000-000000000003.jpg",
-            "manual_wine_name": "First bottle", "manual_producer_name": "Maker", "is_non_vintage": false,
+            "manual_wine_name": "First bottle", "manual_producer_name": "Maker",
             "stars": 4, "note": "initial", "body_weight": 0.25, "tasted_on": "2026-11-30"
         }', 1)
     $query$,
-    $expected$ values (4::smallint, 'initial'::text, date '2026-11-30') $expected$,
-    'first save returns the original row'
+    $expected$ values (4::smallint, 'initial'::text, date '2026-11-30', false) $expected$,
+    'first save defaults an omitted NV flag to false'
 );
 
 select results_eq(
