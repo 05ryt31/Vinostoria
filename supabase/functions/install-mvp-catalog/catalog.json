@@ -558,6 +558,11 @@
     "nameJa": "サンタ・バーバラ・カウンティ ピノ・ノワール",
     "country": "US",
     "region": "california",
+    "subregion": {
+      "slug": "santa-barbara-county",
+      "name": "Santa Barbara County",
+      "nameJa": "サンタ・バーバラ・カウンティ"
+    },
     "grape": "pinot-noir",
     "style": "red",
     "vintage": 2022,
@@ -741,6 +746,11 @@
     "nameJa": "サンタ・バーバラ・カウンティ シャルドネ",
     "country": "US",
     "region": "california",
+    "subregion": {
+      "slug": "santa-barbara-county",
+      "name": "Santa Barbara County",
+      "nameJa": "サンタ・バーバラ・カウンティ"
+    },
     "grape": "chardonnay",
     "style": "white",
     "vintage": 2022,
