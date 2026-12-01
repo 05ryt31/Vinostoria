@@ -107,7 +107,7 @@ struct AchievementClient: Sendable {
 }
 
 struct AchievementCollection: View {
-    private enum State {
+    private enum LoadState {
         case loading
         case loaded([AchievementBadge])
         case failed
@@ -119,7 +119,7 @@ struct AchievementCollection: View {
 
     @State private var attempt = 0
     @State private var loadedRevision: Int?
-    @State private var state: State = .loading
+    @State private var state: LoadState = .loading
 
     var body: some View {
         Group {
