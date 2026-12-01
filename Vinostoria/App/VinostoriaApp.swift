@@ -26,11 +26,13 @@ struct AppServices {
             throw AuthenticationFailure.configurationUnavailable
         }
         #if DEBUG && targetEnvironment(simulator)
-        if environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
+        let simulatesMember = environment["VINOSTORIA_MEMBER_UI_TEST"] == "1"
+        if simulatesMember || environment["VINOSTORIA_GUEST_UI_TEST"] == "1" || CandidateScanUITestFixture.isEnabled {
             let isTestingRecords = CandidateScanUITestFixture.isEnabled && environment["VINOSTORIA_RECORD_UI_TEST"] == "1"
             let testStore = isTestingRecords ? CandidateRecordUITestStore() : nil
+            let owner = testStore?.owner ?? (simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil)
             return AppServices(
-                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: testStore?.owner)),
+                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: owner)),
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
@@ -97,15 +99,19 @@ enum CandidateScanUITestFixture {
     private static let cuveeID = UUID()
 
     static let identification: WineIdentificationService = {
-        let candidates = [2021, 2020].map { vintage in
+        let wines = [
+            (name: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ", vintage: 2021, cuveeID: cuveeID),
+            (name: "ブルゴーニュ ピノ・ノワール ラフォーレ", vintage: 2020, cuveeID: UUID())
+        ]
+        let candidates = wines.map { wine in
             WineCatalogMatch(
                 id: UUID(),
                 producer: "ルイ・ジャド",
-                wineName: "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
-                vintage: vintage,
+                wineName: wine.name,
+                vintage: wine.vintage,
                 region: "ブルゴーニュ",
                 isExact: false,
-                cuveeID: cuveeID
+                cuveeID: wine.cuveeID
             )
         }
         return WineIdentificationService(
