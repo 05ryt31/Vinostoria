@@ -143,8 +143,11 @@ struct BottleScanFlow: View {
                 }
             }
             .onChange(of: focusedManualField) { _, focusedField in
-                guard focusedField == nil, let pendingManualAction else { return }
-                applyManualAction(pendingManualAction)
+                guard let pendingManualAction else { return }
+                self.pendingManualAction = nil
+                if focusedField == nil {
+                    applyManualAction(pendingManualAction)
+                }
             }
         case .story(let photo, let wine):
             ScanStoryReader(photo: photo, wine: wine, loadStory: loadStory) { handoff in
@@ -292,7 +295,6 @@ struct BottleScanFlow: View {
     }
 
     private func applyManualAction(_ action: ManualEntryAction) {
-        pendingManualAction = nil
         guard case .entering(let photo, let fallback, let route) = phase else { return }
         switch action {
         case .backToCandidates:

@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(15);
+select plan(19);
 
 insert into auth.users (id, email)
 values ('b1250000-0000-4000-8000-000000000001', 'cuvee-test@example.invalid');
@@ -15,6 +15,24 @@ from public.wines as wine
 cross join (values (2020::smallint, false), (2022, false), (2023, false), (null, false), (null, true))
     as variants(vintage, is_non_vintage)
 where wine.slug = 'bourgogne-couvent-des-jacobins-rouge' and wine.vintage = 2021;
+
+with alternatives as (
+    insert into public.wine_cuvees (producer_id, slug, name)
+    select producer.id, alternative.slug, alternative.name
+    from public.producers as producer
+    cross join (values
+        ('cuvee-test-reserve', 'Réserve du Clos'),
+        ('cuvee-test-terrasses', 'Les Terrasses'),
+        ('cuvee-test-rives', 'Les Rives')
+    ) as alternative(slug, name)
+    where producer.slug = 'louis-jadot'
+    returning id, producer_id, slug, name
+)
+insert into public.wines (cuvee_id, producer_id, region_id, slug, name, vintage)
+select alternatives.id, alternatives.producer_id, region.id, alternatives.slug, alternatives.name,
+    case alternatives.slug when 'cuvee-test-reserve' then 2022 when 'cuvee-test-terrasses' then 2021 else 2019 end
+from alternatives
+join public.regions as region on region.country_code = 'FR' and region.depth = 1 and region.slug = 'bourgogne';
 
 select is(
     (select count(distinct cuvee_id) from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge'),
@@ -51,27 +69,65 @@ set local "request.jwt.claims" = '{"sub":"b1250000-0000-4000-8000-000000000001",
 
 select results_eq(
     $$select id, producer, wine_name, vintage, region, is_exact
-      from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint)$$,
-    $$select * from public.match_wine_label(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint)$$,
-    'v2 preserves the matcher order and legacy fields'
+      from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint)
+      limit 1$$,
+    $$select * from public.match_wine_label(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint)
+      limit 1$$,
+    'v2 preserves the highest ranked exact vintage and legacy field values'
 );
 
 select results_eq(
     $$select m.cuvee_id, m.is_non_vintage
       from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge'], 2021::smallint) m
-      where m.vintage = 2021$$,
+      where m.vintage = 2021 and m.is_exact$$,
     $$select cuvee_id, false from public.wines where slug = 'bourgogne-couvent-des-jacobins-rouge' and vintage = 2021$$,
     'v2 returns the parent cuvee of each identified vintage'
 );
 
+select results_eq(
+    $$select cuvee.slug, m.vintage, m.is_exact
+      from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge']) with ordinality m
+      join public.wine_cuvees as cuvee on cuvee.id = m.cuvee_id
+      order by m.ordinality$$,
+    $$values ('bourgogne-couvent-des-jacobins-rouge', 2023::smallint, false),
+        ('cuvee-test-reserve', 2022::smallint, false), ('cuvee-test-terrasses', 2021::smallint, false)$$,
+    'without a year, v2 admits the next best distinct cuvees before filling all three slots'
+);
+
 select ok((
-    select array_agg(m.vintage order by m.vintage desc) = array[2023, 2022, 2021]::smallint[]
-        and bool_and(coalesce(to_jsonb(m)->'available_vintages' @> jsonb_build_array(jsonb_build_object(
-            'id', (select id from public.wines where cuvee_id = m.cuvee_id and vintage = 2020),
-            'vintage', 2020, 'is_non_vintage', false, 'region', 'ブルゴーニュ'
-        )), false))
-    from public.match_wine_label_v2(array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge']) m
-), 'v2 keeps three choices and carries an older exact vintage from the same cuvee');
+    select m.available_vintages @> jsonb_build_array(jsonb_build_object(
+        'id', (select id from public.wines where cuvee_id = m.cuvee_id and vintage = 2020),
+        'vintage', 2020, 'is_non_vintage', false, 'region', 'ブルゴーニュ'
+    ), jsonb_build_object('vintage', null, 'is_non_vintage', true))
+    from public.match_wine_label_v2(array['Bourgogne Couvent des Jacobins Rouge']) m
+    where m.vintage = 2023
+), 'the selected cuvee carries an older vintage and NV for confirmation');
+
+reset role;
+update public.wine_cuvees set name = 'Nouvelle Cuvée du Clos', name_ja = '新しいキュヴェ'
+where slug = 'cuvee-test-reserve';
+
+set local role authenticated;
+select results_eq(
+    $$select m.wine_name, m.vintage, m.is_exact
+      from public.match_wine_label_v2(array['Louis Jadot', 'Nouvelle Cuvée du Clos'], 2022::smallint) m
+      where m.is_exact$$,
+    $$values ('新しいキュヴェ', 2022::smallint, true)$$,
+    'v2 matches and displays the renamed canonical cuvee without rewriting legacy variant names'
+);
+
+select is_empty(
+    $$select m.id from public.match_wine_label_v2(array['Réserve du Clos']) m$$,
+    'an outdated compatibility wine name no longer independently matches a cuvee'
+);
+
+select is(
+    (select count(*) from public.match_wine_label_v2(
+        array['Louis Jadot', 'Bourgogne Couvent des Jacobins Rouge', 'Les Terrasses'], 2021::smallint
+    ) where is_exact),
+    0::bigint,
+    'two cuvees with matching producer, name, and year suppress auto-selection'
+);
 
 select lives_ok(
     $$insert into public.wine_records (cuvee_id, harvest_year, photo_path, stars, tasted_on)
