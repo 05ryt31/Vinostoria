@@ -93,8 +93,8 @@ final class WineRecordTests: XCTestCase {
             isCurrentOwner: { $0 == owner.id }
         )
         let gate = RecordSaveGate(authentication: AuthenticationSession(backend: backend))
-        let first = try makeRequest(photo: photo, rating: .four)
-        let retry = try makeRequest(photo: photo, rating: .five)
+        let first = try makeRequest(photo: photo, rating: .four, bodyWeight: 0.25, note: "最初のメモ")
+        let retry = try makeRequest(photo: photo, rating: .five, day: WineRecordDay(at: .distantFuture))
         var saved: WineRecord?
 
         await gate.requestSave(draft: photo.saveDraft) { authorization in
@@ -124,7 +124,8 @@ final class WineRecordTests: XCTestCase {
         XCTAssertEqual(receipt.id, photo.id)
         XCTAssertEqual(receipt.ownerID, owner.id)
         XCTAssertEqual(receipt.photoPath, BottlePhotoStorage.path(ownerID: owner.id, recordID: photo.id))
-        XCTAssertEqual(receipt.stars, 4)
+        XCTAssertEqual(receipt.stars, 5)
+        XCTAssertEqual(receipt.tastedOn, first.day.value)
         XCTAssertNil(receipt.bodyWeight)
         XCTAssertNil(receipt.mouthfeel)
         XCTAssertNil(receipt.acidity)
@@ -146,13 +147,16 @@ final class WineRecordTests: XCTestCase {
         photo: ScanPhoto,
         identity: ScannedWineRecordIdentity = .manual(wineName: "一本", producer: "造り手", vintage: .unknown),
         storyID: UUID? = nil,
-        rating: WineRating = .four
+        rating: WineRating = .four,
+        bodyWeight: Double? = nil,
+        note: String = "",
+        day: WineRecordDay = WineRecordDay()
     ) throws -> WineRecordRequest {
         let tasting = try XCTUnwrap(WineRecordTasting(
-            rating: rating, bodyWeight: nil, mouthfeel: nil, acidity: nil, note: ""
+            rating: rating, bodyWeight: bodyWeight, mouthfeel: nil, acidity: nil, note: note
         ))
         return WineRecordRequest(
-            photo: photo, identity: identity, storyID: storyID, tasting: tasting, day: WineRecordDay()
+            photo: photo, identity: identity, storyID: storyID, tasting: tasting, day: day
         )
     }
 }
