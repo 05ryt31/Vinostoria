@@ -12,6 +12,8 @@ struct DiscoveryResultView: View {
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadAwards: @Sendable (WineRecord) async throws -> [AchievementBadge]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let storyAchievement: StoryAchievement
+    let retryStoryRead: () -> Void
     let onShowAchievements: () -> Void
     let onShowRecord: () -> Void
     let onShowMap: () -> Void
@@ -22,12 +24,21 @@ struct DiscoveryResultView: View {
     @State private var awardLoadFailed = false
     @State private var awardAttempt = 0
 
+    private var earnedBadges: [AchievementBadge] {
+        (awards + storyAchievement.badges).sorted { $0.number < $1.number }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            if !awards.isEmpty {
-                EarnedBadgeNotice(badges: awards, onShowAchievements: onShowAchievements)
-            } else if awardLoadFailed {
+            if !earnedBadges.isEmpty {
+                EarnedBadgeNotice(badges: earnedBadges, onShowAchievements: onShowAchievements)
+            }
+            if awardLoadFailed {
                 Button("獲得した実績を再読み込み") { awardAttempt += 1 }
+                    .buttonStyle(.glass)
+            }
+            if storyAchievement.canRetry {
+                Button("読了の記録を再試行", action: retryStoryRead)
                     .buttonStyle(.glass)
             }
             switch state {

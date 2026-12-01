@@ -424,6 +424,7 @@ final class NavigationUITests: XCTestCase {
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.staticTexts["discovery.firstRecord"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["最初の一本"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["物語のはじまり"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["discovery.newCountry"].label, "フランス")
         XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
         app.buttons["discovery.map"].tap()
