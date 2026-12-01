@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(8);
+select plan(9);
 
 select ok(
     not has_function_privilege('anon', 'public.install_mvp_catalog(jsonb)', 'EXECUTE'),
@@ -27,9 +27,9 @@ begin
             "slug":"catalog-test-cuvee", "name":"Catalog Test White", "nameJa":"検証用の白",
             "sources":[{"url":"https://example.com/catalog-test","title":"検証用資料","publisher":"Catalog Test"}],
             "cards":[
-                {"theme":"grape","body":"ぶどうの本文","sourceIndex":0,"discovery":"ぶどうの発見"},
-                {"theme":"land","body":"土地の本文","sourceIndex":0,"discovery":"土地の発見"},
                 {"theme":"maker","body":"造り手の本文","sourceIndex":0,"discovery":"造り手の発見"},
+                {"theme":"grape","body":"ぶどうの本文","sourceIndex":0},
+                {"theme":"land","body":"土地の本文","sourceIndex":0,"discovery":"土地の発見"},
                 {"theme":"glass","body":"グラスの本文","sourceIndex":0,"focus":"香りに注目"}
             ]
         }
@@ -52,6 +52,17 @@ select is((
     where wine.slug = 'catalog-test-cuvee' and wine.vintage = 2022
         and story.published_at is not null and source.url = 'https://example.com/catalog-test'
 ), 4::bigint, 'the exact vintage has four published and sourced cards');
+
+select results_eq(
+    $$select card.theme, card.discovery_number
+      from public.wine_story_cards as card
+      join public.wine_stories as story on story.id = card.story_id
+      join public.wines as wine on wine.id = story.wine_id
+      where wine.slug = 'catalog-test-cuvee' and card.discovery_number is not null
+      order by card.discovery_number$$,
+    $$values ('land'::text, 1::smallint), ('maker'::text, 2::smallint)$$,
+    'sparse discoveries are numbered consecutively in story order regardless of input order'
+);
 
 select throws_ok(
     $$select public.install_mvp_catalog(jsonb_set(
