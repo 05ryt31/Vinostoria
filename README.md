@@ -91,6 +91,15 @@ printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
 
 従来の `service_role` キーを使うローカル環境では、`Authorization: Bearer` ヘッダーで渡します。
 
+### ワイン用語ガイドの初期用語を登録する
+
+マイグレーション適用後、運用担当が `install-wine-terms` をデプロイし、`install-mvp-catalog` と同じサービスキーで呼び出します。テロワールとヴィンテージを出典付きで登録します。応答は新しく登録した用語の件数です。すでに存在する用語の本文は保持します。
+
+```sh
+printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
+  curl --fail-with-body --request POST --config - "$VINOSTORIA_API_URL/functions/v1/install-wine-terms"
+```
+
 ### ストーリーとヴィンテージを訂正する
 
 公開後に誤りが見つかった版は、サーバー側の管理処理で取り下げます。訂正版が用意できたら、同じ銘柄と対象年の新しい版を公開して関連づけます。公開担当者のIDが確認できる場合は、公開時に `published_by` へ記録できます。

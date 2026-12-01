@@ -75,7 +75,7 @@ struct AppShell: View {
                 }
             }
             Tab(value: .encyclopedia) {
-                emptyTab(.encyclopedia, description: "ぶどうの品種やワイン用語を調べられる場所です。")
+                EncyclopediaScreen(loadWineTerms: services.loadWineTerms)
             }
             Tab(value: .myPage) {
                 MyPageScreen(
@@ -271,23 +271,6 @@ struct AppShell: View {
             loadPhoto: services.loadBottlePhoto,
             discover: services.discover
         )
-    }
-
-    private func emptyTab(_ tab: AppTab, description: LocalizedStringKey) -> some View {
-        VStack(spacing: 12) {
-            Text(tab.title)
-                .font(Brand.heading(.title))
-                .foregroundStyle(Brand.primaryInk)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("screen.\(tab.rawValue)")
-            Text(description)
-                .foregroundStyle(Brand.mutedInk)
-                .multilineTextAlignment(.center)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-        .toolbarVisibility(.hidden, for: .tabBar)
     }
 }
 

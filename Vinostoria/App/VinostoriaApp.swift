@@ -40,6 +40,7 @@ struct AppServices {
     let loadMapRecords: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
     let loadCollection: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
     let loadCollectionFilters: @Sendable (UUID) async throws -> WineCollectionFilters
+    let loadWineTerms: @Sendable () async throws -> [WineTerm]
 
     static func configured() -> AppServices {
         let environment = ProcessInfo.processInfo.environment
@@ -106,6 +107,20 @@ struct AppServices {
                 loadCollectionFilters: { ownerID in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.collectionFilters(ownerID: ownerID)
+                },
+                loadWineTerms: {
+                    [
+                        WineTerm(
+                            slug: "terroir",
+                            term: "テロワール",
+                            definition: "土地の気候や土、地形、ぶどうの育て方が合わさって、ワインにその土地らしさが生まれます。"
+                        ),
+                        WineTerm(
+                            slug: "vintage",
+                            term: "ヴィンテージ",
+                            definition: "ワインに使ったぶどうを収穫した年のことです。"
+                        )
+                    ]
                 }
             )
         }
@@ -136,7 +151,8 @@ struct AppServices {
                 loadMapProgress: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadMapRecords: { _, _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadCollection: { _, _ in throw AuthenticationFailure.configurationUnavailable },
-                loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable }
+                loadCollectionFilters: { _ in throw AuthenticationFailure.configurationUnavailable },
+                loadWineTerms: { throw AuthenticationFailure.configurationUnavailable }
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
@@ -148,6 +164,7 @@ struct AppServices {
         let records = WineRecordDetailClient(configuration: configuration, authentication: backend)
         let map = WineWorldMapClient(configuration: configuration, authentication: backend)
         let collection = WineCollectionClient(configuration: configuration, authentication: backend)
+        let terms = WineTermsClient(configuration: configuration)
         return AppServices(
             authentication: authentication,
             loadAccountProfile: profile.load,
@@ -168,7 +185,8 @@ struct AppServices {
                 try await map.records(regionID: regionID, ownerID: ownerID, offset: offset)
             },
             loadCollection: collection.records,
-            loadCollectionFilters: collection.filters
+            loadCollectionFilters: collection.filters,
+            loadWineTerms: terms.load
         )
     }
 }

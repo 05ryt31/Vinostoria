@@ -43,3 +43,6 @@ verify_jwt = true
 
 [functions.install-mvp-catalog]
 verify_jwt = false
+
+[functions.install-wine-terms]
+verify_jwt = false
