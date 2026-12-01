@@ -27,6 +27,8 @@ struct VinostoriaApp: App {
 
 struct AppServices {
     let authentication: AuthenticationSession
+    let loadAccountProfile: @Sendable (AuthOwner) async throws -> AccountProfile
+    let saveAccountDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
@@ -52,8 +54,14 @@ struct AppServices {
                 ? CandidateRecordUITestStore(hasPreviousRecord: environment["VINOSTORIA_DISCOVERY_UI_TEST"] == "returning")
                 : nil
             let owner = testStore?.owner ?? (simulatesMember ? AuthOwner(id: UUID(), isAnonymous: false) : nil)
+            let authenticationBackend = NavigationTestAuthenticationBackend(owner: owner)
             return AppServices(
-                authentication: AuthenticationSession(backend: NavigationTestAuthenticationBackend(owner: owner)),
+                authentication: AuthenticationSession(backend: authenticationBackend),
+                loadAccountProfile: { owner in
+                    let count = try await testStore?.profileRecordCount(ownerID: owner.id) ?? 0
+                    return try await authenticationBackend.profile(owner, recordCount: count)
+                },
+                saveAccountDisplayName: { try await authenticationBackend.saveDisplayName($0, $1) },
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
@@ -111,6 +119,8 @@ struct AppServices {
         ) else {
             return AppServices(
                 authentication: AuthenticationSession(backend: UnconfiguredAuthenticationBackend()),
+                loadAccountProfile: { _ in throw AuthenticationFailure.configurationUnavailable },
+                saveAccountDisplayName: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 identification: unavailableCatalog,
                 loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
                 saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
@@ -125,6 +135,7 @@ struct AppServices {
             )
         }
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
+        let profile = AccountProfileClient(configuration: configuration, authentication: backend)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
         let writer = WineRecordWriter(configuration: configuration, authentication: backend)
         let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
@@ -133,6 +144,8 @@ struct AppServices {
         let collection = WineCollectionClient(configuration: configuration, authentication: backend)
         return AppServices(
             authentication: AuthenticationSession(backend: backend),
+            loadAccountProfile: profile.load,
+            saveAccountDisplayName: profile.saveDisplayName,
             identification: WineIdentificationService(lookup: catalog.lookup),
             loadStory: catalog.story,
             saveRecord: writer.save,
@@ -232,6 +245,11 @@ private actor CandidateRecordUITestStore {
         )
         guard let story, story.id == storyID else { throw WineRecordDetailClient.Failure.storyUnavailable }
         return .original(story)
+    }
+
+    func profileRecordCount(ownerID: UUID) throws -> Int {
+        guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
+        return savedDetails.count + (hasPreviousRecord ? 1 : 0)
     }
 
     func mapProgress(ownerID: UUID) throws -> [VisitedWineCountry] {

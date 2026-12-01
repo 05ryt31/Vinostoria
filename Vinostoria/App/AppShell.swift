@@ -81,6 +81,10 @@ struct AppShell: View {
                 MyPageScreen(
                     authentication: authentication,
                     scanOwnerID: scanOwner.wrappedValue?.id,
+                    observedOwnerID: observedOwnerID,
+                    readRevision: readRevision,
+                    loadProfile: services.loadAccountProfile,
+                    saveDisplayName: services.saveAccountDisplayName,
                     hasConfirmedAge: hasConfirmedAge,
                     resolveOwner: resolveOwner,
                     onOwnerResolved: observeOwner
@@ -244,6 +248,11 @@ struct AppShell: View {
         try Task.checkCancellation()
         if readRevision == revision { observeOwner(owner?.id) }
         return owner
+    }
+
+    private var observedOwnerID: UUID? {
+        if case .resolved(let id) = ownerObservation { return id }
+        return nil
     }
 
     private func observeOwner(_ id: UUID?) {

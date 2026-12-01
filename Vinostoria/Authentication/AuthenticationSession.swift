@@ -1,6 +1,6 @@
 import Foundation
 
-struct AuthOwner: Equatable, Identifiable, Sendable {
+struct AuthOwner: Hashable, Identifiable, Sendable {
     let id: UUID
     let isAnonymous: Bool
 }

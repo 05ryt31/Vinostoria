@@ -3,6 +3,10 @@ import SwiftUI
 struct MyPageScreen: View {
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
+    let observedOwnerID: UUID?
+    let readRevision: Int
+    let loadProfile: @Sendable (AuthOwner) async throws -> AccountProfile
+    let saveDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
     let hasConfirmedAge: Bool
     let resolveOwner: () async throws -> AuthOwner?
     let onOwnerResolved: (UUID?) -> Void
@@ -15,20 +19,16 @@ struct MyPageScreen: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("screen.myPage")
 
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("アカウント")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    MyPageSignInSection(
-                        authentication: authentication,
-                        scanOwnerID: scanOwnerID,
-                        resolveOwner: resolveOwner,
-                        onOwnerResolved: onOwnerResolved
-                    )
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+                MyPageSignInSection(
+                    authentication: authentication,
+                    scanOwnerID: scanOwnerID,
+                    observedOwnerID: observedOwnerID,
+                    readRevision: readRevision,
+                    loadProfile: loadProfile,
+                    saveDisplayName: saveDisplayName,
+                    resolveOwner: resolveOwner,
+                    onOwnerResolved: onOwnerResolved
+                )
 
                 VStack(spacing: 12) {
                     statusRow("年齢確認", value: hasConfirmedAge ? "確認済み" : "未確認")
@@ -100,8 +100,17 @@ private struct MyPageSignInSection: View {
         case unavailable(AuthenticationFailure)
     }
 
+    private struct AccountRefresh: Equatable {
+        let scanOwnerID: UUID?
+        let readRevision: Int
+    }
+
     let authentication: AuthenticationSession
     let scanOwnerID: UUID?
+    let observedOwnerID: UUID?
+    let readRevision: Int
+    let loadProfile: @Sendable (AuthOwner) async throws -> AccountProfile
+    let saveDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
     let resolveOwner: () async throws -> AuthOwner?
     let onOwnerResolved: (UUID?) -> Void
     @State private var state: AccountState = .loading
@@ -109,57 +118,26 @@ private struct MyPageSignInSection: View {
     @State private var signsIn = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            switch state {
-            case .loading:
-                ProgressView("利用状況を確認しています")
-            case .signedOut(let failure):
-                Text("Appleアカウントでサインインできます。")
-                    .foregroundStyle(Brand.mutedInk)
-                    .accessibilityIdentifier("account.signedOut")
-                failureMessage(failure)
-                signInButton(.signedOut)
-            case .owner(let owner, let failure):
-                if owner.isAnonymous {
-                    Text("ゲストで利用中です。")
-                        .foregroundStyle(Brand.mutedInk)
-                        .accessibilityIdentifier("account.guest")
-                    failureMessage(failure)
-                    signInButton(.linkGuest(owner.id))
-                } else {
-                    Text("Appleでサインイン済みです。")
-                        .foregroundStyle(Brand.mutedInk)
-                        .accessibilityIdentifier("account.member")
-                    failureMessage(failure)
-                    Button("ログアウト") { sessionEndConfirmation = .logOut(owner.id) }
-                        .buttonStyle(.glass)
-                        .controlSize(.large)
-                        .accessibilityIdentifier("account.signOut")
-                }
-            case .confirmSwitch(let attempt):
-                Text("このAppleアカウントは、すでにVinostoriaに登録されています。切り替えると、これまでのコレクションを開けます。")
-                    .foregroundStyle(Brand.mutedInk)
-                Button("既存のアカウントに切り替える") { state = .switchSignIn(attempt, nil) }
-                    .buttonStyle(.glassProminent)
-                keepUsingGuest(attempt.guestID)
-            case .switchSignIn(let attempt, let failure):
-                Text("同じAppleアカウントでサインインしてください。")
-                    .foregroundStyle(Brand.mutedInk)
-                failureMessage(failure)
-                signInButton(.switchGuest(attempt))
-                keepUsingGuest(attempt.guestID)
-            case .unavailable(let failure):
-                failureMessage(failure)
-                Button("再試行") { Task { await refresh() } }
-                    .buttonStyle(.glass)
-                if failure != .configurationUnavailable {
-                    Button("サインインし直す") { sessionEndConfirmation = .reset }
-                        .buttonStyle(.glass)
-                        .accessibilityIdentifier("account.reset")
-                }
+        VStack(alignment: .leading, spacing: 24) {
+            MyPageProfileHeader(
+                owner: profileOwner,
+                readRevision: readRevision,
+                loadProfile: loadProfile,
+                saveDisplayName: saveDisplayName
+            )
+            .id(profileOwner)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text("アカウント")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                accountContents
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
         }
-        .task(id: scanOwnerID) { await refresh() }
+        .task(id: AccountRefresh(scanOwnerID: scanOwnerID, readRevision: readRevision)) { await refresh() }
         .confirmationDialog(
             "この端末のサインインを終了しますか？",
             isPresented: confirmsSessionEnd,
@@ -170,6 +148,63 @@ private struct MyPageSignInSection: View {
             Button("キャンセル", role: .cancel) {}
         } message: { request in
             Text(request.message)
+        }
+    }
+
+    private var profileOwner: AuthOwner? {
+        guard case .owner(let owner, _) = state, observedOwnerID == owner.id else { return nil }
+        return owner
+    }
+
+    @ViewBuilder
+    private var accountContents: some View {
+        switch state {
+        case .loading:
+            ProgressView("利用状況を確認しています")
+        case .signedOut(let failure):
+            Text("Appleアカウントでサインインできます。")
+                .foregroundStyle(Brand.mutedInk)
+                .accessibilityIdentifier("account.signedOut")
+            failureMessage(failure)
+            signInButton(.signedOut)
+        case .owner(let owner, let failure):
+            if owner.isAnonymous {
+                Text("ゲストで利用中です。")
+                    .foregroundStyle(Brand.mutedInk)
+                    .accessibilityIdentifier("account.guest")
+                failureMessage(failure)
+                signInButton(.linkGuest(owner.id))
+            } else {
+                Text("Appleでサインイン済みです。")
+                    .foregroundStyle(Brand.mutedInk)
+                    .accessibilityIdentifier("account.member")
+                failureMessage(failure)
+                Button("ログアウト") { sessionEndConfirmation = .logOut(owner.id) }
+                    .buttonStyle(.glass)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("account.signOut")
+            }
+        case .confirmSwitch(let attempt):
+            Text("このAppleアカウントは、すでにVinostoriaに登録されています。切り替えると、これまでのコレクションを開けます。")
+                .foregroundStyle(Brand.mutedInk)
+            Button("既存のアカウントに切り替える") { state = .switchSignIn(attempt, nil) }
+                .buttonStyle(.glassProminent)
+            keepUsingGuest(attempt.guestID)
+        case .switchSignIn(let attempt, let failure):
+            Text("同じAppleアカウントでサインインしてください。")
+                .foregroundStyle(Brand.mutedInk)
+            failureMessage(failure)
+            signInButton(.switchGuest(attempt))
+            keepUsingGuest(attempt.guestID)
+        case .unavailable(let failure):
+            failureMessage(failure)
+            Button("再試行") { Task { await refresh() } }
+                .buttonStyle(.glass)
+            if failure != .configurationUnavailable {
+                Button("サインインし直す") { sessionEndConfirmation = .reset }
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("account.reset")
+            }
         }
     }
 

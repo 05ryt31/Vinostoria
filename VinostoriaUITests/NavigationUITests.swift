@@ -27,6 +27,10 @@ final class NavigationUITests: XCTestCase {
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+        let recordCount = app.staticTexts["account.recordCount"]
+        XCTAssertTrue(recordCount.waitForExistence(timeout: 5))
+        XCTAssertEqual(recordCount.label, "記録したワイン 0本")
+        XCTAssertFalse(app.buttons["account.editDisplayName"].exists)
         let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
         XCTAssertEqual(ageVerification.label, "年齢確認")
         XCTAssertEqual(ageVerification.value as? String, "確認済み")
@@ -93,6 +97,29 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(memberStatus.waitForExistence(timeout: 5))
         XCTAssertEqual(memberStatus.label, "Appleでサインイン済みです。")
 
+        let profileName = app.staticTexts["account.profileName"]
+        let recordCount = app.staticTexts["account.recordCount"]
+        let editName = app.buttons["account.editDisplayName"]
+        let input = app.textFields["account.displayNameInput"]
+        let saveName = app.buttons["account.saveDisplayName"]
+        XCTAssertTrue(recordCount.waitForExistence(timeout: 5))
+        XCTAssertEqual(recordCount.label, "記録したワイン 0本")
+
+        editName.tap()
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.tap()
+        input.typeText("Misaki")
+        saveName.tap()
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "Misaki", timeout: 5))
+
+        XCTAssertTrue(editName.waitForExistence(timeout: 5))
+        editName.tap()
+        let clearName = app.buttons["account.clearDisplayName"]
+        XCTAssertTrue(clearName.waitForExistence(timeout: 5))
+        clearName.tap()
+        saveName.tap()
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "プロフィール", timeout: 5))
+
         app.buttons["account.signOut"].tap()
         let confirmation = app.sheets.firstMatch.buttons["ログアウト"]
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
@@ -100,6 +127,8 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
         XCTAssertFalse(memberStatus.exists)
+        XCTAssertFalse(recordCount.exists)
+        XCTAssertFalse(editName.exists)
         XCTAssertFalse(app.buttons["account.signOut"].exists)
         let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")
