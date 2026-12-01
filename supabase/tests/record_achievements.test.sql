@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(14);
+select plan(16);
 
 insert into auth.users (id)
 values ('ac280000-0000-4000-8000-000000000001'), ('ac280000-0000-4000-8000-000000000002');
@@ -16,7 +16,8 @@ select code, 'achievement-test', name, name_ja
 from public.countries where code in ('IT', 'ES', 'DE', 'FR', 'US');
 
 insert into public.wine_cuvees (producer_id, slug, name, name_ja, region_id, profile_source_id, style)
-select producer.id, 'achievement-' || lower(region.country_code), 'Wine', 'ワイン', region.id,
+select producer.id, 'achievement-' || lower(region.country_code), 'Wine ' || region.country_code,
+    'ワイン ' || region.country_code, region.id,
     (select id from public.sources order by id limit 1),
     case region.country_code when 'IT' then 'rose' when 'ES' then 'white' else 'red' end
 from public.regions as region cross join public.producers as producer
@@ -118,6 +119,39 @@ select ok(
 
 set local "request.jwt.claims" = '{"sub":"ac280000-0000-4000-8000-000000000002","role":"authenticated"}';
 select is((select count(*) from public.user_badges), 0::bigint, 'awards stay private to the owner');
+
+insert into public.wine_records (
+    user_id, manual_producer_name, manual_wine_name, harvest_year, is_non_vintage, photo_path, stars, tasted_on
+)
+select auth.uid(), bottle.producer, bottle.name, bottle.year, bottle.is_nv, auth.uid() || '/' || bottle.photo, 4, current_date
+from (values
+    ('ルイ・ジャド', 'ワイン FR', 2023, false, 'manual-first.jpg'),
+    (' Louis  Jadot ', ' wine fr ', 2023, false, 'manual-duplicate.jpg'),
+    ('Maker', 'Another wine', 2022, false, 'manual-other.jpg'),
+    ('Maker', 'Another wine', null, false, 'manual-unknown.jpg'),
+    ('Maker', 'NV wine', null, true, 'manual-nv.jpg')
+) as bottle(producer, name, year, is_nv, photo);
+
+insert into public.wine_records (user_id, cuvee_id, harvest_year, photo_path, stars, tasted_on)
+select auth.uid(), id, 2023, auth.uid() || '/catalog-same.jpg', 4, current_date
+from public.wine_cuvees where slug = 'achievement-fr';
+
+select is_empty(
+    $$select owned.badge_id from public.user_badges as owned join public.badge_definitions as badge
+        on badge.id = owned.badge_id where badge.slug = 'three-wines'$$,
+    'manual duplicates and the same catalog vintage count once; manual unknown and NV do not count'
+);
+
+insert into public.wine_records (id, user_id, manual_producer_name, manual_wine_name, harvest_year, photo_path, stars, tasted_on)
+values ('ac280000-0000-4000-8000-000000000004', auth.uid(), 'Maker', 'Another wine', 2024,
+    auth.uid() || '/manual-new-vintage.jpg', 4, current_date);
+
+select is(
+    (select owned.earned_record_id from public.user_badges as owned join public.badge_definitions as badge
+        on badge.id = owned.badge_id where badge.slug = 'three-wines'),
+    'ac280000-0000-4000-8000-000000000004'::uuid,
+    'a distinct manual vintage awards the three-wine badge'
+);
 
 select * from finish();
 rollback;

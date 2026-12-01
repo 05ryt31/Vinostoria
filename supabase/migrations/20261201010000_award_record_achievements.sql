@@ -67,6 +67,14 @@ left join public.wines as wine on wine.id = record.wine_id and wine.vintage_key 
 left join public.wine_cuvees as profile on profile.id = record.cuvee_id
     and profile.profile_source_id is not null;
 
+create function vinostoria_private.normalize_achievement_name(label text)
+returns text
+language sql
+immutable
+strict
+set search_path = ''
+return lower(btrim(regexp_replace(normalize(label, NFKC), '[[:space:]]+', ' ', 'g')));
+
 create function vinostoria_private.award_record_achievements(owner_id uuid, record_id uuid)
 returns void
 language plpgsql
@@ -83,10 +91,40 @@ begin
     group by variety.id
     on conflict do nothing;
 
-    with totals as (
+    with owner_records as materialized (
+        select cuvee_id, vintage_key, manual_wine_name, manual_producer_name
+        from public.wine_records
+        where user_id = owner_id
+    ), manual_wines as (
+        select distinct vintage_key,
+            vinostoria_private.normalize_achievement_name(manual_producer_name) as producer_name,
+            vinostoria_private.normalize_achievement_name(manual_wine_name) as wine_name
+        from owner_records
+        where cuvee_id is null and vintage_key > 0
+    ), distinct_wines as (
+        select cuvee_id, vintage_key, null::text as producer_name, null::text as wine_name
+        from owner_records
+        where cuvee_id is not null and vintage_key >= 0
+
+        union
+
+        select catalog.cuvee_id, manual.vintage_key,
+            case when catalog.cuvee_id is null then manual.producer_name end,
+            case when catalog.cuvee_id is null then manual.wine_name end
+        from manual_wines as manual
+        left join lateral (
+            select (array_agg(cuvee.id))[1] as cuvee_id
+            from public.wine_cuvees as cuvee
+            join public.producers as producer on producer.id = cuvee.producer_id
+            where manual.producer_name in (vinostoria_private.normalize_achievement_name(producer.name),
+                vinostoria_private.normalize_achievement_name(producer.name_ja))
+                and manual.wine_name in (vinostoria_private.normalize_achievement_name(cuvee.name),
+                    vinostoria_private.normalize_achievement_name(cuvee.name_ja))
+            having count(*) = 1
+        ) as catalog on true
+    ), totals as (
         select count(*) as bottles,
-            count(distinct (record.cuvee_id, record.vintage_key))
-                filter (where record.cuvee_id is not null and record.vintage_key >= 0) as wines,
+            (select count(*) from distinct_wines) as wines,
             count(distinct record.harvest_year) as years,
             count(distinct record.resolved_style)
                 filter (where record.resolved_style in ('red', 'white', 'rose')) as colors,
@@ -143,8 +181,9 @@ set search_path = ''
 as $$
 begin
     if tg_op = 'UPDATE' and
-        row(old.user_id, old.cuvee_id, old.wine_id, old.vintage_key, old.note)
-        is not distinct from row(new.user_id, new.cuvee_id, new.wine_id, new.vintage_key, new.note)
+        row(old.user_id, old.cuvee_id, old.wine_id, old.vintage_key, old.manual_wine_name, old.manual_producer_name, old.note)
+        is not distinct from row(new.user_id, new.cuvee_id, new.wine_id, new.vintage_key,
+            new.manual_wine_name, new.manual_producer_name, new.note)
     then
         return null;
     end if;
@@ -154,12 +193,14 @@ begin
 end;
 $$;
 
-revoke all on function vinostoria_private.award_record_achievements(uuid, uuid),
+revoke all on function vinostoria_private.normalize_achievement_name(text),
+    vinostoria_private.award_record_achievements(uuid, uuid),
     vinostoria_private.award_achievements_after_record_save()
 from public, anon, authenticated, service_role;
 
 create trigger award_achievements_after_record_save
-    after insert or update of user_id, cuvee_id, wine_id, harvest_year, is_non_vintage, note
+    after insert or update of user_id, cuvee_id, wine_id, harvest_year, is_non_vintage,
+        manual_wine_name, manual_producer_name, note
     on public.wine_records
     for each row execute function vinostoria_private.award_achievements_after_record_save();
 

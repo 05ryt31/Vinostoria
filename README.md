@@ -93,7 +93,7 @@ printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
 
 ### ワイン用語ガイドの初期用語を登録する
 
-マイグレーション適用後、運用担当が `install-wine-terms` をデプロイし、`install-mvp-catalog` と同じサービスキーで呼び出します。テロワールとヴィンテージを出典付きで登録します。応答は新しく登録した用語の件数です。すでに存在する用語の本文は保持します。
+マイグレーション適用後、運用担当が `install-wine-terms` をデプロイし、`install-mvp-catalog` と同じサービスキーで呼び出します。初期用語8語を出典付きで登録します。応答は登録または出典を補完した用語の件数です。すでに存在する用語の本文は保持します。
 
 ```sh
 printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
