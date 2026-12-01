@@ -82,7 +82,7 @@ APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の�
 
 MVPには、ブルゴーニュとカリフォルニアのピノ・ノワールとシャルドネを収録します。銘柄、対象の年、カードごとの出典は [初期カタログ](supabase/functions/install-mvp-catalog/catalog.json) にあります。
 
-マイグレーションの適用後、運用担当が `install-mvp-catalog` を呼び出します。接続先を `VINOSTORIA_API_URL` に、そのプロジェクトの既定シークレットキーを `VINOSTORIA_SERVICE_KEY` に設定します。応答は今回公開したストーリーの件数です。同じ版を再度取り込むと件数は `0` になります。 Phase 2 の移行後に再実行すると、オー・ボン・クリマの2022年ピノ・ノワールとシャルドネの産地にサンタ・バーバラ・カウンティを追加します。
+マイグレーションの適用後、運用担当が `install-mvp-catalog` を呼び出します。接続先を `VINOSTORIA_API_URL` に、そのプロジェクトの既定シークレットキーを `VINOSTORIA_SERVICE_KEY` に設定します。応答は今回公開したストーリーの件数です。同じ版を再度取り込むと件数は `0` になります。Phase 2の移行後に再実行すると、対象年の出典を確認できた6銘柄に5つの下位産地を登録します。
 
 ```sh
 printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
@@ -110,6 +110,7 @@ printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
 
 - [AGENTS.md](AGENTS.md) — 開発ガイド（決定事項・絶対ルール・未決定事項）
 - [docs/concept.md](docs/concept.md) — コンセプト・機能まとめ（正本）
+- [docs/mvp-acceptance.md](docs/mvp-acceptance.md)・[docs/phase-2-acceptance.md](docs/phase-2-acceptance.md) — 受け入れ条件と検証方法
 - [docs/figma-wireframe-prompt.md](docs/figma-wireframe-prompt.md) — Figma ワイヤーフレーム作成プロンプト
 - [docs/ui-image-prompts.md](docs/ui-image-prompts.md) — UI イメージ画像生成プロンプト集
 - ブランド画像は [brand/](brand/)（アイコン／ワードマーク／キービジュアル）
@@ -118,4 +119,4 @@ printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
 
 ## ステータス
 
-MVPを実装・検証中。v1.2以降の課金とAI生成部分の品質確認に関する未決事項は、AGENTS.mdとconcept.md §9を参照してください。
+MVPとv1.1の実装範囲と確認方法は、上の受け入れ文書を参照してください。v1.2以降の未決事項はconcept.md §9に記載しています。
