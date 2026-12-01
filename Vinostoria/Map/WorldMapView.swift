@@ -153,7 +153,13 @@ struct WorldMapView<Detail: View>: View {
                 .foregroundStyle(Brand.primaryInk)
                 .accessibilityAddTraits(.isHeader)
 
-            regionLinks(country.regions, countryCode: country.code)
+            ForEach(country.regions) { region in
+                VStack(alignment: .leading, spacing: 8) {
+                    regionLink(region, countryCode: country.code)
+                    regionLinks(country.children(of: region), countryCode: country.code)
+                        .padding(.leading, 16)
+                }
+            }
         }
         .navigationTitle(country.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -162,12 +168,16 @@ struct WorldMapView<Detail: View>: View {
 
     private func regionLinks(_ regions: [VisitedWineRegion], countryCode: String) -> some View {
         ForEach(regions) { region in
-            NavigationLink(value: Destination.region(countryCode, region.id)) {
-                WineMapProgressRow(name: region.name, recordCount: region.recordCount)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
+            regionLink(region, countryCode: countryCode)
         }
+    }
+
+    private func regionLink(_ region: VisitedWineRegion, countryCode: String) -> some View {
+        NavigationLink(value: Destination.region(countryCode, region.id)) {
+            WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
     }
 
     private func loadProgress() async {
