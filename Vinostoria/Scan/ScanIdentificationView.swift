@@ -228,6 +228,9 @@ struct BottleScanFlow: View {
                     }
                 },
                 onSaved: { record in
+                    storyAchievement.reassignAfterSave(
+                        ownerID: record.ownerID, storyID: record.storyID, using: completeStory
+                    )
                     onRecordSaved()
                     phase = .saved(handoff, record)
                 },
@@ -243,6 +246,8 @@ struct BottleScanFlow: View {
                     discover: discover,
                     loadAwards: loadRecordAwards,
                     loadPhoto: loadBottlePhoto,
+                    storyAchievement: storyAchievement,
+                    retryStoryRead: { storyAchievement.retry(using: completeStory) },
                     onShowAchievements: { showsAchievements = true },
                     onShowRecord: { phase = .recordDetail(handoff, record) },
                     onShowMap: onShowMap
