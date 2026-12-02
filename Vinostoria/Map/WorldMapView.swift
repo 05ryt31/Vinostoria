@@ -77,10 +77,10 @@ struct WorldMapView<Detail: View>: View {
 
     private var worldAtlas: some View {
         let countries = snapshot?.countries ?? []
-        let markers = WineMapLocations.principalMarkers(in: countries)
+        let markers = isZoomed ? WineMapLocations.principalMarkers(in: countries) : []
         return WineWorldAtlas(
             visited: Set(countries.map(\.code)),
-            zoomAnchor: isZoomed ? WineMapLocations.zoomAnchor(for: markers) : nil,
+            isZoomed: isZoomed,
             markers: markers,
             onSelect: { path.append(.country($0)) },
             onSelectRegion: { path.append(.region($0.country, $0.id)) }
@@ -111,9 +111,12 @@ struct WorldMapView<Detail: View>: View {
 
     private var legend: some View {
         HStack(spacing: 16) {
-            Label("記録あり", systemImage: "circle.fill")
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(Brand.gold, Brand.ivory)
+            Label {
+                Text("記録あり")
+            } icon: {
+                Image(systemName: "circle.fill")
+                    .foregroundStyle(WineWorldAtlas.visitedFill)
+            }
             Label("未記録", systemImage: "circle")
         }
         .font(.caption)
@@ -277,6 +280,7 @@ struct WorldMapView<Detail: View>: View {
     private func loadProgress() async {
         guard snapshot == nil else { return }
         path.removeAll()
+        isZoomed = false
         state = .loading
         do {
             let owner = try await resolveOwner()
