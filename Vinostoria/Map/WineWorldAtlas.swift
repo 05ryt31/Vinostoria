@@ -103,29 +103,23 @@ struct WineWorldAtlas: View {
 struct WineMapPin: View {
     let name: String
     let id: UUID
-    var drawsDot = false
+    var compact = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 6) {
-                if drawsDot {
-                    Circle()
-                        .fill(Brand.gold)
-                        .frame(width: 8, height: 8)
-                        .accessibilityHidden(true)
-                }
-                Text(name)
-                    .font((drawsDot ? Font.caption : .subheadline).weight(.semibold))
-                    .multilineTextAlignment(drawsDot ? .leading : .center)
-                    .foregroundStyle(Brand.ivory)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, drawsDot ? 8 : 12)
+            Text(name)
+                .font((compact ? Font.caption : .subheadline).weight(.semibold))
+                .multilineTextAlignment(.center)
+                .lineLimit(compact ? 1 : nil)
+                .minimumScaleFactor(compact ? 0.70 : 1)
+                .foregroundStyle(Brand.ivory)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, compact ? 8 : 12)
             .padding(.vertical, 5)
             .background(Brand.burgundy, in: .capsule)
-            .overlay { Capsule().strokeBorder(Brand.gold.opacity(drawsDot ? 0.45 : 0.8)) }
-            .frame(minWidth: 44, minHeight: 44)
+            .overlay { Capsule().strokeBorder(Brand.gold.opacity(compact ? 0.45 : 0.8)) }
+            .frame(minWidth: 44, minHeight: compact ? 52 : 44)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

@@ -92,6 +92,23 @@ final class WineWorldAtlasTests: XCTestCase {
         XCTAssertNotNil(WineRegionGeography(country: "US", slug: "california"))
     }
 
+    func testRegionalPinPositionsFollowTheReferenceGeography() throws {
+        let references: [(WineRegionGeography, String, CGPoint)] = [
+            (.burgundy, "chablis", CGPoint(x: 88, y: 38)),
+            (.burgundy, "gevrey-chambertin", CGPoint(x: 260, y: 94)),
+            (.burgundy, "pouilly-fuisse", CGPoint(x: 226, y: 183)),
+            (.california, "anderson-valley", CGPoint(x: 79, y: 83)),
+            (.california, "santa-barbara-county", CGPoint(x: 129, y: 161))
+        ]
+        for (geography, slug, expected) in references {
+            let region = VisitedWineRegion(id: UUID(), name: slug, recordCount: 1, slug: slug)
+            let marker = try XCTUnwrap(geography.markers(for: [region]).first)
+            XCTAssertEqual(marker.id, region.id)
+            XCTAssertEqual(marker.point.x, expected.x, accuracy: 1, slug)
+            XCTAssertEqual(marker.point.y, expected.y, accuracy: 1, slug)
+        }
+    }
+
     func testCanvasRendersTheVisitedFillInBothAppearances() throws {
         let map = try XCTUnwrap(WineWorldGeography.bundled)
         let projection = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
