@@ -186,7 +186,7 @@ struct HomeDashboard<Detail: View>: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+            .paperCard()
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)

@@ -39,3 +39,11 @@ enum Brand {
         )
     }
 }
+
+extension View {
+    func paperCard(cornerRadius: CGFloat = 12) -> some View {
+        foregroundStyle(Brand.primaryInk)
+            .background(Brand.ivory, in: .rect(cornerRadius: cornerRadius))
+            .environment(\.colorScheme, .light)
+    }
+}

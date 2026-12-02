@@ -72,7 +72,7 @@ struct MyPageProfileHeader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
         .task(id: Request(revision: readRevision, retry: retry)) { await refresh() }
         .sheet(item: $nameEdit) { edit in
             DisplayNameEditor(displayName: edit.name) { displayName in

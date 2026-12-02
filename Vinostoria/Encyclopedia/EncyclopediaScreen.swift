@@ -64,7 +64,7 @@ struct EncyclopediaScreen: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .frame(minHeight: 44)
-            .background(Brand.cardSurface, in: RoundedRectangle(cornerRadius: 16))
+            .paperCard(cornerRadius: 16)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)

@@ -108,6 +108,7 @@ struct AppShell: View {
             .padding(.bottom, 4)
         }
         .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+        .preferredColorScheme(.dark)
         .overlay {
             if case .opening = scanRoute {
                 ProgressView("スキャンを準備しています")
