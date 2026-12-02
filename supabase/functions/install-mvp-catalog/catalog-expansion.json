@@ -1,0 +1,1743 @@
+{
+  "referenceData": {
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan",
+        "name_ja": "日本"
+      },
+      {
+        "code": "CL",
+        "name": "Chile",
+        "name_ja": "チリ"
+      },
+      {
+        "code": "AU",
+        "name": "Australia",
+        "name_ja": "オーストラリア"
+      },
+      {
+        "code": "NZ",
+        "name": "New Zealand",
+        "name_ja": "ニュージーランド"
+      },
+      {
+        "code": "AR",
+        "name": "Argentina",
+        "name_ja": "アルゼンチン"
+      },
+      {
+        "code": "DE",
+        "name": "Germany",
+        "name_ja": "ドイツ"
+      },
+      {
+        "code": "ES",
+        "name": "Spain",
+        "name_ja": "スペイン"
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "name_ja": "イタリア"
+      }
+    ],
+    "regions": [
+      {
+        "country_code": "JP",
+        "slug": "yamanashi",
+        "name": "Yamanashi",
+        "name_ja": "山梨"
+      },
+      {
+        "country_code": "JP",
+        "slug": "nagano",
+        "name": "Nagano",
+        "name_ja": "長野"
+      },
+      {
+        "country_code": "CL",
+        "slug": "chile",
+        "name": "Chile",
+        "name_ja": "チリ"
+      },
+      {
+        "country_code": "CL",
+        "slug": "valle-central",
+        "name": "Valle Central",
+        "name_ja": "セントラル・ヴァレー"
+      },
+      {
+        "country_code": "AU",
+        "slug": "south-eastern-australia",
+        "name": "South Eastern Australia",
+        "name_ja": "サウス・イースタン・オーストラリア"
+      },
+      {
+        "country_code": "NZ",
+        "slug": "new-zealand",
+        "name": "New Zealand",
+        "name_ja": "ニュージーランド"
+      },
+      {
+        "country_code": "NZ",
+        "slug": "hawkes-bay",
+        "name": "Hawke’s Bay",
+        "name_ja": "ホークス・ベイ"
+      },
+      {
+        "country_code": "NZ",
+        "slug": "marlborough",
+        "name": "Marlborough",
+        "name_ja": "マールボロ"
+      },
+      {
+        "country_code": "AR",
+        "slug": "mendoza",
+        "name": "Mendoza",
+        "name_ja": "メンドーサ"
+      },
+      {
+        "country_code": "DE",
+        "slug": "mosel",
+        "name": "Mosel",
+        "name_ja": "モーゼル"
+      },
+      {
+        "country_code": "ES",
+        "slug": "rioja",
+        "name": "Rioja",
+        "name_ja": "リオハ"
+      },
+      {
+        "country_code": "IT",
+        "slug": "tuscany",
+        "name": "Toscana",
+        "name_ja": "トスカーナ"
+      }
+    ],
+    "grapes": [
+      {
+        "slug": "cabernet-sauvignon",
+        "name": "Cabernet Sauvignon",
+        "name_ja": "カベルネ・ソーヴィニヨン"
+      },
+      {
+        "slug": "merlot",
+        "name": "Merlot",
+        "name_ja": "メルロー"
+      },
+      {
+        "slug": "carmenere",
+        "name": "Carménère",
+        "name_ja": "カルメネール"
+      },
+      {
+        "slug": "sauvignon-blanc",
+        "name": "Sauvignon Blanc",
+        "name_ja": "ソーヴィニヨン・ブラン"
+      },
+      {
+        "slug": "syrah",
+        "name": "Syrah",
+        "name_ja": "シラー"
+      },
+      {
+        "slug": "koshu",
+        "name": "Koshu",
+        "name_ja": "甲州"
+      },
+      {
+        "slug": "muscat-bailey-a",
+        "name": "Muscat Bailey A",
+        "name_ja": "マスカット・ベーリーA"
+      },
+      {
+        "slug": "malbec",
+        "name": "Malbec",
+        "name_ja": "マルベック"
+      },
+      {
+        "slug": "riesling",
+        "name": "Riesling",
+        "name_ja": "リースリング"
+      },
+      {
+        "slug": "tempranillo",
+        "name": "Tempranillo",
+        "name_ja": "テンプラニーリョ"
+      },
+      {
+        "slug": "sangiovese",
+        "name": "Sangiovese",
+        "name_ja": "サンジョヴェーゼ"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "country": "JP",
+      "region": "yamanashi",
+      "grape": "koshu",
+      "style": "white",
+      "producerSlug": "chateau-mercian",
+      "producer": "Château Mercian",
+      "producerJa": "シャトー・メルシャン",
+      "slug": "yamanashi-koshu",
+      "name": "Yamanashi Koshu",
+      "nameJa": "山梨甲州",
+      "source": {
+        "url": "https://www.chateaumercian.com/lineup/terroir/yamanashi_koshu.html",
+        "title": "Yamanashi Koshu",
+        "publisher": "シャトー・メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Mercian",
+            "Yamanashi Koshu"
+          ]
+        },
+        {
+          "fragments": [
+            "シャトー・メルシャン",
+            "山梨 甲州"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "yamanashi",
+      "grape": "muscat-bailey-a",
+      "style": "red",
+      "producerSlug": "chateau-mercian",
+      "producer": "Château Mercian",
+      "producerJa": "シャトー・メルシャン",
+      "slug": "yamanashi-muscat-bailey-a",
+      "name": "Yamanashi Muscat Bailey A",
+      "nameJa": "山梨マスカット・ベーリーA",
+      "source": {
+        "url": "https://chateaumercian.jp/view/page/chateaumercian",
+        "title": "Yamanashi Muscat Bailey A",
+        "publisher": "シャトー・メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Mercian",
+            "Yamanashi Muscat Bailey A"
+          ]
+        },
+        {
+          "fragments": [
+            "シャトー・メルシャン",
+            "山梨 マスカット・ベーリーＡ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "yamanashi",
+      "grape": "muscat-bailey-a",
+      "style": "red",
+      "producerSlug": "chateau-mercian",
+      "producer": "Château Mercian",
+      "producerJa": "シャトー・メルシャン",
+      "slug": "hosaka-muscat-bailey-a",
+      "name": "Hosaka Muscat Bailey A",
+      "nameJa": "穂坂マスカット・ベーリーA",
+      "source": {
+        "url": "https://chateaumercian.jp/view/item/000000000974?category_page_id=ct117",
+        "title": "Hosaka Muscat Bailey A",
+        "publisher": "シャトー・メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Mercian",
+            "Hosaka Muscat Bailey A"
+          ]
+        },
+        {
+          "fragments": [
+            "シャトー・メルシャン",
+            "穂坂 マスカット・ベーリーＡ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "chateau-mercian",
+      "producer": "Château Mercian",
+      "producerJa": "シャトー・メルシャン",
+      "slug": "hokushin-chardonnay",
+      "name": "Hokushin Chardonnay",
+      "nameJa": "北信シャルドネ",
+      "source": {
+        "url": "https://www.chateaumercian.com/lineup/terroir/hokushin_chardonnay.html",
+        "title": "Hokushin Chardonnay",
+        "publisher": "シャトー・メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Mercian",
+            "Hokushin Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "シャトー・メルシャン",
+            "北信 シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "suntory",
+      "producer": "Suntory",
+      "producerJa": "サントリー",
+      "slug": "from-farm-takayamamura-chardonnay",
+      "name": "From Farm Takayamamura Chardonnay",
+      "nameJa": "フロムファーム 高山村 シャルドネ",
+      "source": {
+        "url": "https://www.suntory.co.jp/news/article/14778.html",
+        "title": "サントリー フロムファーム 新ヴィンテージ2種",
+        "publisher": "サントリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Suntory From Farm",
+            "Takayamamura Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "サントリー",
+            "高山村 シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "suntory",
+      "producer": "Suntory",
+      "producerJa": "サントリー",
+      "slug": "from-farm-shiojiri-merlot",
+      "name": "From Farm Shiojiri Merlot",
+      "nameJa": "フロムファーム 塩尻 メルロ",
+      "source": {
+        "url": "https://www.suntory.co.jp/news/article/14778.html",
+        "title": "サントリー フロムファーム 新ヴィンテージ2種",
+        "publisher": "サントリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Suntory From Farm",
+            "Shiojiri Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "サントリー",
+            "塩尻 メルロ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-pinot-noir",
+      "name": "Bicicleta Pinot Noir",
+      "nameJa": "ビシクレタ・レゼルバ ピノ・ノワール",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-chardonnay",
+      "name": "Bicicleta Chardonnay",
+      "nameJa": "ビシクレタ・レゼルバ シャルドネ",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-cabernet-sauvignon",
+      "name": "Bicicleta Cabernet Sauvignon",
+      "nameJa": "ビシクレタ・レゼルバ カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "carmenere",
+      "style": "red",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-carmenere",
+      "name": "Bicicleta Carménère",
+      "nameJa": "ビシクレタ・レゼルバ カルメネール",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Carménère"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "カルメネール"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-merlot",
+      "name": "Bicicleta Merlot",
+      "nameJa": "ビシクレタ・レゼルバ メルロー",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "メルロー"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "vina-cono-sur",
+      "producer": "Viña Cono Sur",
+      "producerJa": "ヴィーニャ・コノスル",
+      "slug": "bicicleta-sauvignon-blanc",
+      "name": "Bicicleta Sauvignon Blanc",
+      "nameJa": "ビシクレタ・レゼルバ ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://conosur-lovers.jp/product/bicicleta/",
+        "title": "コノスル ビシクレタ・レゼルバ 商品情報",
+        "publisher": "スマイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cono Sur",
+            "Bicicleta",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "コノスル",
+            "ビシクレタ",
+            "ソーヴィニヨン・ブラン"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "ロゼ",
+            "Organico",
+            "Organic"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "ヴィーニャ・コンチャ・イ・トロ",
+      "slug": "casillero-del-diablo-reserva-cabernet-sauvignon",
+      "name": "Casillero del Diablo Reserva Cabernet Sauvignon",
+      "nameJa": "カッシェロ・デル・ディアブロ カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.casillerodeldiablo.com/wine/reserva-cabernet-sauvignon/",
+        "title": "Casillero del Diablo Reserva Cabernet Sauvignon",
+        "publisher": "Casillero del Diablo"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casillero del Diablo",
+            "Reserva",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        },
+        {
+          "fragments": [
+            "カッシェロ・デル・ディアブロ",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "carmenere",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "ヴィーニャ・コンチャ・イ・トロ",
+      "slug": "casillero-del-diablo-reserva-carmenere",
+      "name": "Casillero del Diablo Reserva Carménère",
+      "nameJa": "カッシェロ・デル・ディアブロ カルメネール",
+      "source": {
+        "url": "https://www.casillerodeldiablo.com/wine/reserva-carmenere/",
+        "title": "Casillero del Diablo Reserva Carménère",
+        "publisher": "Casillero del Diablo"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casillero del Diablo",
+            "Reserva",
+            "Carménère"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        },
+        {
+          "fragments": [
+            "カッシェロ・デル・ディアブロ",
+            "カルメネール"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "ヴィーニャ・コンチャ・イ・トロ",
+      "slug": "casillero-del-diablo-reserva-chardonnay",
+      "name": "Casillero del Diablo Reserva Chardonnay",
+      "nameJa": "カッシェロ・デル・ディアブロ シャルドネ",
+      "source": {
+        "url": "https://www.casillerodeldiablo.com/wine/reserva-chardonnay/",
+        "title": "Casillero del Diablo Reserva Chardonnay",
+        "publisher": "Casillero del Diablo"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casillero del Diablo",
+            "Reserva",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        },
+        {
+          "fragments": [
+            "カッシェロ・デル・ディアブロ",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "ヴィーニャ・コンチャ・イ・トロ",
+      "slug": "casillero-del-diablo-reserva-sauvignon-blanc",
+      "name": "Casillero del Diablo Reserva Sauvignon Blanc",
+      "nameJa": "カッシェロ・デル・ディアブロ ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.casillerodeldiablo.com/wine/reserva-sauvignon-blanc/",
+        "title": "Casillero del Diablo Reserva Sauvignon Blanc",
+        "publisher": "Casillero del Diablo"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casillero del Diablo",
+            "Reserva",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        },
+        {
+          "fragments": [
+            "カッシェロ・デル・ディアブロ",
+            "ソーヴィニヨン・ブラン"
+          ],
+          "excludedFragments": [
+            "Reserva Especial",
+            "Reserva Privada",
+            "Gran Reserva",
+            "Belight",
+            "Devil's Carnaval"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-chardonnay",
+      "name": "[yellow tail] Chardonnay",
+      "nameJa": "［イエローテイル］シャルドネ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/yellowtail/",
+        "title": "[yellow tail] ラインアップ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-merlot",
+      "name": "[yellow tail] Merlot",
+      "nameJa": "［イエローテイル］メルロー",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/yellowtail/",
+        "title": "[yellow tail] ラインアップ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "メルロー"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-shiraz",
+      "name": "[yellow tail] Shiraz",
+      "nameJa": "［イエローテイル］シラーズ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/yellowtail/",
+        "title": "[yellow tail] ラインアップ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Shiraz"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "シラーズ"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-cabernet-sauvignon",
+      "name": "[yellow tail] Cabernet Sauvignon",
+      "nameJa": "［イエローテイル］カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/yellowtail/",
+        "title": "[yellow tail] ラインアップ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-pinot-noir",
+      "name": "[yellow tail] Pinot Noir",
+      "nameJa": "［イエローテイル］ピノ・ノワール",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/yellowtail/",
+        "title": "[yellow tail] ラインアップ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "Pure Bright",
+            "Buttery",
+            "Pink",
+            "ピュア・ブライト"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "penfolds",
+      "producer": "Penfolds",
+      "producerJa": "ペンフォールズ",
+      "slug": "koonunga-hill-chardonnay",
+      "name": "Koonunga Hill Chardonnay",
+      "nameJa": "クヌンガ・ヒル シャルドネ",
+      "source": {
+        "url": "https://www.penfolds.com/en-kr/koonunga-hill-chardonnay-8083922NV.html",
+        "title": "Koonunga Hill Chardonnay",
+        "publisher": "Penfolds"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Penfolds",
+            "Koonunga Hill",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "ペンフォールズ",
+            "クヌンガ・ヒル",
+            "シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "bread-and-butter",
+      "producer": "Bread & Butter",
+      "producerJa": "ブレッド＆バター",
+      "slug": "california-pinot-noir",
+      "name": "California Pinot Noir",
+      "nameJa": "カリフォルニア ピノ・ノワール",
+      "source": {
+        "url": "https://www.mikuniwine.co.jp/?pid=177246917",
+        "title": "California Pinot Noir",
+        "publisher": "三国ワイン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Bread & Butter",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        },
+        {
+          "fragments": [
+            "Bread and Butter",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        },
+        {
+          "fragments": [
+            "ブレッド＆バター",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "bread-and-butter",
+      "producer": "Bread & Butter",
+      "producerJa": "ブレッド＆バター",
+      "slug": "california-chardonnay",
+      "name": "California Chardonnay",
+      "nameJa": "カリフォルニア シャルドネ",
+      "source": {
+        "url": "https://www.mikuniwine.co.jp/?pid=177244298",
+        "title": "California Chardonnay",
+        "publisher": "三国ワイン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Bread & Butter",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        },
+        {
+          "fragments": [
+            "Bread and Butter",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        },
+        {
+          "fragments": [
+            "ブレッド＆バター",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "リザーヴ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "vintners-reserve-pinot-noir",
+      "name": "Vintner’s Reserve Pinot Noir",
+      "nameJa": "ヴィントナーズ・リザーヴ ピノ・ノワール",
+      "source": {
+        "url": "https://www.kj.com/kendall-jackson-california-vintners-reserve-pinot-noir-2024-750-ml/5002412.html",
+        "title": "Vintner’s Reserve Pinot Noir",
+        "publisher": "Kendall-Jackson"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall Jackson",
+            "Vintner's Reserve",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "Kendall Jackson",
+            "Vintners Reserve",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "vintners-reserve-chardonnay",
+      "name": "Vintner’s Reserve Chardonnay",
+      "nameJa": "ヴィントナーズ・リザーヴ シャルドネ",
+      "source": {
+        "url": "https://www.kj.com/kendall-jackson-california-vintners-reserve-chardonnay-2025-750-ml/0102512.html",
+        "title": "Vintner’s Reserve Chardonnay",
+        "publisher": "Kendall-Jackson"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall Jackson",
+            "Vintner's Reserve",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "Kendall Jackson",
+            "Vintners Reserve",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "robert-mondavi",
+      "producer": "Robert Mondavi",
+      "producerJa": "ロバート・モンダヴィ",
+      "slug": "vint-central-coast-cabernet-sauvignon",
+      "name": "Private Selection Vint Central Coast Cabernet Sauvignon",
+      "nameJa": "プライベート・セレクション ヴィント セントラル・コースト カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://chateaumercian.jp/view/item/000000000775",
+        "title": "Private Selection Vint Central Coast Cabernet Sauvignon",
+        "publisher": "メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Robert Mondavi",
+            "Private Selection",
+            "Central Coast Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "Vint",
+            "Central Coast",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "ロバート・モンダヴィ",
+            "プライベート・セレクション",
+            "セントラル・コースト カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴィント",
+            "セントラル・コースト",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "robert-mondavi",
+      "producer": "Robert Mondavi",
+      "producerJa": "ロバート・モンダヴィ",
+      "slug": "vint-chardonnay",
+      "name": "Private Selection Vint Chardonnay",
+      "nameJa": "プライベート・セレクション ヴィント シャルドネ",
+      "source": {
+        "url": "https://chateaumercian.jp/view/item/000000001008",
+        "title": "Private Selection Vint Chardonnay",
+        "publisher": "メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Robert Mondavi",
+            "Private Selection",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "Vint",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "ロバート・モンダヴィ",
+            "プライベート・セレクション",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴィント",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Bourbon",
+            "バーボン"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "cellar-selection-pinot-noir",
+      "name": "Cellar Selection Pinot Noir",
+      "nameJa": "セラー・セレクション ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.co.jp/producer/detail/182",
+        "title": "シレーニ・エステーツ 商品一覧",
+        "publisher": "エノテカ"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "Cellar Selection",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        },
+        {
+          "fragments": [
+            "シレーニ",
+            "セラー・セレクション",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "hawkes-bay",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "cellar-selection-chardonnay",
+      "name": "Cellar Selection Chardonnay",
+      "nameJa": "セラー・セレクション シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.co.jp/producer/detail/182",
+        "title": "シレーニ・エステーツ 商品一覧",
+        "publisher": "エノテカ"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "Cellar Selection",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        },
+        {
+          "fragments": [
+            "シレーニ",
+            "セラー・セレクション",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "marlborough",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "cellar-selection-sauvignon-blanc",
+      "name": "Cellar Selection Sauvignon Blanc",
+      "nameJa": "セラー・セレクション ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.co.jp/producer/detail/182",
+        "title": "シレーニ・エステーツ 商品一覧",
+        "publisher": "エノテカ"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "Cellar Selection",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        },
+        {
+          "fragments": [
+            "シレーニ",
+            "セラー・セレクション",
+            "ソーヴィニヨン・ブラン"
+          ],
+          "excludedFragments": [
+            "Exceptional Selection",
+            "Sparkling",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "bourgogne-pinot-noir",
+      "name": "Bourgogne Pinot Noir",
+      "nameJa": "ブルゴーニュ ピノ・ノワール",
+      "source": {
+        "url": "https://www.louislatour.com/en/wines/94/bourgogne-pinot-noir/2023",
+        "title": "Bourgogne Pinot Noir",
+        "publisher": "Maison Louis Latour"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Bourgogne Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "ルイ・ラトゥール",
+            "ブルゴーニュ ピノ・ノワール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "bourgogne-chardonnay",
+      "name": "Bourgogne Chardonnay",
+      "nameJa": "ブルゴーニュ シャルドネ",
+      "source": {
+        "url": "https://www.louislatour.com/en/wines/43/bourgogne-chardonnay/2024",
+        "title": "Bourgogne Chardonnay",
+        "publisher": "Maison Louis Latour"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Bourgogne Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "ルイ・ラトゥール",
+            "ブルゴーニュ シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "kaiken",
+      "producer": "Kaiken",
+      "producerJa": "カイケン",
+      "slug": "ultra-malbec",
+      "name": "Ultra Malbec",
+      "nameJa": "ウルトラ マルベック",
+      "source": {
+        "url": "https://kaikenwines.com/en/vino/ultra/Malbec",
+        "title": "Ultra Malbec",
+        "publisher": "Kaiken Wines"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kaiken",
+            "Ultra",
+            "Malbec"
+          ]
+        },
+        {
+          "fragments": [
+            "カイケン",
+            "ウルトラ",
+            "マルベック"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "kaiken",
+      "producer": "Kaiken",
+      "producerJa": "カイケン",
+      "slug": "ultra-chardonnay",
+      "name": "Ultra Chardonnay",
+      "nameJa": "ウルトラ シャルドネ",
+      "source": {
+        "url": "https://kaikenwines.com/en/vino/ultra/Chardonnay",
+        "title": "Ultra Chardonnay",
+        "publisher": "Kaiken Wines"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kaiken",
+            "Ultra",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "カイケン",
+            "ウルトラ",
+            "シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "mosel",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "weingut-dr-loosen",
+      "producer": "Weingut Dr. Loosen",
+      "producerJa": "ヴァイングート・ドクター・ローゼン",
+      "slug": "villa-loosen-mosel-riesling",
+      "name": "Villa Loosen Mosel Riesling",
+      "nameJa": "ヴィッラ・ローゼン モーゼル リースリング",
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/619833",
+        "title": "Villa Loosen Mosel Riesling",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Villa Loosen",
+            "Mosel Riesling"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴィッラ・ローゼン",
+            "モーゼル リースリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "campo-viejo",
+      "producer": "Campo Viejo",
+      "producerJa": "カンポ・ヴィエホ",
+      "slug": "rioja-tempranillo",
+      "name": "Rioja Tempranillo",
+      "nameJa": "リオハ テンプラニーリョ",
+      "source": {
+        "url": "https://www.campoviejo.com/our-wines/tempranillo/",
+        "title": "Rioja Tempranillo",
+        "publisher": "Campo Viejo"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Campo Viejo",
+            "Tempranillo"
+          ],
+          "excludedFragments": [
+            "Ecológico",
+            "Rosé",
+            "ロゼ"
+          ]
+        },
+        {
+          "fragments": [
+            "カンポ・ヴィエホ",
+            "テンプラニーリョ"
+          ],
+          "excludedFragments": [
+            "Ecológico",
+            "Rosé",
+            "ロゼ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "castelli-del-grevepesa",
+      "producer": "Castelli del Grevepesa",
+      "producerJa": "カステッリ・デル・グレヴェペーザ",
+      "slug": "clemente-vii-chianti-classico",
+      "name": "Clemente VII Chianti Classico",
+      "nameJa": "クレメンテ VII キアンティ クラッシコ",
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/654976",
+        "title": "Clemente VII Chianti Classico",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Clemente VII",
+            "Chianti Classico"
+          ],
+          "excludedFragments": [
+            "Riserva",
+            "リゼルヴァ"
+          ]
+        },
+        {
+          "fragments": [
+            "ClementeVII",
+            "Chianti Classico"
+          ],
+          "excludedFragments": [
+            "Riserva",
+            "リゼルヴァ"
+          ]
+        },
+        {
+          "fragments": [
+            "Clemente Sette",
+            "Chianti Classico"
+          ],
+          "excludedFragments": [
+            "Riserva",
+            "リゼルヴァ"
+          ]
+        },
+        {
+          "fragments": [
+            "クレメンテ VII",
+            "キアンティ クラッシコ"
+          ],
+          "excludedFragments": [
+            "Riserva",
+            "リゼルヴァ"
+          ]
+        }
+      ]
+    }
+  ]
+}

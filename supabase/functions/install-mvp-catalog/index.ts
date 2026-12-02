@@ -1,5 +1,17 @@
 import { serviceCredentials } from "../_shared/service_credentials.ts";
 import catalog from "./catalog.json" with { type: "json" };
+import expansion from "./catalog-expansion.json" with { type: "json" };
+
+const expandedEntries = expansion.entries.map(({ source, ...entry }) => ({
+  ...entry,
+  cuveeProfile: {
+    country: entry.country,
+    region: entry.region,
+    style: entry.style,
+    grapes: [entry.grape],
+    source,
+  },
+}));
 
 Deno.serve(async (request) => {
   if (request.method !== "POST") {
@@ -18,13 +30,16 @@ Deno.serve(async (request) => {
 
   try {
     const response = await fetch(
-      new URL("/rest/v1/rpc/install_mvp_catalog", project),
+      new URL("/rest/v1/rpc/install_expanded_wine_catalog", project),
       {
         method: "POST",
         redirect: "error",
         signal: request.signal,
         headers: { ...credentials, "content-type": "application/json" },
-        body: JSON.stringify({ entries: catalog }),
+        body: JSON.stringify({
+          reference_data: expansion.referenceData,
+          entries: [...catalog, ...expandedEntries],
+        }),
       },
     );
     if (response.ok) {
