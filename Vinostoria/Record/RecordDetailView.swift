@@ -48,6 +48,7 @@ struct RecordDetailView: View {
                         loadStory: loadStory,
                         completeStory: completeStory,
                         loadAchievements: loadAchievements,
+                        achievementRecords: .init(detail: loadDetail, photo: loadPhoto),
                         opensStory: opensStory
                     )
                     DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)
@@ -226,6 +227,7 @@ private struct SavedStorySection: View {
     let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let achievementRecords: AchievementRecordAccess
     let opensStory: Bool
 
     @State private var state: LoadState = .loading
@@ -280,7 +282,8 @@ private struct SavedStorySection: View {
         }
         .fullScreenCover(item: $replay) { story in
             SavedStoryReplay(
-                edition: story, record: record, completeStory: completeStory, loadAchievements: loadAchievements
+                edition: story, record: record, completeStory: completeStory,
+                loadAchievements: loadAchievements, achievementRecords: achievementRecords
             ) { replay = nil }
         }
     }
@@ -291,6 +294,7 @@ private struct SavedStoryReplay: View {
     let record: WineRecord
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let achievementRecords: AchievementRecordAccess
     let onClose: () -> Void
 
     @State private var isShowingSummary = false
@@ -342,7 +346,9 @@ private struct SavedStoryReplay: View {
         .foregroundStyle(Brand.primaryInk)
         .background(Brand.canvas.ignoresSafeArea())
         .sheet(isPresented: $showsAchievements) {
-            AchievementSheet(resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements)
+            AchievementSheet(
+                resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements, records: achievementRecords
+            )
         }
     }
 }

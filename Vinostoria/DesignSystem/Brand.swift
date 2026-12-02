@@ -4,6 +4,7 @@ enum Brand {
     static let burgundy = rgb(0x2E100B)
     static let ivory = rgb(0xF3EBD9)
     static let gold = rgb(0xC6A15B)
+    static let achievementSurface = rgb(0x381A14)
     static let canvas = Color(.canvas)
     static let cardSurface = Color(.cardSurface)
     static let storySurface = Color(.storySurface)
