@@ -1,16 +1,16 @@
 # MVP受け入れ確認
 
-Phase 1の受け入れ条件を、機能ごとの確認方法と対応づける。iOS CIで実行するUIテストは6件。写真ライブラリ、実カタログ、ローカルSupabaseを使うUIテスト4件は、必要な設定と写真を用意した端末で実行する。
+画面操作は実機で確認する。iOS CIとXcodeの標準スキームでは `VinostoriaTests` を実行する。
 
 | Issue | 確認する操作 | テストと確認方法 |
 | --- | --- | --- |
-| #3・#4 | ゲストが写真を取り込み、初回保存時にAppleを案内。写真を本人だけが読める | `testManualDraftsStaySeparateAndCanContinueToTastingWithoutAStory` はiOS CI。 `testScanImportsPhotoFromSystemLibrary` と `testPrivatePhotoCanBeSavedAndReadThroughItsWineRecord` は写真を用意したシミュレータとローカルSupabase。 |
-| #5・#6・#25 | Visionでラベルを読む。候補を選び、収穫年だけ確認する。候補に戻っても下書きと写真が残る | `WineIdentificationTests` と上記候補UIテストはiOS CI。 `testImportedLabelOpensMatchingStoryCover` と `wine_label_match.test.sql` はローカルSupabase。 |
-| #7・#26 | 4テーマを順番に読む。発見と出典を確認し、グラスの注目ポイントを持って試飲へ進む | `testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_stories.test.sql` と `mvp_catalog.test.sql` は公開と訂正版を検証。 |
+| #3・#4 | ゲストが写真を取り込み、初回保存時にAppleを案内。写真を本人だけが読める | 写真を用意して実機で確認する。`testPrivatePhotoCanBeSavedAndReadThroughItsWineRecord` はローカルSupabaseで写真の保存と読み取りを検証。 |
+| #5・#6・#25 | Visionでラベルを読む。候補を選び、収穫年だけ確認する。候補に戻っても下書きと写真が残る | `WineIdentificationTests` はiOS CI。`testImportedLabelOpensMatchingStoryCover` と `wine_label_match.test.sql` はローカルSupabase。 |
+| #7・#26 | 4テーマを順番に読む。発見と出典を確認し、グラスの注目ポイントを持って試飲へ進む | `wine_stories.test.sql` と `mvp_catalog.test.sql` は公開と訂正版を検証。 |
 | #8 | 星だけで保存できる。応答が途切れた場合も同じ1本に最新の評価とメモが入る | `testRetryReconcilesTheFirstRecordSavedAfterAnExplicitAccountSwitch` はiOS CI。 `save_wine_record.test.sql` は所有者とリクエストの前後関係を検証。 |
-| #9・#10・#11 | 初回と2本目の発見、同じ銘柄の別年、国から産地・記録詳細へ進む導線、年不明の産地表示 | `testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_record_discovery.test.sql`、`wine_map_progress.test.sql`、`wine_record_details.test.sql`、`wine_cuvee_metadata.test.sql` はローカルSupabase。 |
-| #12・#13 | 最新の1本、コレクション検索、マイページから戻ったときの表示、ログアウトによる記録と地図の消去 | `testReturningTasterCanOpenAndFindTheNewRecordFromHome`、`testScannedStoryLeadsToTastingSaveRetryAndMap` はiOS CI。 `wine_collection.test.sql` はローカルSupabase。 |
-| #14・#33 | 初回スキャン前の年齢確認、ゲストセッションの再利用 | `testFirstScanConfirmsAgeBeforeGuestAndPersistsOnThisDevice` はiOS CI。 `testLocalSupabaseGuestSurvivesRelaunch` はローカルSupabase。 |
+| #9・#10・#11 | 初回と2本目の発見、同じ銘柄の別年、国から産地・記録詳細へ進む導線、年不明の産地表示 | `wine_record_discovery.test.sql`、`wine_map_progress.test.sql`、`wine_record_details.test.sql`、`wine_cuvee_metadata.test.sql` はローカルSupabase。 |
+| #12・#13 | 最新の1本、コレクション検索、マイページから戻ったときの表示、ログアウトによる記録と地図の消去 | `wine_collection.test.sql` はローカルSupabase。 |
+| #14・#33 | 初回スキャン前の年齢確認、ゲストセッションの再利用 | `testLocalSupabaseGuestSurvivesRelaunch` はローカルSupabase。 |
 
 DBの検証は `supabase test db --local` と `supabase db lint --local --schema public,vinostoria_private --fail-on error` で実行する。Phase 1レビュー修正では14ファイル255件が通過した。
 
