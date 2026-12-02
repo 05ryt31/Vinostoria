@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A03A00000000000000000011 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03A00000000000000000001 /* OnboardingView.swift */; };
 		A18E00000000000000000011 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000001 /* AchievementsView.swift */; };
 		A18E00000000000000000012 /* AchievementClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000002 /* AchievementClient.swift */; };
 		A16E00000000000000000011 /* GrapeGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16E00000000000000000001 /* GrapeGuide.swift */; };
@@ -82,6 +83,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A03A00000000000000000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A18E00000000000000000001 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		A18E00000000000000000002 /* AchievementClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementClient.swift; sourceTree = "<group>"; };
 		A16E00000000000000000001 /* GrapeGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrapeGuide.swift; sourceTree = "<group>"; };
@@ -212,6 +214,7 @@
 			isa = PBXGroup;
 			children = (
 				68532C039B999CCFB99604C5 /* AppShell.swift */,
+				A03A00000000000000000001 /* OnboardingView.swift */,
 				A02C00000000000000000002 /* HomeDashboard.swift */,
 				3967CC45207290F99C70CBBB /* VinostoriaApp.swift */,
 			);
@@ -459,6 +462,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B8036505F1793E2081DBC23E /* AppShell.swift in Sources */,
+				A03A00000000000000000011 /* OnboardingView.swift in Sources */,
 				A01D0000000000000000000B /* AuthenticationSession.swift in Sources */,
 				A01D0000000000000000000C /* RecordSaveGate.swift in Sources */,
 				A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */,

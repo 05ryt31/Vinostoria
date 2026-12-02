@@ -43,12 +43,70 @@ struct AppShell: View {
     let services: AppServices
     private var authentication: AuthenticationSession { services.authentication }
     @AppStorage("vinostoria.minimumAgeConfirmed") private var hasConfirmedAge = false
+    @AppStorage("vinostoria.onboardingCompleted") private var onboardingCompleted = false
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
     @State private var ownerObservation: OwnerObservation = .unresolved
     @State private var readRevision = 0
 
     var body: some View {
+        Group {
+            if onboardingCompleted {
+                tabContent
+            } else {
+                OnboardingView {
+                    onboardingCompleted = true
+                    beginScan()
+                } showHome: {
+                    onboardingCompleted = true
+                }
+            }
+        }
+        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+        .preferredColorScheme(.dark)
+        .overlay {
+            if case .opening = scanRoute {
+                ProgressView("スキャンを準備しています")
+                    .padding(16)
+                    .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
+            }
+        }
+        .sheet(isPresented: showsAgeConfirmation, onDismiss: {
+            if case .dismissingAgeConfirmation = scanRoute { openScan() }
+        }) {
+            ageConfirmationSheet
+        }
+        .fullScreenCover(item: scanOwner) { owner in
+            BottleScanFlow(
+                ownerID: owner.id,
+                identification: services.identification,
+                loadStory: services.loadStory,
+                completeStory: completeStory,
+                loadAchievements: services.loadAchievements,
+                loadRecordAwards: services.loadRecordAwards,
+                authentication: services.authentication,
+                saveRecord: services.saveRecord,
+                discover: services.discover,
+                loadBottlePhoto: services.loadBottlePhoto,
+                loadRecordDetail: services.loadRecordDetail,
+                loadSavedStory: services.loadSavedStory,
+                onAccountSwitch: { observeOwner($0) },
+                onRecordSaved: { readRevision += 1 },
+                onShowMap: {
+                    selection = .worldMap
+                    scanRoute = .idle
+                }
+            )
+        }
+        .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
+            Button("再試行") { beginScan() }
+            Button("閉じる", role: .cancel) { scanRoute = .idle }
+        } message: {
+            if case .failed(let failure) = scanRoute { Text(failure.message) }
+        }
+    }
+
+    private var tabContent: some View {
         TabView(selection: $selection) {
             Tab(value: .home) {
                 HomeDashboard(
@@ -106,48 +164,6 @@ struct AppShell: View {
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 4)
-        }
-        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-        .preferredColorScheme(.dark)
-        .overlay {
-            if case .opening = scanRoute {
-                ProgressView("スキャンを準備しています")
-                    .padding(16)
-                    .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
-            }
-        }
-        .sheet(isPresented: showsAgeConfirmation, onDismiss: {
-            if case .dismissingAgeConfirmation = scanRoute { openScan() }
-        }) {
-            ageConfirmationSheet
-        }
-        .fullScreenCover(item: scanOwner) { owner in
-            BottleScanFlow(
-                ownerID: owner.id,
-                identification: services.identification,
-                loadStory: services.loadStory,
-                completeStory: completeStory,
-                loadAchievements: services.loadAchievements,
-                loadRecordAwards: services.loadRecordAwards,
-                authentication: services.authentication,
-                saveRecord: services.saveRecord,
-                discover: services.discover,
-                loadBottlePhoto: services.loadBottlePhoto,
-                loadRecordDetail: services.loadRecordDetail,
-                loadSavedStory: services.loadSavedStory,
-                onAccountSwitch: { observeOwner($0) },
-                onRecordSaved: { readRevision += 1 },
-                onShowMap: {
-                    selection = .worldMap
-                    scanRoute = .idle
-                }
-            )
-        }
-        .alert("スキャンを始められませんでした", isPresented: showsScanFailure) {
-            Button("再試行") { beginScan() }
-            Button("閉じる", role: .cancel) { scanRoute = .idle }
-        } message: {
-            if case .failed(let failure) = scanRoute { Text(failure.message) }
         }
     }
 
