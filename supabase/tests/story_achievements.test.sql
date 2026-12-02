@@ -62,9 +62,11 @@ set local role authenticated;
 set local "request.jwt.claims" = '{"sub":"ac180000-0000-4000-8000-000000000001","role":"authenticated","is_anonymous":true}';
 
 select results_eq(
-    $$select display_order from public.complete_wine_story('ac180000-0000-4000-8000-000000000011', 2021::smallint,
+    $$select display_order, name_ja, description_ja, tier
+      from public.complete_wine_story('ac180000-0000-4000-8000-000000000011', 2021::smallint,
         'ac180000-0000-4000-8000-000000000021')$$,
-    $$values (2::smallint)$$, 'completing a story can grant the first badge before recording a wine'
+    $$values (2::smallint, '物語のはじまり'::text, '初めてワインの4つのストーリーをすべて読み終える'::text, 'standard'::text)$$,
+    'story completion returns the first badge and tier along with its existing fields'
 );
 
 select results_eq(
@@ -114,12 +116,12 @@ select results_eq(
 );
 
 select results_eq(
-    $$select earned.display_order
+    $$select earned.display_order, earned.tier
       from generate_series(5, 9) as sample(n)
       cross join lateral public.complete_wine_story(
         format('ac180000-0000-4000-8000-%s', lpad((100 + n)::text, 12, '0'))::uuid, 2023::smallint,
         format('ac180000-0000-4000-8000-%s', lpad((300 + n)::text, 12, '0'))::uuid) as earned$$,
-    $$values (18::smallint)$$, 'the tenth distinct cuvee earns the final story badge'
+    $$values (18::smallint, 'advanced'::text)$$, 'the tenth distinct cuvee earns the final story badge with its tier'
 );
 
 select throws_ok(

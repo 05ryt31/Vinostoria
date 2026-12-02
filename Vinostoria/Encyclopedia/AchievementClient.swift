@@ -14,6 +14,7 @@ struct AchievementClient: Sendable {
         let displayOrder: Int
         let nameJa: String
         let descriptionJa: String
+        let tier: AchievementBadge.Tier
         let userBadges: [Award]?
 
         struct Award: Decodable {
@@ -28,11 +29,12 @@ struct AchievementClient: Sendable {
             case displayOrder = "display_order"
             case nameJa = "name_ja"
             case descriptionJa = "description_ja"
+            case tier
             case userBadges = "user_badges"
         }
 
         func badge(earned: Bool) -> AchievementBadge {
-            AchievementBadge(number: displayOrder, name: nameJa, requirement: descriptionJa, earned: earned)
+            AchievementBadge(number: displayOrder, name: nameJa, requirement: descriptionJa, tier: tier, earned: earned)
         }
     }
 
@@ -48,7 +50,7 @@ struct AchievementClient: Sendable {
 
     let configuration: SupabaseAuthConfiguration
     let authentication: SupabaseAuthenticationBackend
-    private let definitionFields = "display_order,name_ja,description_ja"
+    private let definitionFields = "display_order,name_ja,description_ja,tier"
 
     func collection(ownerID: UUID?) async throws -> [AchievementBadge] {
         let client = try await client(ownerID: ownerID)

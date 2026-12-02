@@ -1,23 +1,28 @@
 import SwiftUI
 
 struct AchievementBadge: Identifiable, Equatable, Sendable {
+    enum Tier: String, Decodable, Sendable {
+        case standard, advanced, special
+
+        fileprivate var label: LocalizedStringKey {
+            switch self {
+            case .standard: "通常"
+            case .advanced: "上級"
+            case .special: "特別"
+            }
+        }
+    }
+
     let number: Int
     let name: String
     let requirement: String
+    let tier: Tier
     let earned: Bool
 
     var id: Int { number }
 
     fileprivate var status: LocalizedStringKey {
         earned ? "獲得済み" : "未獲得"
-    }
-
-    fileprivate var difficulty: LocalizedStringKey {
-        switch number {
-        case 4, 8, 9, 13, 14, 18: "上級"
-        case 5, 10: "特別"
-        default: "通常"
-        }
     }
 }
 
@@ -240,7 +245,7 @@ private struct AchievementBadgeDetail: View {
                     .font(Brand.heading(.title2))
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text(badge.difficulty)
+                Text(badge.tier.label)
                     .font(.caption)
                     .foregroundStyle(Brand.mutedInk)
 
