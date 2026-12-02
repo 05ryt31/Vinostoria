@@ -30,10 +30,7 @@ struct AchievementBadge: Identifiable, Equatable, Sendable {
 
     var id: Int { number }
     var gridName: String { geography?.name ?? name }
-    var isCountry: Bool {
-        if let geography { return geography.regionSlug == nil }
-        return (19...26).contains(number)
-    }
+    var isCountry: Bool { geography != nil && !isRegion }
     var isRegion: Bool { geography?.regionSlug != nil }
     var status: LocalizedStringKey { earned ? "取得済み" : "未取得" }
 }
@@ -41,6 +38,18 @@ struct AchievementBadge: Identifiable, Equatable, Sendable {
 struct AchievementRecordAccess: Sendable {
     let detail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let photo: @Sendable (String, UUID) async throws -> Data
+    let story: @Sendable (WineRecord) async throws -> SavedWineStory?
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let achievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
+
+    @MainActor
+    func recordDetail(for record: WineRecord) -> RecordDetailView {
+        RecordDetailView(
+            recordID: record.id, ownerID: record.ownerID, loadDetail: detail, loadStory: story,
+            completeStory: completeStory, loadAchievements: achievements, loadPhoto: photo, discover: discover
+        )
+    }
 }
 
 struct AchievementsView: View {
@@ -122,7 +131,7 @@ struct AchievementsView: View {
                 .foregroundStyle(Brand.ivory.opacity(0.75))
             HStack(alignment: .firstTextBaseline) {
                 Text("\(earned) / \(badges.count)")
-                    .font(.system(.title2, design: .serif))
+                    .font(.title2.monospacedDigit())
                 Spacer()
                 Text("取得済み")
                     .font(.caption)
@@ -210,7 +219,7 @@ private struct AchievementBadgeGrid: View {
                         AchievementBadgeArtwork(badge: badge)
                             .frame(width: 72, height: 72)
                         Text(badge.gridName)
-                            .font(Brand.heading(.caption))
+                            .font(.caption)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(badge.status)
@@ -248,6 +257,7 @@ final class BadgeRevealHistory {
 struct EarnedBadgeNotice: View {
     let badges: [AchievementBadge]
     let revealHistory: BadgeRevealHistory
+    var allowsReveal = true
     var onShowAchievements: (() -> Void)? = nil
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -277,11 +287,8 @@ struct EarnedBadgeNotice: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 130), spacing: 8)]) {
                     ForEach(orderedBadges) { badge in
                         HStack(spacing: 6) {
-                            let glows = !reduceMotion && glowing.contains(badge.number)
-                            AchievementBadgeArtwork(badge: badge)
+                            AchievementBadgeArtwork(badge: badge, glowing: !reduceMotion && glowing.contains(badge.number))
                                 .frame(width: 42, height: 42)
-                                .shadow(color: glows ? Brand.gold : .clear, radius: 6)
-                                .shadow(color: glows ? Brand.gold.opacity(0.65) : .clear, radius: 2)
                             Text(badge.name)
                                 .font(.subheadline)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -295,18 +302,23 @@ struct EarnedBadgeNotice: View {
             .paperCard(cornerRadius: 15)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("achievements.notice")
-            .task(id: orderedBadges.map(\.number)) {
+            .task(id: allowsReveal ? orderedBadges.map(\.number) : []) {
+                guard allowsReveal else { return }
                 let new = revealHistory.consume(orderedBadges.map(\.number))
                 guard !reduceMotion, !new.isEmpty else { return }
-                withAnimation(.easeOut(duration: 0.18)) { glowing.formUnion(new) }
-                try? await Task.sleep(for: .milliseconds(260))
-                withAnimation(.easeIn(duration: 0.48)) { glowing.subtract(new) }
+                await pulseBadgeGlow { isGlowing in
+                    if isGlowing {
+                        glowing.formUnion(new)
+                    } else {
+                        glowing.subtract(new)
+                    }
+                }
             }
         }
     }
 
     private var heading: some View {
-        Text("\(orderedBadges.count)つのバッジを獲得")
+        Text("\(orderedBadges.count)つの実績を取得")
             .font(Brand.heading(.headline))
             .accessibilityAddTraits(.isHeader)
     }
@@ -357,8 +369,6 @@ private struct AchievementBadgeDetail: View {
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                Rectangle().fill(Brand.gold.opacity(0.30)).frame(height: 1)
-                    .accessibilityHidden(true)
                 ViewThatFits(in: .horizontal) {
                     HStack {
                         stateLabel
@@ -380,7 +390,13 @@ private struct AchievementBadgeDetail: View {
                     Text("この実績につながった一本")
                         .font(Brand.heading(.headline))
                         .accessibilityAddTraits(.isHeader)
-                    SavedBottleRecordRow(record: linkedRecord, loadPhoto: records.photo)
+                    NavigationLink {
+                        records.recordDetail(for: linkedRecord.record)
+                    } label: {
+                        SavedBottleRecordRow(record: linkedRecord, loadPhoto: records.photo)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("achievements.detail.record")
                 }
             }
             .frame(maxWidth: 520)
@@ -412,6 +428,7 @@ private struct AchievementBadgeDetail: View {
             Text(date.formatted(.dateTime.year().month().day().locale(Locale(identifier: "ja_JP"))))
                 .font(.subheadline)
                 .foregroundStyle(Brand.ivory.opacity(0.78))
+                .accessibilityIdentifier("achievements.detail.earnedAt")
         } else if !badge.earned {
             Text("まだ出会っていない物語")
                 .font(.subheadline)
@@ -428,6 +445,7 @@ struct AchievementCelebration: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var appeared = false
+    @State private var glowing = false
 
     private var columns: [GridItem] {
         if dynamicTypeSize.isAccessibilitySize || badges.count == 1 {
@@ -439,19 +457,19 @@ struct AchievementCelebration: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                Text("新しい実績を獲得しました")
+                Text("新しい実績を取得しました")
                     .font(Brand.heading(.title2))
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 LazyVGrid(columns: columns, spacing: 18) {
                     ForEach(badges) { badge in
                         VStack(spacing: 8) {
-                            AchievementBadgeArtwork(badge: badge)
+                            AchievementBadgeArtwork(badge: badge, glowing: !reduceMotion && glowing)
                                 .frame(width: 112, height: 112)
                                 .scaleEffect(appeared || reduceMotion ? 1 : 0.9)
                                 .opacity(appeared || reduceMotion ? 1 : 0.4)
                             Text(badge.name)
-                                .font(Brand.heading(.subheadline))
+                                .font(.subheadline.weight(.semibold))
                             Text(badge.requirement)
                                 .font(.footnote)
                                 .foregroundStyle(Brand.ivory.opacity(0.75))
@@ -470,6 +488,7 @@ struct AchievementCelebration: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(Brand.gold)
+                .accessibilityIdentifier("achievements.celebration.open")
                 Button {
                     dismiss()
                 } label: {
@@ -477,6 +496,7 @@ struct AchievementCelebration: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.glass)
+                .accessibilityIdentifier("achievements.celebration.close")
             }
             .frame(maxWidth: 520)
             .padding(24)
@@ -488,16 +508,24 @@ struct AchievementCelebration: View {
             ? [.large] : [.fraction(0.66), .large])
         .presentationDragIndicator(.visible)
         .task {
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.24)) {
-                appeared = true
-            }
+            guard !reduceMotion, !appeared else { return }
+            withAnimation(.easeOut(duration: 0.24)) { appeared = true }
+            await pulseBadgeGlow { glowing = $0 }
         }
         .accessibilityIdentifier("achievements.celebration")
     }
 }
 
+@MainActor
+private func pulseBadgeGlow(_ setGlowing: (Bool) -> Void) async {
+    withAnimation(.easeOut(duration: 0.18)) { setGlowing(true) }
+    try? await Task.sleep(for: .milliseconds(260))
+    withAnimation(.easeIn(duration: 0.48)) { setGlowing(false) }
+}
+
 private struct AchievementBadgeArtwork: View {
     let badge: AchievementBadge
+    var glowing = false
 
     var body: some View {
         Image("AchievementBadge\(badge.number)")
@@ -505,6 +533,8 @@ private struct AchievementBadgeArtwork: View {
             .scaledToFit()
             .saturation(badge.earned ? 1 : 0)
             .opacity(badge.earned ? 1 : 0.60)
+            .shadow(color: glowing ? Brand.gold : .clear, radius: 6)
+            .shadow(color: glowing ? Brand.gold.opacity(0.65) : .clear, radius: 2)
             .accessibilityHidden(true)
     }
 }

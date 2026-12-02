@@ -271,14 +271,15 @@ private actor CandidateRecordUITestStore {
 
     func achievements(ownerID: UUID?) throws -> [AchievementBadge] {
         if let ownerID, ownerID != owner.id { throw AuthenticationFailure.ownerChanged }
-        let hasRecord = ownerID != nil && (hasPreviousRecord || !savedDetails.isEmpty)
+        let savedRecord = ownerID == nil ? nil : savedDetails.values.first?.record
+        let hasRecord = ownerID != nil && (hasPreviousRecord || savedRecord != nil)
         let hasStory = ownerID != nil && !completedStories.isEmpty
-        return [firstRecordBadge(earned: hasRecord), firstStoryBadge(earned: hasStory)]
+        return [firstRecordBadge(earned: hasRecord, recordID: savedRecord?.id), firstStoryBadge(earned: hasStory)]
     }
 
     func recordAwards(_ record: WineRecord) throws -> [AchievementBadge] {
         guard record.ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
-        return savedDetails[record.id] == nil || hasPreviousRecord ? [] : [firstRecordBadge(earned: true)]
+        return savedDetails[record.id] == nil || hasPreviousRecord ? [] : [firstRecordBadge(earned: true, recordID: record.id)]
     }
 
     func completeStory(_ request: StoryReadRequest) throws -> [AchievementBadge] {
@@ -288,8 +289,11 @@ private actor CandidateRecordUITestStore {
         return firstStory ? [firstStoryBadge(earned: true)] : []
     }
 
-    private func firstRecordBadge(earned: Bool) -> AchievementBadge {
-        AchievementBadge(number: 1, name: "最初の一本", requirement: "初めてワインを1本記録する", tier: .standard, earned: earned)
+    private func firstRecordBadge(earned: Bool, recordID: UUID?) -> AchievementBadge {
+        AchievementBadge(
+            number: 1, name: "最初の一本", requirement: "初めてワインを1本記録する",
+            tier: .standard, earned: earned, recordID: recordID
+        )
     }
 
     private func firstStoryBadge(earned: Bool) -> AchievementBadge {

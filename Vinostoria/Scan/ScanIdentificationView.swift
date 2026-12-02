@@ -59,7 +59,10 @@ struct BottleScanFlow: View {
                 AchievementSheet(
                     resolveOwnerID: { try await authentication.currentOwner()?.id },
                     loadAchievements: loadAchievements,
-                    records: .init(detail: loadRecordDetail, photo: loadBottlePhoto)
+                    records: .init(
+                        detail: loadRecordDetail, photo: loadBottlePhoto, story: loadSavedStory,
+                        completeStory: completeStory, achievements: loadAchievements, discover: discover
+                    )
                 )
             }
     }

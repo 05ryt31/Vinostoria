@@ -48,7 +48,10 @@ struct RecordDetailView: View {
                         loadStory: loadStory,
                         completeStory: completeStory,
                         loadAchievements: loadAchievements,
-                        achievementRecords: .init(detail: loadDetail, photo: loadPhoto),
+                        achievementRecords: .init(
+                            detail: loadDetail, photo: loadPhoto, story: loadStory,
+                            completeStory: completeStory, achievements: loadAchievements, discover: discover
+                        ),
                         opensStory: opensStory
                     )
                     DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)

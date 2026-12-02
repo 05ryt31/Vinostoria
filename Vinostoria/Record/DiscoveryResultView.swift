@@ -36,11 +36,11 @@ struct DiscoveryResultView: View {
             if !earnedBadges.isEmpty {
                 EarnedBadgeNotice(
                     badges: earnedBadges, revealHistory: storyAchievement.badgeReveals,
-                    onShowAchievements: onShowAchievements
+                    allowsReveal: !showsCelebration, onShowAchievements: onShowAchievements
                 )
             }
             if awardLoadFailed {
-                Button("獲得した実績を再読み込み") { awardAttempt += 1 }
+                Button("取得した実績を再読み込み") { awardAttempt += 1 }
                     .buttonStyle(.glass)
             }
             if storyAchievement.canRetry {

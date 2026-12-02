@@ -139,7 +139,10 @@ struct AppShell: View {
                     loadGrapeDiscoveries: services.loadGrapeDiscoveries,
                     loadWineTerms: services.loadWineTerms,
                     loadAchievements: services.loadAchievements,
-                    achievementRecords: .init(detail: services.loadRecordDetail, photo: services.loadBottlePhoto)
+                    achievementRecords: .init(
+                        detail: services.loadRecordDetail, photo: services.loadBottlePhoto, story: services.loadSavedStory,
+                        completeStory: completeStory, achievements: services.loadAchievements, discover: services.discover
+                    )
                 )
             }
             Tab(value: .myPage) {

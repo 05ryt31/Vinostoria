@@ -29,11 +29,11 @@ from public.wine_cuvees as cuvee cross join public.grape_varieties as variety
 where cuvee.slug = 'achievement-fr' and variety.slug = 'pinot-noir';
 
 set local role anon;
-select is((select count(*) from public.badge_definitions), 63::bigint, 'visitor can read all 63 published conditions');
+select is((select count(*) from public.badge_definitions), 46::bigint, 'visitor can read all 46 published conditions');
 select results_eq(
     $$select tier, count(*) from public.badge_definitions group by tier order by tier$$,
-    $$values ('advanced'::text, 6::bigint), ('special', 2), ('standard', 55)$$,
-    'the public catalog exposes the 63 badges with their expected difficulty counts'
+    $$values ('advanced'::text, 6::bigint), ('special', 2), ('standard', 38)$$,
+    'the public catalog exposes the 46 badges with their expected difficulty counts'
 );
 select results_eq(
     $$select slug, tier from public.badge_definitions where tier <> 'standard' order by slug$$,

@@ -374,6 +374,15 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    private func backFromAchievementDetail(in app: XCUIApplication) {
+        let back = app.navigationBars.buttons.matching(NSPredicate(
+            format: "identifier != %@", "achievements.close"
+        )).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+    }
+
+    @MainActor
     private func readAndVerifyScannedStory(in app: XCUIApplication) {
         let candidates = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "scan.candidate."))
         let candidate = candidates.matching(NSPredicate(format: "label CONTAINS %@", "2021年")).firstMatch
@@ -416,18 +425,15 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(viewAchievements.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["物語のはじまり"].exists)
         viewAchievements.tap()
-        let progress = app.staticTexts["achievements.progress"]
-        XCTAssertTrue(progress.wait(for: \.label, toEqual: "全2個のうち1個を獲得", timeout: 5))
+        let progress = app.descendants(matching: .any)["achievements.progress"].firstMatch
+        XCTAssertTrue(progress.wait(for: \.label, toEqual: "全2個のうち1個を取得済み", timeout: 5))
         let firstBottle = app.buttons["achievements.badge.1"]
         XCTAssertTrue(firstBottle.waitForExistence(timeout: 5))
-        XCTAssertTrue(firstBottle.label.contains("未獲得"))
+        XCTAssertTrue(firstBottle.label.contains("未取得"))
         firstBottle.tap()
-        let closeDetail = app.buttons["achievements.detail.close"]
-        XCTAssertTrue(closeDetail.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(
-            format: "label CONTAINS %@", "初めてワインを1本記録する"
-        )).firstMatch.exists)
-        closeDetail.tap()
+        XCTAssertTrue(app.staticTexts["初めてワインを1本記録する"].waitForExistence(timeout: 5))
+        backFromAchievementDetail(in: app)
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
         app.buttons["achievements.close"].tap()
         XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
         app.buttons["story.taste"].tap()
@@ -474,6 +480,20 @@ final class NavigationUITests: XCTestCase {
         if !save.isHittable { app.swipeUp() }
         save.tap()
         XCTAssertTrue(app.staticTexts["record.saved"].waitForExistence(timeout: 5))
+        let openCollection = app.buttons["achievements.celebration.open"]
+        XCTAssertTrue(openCollection.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["achievements.celebration.close"].exists)
+        openCollection.tap()
+        let achievementProgress = app.descendants(matching: .any)["achievements.progress"].firstMatch
+        XCTAssertTrue(achievementProgress.wait(for: \.label, toEqual: "全2個のうち2個を取得済み", timeout: 5))
+        app.buttons["achievements.badge.1"].tap()
+        let relatedRecord = app.buttons["achievements.detail.record"]
+        XCTAssertTrue(relatedRecord.waitForExistence(timeout: 5))
+        relatedRecord.tap()
+        XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
+        backFromAchievementDetail(in: app)
+        backFromAchievementDetail(in: app)
+        app.buttons["achievements.close"].tap()
         XCTAssertTrue(app.images["scan.preview"].exists)
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.staticTexts["discovery.firstRecord"].waitForExistence(timeout: 5))
@@ -481,7 +501,10 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["物語のはじまり"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["discovery.newCountry"].label, "フランス")
         XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
-        app.buttons["discovery.map"].tap()
+        let discoveryMap = app.buttons["discovery.map"]
+        if !discoveryMap.isHittable { app.swipeUp() }
+        XCTAssertTrue(discoveryMap.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        discoveryMap.tap()
         XCTAssertTrue(app.staticTexts["screen.worldMap"].waitForExistence(timeout: 5))
         let france = app.buttons["map.country.FR"]
         XCTAssertTrue(france.waitForExistence(timeout: 5))

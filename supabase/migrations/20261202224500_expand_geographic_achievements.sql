@@ -1,4 +1,4 @@
--- Badge definitions can be published before a particular location is covered by the catalog.
+-- Keep definitions and artwork for catalog additions without publishing them ahead of a confirmed cuvée.
 alter table public.badge_definitions
     add column geography_country_code text,
     add column geography_name_ja text,
@@ -13,6 +13,10 @@ create unique index badge_geography_target_idx
     on public.badge_definitions (geography_country_code, geography_region_slug) nulls not distinct
     where geography_country_code is not null;
 
+alter policy authenticated_catalog_read on public.badge_definitions
+    using (display_order is not null);
+
+-- Unpublished artwork slots: countries 31–43, Champagne 45, and US regions 54–56.
 insert into public.badge_definitions (
     display_order, slug, name_ja, description_ja, geography_country_code, geography_name_ja, geography_region_slug
 )
@@ -29,21 +33,21 @@ values
     (28, 'country-nz', 'ニュージーランドへの旅', 'ニュージーランド産のワインを初めて記録する', 'NZ', 'ニュージーランド', null),
     (29, 'country-pt', 'ポルトガルへの旅', 'ポルトガル産のワインを初めて記録する', 'PT', 'ポルトガル', null),
     (30, 'country-za', '南アフリカへの旅', '南アフリカ産のワインを初めて記録する', 'ZA', '南アフリカ', null),
-    (31, 'country-at', 'オーストリアへの旅', 'オーストリア産のワインを初めて記録する', 'AT', 'オーストリア', null),
-    (32, 'country-gr', 'ギリシャへの旅', 'ギリシャ産のワインを初めて記録する', 'GR', 'ギリシャ', null),
-    (33, 'country-ge', 'ジョージアへの旅', 'ジョージア産のワインを初めて記録する', 'GE', 'ジョージア', null),
-    (34, 'country-hu', 'ハンガリーへの旅', 'ハンガリー産のワインを初めて記録する', 'HU', 'ハンガリー', null),
-    (35, 'country-ca', 'カナダへの旅', 'カナダ産のワインを初めて記録する', 'CA', 'カナダ', null),
-    (36, 'country-cn', '中国への旅', '中国産のワインを初めて記録する', 'CN', '中国', null),
-    (37, 'country-uy', 'ウルグアイへの旅', 'ウルグアイ産のワインを初めて記録する', 'UY', 'ウルグアイ', null),
-    (38, 'country-ch', 'スイスへの旅', 'スイス産のワインを初めて記録する', 'CH', 'スイス', null),
-    (39, 'country-hr', 'クロアチアへの旅', 'クロアチア産のワインを初めて記録する', 'HR', 'クロアチア', null),
-    (40, 'country-ro', 'ルーマニアへの旅', 'ルーマニア産のワインを初めて記録する', 'RO', 'ルーマニア', null),
-    (41, 'country-md', 'モルドバへの旅', 'モルドバ産のワインを初めて記録する', 'MD', 'モルドバ', null),
-    (42, 'country-bg', 'ブルガリアへの旅', 'ブルガリア産のワインを初めて記録する', 'BG', 'ブルガリア', null),
-    (43, 'country-br', 'ブラジルへの旅', 'ブラジル産のワインを初めて記録する', 'BR', 'ブラジル', null),
+    (null, 'country-at', 'オーストリアへの旅', 'オーストリア産のワインを初めて記録する', 'AT', 'オーストリア', null),
+    (null, 'country-gr', 'ギリシャへの旅', 'ギリシャ産のワインを初めて記録する', 'GR', 'ギリシャ', null),
+    (null, 'country-ge', 'ジョージアへの旅', 'ジョージア産のワインを初めて記録する', 'GE', 'ジョージア', null),
+    (null, 'country-hu', 'ハンガリーへの旅', 'ハンガリー産のワインを初めて記録する', 'HU', 'ハンガリー', null),
+    (null, 'country-ca', 'カナダへの旅', 'カナダ産のワインを初めて記録する', 'CA', 'カナダ', null),
+    (null, 'country-cn', '中国への旅', '中国産のワインを初めて記録する', 'CN', '中国', null),
+    (null, 'country-uy', 'ウルグアイへの旅', 'ウルグアイ産のワインを初めて記録する', 'UY', 'ウルグアイ', null),
+    (null, 'country-ch', 'スイスへの旅', 'スイス産のワインを初めて記録する', 'CH', 'スイス', null),
+    (null, 'country-hr', 'クロアチアへの旅', 'クロアチア産のワインを初めて記録する', 'HR', 'クロアチア', null),
+    (null, 'country-ro', 'ルーマニアへの旅', 'ルーマニア産のワインを初めて記録する', 'RO', 'ルーマニア', null),
+    (null, 'country-md', 'モルドバへの旅', 'モルドバ産のワインを初めて記録する', 'MD', 'モルドバ', null),
+    (null, 'country-bg', 'ブルガリアへの旅', 'ブルガリア産のワインを初めて記録する', 'BG', 'ブルガリア', null),
+    (null, 'country-br', 'ブラジルへの旅', 'ブラジル産のワインを初めて記録する', 'BR', 'ブラジル', null),
     (44, 'region-bourgogne', 'ブルゴーニュの物語', 'ブルゴーニュのワインを初めて記録する', 'FR', 'ブルゴーニュ', 'bourgogne'),
-    (45, 'region-champagne', 'シャンパーニュの物語', 'シャンパーニュのワインを初めて記録する', 'FR', 'シャンパーニュ', 'champagne'),
+    (null, 'region-champagne', 'シャンパーニュの物語', 'シャンパーニュのワインを初めて記録する', 'FR', 'シャンパーニュ', 'champagne'),
     (46, 'region-bordeaux', 'ボルドーの物語', 'ボルドーのワインを初めて記録する', 'FR', 'ボルドー', 'bordeaux'),
     (47, 'region-alsace', 'アルザスの物語', 'アルザスのワインを初めて記録する', 'FR', 'アルザス', 'alsace'),
     (48, 'region-loire', 'ロワールの物語', 'ロワールのワインを初めて記録する', 'FR', 'ロワール', 'loire'),
@@ -52,9 +56,9 @@ values
     (51, 'region-piemonte', 'ピエモンテの物語', 'ピエモンテのワインを初めて記録する', 'IT', 'ピエモンテ', 'piedmont'),
     (52, 'region-veneto', 'ヴェネトの物語', 'ヴェネトのワインを初めて記録する', 'IT', 'ヴェネト', 'veneto'),
     (53, 'region-sicilia', 'シチリアの物語', 'シチリアのワインを初めて記録する', 'IT', 'シチリア', 'sicily'),
-    (54, 'region-napa-valley', 'ナパ・バレーの物語', 'ナパ・バレーのワインを初めて記録する', 'US', 'ナパ・バレー', 'napa-valley'),
-    (55, 'region-sonoma', 'ソノマの物語', 'ソノマのワインを初めて記録する', 'US', 'ソノマ', 'sonoma'),
-    (56, 'region-willamette-valley', 'ウィラメット・バレーの物語', 'ウィラメット・バレーのワインを初めて記録する', 'US', 'ウィラメット・バレー', 'willamette-valley'),
+    (null, 'region-napa-valley', 'ナパ・バレーの物語', 'ナパ・バレーのワインを初めて記録する', 'US', 'ナパ・バレー', 'napa-valley'),
+    (null, 'region-sonoma', 'ソノマの物語', 'ソノマのワインを初めて記録する', 'US', 'ソノマ', 'sonoma'),
+    (null, 'region-willamette-valley', 'ウィラメット・バレーの物語', 'ウィラメット・バレーのワインを初めて記録する', 'US', 'ウィラメット・バレー', 'willamette-valley'),
     (57, 'region-yamanashi', '山梨の物語', '山梨のワインを初めて記録する', 'JP', '山梨', 'yamanashi'),
     (58, 'region-nagano', '長野の物語', '長野のワインを初めて記録する', 'JP', '長野', 'nagano'),
     (59, 'region-hokkaido', '北海道の物語', '北海道のワインを初めて記録する', 'JP', '北海道', 'hokkaido'),
@@ -63,7 +67,9 @@ values
     (62, 'region-mendoza', 'メンドーサの物語', 'メンドーサのワインを初めて記録する', 'AR', 'メンドーサ', 'mendoza'),
     (63, 'region-marlborough', 'マールボロの物語', 'マールボロのワインを初めて記録する', 'NZ', 'マールボロ', 'marlborough')
 on conflict (slug) do update
-set geography_country_code = excluded.geography_country_code,
+set display_order = excluded.display_order,
+    description_ja = excluded.description_ja,
+    geography_country_code = excluded.geography_country_code,
     geography_name_ja = excluded.geography_name_ja,
     geography_region_slug = excluded.geography_region_slug;
 
