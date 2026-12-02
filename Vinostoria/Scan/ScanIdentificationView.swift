@@ -80,11 +80,14 @@ struct BottleScanFlow: View {
                 phase = .capturing
             }
         case .identifying(let photo):
-            ProgressView("ワインを特定しています")
-                .accessibilityIdentifier("scan.identifying")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .safeAreaInset(edge: .top) { navigationBar() }
-                .background(Brand.canvas.ignoresSafeArea())
+            WineScanLoadingView(phase: .identifying)
+                .safeAreaInset(edge: .top) {
+                    navigationBar(
+                        back: { phase = .reviewing(photo) },
+                        backLabel: "写真の確認に戻る",
+                        backID: "scan.backToPhotoReview"
+                    )
+                }
                 .task(id: photo.id) { await identify(photo) }
         case .choosing(let photo, let fallback):
             page("ワインの候補", id: "scan.candidates") {
