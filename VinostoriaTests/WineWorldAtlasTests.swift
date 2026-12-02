@@ -44,12 +44,34 @@ final class WineWorldAtlasTests: XCTestCase {
         let map = try XCTUnwrap(WineWorldGeography.bundled)
         let bourgogne = try XCTUnwrap(WineMapLocations.point(country: "FR", slug: "bourgogne"))
         let world = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
-        let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomAnchor: bourgogne))
+        let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomedCountries: ["FR"]))
         XCTAssertGreaterThan(zoom.a, world.a)
 
         for transform in [world, zoom] {
             let point = bourgogne.applying(transform)
             XCTAssertEqual(map.visitedCountry(at: point, in: size, projection: transform, visited: ["FR"]), "FR")
+        }
+    }
+
+    func testZoomFitsRecordedMainlandsWithoutRegionMarkers() throws {
+        let map = try XCTUnwrap(WineWorldGeography.bundled)
+        let size = CGSize(width: 345, height: 294)
+        let frame = CGRect(origin: .zero, size: size)
+        let world = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
+        for code in ["JP", "CL", "NZ", "AU"] {
+            let mainland = try XCTUnwrap(map.countries.first { $0.code == code }).mainland
+            let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomedCountries: [code]))
+            XCTAssertGreaterThan(zoom.a, 2 * world.a, code)
+            XCTAssertTrue(frame.contains(mainland.applying(zoom)), code)
+            XCTAssertEqual(mainland.midX * zoom.a + zoom.tx, frame.midX, accuracy: 0.001, code)
+            XCTAssertEqual(mainland.midY * zoom.d + zoom.ty, frame.midY, accuracy: 0.001, code)
+        }
+
+        let visited: Set<String> = ["CL", "NZ"]
+        let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomedCountries: visited))
+        for code in visited {
+            let mainland = try XCTUnwrap(map.countries.first { $0.code == code }).mainland
+            XCTAssertTrue(frame.contains(mainland.applying(zoom)), code)
         }
     }
 
