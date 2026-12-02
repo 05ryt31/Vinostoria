@@ -141,7 +141,7 @@ struct AchievementsView: View {
         .frame(maxWidth: .infinity, minHeight: 120)
         .padding(.horizontal, 5)
         .padding(.vertical, 8)
-        .background(badge.earned ? Brand.cardSurface : Brand.canvas, in: .rect(cornerRadius: 13))
+        .paperCard(cornerRadius: 13)
         .overlay {
             RoundedRectangle(cornerRadius: 13)
                 .strokeBorder(Brand.rule)
