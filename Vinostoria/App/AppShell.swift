@@ -75,7 +75,12 @@ struct AppShell: View {
                 }
             }
             Tab(value: .encyclopedia) {
-                EncyclopediaScreen(loadWineTerms: services.loadWineTerms)
+                EncyclopediaScreen(
+                    readRevision: readRevision,
+                    resolveOwner: resolveOwner,
+                    loadGrapeDiscoveries: services.loadGrapeDiscoveries,
+                    loadWineTerms: services.loadWineTerms
+                )
             }
             Tab(value: .myPage) {
                 MyPageScreen(
