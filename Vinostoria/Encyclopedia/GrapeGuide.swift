@@ -98,7 +98,7 @@ struct GrapeGuide: View {
                     } label: {
                         HStack(alignment: .firstTextBaseline) {
                             Text(entry.name)
-                                .font(Brand.heading(.headline))
+                                .font(.headline)
                             Spacer()
                             if let status = status(for: entry) {
                                 Text(status)
