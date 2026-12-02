@@ -25,13 +25,16 @@ struct DiscoveryResultView: View {
     @State private var awardAttempt = 0
 
     private var earnedBadges: [AchievementBadge] {
-        (awards + storyAchievement.badges).sorted { $0.number < $1.number }
+        awards + storyAchievement.badges
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             if !earnedBadges.isEmpty {
-                EarnedBadgeNotice(badges: earnedBadges, onShowAchievements: onShowAchievements)
+                EarnedBadgeNotice(
+                    badges: earnedBadges, revealHistory: storyAchievement.badgeReveals,
+                    onShowAchievements: onShowAchievements
+                )
             }
             if awardLoadFailed {
                 Button("獲得した実績を再読み込み") { awardAttempt += 1 }

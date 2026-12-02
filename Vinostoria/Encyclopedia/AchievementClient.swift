@@ -192,6 +192,7 @@ final class StoryAchievement {
         case failed
     }
 
+    let badgeReveals = BadgeRevealHistory()
     private var state: State = .idle
     private var request: StoryReadRequest?
 
@@ -256,7 +257,10 @@ struct StoryAchievementNotice: View {
 
     var body: some View {
         if !achievement.badges.isEmpty {
-            EarnedBadgeNotice(badges: achievement.badges, onShowAchievements: onShowAchievements)
+            EarnedBadgeNotice(
+                badges: achievement.badges, revealHistory: achievement.badgeReveals,
+                onShowAchievements: onShowAchievements
+            )
         } else if achievement.canRetry {
             Button("読了の記録を再試行") { achievement.retry(using: complete) }
                 .buttonStyle(.glass)
