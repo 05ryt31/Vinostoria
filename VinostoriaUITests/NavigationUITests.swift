@@ -533,7 +533,9 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[recordID].waitForExistence(timeout: 5))
         app.navigationBars["シャブリ"].buttons.firstMatch.tap()
-        app.navigationBars["フランス"].buttons.firstMatch.tap()
+        let burgundyBar = app.navigationBars["ブルゴーニュ"]
+        XCTAssertTrue(burgundyBar.waitForExistence(timeout: 5))
+        burgundyBar.buttons.firstMatch.tap()
         XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
         listedSubregion.tap()
         XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
