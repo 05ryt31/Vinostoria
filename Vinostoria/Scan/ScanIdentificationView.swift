@@ -191,7 +191,8 @@ struct BottleScanFlow: View {
                 phase = .tasting(handoff, resume?.draft ?? QuickRecordDraft(authentication: authentication))
             }
             .safeAreaInset(edge: .top) { navigationBar() }
-            .background(Brand.canvas.ignoresSafeArea())
+            .background(Brand.burgundy.ignoresSafeArea())
+            .environment(\.colorScheme, .dark)
         case .tasting(let handoff, let draft):
             let backToStory: (() -> Void)? = handoff.edition.map { edition in
                 { phase = .story(handoff.photo, handoff.wine, resume: StoryReturn(edition: edition, draft: draft)) }
@@ -253,6 +254,7 @@ struct BottleScanFlow: View {
                     onShowMap: onShowMap
                 )
             }
+            .environment(\.colorScheme, .dark)
         case .recordDetail(let handoff, let record):
             RecordDetailView(
                 recordID: record.id,
@@ -272,6 +274,7 @@ struct BottleScanFlow: View {
                     backID: "record.backToDiscovery"
                 )
             }
+            .environment(\.colorScheme, .dark)
         }
     }
 
