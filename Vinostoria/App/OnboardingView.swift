@@ -5,10 +5,12 @@ struct OnboardingView: View {
     let showHome: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.displayScale) private var displayScale
+    @AccessibilityFocusState(for: .voiceOver) private var focusedHeading: Page?
     @ScaledMetric(relativeTo: .body) private var actionIconWidth = 24.0
     @State private var page: Page = .welcome
 
-    private enum Page {
+    private enum Page: Hashable {
         case welcome
         case features
         case start
@@ -32,6 +34,11 @@ struct OnboardingView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
         .background(Brand.burgundy.ignoresSafeArea())
         .foregroundStyle(Brand.ivory)
+        .task(id: page) { [page] in
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            focusedHeading = page
+        }
     }
 
     private var welcome: some View {
@@ -40,14 +47,17 @@ struct OnboardingView: View {
                 Image(.onboardingLogo)
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 76)
+                    .frame(height: min(76, 184 / displayScale))
                     .accessibilityHidden(true)
-                Text("Vinostoria")
-                    .font(.system(.largeTitle, design: .serif).weight(.semibold))
+                Image(.onboardingWordmark)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 204)
+                    .accessibilityLabel("Vinostoria")
                 Rectangle().fill(Brand.gold).frame(width: 78, height: 1)
                     .accessibilityHidden(true)
                 heading("ようこそ、ワインの物語の世界へ", style: .headline)
-                    .multilineTextAlignment(.center)
+                    .accessibilityFocused($focusedHeading, equals: .welcome)
             }
             .padding(.horizontal, 24)
             Image(.onboardingWelcome)
@@ -61,6 +71,7 @@ struct OnboardingView: View {
         VStack(spacing: 16) {
             wordmark
             heading("Vinostoriaでできること")
+                .accessibilityFocused($focusedHeading, equals: .features)
             Text("一本のワインから、その背景にある土地・ぶどう・歴史・造り手の物語に出会えます。")
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
@@ -89,11 +100,13 @@ struct OnboardingView: View {
             Image(.onboardingStart)
                 .resizable()
                 .scaledToFit()
+                .frame(maxWidth: 837 / displayScale)
                 .clipShape(.rect(cornerRadius: 20))
                 .accessibilityHidden(true)
 
             VStack(spacing: 8) {
                 heading("最初の1本を見つける")
+                    .accessibilityFocused($focusedHeading, equals: .start)
                 Text("気になるワインのラベルをスキャンして、Vinostoriaの旅をはじめましょう。")
                     .font(.subheadline)
                     .multilineTextAlignment(.center)
@@ -118,6 +131,7 @@ struct OnboardingView: View {
             .resizable()
             .scaledToFit()
             .frame(maxWidth: 176)
+            .environment(\.colorScheme, .dark)
             .accessibilityLabel("Vinostoria")
     }
 
