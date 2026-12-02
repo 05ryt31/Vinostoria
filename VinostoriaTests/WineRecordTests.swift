@@ -4,6 +4,32 @@ import XCTest
 @testable import Vinostoria
 
 final class WineRecordTests: XCTestCase {
+    func testOriginLabelShowsCountryAndRegionOnceEach() throws {
+        func detail(country: String?, region: String?) throws -> WineRecordDetail {
+            var row: [String: Any] = [
+                "id": "132844BC-18A7-4803-BDCD-6971E28CD9DA",
+                "user_id": "0597957C-F486-4667-8980-5554964A5441",
+                "photo_path": "bottle.jpg",
+                "stars": 4,
+                "is_non_vintage": false,
+                "tasted_on": "2026-12-02",
+                "producer": "造り手",
+                "wine_name": "ワイン",
+                "grapes": []
+            ]
+            row["country_name"] = country
+            row["region_name"] = region
+            return try JSONDecoder().decode(WineRecordDetail.self, from: JSONSerialization.data(withJSONObject: row))
+        }
+
+        XCTAssertEqual(try detail(country: "チリ", region: "チリ").originLabel, "チリ")
+        XCTAssertEqual(try detail(country: "ニュージーランド", region: "ニュージーランド").originLabel, "ニュージーランド")
+        XCTAssertEqual(try detail(country: "チリ", region: "セントラル・ヴァレー").originLabel, "チリ ・ セントラル・ヴァレー")
+        XCTAssertEqual(try detail(country: "チリ", region: nil).originLabel, "チリ")
+        XCTAssertEqual(try detail(country: nil, region: "ブルゴーニュ").originLabel, "ブルゴーニュ")
+        XCTAssertNil(try detail(country: nil, region: nil).originLabel)
+    }
+
     func testStarsAreRequiredAndAnUntouchedFormLeavesTheOptionalInputsEmpty() throws {
         XCTAssertNil(WineRecordTasting(rating: nil, bodyWeight: nil, mouthfeel: nil, acidity: nil, note: ""))
         let tasting = try XCTUnwrap(WineRecordTasting(

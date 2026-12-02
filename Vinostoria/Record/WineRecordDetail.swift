@@ -31,6 +31,13 @@ struct WineRecordDetail: Equatable, Identifiable, Sendable {
     let style: WineStyle?
 
     var id: UUID { record.id }
+
+    var originLabel: String? {
+        if let countryName, let regionName, countryName != regionName {
+            return "\(countryName) ・ \(regionName)"
+        }
+        return regionName ?? countryName
+    }
 }
 
 extension WineRecordDetail: Decodable {
