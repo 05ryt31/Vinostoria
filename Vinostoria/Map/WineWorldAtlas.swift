@@ -136,21 +136,10 @@ enum WineMapLocations {
     static func principalMarkers(in countries: [VisitedWineCountry]) -> [WineMapMarker] {
         countries.flatMap { country in
             country.regions.compactMap { region in
-                guard region.recordCount > 0, let point = point(country: country.code, slug: region.slug) else {
-                    return nil
-                }
-                return WineMapMarker(country: country.code, region: region, point: point)
+                guard region.recordCount > 0, let location = region.mapLocation else { return nil }
+                return WineMapMarker(country: country.code, region: region,
+                                     point: CGPoint(x: location.longitude, y: -location.latitude))
             }
-        }
-    }
-
-    static func point(country: String, slug: String?) -> CGPoint? {
-        switch (country, slug) {
-        // Beaune sits within the Bourgogne wine district (BIVB Bourgogne Maps).
-        case ("FR", "bourgogne"): CGPoint(x: 4.84, y: -47.02)
-        // Napa is a reference point within the California wine district (TTB AVA Map Explorer).
-        case ("US", "california"): CGPoint(x: -122.29, y: -38.30)
-        default: nil
         }
     }
 }

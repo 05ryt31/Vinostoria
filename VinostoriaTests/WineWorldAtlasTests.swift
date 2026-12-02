@@ -42,7 +42,7 @@ final class WineWorldAtlasTests: XCTestCase {
 
     func testZoomKeepsTheDrawnRegionInTheSameCountryHitArea() throws {
         let map = try XCTUnwrap(WineWorldGeography.bundled)
-        let bourgogne = try XCTUnwrap(WineMapLocations.point(country: "FR", slug: "bourgogne"))
+        let bourgogne = CGPoint(x: 4.84, y: -47.02)
         let world = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
         let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomedCountries: ["FR"]))
         XCTAssertGreaterThan(zoom.a, world.a)
@@ -76,15 +76,18 @@ final class WineWorldAtlasTests: XCTestCase {
     }
 
     func testOnlyKnownRecordedRegionsBecomeMarkersAndUseTheCatalogID() throws {
-        let known = VisitedWineRegion(id: UUID(), name: "Bourgogne", recordCount: 1, slug: "bourgogne")
+        let location = VisitedWineRegion.MapLocation(latitude: 47.02, longitude: 4.84, sourceURL: "https://bourgogne-maps.fr/")
+        let known = VisitedWineRegion(id: UUID(), name: "Bourgogne", recordCount: 1, slug: "bourgogne", mapLocation: location)
         let unknown = VisitedWineRegion(id: UUID(), name: "Bourgogne", recordCount: 1, slug: "another-region")
-        let notRecorded = VisitedWineRegion(id: UUID(), name: "California", recordCount: 0, slug: "california")
+        let notRecorded = VisitedWineRegion(id: UUID(), name: "California", recordCount: 0, slug: "california", mapLocation: location)
         let countries = [
             VisitedWineCountry(code: "FR", name: "フランス", recordCount: 2, regions: [known, unknown]),
             VisitedWineCountry(code: "US", name: "アメリカ", recordCount: 0, regions: [notRecorded])
         ]
 
-        XCTAssertEqual(WineMapLocations.principalMarkers(in: countries).map(\.id), [known.id])
+        let markers = WineMapLocations.principalMarkers(in: countries)
+        XCTAssertEqual(markers.map(\.id), [known.id])
+        XCTAssertEqual(markers.first?.point, CGPoint(x: 4.84, y: -47.02))
         XCTAssertTrue(WineMapLocations.principalMarkers(in: []).isEmpty)
     }
 
