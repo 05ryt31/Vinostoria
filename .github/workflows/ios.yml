@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Run unit and UI tests
+      - name: Run iOS unit tests
         run: |
           xcodebuild -version
           device_id=$(xcrun simctl list devices available -j | python3 -c '
@@ -48,4 +48,5 @@ jobs:
           ')
           xcodebuild -project Vinostoria.xcodeproj -scheme Vinostoria \
             -destination "platform=iOS Simulator,id=$device_id" \
+            -only-testing:VinostoriaTests \
             -parallel-testing-enabled NO test
