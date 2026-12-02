@@ -5,6 +5,7 @@ struct EncyclopediaScreen: View {
     let resolveOwner: () async throws -> AuthOwner?
     let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
     let loadWineTerms: @Sendable () async throws -> [WineTerm]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,13 @@ struct EncyclopediaScreen: View {
                     }
                     destinationLink("ワイン用語", id: "encyclopedia.wineTerms") {
                         WineTermsGuide(load: loadWineTerms)
+                    }
+                    destinationLink("実績バッジ", id: "encyclopedia.achievements") {
+                        AchievementCollection(
+                            readRevision: readRevision,
+                            resolveOwnerID: { try await resolveOwner()?.id },
+                            loadAchievements: loadAchievements
+                        )
                     }
                 }
                 .padding(.horizontal, 24)

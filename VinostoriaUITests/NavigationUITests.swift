@@ -358,6 +358,24 @@ final class NavigationUITests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "story.discovery.")
         ).count, 3)
+        let viewAchievements = app.buttons["achievements.notice.open"]
+        XCTAssertTrue(viewAchievements.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["物語のはじまり"].exists)
+        viewAchievements.tap()
+        let progress = app.staticTexts["achievements.progress"]
+        XCTAssertTrue(progress.wait(for: \.label, toEqual: "全2個のうち1個を獲得", timeout: 5))
+        let firstBottle = app.buttons["achievements.badge.1"]
+        XCTAssertTrue(firstBottle.waitForExistence(timeout: 5))
+        XCTAssertTrue(firstBottle.label.contains("未獲得"))
+        firstBottle.tap()
+        let closeDetail = app.buttons["achievements.detail.close"]
+        XCTAssertTrue(closeDetail.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(
+            format: "label CONTAINS %@", "初めてワインを1本記録する"
+        )).firstMatch.exists)
+        closeDetail.tap()
+        app.buttons["achievements.close"].tap()
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
         app.buttons["story.taste"].tap()
 
         XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
@@ -405,6 +423,8 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.images["scan.preview"].exists)
         assertCloseOnRight(in: app)
         XCTAssertTrue(app.staticTexts["discovery.firstRecord"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["最初の一本"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["物語のはじまり"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["discovery.newCountry"].label, "フランス")
         XCTAssertEqual(app.staticTexts["discovery.newRegion"].label, "ブルゴーニュ")
         app.buttons["discovery.map"].tap()

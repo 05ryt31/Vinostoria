@@ -79,7 +79,8 @@ struct AppShell: View {
                     readRevision: readRevision,
                     resolveOwner: resolveOwner,
                     loadGrapeDiscoveries: services.loadGrapeDiscoveries,
-                    loadWineTerms: services.loadWineTerms
+                    loadWineTerms: services.loadWineTerms,
+                    loadAchievements: services.loadAchievements
                 )
             }
             Tab(value: .myPage) {
@@ -124,6 +125,9 @@ struct AppShell: View {
                 ownerID: owner.id,
                 identification: services.identification,
                 loadStory: services.loadStory,
+                completeStory: completeStory,
+                loadAchievements: services.loadAchievements,
+                loadRecordAwards: services.loadRecordAwards,
                 authentication: services.authentication,
                 saveRecord: services.saveRecord,
                 discover: services.discover,
@@ -266,6 +270,12 @@ struct AppShell: View {
         ownerObservation = resolved
     }
 
+    private func completeStory(_ request: StoryReadRequest) async throws -> [AchievementBadge] {
+        let awards = try await services.completeStory(request)
+        if !awards.isEmpty { readRevision += 1 }
+        return awards
+    }
+
     private func recordDetail(recordID: UUID, ownerID: UUID, opensStory: Bool) -> some View {
         RecordDetailView(
             recordID: recordID,
@@ -273,6 +283,8 @@ struct AppShell: View {
             opensStory: opensStory,
             loadDetail: services.loadRecordDetail,
             loadStory: services.loadSavedStory,
+            completeStory: completeStory,
+            loadAchievements: services.loadAchievements,
             loadPhoto: services.loadBottlePhoto,
             discover: services.discover
         )

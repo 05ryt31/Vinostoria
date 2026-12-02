@@ -4,6 +4,54 @@ import XCTest
 @testable import Vinostoria
 
 final class AuthenticationTests: XCTestCase {
+    @MainActor
+    func testCompletedStoryFollowsSavedRecordAndKeepsTheNewOwnersResult() async {
+        let guestID = UUID()
+        let memberID = UUID()
+        let editionID = UUID()
+        let guestRead = StoryReadRequest(ownerID: guestID, storyID: editionID, vintage: .year(2021))
+        let achievement = StoryAchievement()
+        let guestStarted = XCTestExpectation(description: "Guest request started")
+        let guestFinished = XCTestExpectation(description: "Guest request returned")
+        let memberFinished = XCTestExpectation(description: "Confirmed owner received the same read")
+        let guestAward = AchievementBadge(number: 2, name: "物語のはじまり", requirement: "", earned: true)
+        let memberAward = AchievementBadge(number: 16, name: "物語をたどって", requirement: "", earned: true)
+        var guestResponse: CheckedContinuation<Void, Never>?
+        var memberRequests: [StoryReadRequest] = []
+
+        let submit: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge] = { request in
+            if request.ownerID == guestID {
+                await withCheckedContinuation { continuation in
+                    guestResponse = continuation
+                    guestStarted.fulfill()
+                }
+                guestFinished.fulfill()
+                return [guestAward]
+            }
+            XCTAssertEqual(request.ownerID, memberID)
+            XCTAssertEqual(request.storyID, editionID)
+            XCTAssertEqual(request.vintage, .year(2021))
+            memberRequests.append(request)
+            memberFinished.fulfill()
+            return [memberAward]
+        }
+
+        achievement.reassignAfterSave(ownerID: memberID, storyID: editionID, using: submit)
+        achievement.complete(guestRead, using: submit)
+        await fulfillment(of: [guestStarted], timeout: 2)
+        achievement.reassignAfterSave(ownerID: guestID, storyID: editionID, using: submit)
+        achievement.reassignAfterSave(ownerID: memberID, storyID: UUID(), using: submit)
+        XCTAssertTrue(memberRequests.isEmpty)
+
+        achievement.reassignAfterSave(ownerID: memberID, storyID: editionID, using: submit)
+        await fulfillment(of: [memberFinished], timeout: 2)
+        XCTAssertEqual(achievement.badges, [memberAward])
+        guestResponse?.resume()
+        await fulfillment(of: [guestFinished], timeout: 2)
+        XCTAssertEqual(achievement.badges, [memberAward])
+        XCTAssertEqual(memberRequests.count, 1)
+    }
+
     func testAccountProfileRequestsUseTheExpectedOwnerAndAnExactHeadCount() async throws {
         let owner = AuthOwner(id: UUID(), isAnonymous: false)
         let configuration = try XCTUnwrap(SupabaseAuthConfiguration(

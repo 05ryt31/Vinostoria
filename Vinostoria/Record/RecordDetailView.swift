@@ -14,6 +14,8 @@ struct RecordDetailView: View {
     var opensStory = false
     let loadDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
 
@@ -41,7 +43,13 @@ struct RecordDetailView: View {
                     }
                     metadata(for: detail)
                     tasting(detail.record)
-                    SavedStorySection(record: detail.record, loadStory: loadStory, opensStory: opensStory)
+                    SavedStorySection(
+                        record: detail.record,
+                        loadStory: loadStory,
+                        completeStory: completeStory,
+                        loadAchievements: loadAchievements,
+                        opensStory: opensStory
+                    )
                     DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)
                 case .failed:
                     Text("記録を読み込めませんでした。")
@@ -216,6 +224,8 @@ private struct SavedStorySection: View {
 
     let record: WineRecord
     let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
     let opensStory: Bool
 
     @State private var state: LoadState = .loading
@@ -269,16 +279,23 @@ private struct SavedStorySection: View {
             }
         }
         .fullScreenCover(item: $replay) { story in
-            SavedStoryReplay(edition: story) { replay = nil }
+            SavedStoryReplay(
+                edition: story, record: record, completeStory: completeStory, loadAchievements: loadAchievements
+            ) { replay = nil }
         }
     }
 }
 
 private struct SavedStoryReplay: View {
     let edition: WineStoryEdition
+    let record: WineRecord
+    let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
+    let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
     let onClose: () -> Void
 
     @State private var isShowingSummary = false
+    @State private var achievement = StoryAchievement()
+    @State private var showsAchievements = false
 
     var body: some View {
         Group {
@@ -288,6 +305,10 @@ private struct SavedStoryReplay: View {
                         Text("この1本の発見")
                             .font(Brand.heading(.title))
                             .accessibilityAddTraits(.isHeader)
+                        StoryAchievementNotice(
+                            achievement: achievement, complete: completeStory,
+                            onShowAchievements: { showsAchievements = true }
+                        )
                         StoryDiscoveries(edition: edition)
                         Button("記録に戻る", action: onClose)
                             .buttonStyle(.glass)
@@ -299,6 +320,12 @@ private struct SavedStoryReplay: View {
                 }
             } else {
                 StoryPager(edition: edition, startAt: .grape, onBack: onClose) {
+                    let vintage = WineVintage(catalogYear: record.harvestYear, isNonVintage: record.isNonVintage)
+                    achievement.complete(
+                        StoryReadRequest(ownerID: record.ownerID, storyID: edition.id, vintage: vintage),
+                        using: completeStory
+                    )
+                } onFinish: {
                     isShowingSummary = true
                 }
             }
@@ -314,6 +341,9 @@ private struct SavedStoryReplay: View {
         }
         .foregroundStyle(Brand.primaryInk)
         .background(Brand.canvas.ignoresSafeArea())
+        .sheet(isPresented: $showsAchievements) {
+            AchievementSheet(resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements)
+        }
     }
 }
 
