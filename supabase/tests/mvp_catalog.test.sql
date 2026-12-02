@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(31);
+select plan(36);
 
 insert into auth.users (id) values ('c2700000-0000-4000-8000-000000000001');
 
@@ -18,6 +18,10 @@ select ok(
 select ok(
     has_function_privilege('service_role', 'public.install_mvp_catalog(jsonb)', 'EXECUTE'),
     'the service role can import the catalog'
+);
+select ok(
+    not has_function_privilege('service_role', 'vinostoria_private.install_mvp_catalog(jsonb)', 'EXECUTE'),
+    'the service role cannot bypass the catalog importer by calling its internal helper'
 );
 
 do $fixture$
@@ -57,6 +61,28 @@ select results_eq(
     $$values ('catalog-test-child'::text, 'bourgogne'::text)$$,
     'the already-installed exact vintage joins its sourced child, without changing its major region'
 );
+
+select is(public.install_mvp_catalog(jsonb_set(current_setting('test.catalog_fixture')::jsonb,
+    '{0,subregion}', '{"slug":"catalog-test-corrected-child", "name":"Corrected Child", "nameJa":"訂正後の産地", "sourceIndex":0}')), 0,
+    'correcting the subregion leaves the published story intact');
+
+select results_eq(
+    $$select child.slug, parent.slug from public.wines as wine
+      join public.regions as child on child.id = wine.region_id
+      join public.regions as parent on parent.id = child.parent_region_id
+      where wine.slug = 'catalog-test-cuvee' and wine.vintage = 2022$$,
+    $$values ('catalog-test-corrected-child'::text, 'bourgogne'::text)$$,
+    'reimport moves an exact vintage from one subregion to another under the same major region'
+);
+
+select throws_ok(
+    $$select public.install_mvp_catalog(jsonb_set(current_setting('test.catalog_fixture')::jsonb,
+        '{0,subregion}', '{"slug":"bad-catalog-source", "name":"Invalid source", "nameJa":"無効な出典", "sourceIndex":1}'))$$,
+    '22023', null, 'a subregion source index must refer to the entry sources'
+);
+
+select is((select count(*) from public.regions where slug = 'bad-catalog-source'), 0::bigint,
+    'a rejected refinement does not leave an unsourced subregion behind');
 
 select throws_ok(
     $$select public.install_mvp_catalog(jsonb_build_array(

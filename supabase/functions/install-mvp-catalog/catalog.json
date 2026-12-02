@@ -213,7 +213,8 @@
     "subregion": {
       "slug": "gevrey-chambertin",
       "name": "Gevrey-Chambertin",
-      "nameJa": "ジュヴレ・シャンベルタン"
+      "nameJa": "ジュヴレ・シャンベルタン",
+      "sourceIndex": 0
     },
     "grape": "pinot-noir",
     "style": "red",
@@ -409,7 +410,8 @@
     "subregion": {
       "slug": "pouilly-fuisse",
       "name": "Pouilly-Fuissé",
-      "nameJa": "プイィ・フュイッセ"
+      "nameJa": "プイィ・フュイッセ",
+      "sourceIndex": 0
     },
     "grape": "chardonnay",
     "style": "white",
@@ -511,7 +513,8 @@
     "subregion": {
       "slug": "chablis",
       "name": "Chablis",
-      "nameJa": "シャブリ"
+      "nameJa": "シャブリ",
+      "sourceIndex": 0
     },
     "grape": "chardonnay",
     "style": "white",
@@ -576,7 +579,8 @@
     "subregion": {
       "slug": "santa-barbara-county",
       "name": "Santa Barbara County",
-      "nameJa": "サンタ・バーバラ・カウンティ"
+      "nameJa": "サンタ・バーバラ・カウンティ",
+      "sourceIndex": 0
     },
     "grape": "pinot-noir",
     "style": "red",
@@ -703,7 +707,8 @@
     "subregion": {
       "slug": "anderson-valley",
       "name": "Anderson Valley",
-      "nameJa": "アンダーソン・ヴァレー"
+      "nameJa": "アンダーソン・ヴァレー",
+      "sourceIndex": 0
     },
     "grape": "pinot-noir",
     "style": "red",
@@ -769,7 +774,8 @@
     "subregion": {
       "slug": "santa-barbara-county",
       "name": "Santa Barbara County",
-      "nameJa": "サンタ・バーバラ・カウンティ"
+      "nameJa": "サンタ・バーバラ・カウンティ",
+      "sourceIndex": 0
     },
     "grape": "chardonnay",
     "style": "white",
