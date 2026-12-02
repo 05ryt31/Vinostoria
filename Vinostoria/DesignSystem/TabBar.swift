@@ -51,9 +51,9 @@ struct TabBar: View {
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.medium))
-                    .multilineTextAlignment(.center)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.60)
                     .foregroundStyle(Brand.ivory)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 2)
             .frame(minWidth: 44, maxWidth: .infinity, minHeight: max(44, itemHeight))
@@ -62,6 +62,7 @@ struct TabBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(title))
+        .accessibilityShowsLargeContentViewer { Label(title, systemImage: symbol) }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier(identifier)
     }

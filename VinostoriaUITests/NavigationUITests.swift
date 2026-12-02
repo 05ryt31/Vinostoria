@@ -19,6 +19,20 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testOnboardingOpensScanDirectlyAfterAgeWasConfirmed() {
+        let app = freshOnboardingApplication()
+        app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
+        app.launch()
+
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.scan"].tap()
+
+        XCTAssertTrue(app.buttons["scan.close"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["ageConfirmation.confirm"].exists)
+    }
+
+    @MainActor
     func testOnboardingCanBeCompletedWithoutStartingAScan() {
         let app = freshOnboardingApplication()
         app.launch()

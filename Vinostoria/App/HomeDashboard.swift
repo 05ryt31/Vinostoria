@@ -118,12 +118,22 @@ struct HomeDashboard<Detail: View>: View {
                     .frame(maxWidth: 200, alignment: .leading)
                     .accessibilityLabel("Vinostoria")
 
-                Text("その一杯には\nまだ知らない物語がある。")
-                    .font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityLabel("その一杯にはまだ知らない物語がある。")
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("screen.home")
+                Group {
+                    if typeSize.isAccessibilitySize {
+                        Text("その一杯にはまだ知らない物語がある。")
+                    } else {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("その一杯には")
+                            Text("まだ知らない物語がある。")
+                        }
+                    }
+                }
+                .font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityRepresentation {
+                    Text("その一杯にはまだ知らない物語がある。")
+                        .accessibilityIdentifier("screen.home")
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
