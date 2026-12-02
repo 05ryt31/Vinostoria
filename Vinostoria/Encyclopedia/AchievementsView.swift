@@ -209,7 +209,12 @@ struct EarnedBadgeNotice: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .paperCard(cornerRadius: 15)
+            .foregroundStyle(Brand.primaryInk)
+            .background(Brand.cardSurface, in: .rect(cornerRadius: 15))
+            .overlay {
+                RoundedRectangle(cornerRadius: 15)
+                    .strokeBorder(Brand.rule)
+            }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("achievements.notice")
             .task(id: orderedBadges.map(\.number)) {
@@ -231,14 +236,9 @@ struct EarnedBadgeNotice: View {
     @ViewBuilder
     private var action: some View {
         if let onShowAchievements {
-            Button(action: onShowAchievements) {
-                Text("実績を見る")
-                    .font(.caption.weight(.semibold))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("achievements.notice.open")
+            Button("実績を見る", action: onShowAchievements)
+                .buttonStyle(.glass)
+                .accessibilityIdentifier("achievements.notice.open")
         }
     }
 }
