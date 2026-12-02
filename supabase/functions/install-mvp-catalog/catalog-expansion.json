@@ -45,6 +45,16 @@
         "code": "ZA",
         "name": "South Africa",
         "name_ja": "南アフリカ"
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "name_ja": "フランス"
+      },
+      {
+        "code": "US",
+        "name": "United States",
+        "name_ja": "アメリカ"
       }
     ],
     "regions": [
@@ -166,7 +176,7 @@
         "country_code": "ZA",
         "slug": "south-africa",
         "name": "South Africa",
-        "name_ja": "南アフリカ（国表記）"
+        "name_ja": "南アフリカ"
       },
       {
         "country_code": "AU",
