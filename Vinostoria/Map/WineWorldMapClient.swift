@@ -37,16 +37,18 @@ struct VisitedWineRegion: Decodable, Hashable, Identifiable, Sendable {
     let name: String
     let recordCount: Int
     let parentRegionID: UUID?
+    let slug: String?
 
-    init(id: UUID, name: String, recordCount: Int, parentRegionID: UUID? = nil) {
+    init(id: UUID, name: String, recordCount: Int, parentRegionID: UUID? = nil, slug: String? = nil) {
         self.id = id
         self.name = name
         self.recordCount = recordCount
         self.parentRegionID = parentRegionID
+        self.slug = slug
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name
+        case id, name, slug
         case recordCount = "record_count"
         case parentRegionID = "parent_region_id"
     }

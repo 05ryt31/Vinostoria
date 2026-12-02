@@ -96,11 +96,11 @@ set local "request.jwt.claims" = '{"sub":"ab110000-0000-4000-8000-000000000001",
 select is(
     public.wine_map_progress(),
     '[{"code":"QY","name":"試験国A","record_count":4,"regions":[
-        {"id":"ab110000-0000-4000-8000-000000000011","name":"主要産地A","record_count":3},
-        {"id":"ab110000-0000-4000-8000-000000000013","name":"主要産地B","record_count":1}
+        {"id":"ab110000-0000-4000-8000-000000000011","slug":"map-root-a","name":"主要産地A","record_count":3},
+        {"id":"ab110000-0000-4000-8000-000000000013","slug":"map-root-b","name":"主要産地B","record_count":1}
     ],"subregions":[
-        {"id":"ab110000-0000-4000-8000-000000000015","parent_region_id":"ab110000-0000-4000-8000-000000000012","name":"村A","record_count":2},
-        {"id":"ab110000-0000-4000-8000-000000000012","parent_region_id":"ab110000-0000-4000-8000-000000000011","name":"細かい産地A","record_count":2}
+        {"id":"ab110000-0000-4000-8000-000000000015","slug":"map-child-a-village","parent_region_id":"ab110000-0000-4000-8000-000000000012","name":"村A","record_count":2},
+        {"id":"ab110000-0000-4000-8000-000000000012","slug":"map-child-a","parent_region_id":"ab110000-0000-4000-8000-000000000011","name":"細かい産地A","record_count":2}
     ]}]'::jsonb,
     'only the owner verified records color the map, and descendants roll up to their principal region'
 );
@@ -144,7 +144,7 @@ set local "request.jwt.claims" = '{"sub":"ab110000-0000-4000-8000-000000000002",
 select is(
     public.wine_map_progress(),
     '[{"code":"QZ","name":"試験国B","record_count":1,"regions":[
-        {"id":"ab110000-0000-4000-8000-000000000014","name":"主要産地C","record_count":1}
+        {"id":"ab110000-0000-4000-8000-000000000014","slug":"map-root-c","name":"主要産地C","record_count":1}
     ],"subregions":[]}]'::jsonb,
     'the other owner only sees their own country and cannot inherit another visit'
 );
@@ -161,7 +161,7 @@ values ('ab110000-0000-4000-8000-000000000057', 'ab110000-0000-4000-8000-0000000
 select is(
     public.wine_map_progress() -> 1,
     '{"code":"QZ","name":"試験国B","record_count":1,"regions":[
-        {"id":"ab110000-0000-4000-8000-000000000014","name":"主要産地C","record_count":1}
+        {"id":"ab110000-0000-4000-8000-000000000014","slug":"map-root-c","name":"主要産地C","record_count":1}
     ],"subregions":[]}'::jsonb,
     'saving a verified bottle adds its country and principal region on the next read'
 );

@@ -40,6 +40,32 @@ final class WineWorldAtlasTests: XCTestCase {
         XCTAssertEqual(map.projection(in: size, focusedCountry: "XX"), world)
     }
 
+    func testZoomKeepsTheDrawnRegionInTheSameCountryHitArea() throws {
+        let map = try XCTUnwrap(WineWorldGeography.bundled)
+        let bourgogne = try XCTUnwrap(WineMapLocations.point(country: "FR", slug: "bourgogne"))
+        let world = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))
+        let zoom = try XCTUnwrap(map.projection(in: size, focusedCountry: nil, zoomAnchor: bourgogne))
+        XCTAssertGreaterThan(zoom.a, world.a)
+
+        for transform in [world, zoom] {
+            let point = bourgogne.applying(transform)
+            XCTAssertEqual(map.visitedCountry(at: point, in: size, projection: transform, visited: ["FR"]), "FR")
+        }
+    }
+
+    func testOnlyKnownRecordedRegionsBecomeMarkersAndUseTheCatalogID() throws {
+        let known = VisitedWineRegion(id: UUID(), name: "Bourgogne", recordCount: 1, slug: "bourgogne")
+        let unknown = VisitedWineRegion(id: UUID(), name: "Bourgogne", recordCount: 1, slug: "another-region")
+        let notRecorded = VisitedWineRegion(id: UUID(), name: "California", recordCount: 0, slug: "california")
+        let countries = [
+            VisitedWineCountry(code: "FR", name: "フランス", recordCount: 2, regions: [known, unknown]),
+            VisitedWineCountry(code: "US", name: "アメリカ", recordCount: 0, regions: [notRecorded])
+        ]
+
+        XCTAssertEqual(WineMapLocations.principalMarkers(in: countries).map(\.id), [known.id])
+        XCTAssertTrue(WineMapLocations.principalMarkers(in: []).isEmpty)
+    }
+
     func testCanvasRendersTheVisitedFillInBothAppearances() throws {
         let map = try XCTUnwrap(WineWorldGeography.bundled)
         let projection = try XCTUnwrap(map.projection(in: size, focusedCountry: nil))

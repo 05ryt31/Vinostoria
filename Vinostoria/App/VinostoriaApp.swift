@@ -351,7 +351,7 @@ private actor CandidateRecordUITestStore {
         guard ownerID == owner.id else { throw AuthenticationFailure.ownerChanged }
         let count = savedDetails.values.filter { $0.principalRegionID == Self.testRegionID }.count
         guard count > 0 else { return [] }
-        let region = VisitedWineRegion(id: Self.testRegionID, name: "ブルゴーニュ", recordCount: count)
+        let region = VisitedWineRegion(id: Self.testRegionID, name: "ブルゴーニュ", recordCount: count, slug: "bourgogne")
         let subregion = VisitedWineRegion(
             id: Self.testSubregionID, name: "テスト下位産地", recordCount: count, parentRegionID: region.id
         )
