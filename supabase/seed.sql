@@ -84,6 +84,4 @@ join public.producers as producer on producer.slug = sample.producer_slug
 join public.wines as wine on wine.producer_id = producer.id and wine.slug = sample.wine_slug and wine.vintage = sample.vintage
 on conflict (wine_id, source_id) do nothing;
 
-insert into public.wine_terms (slug, term, definition)
-values ('vintage', 'ヴィンテージ', 'ワインに使ったぶどうを収穫した年のことです。')
-on conflict (slug) do nothing;
+select public.install_initial_wine_terms();

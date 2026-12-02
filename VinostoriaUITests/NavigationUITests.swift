@@ -39,6 +39,27 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testWineTermsAreReadableBeforeSigningInOrScanning() {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launch()
+
+        app.buttons["tab.encyclopedia"].tap()
+        let guide = app.buttons["encyclopedia.wineTerms"]
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        guide.tap()
+
+        XCTAssertTrue(app.staticTexts["テロワール"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["土地の気候や土、地形、ぶどうの育て方が合わさって、ワインにその土地らしさが生まれます。"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["wineTerms.source.terroir"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["ヴィンテージ"].exists)
+        XCTAssertTrue(app.staticTexts["ワインに使ったぶどうを収穫した年のことです。"].exists)
+
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testFirstScanConfirmsAgeBeforeGuestAndPersistsOnThisDevice() {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"

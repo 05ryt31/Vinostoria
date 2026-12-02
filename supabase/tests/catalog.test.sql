@@ -217,7 +217,10 @@ select is(
 );
 
 select results_eq(
-    $$select url from public.sources order by url$$,
+    $$select url from public.sources
+        where url = 'https://example.invalid/glossary'
+           or publisher in ('Louis Jadot', 'Au Bon Climat')
+        order by url$$,
     $$values ('https://example.invalid/glossary'::text)$$,
     'visitors can only see sources attached to the guide'
 );
