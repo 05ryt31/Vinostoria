@@ -5,6 +5,7 @@ struct OnboardingView: View {
     let showHome: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var actionIconWidth = 24.0
     @State private var page: Page = .welcome
 
     private enum Page {
@@ -208,16 +209,27 @@ struct OnboardingView: View {
     ) -> some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                if let icon {
-                    Image(systemName: icon)
-                        .accessibilityHidden(true)
+                if !typeSize.isAccessibilitySize {
+                    Group {
+                        if let icon {
+                            Image(systemName: icon)
+                        } else {
+                            Color.clear.frame(height: 0)
+                        }
+                    }
+                    .frame(width: actionIconWidth)
+                    .accessibilityHidden(true)
                 }
                 Text(title)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
-                Image(systemName: "chevron.forward")
-                    .font(.subheadline)
-                    .accessibilityHidden(true)
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "chevron.forward")
+                        .font(.subheadline)
+                        .frame(width: actionIconWidth)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
