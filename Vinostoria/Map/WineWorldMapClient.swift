@@ -6,11 +6,28 @@ struct VisitedWineCountry: Decodable, Hashable, Identifiable, Sendable {
     let name: String
     let recordCount: Int
     let regions: [VisitedWineRegion]
+    private let subregions: [VisitedWineRegion]?
 
     var id: String { code }
 
+    init(code: String, name: String, recordCount: Int, regions: [VisitedWineRegion], subregions: [VisitedWineRegion] = []) {
+        self.code = code
+        self.name = name
+        self.recordCount = recordCount
+        self.regions = regions
+        self.subregions = subregions
+    }
+
+    func region(id: UUID) -> VisitedWineRegion? {
+        regions.first { $0.id == id } ?? subregions?.first { $0.id == id }
+    }
+
+    func children(of region: VisitedWineRegion) -> [VisitedWineRegion] {
+        subregions?.filter { $0.parentRegionID == region.id } ?? []
+    }
+
     private enum CodingKeys: String, CodingKey {
-        case code, name, regions
+        case code, name, regions, subregions
         case recordCount = "record_count"
     }
 }
@@ -19,10 +36,19 @@ struct VisitedWineRegion: Decodable, Hashable, Identifiable, Sendable {
     let id: UUID
     let name: String
     let recordCount: Int
+    let parentRegionID: UUID?
+
+    init(id: UUID, name: String, recordCount: Int, parentRegionID: UUID? = nil) {
+        self.id = id
+        self.name = name
+        self.recordCount = recordCount
+        self.parentRegionID = parentRegionID
+    }
 
     private enum CodingKeys: String, CodingKey {
         case id, name
         case recordCount = "record_count"
+        case parentRegionID = "parent_region_id"
     }
 }
 
@@ -47,19 +73,23 @@ struct WineWorldMapClient: Sendable {
         return countries
     }
 
-    func records(regionID: UUID, ownerID: UUID, offset: Int) async throws -> [WineRecordDetail] {
+    func records(in region: VisitedWineRegion, ownerID: UUID, offset: Int) async throws -> [WineRecordDetail] {
         let client = try await client(ownerID: ownerID)
-        let records: [WineRecordDetail] = try await client.from("wine_record_details")
-            .select()
+        let query: PostgrestFilterBuilder
+        if region.parentRegionID == nil {
+            query = client.from("wine_record_details").select().eq("principal_region_id", value: region.id)
+        } else {
+            query = try client.rpc("wine_map_region_records", params: ["region_id": region.id], get: true)
+        }
+        let records: [WineRecordDetail] = try await query
             .eq("user_id", value: ownerID)
-            .eq("principal_region_id", value: regionID)
             .order("tasted_on", ascending: false)
             .order("created_at", ascending: false)
             .order("id", ascending: false)
             .range(from: offset, to: offset + Self.pageSize - 1)
             .execute().value
         try await validateOwner(ownerID)
-        guard records.allSatisfy({ $0.record.ownerID == ownerID && $0.principalRegionID == regionID }) else {
+        guard records.allSatisfy({ $0.record.ownerID == ownerID }) else {
             throw WineRecordDetailClient.Failure.recordUnavailable
         }
         return records

@@ -210,6 +210,11 @@
     "nameJa": "ジュヴレ・シャンベルタン",
     "country": "FR",
     "region": "bourgogne",
+    "subregion": {
+      "slug": "gevrey-chambertin",
+      "name": "Gevrey-Chambertin",
+      "nameJa": "ジュヴレ・シャンベルタン"
+    },
     "grape": "pinot-noir",
     "style": "red",
     "vintage": 2022,
@@ -401,6 +406,11 @@
     "nameJa": "プイィ・フュイッセ",
     "country": "FR",
     "region": "bourgogne",
+    "subregion": {
+      "slug": "pouilly-fuisse",
+      "name": "Pouilly-Fuissé",
+      "nameJa": "プイィ・フュイッセ"
+    },
     "grape": "chardonnay",
     "style": "white",
     "vintage": 2023,
@@ -498,6 +508,11 @@
     "nameJa": "シャブリ ドメーヌ",
     "country": "FR",
     "region": "bourgogne",
+    "subregion": {
+      "slug": "chablis",
+      "name": "Chablis",
+      "nameJa": "シャブリ"
+    },
     "grape": "chardonnay",
     "style": "white",
     "vintage": 2024,
@@ -558,6 +573,11 @@
     "nameJa": "サンタ・バーバラ・カウンティ ピノ・ノワール",
     "country": "US",
     "region": "california",
+    "subregion": {
+      "slug": "santa-barbara-county",
+      "name": "Santa Barbara County",
+      "nameJa": "サンタ・バーバラ・カウンティ"
+    },
     "grape": "pinot-noir",
     "style": "red",
     "vintage": 2022,
@@ -680,6 +700,11 @@
     "nameJa": "アンダーソン・ヴァレー ピノ・ノワール",
     "country": "US",
     "region": "california",
+    "subregion": {
+      "slug": "anderson-valley",
+      "name": "Anderson Valley",
+      "nameJa": "アンダーソン・ヴァレー"
+    },
     "grape": "pinot-noir",
     "style": "red",
     "vintage": 2022,
@@ -741,6 +766,11 @@
     "nameJa": "サンタ・バーバラ・カウンティ シャルドネ",
     "country": "US",
     "region": "california",
+    "subregion": {
+      "slug": "santa-barbara-county",
+      "name": "Santa Barbara County",
+      "nameJa": "サンタ・バーバラ・カウンティ"
+    },
     "grape": "chardonnay",
     "style": "white",
     "vintage": 2022,

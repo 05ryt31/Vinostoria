@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(28);
+select plan(31);
 
 insert into auth.users (id) values ('c2700000-0000-4000-8000-000000000001');
 
@@ -44,6 +44,27 @@ select is(public.install_mvp_catalog(current_setting('test.catalog_fixture')::js
     'operator publishes one edition');
 select is(public.install_mvp_catalog(current_setting('test.catalog_fixture')::jsonb), 0,
     'repeating the import does not duplicate stories');
+
+select is(public.install_mvp_catalog(jsonb_set(current_setting('test.catalog_fixture')::jsonb,
+    '{0,subregion}', '{"slug":"catalog-test-child", "name":"Test Child", "nameJa":"検証用サブ地域"}')), 0,
+    'adding a sourced subregion does not replace the published story');
+
+select results_eq(
+    $$select child.slug, parent.slug from public.wines as wine
+      join public.regions as child on child.id = wine.region_id
+      join public.regions as parent on parent.id = child.parent_region_id
+      where wine.slug = 'catalog-test-cuvee' and wine.vintage = 2022$$,
+    $$values ('catalog-test-child'::text, 'bourgogne'::text)$$,
+    'the already-installed exact vintage joins its sourced child, without changing its major region'
+);
+
+select throws_ok(
+    $$select public.install_mvp_catalog(jsonb_build_array(
+        ((current_setting('test.catalog_fixture')::jsonb->0) - array['vintage', 'cards', 'sources'])
+            || '{"subregion":{"slug":"unsourced-child","name":"Unsourced","nameJa":"未確認"}}'
+    ))$$, '22023', null,
+    'no subregion can be attached to an edition without a confirmed vintage or NV and a source'
+);
 
 select is((
     select count(*)

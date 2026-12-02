@@ -432,6 +432,10 @@ final class NavigationUITests: XCTestCase {
         let france = app.buttons["map.country.FR"]
         XCTAssertTrue(france.waitForExistence(timeout: 5))
         france.tap()
+        let listedSubregion = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "map.region.", "テスト下位産地"
+        )).firstMatch
+        XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
         let burgundy = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.region.")).firstMatch
         XCTAssertTrue(burgundy.waitForExistence(timeout: 5))
         XCTAssertTrue(burgundy.label.contains("ブルゴーニュ"))
@@ -441,6 +445,11 @@ final class NavigationUITests: XCTestCase {
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
         app.buttons["tab.worldMap"].tap()
+        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
+        app.navigationBars["ブルゴーニュ"].buttons.firstMatch.tap()
+        XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
+        listedSubregion.tap()
+        XCTAssertTrue(app.navigationBars["テスト下位産地"].waitForExistence(timeout: 5))
         XCTAssertTrue(bottle.waitForExistence(timeout: 5))
         bottle.tap()
         XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))

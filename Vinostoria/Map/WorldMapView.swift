@@ -4,7 +4,7 @@ struct WorldMapView<Detail: View>: View {
     let readRevision: Int
     let resolveOwner: @Sendable () async throws -> AuthOwner?
     let progress: @Sendable (UUID) async throws -> [VisitedWineCountry]
-    let records: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let records: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     @ViewBuilder let detail: (WineRecordDetail) -> Detail
 
@@ -116,9 +116,23 @@ struct WorldMapView<Detail: View>: View {
                 }
             case .region(let code, let regionID):
                 if let country = snapshot.countries.first(where: { $0.code == code }),
-                   let region = country.regions.first(where: { $0.id == regionID }) {
+                   let region = country.region(id: regionID) {
                     WineMapRegionPage(ownerID: ownerID, region: region, records: records, loadPhoto: loadPhoto) { record in
                         path.append(.record(MapRecordDestination(detail: record)))
+                    } subregionLinks: {
+                        let subregions = country.children(of: region)
+                        if !subregions.isEmpty {
+                            Text("下位産地")
+                                .font(Brand.heading(.title3))
+                                .foregroundStyle(Brand.primaryInk)
+                                .accessibilityAddTraits(.isHeader)
+                            regionLinks(subregions, countryCode: code)
+
+                            Text("この産地の記録")
+                                .font(Brand.heading(.title3))
+                                .foregroundStyle(Brand.primaryInk)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                     }
                 }
             case .record(let record):
@@ -140,16 +154,30 @@ struct WorldMapView<Detail: View>: View {
                 .accessibilityAddTraits(.isHeader)
 
             ForEach(country.regions) { region in
-                NavigationLink(value: Destination.region(country.code, region.id)) {
-                    WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+                VStack(alignment: .leading, spacing: 8) {
+                    regionLink(region, countryCode: country.code)
+                    regionLinks(country.children(of: region), countryCode: country.code)
+                        .padding(.leading, 16)
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
             }
         }
         .navigationTitle(country.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
+    }
+
+    private func regionLinks(_ regions: [VisitedWineRegion], countryCode: String) -> some View {
+        ForEach(regions) { region in
+            regionLink(region, countryCode: countryCode)
+        }
+    }
+
+    private func regionLink(_ region: VisitedWineRegion, countryCode: String) -> some View {
+        NavigationLink(value: Destination.region(countryCode, region.id)) {
+            WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
     }
 
     private func loadProgress() async {
@@ -187,12 +215,13 @@ private struct MapRecordDestination: Hashable {
     }
 }
 
-private struct WineMapRegionPage: View {
+private struct WineMapRegionPage<SubregionLinks: View>: View {
     let ownerID: UUID
     let region: VisitedWineRegion
-    let records: @Sendable (UUID, UUID, Int) async throws -> [WineRecordDetail]
+    let records: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     let openRecord: (WineRecordDetail) -> Void
+    @ViewBuilder let subregionLinks: () -> SubregionLinks
 
     @State private var items: [WineRecordDetail] = []
     @State private var state: PageState = .loading
@@ -208,6 +237,8 @@ private struct WineMapRegionPage: View {
 
     var body: some View {
         WineMapPage {
+            subregionLinks()
+
             ForEach(items) { record in
                 Button { openRecord(record) } label: {
                     SavedBottleRecordRow(record: record, loadPhoto: loadPhoto)
@@ -255,11 +286,11 @@ private struct WineMapRegionPage: View {
     private func loadPage() async {
         guard state == .loading else { return }
         do {
-            let page = try await records(ownerID, region.id, offset)
+            let page = try await records(ownerID, region, offset)
             try Task.checkCancellation()
             let existingIDs = Set(items.map(\.id))
             items += page.filter {
-                $0.record.ownerID == ownerID && $0.principalRegionID == region.id && !existingIDs.contains($0.id)
+                $0.record.ownerID == ownerID && !existingIDs.contains($0.id)
             }
             offset += page.count
             state = page.count < WineWorldMapClient.pageSize ? .complete : .moreAvailable

@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(7);
+select plan(12);
 
 insert into auth.users (id, email)
 values
@@ -20,7 +20,9 @@ values
     ('ab110000-0000-4000-8000-000000000012', 'QY', 'ab110000-0000-4000-8000-000000000011', 2,
         'map-child-a', 'Child A', '細かい産地A'),
     ('ab110000-0000-4000-8000-000000000013', 'QY', null, 1, 'map-root-b', 'Root B', '主要産地B'),
-    ('ab110000-0000-4000-8000-000000000014', 'QZ', null, 1, 'map-root-c', 'Root C', '主要産地C');
+    ('ab110000-0000-4000-8000-000000000014', 'QZ', null, 1, 'map-root-c', 'Root C', '主要産地C'),
+    ('ab110000-0000-4000-8000-000000000015', 'QY', 'ab110000-0000-4000-8000-000000000012', 3,
+        'map-child-a-village', 'Village A', '村A');
 
 insert into public.producers (id, slug, name, name_ja)
 values ('ab110000-0000-4000-8000-000000000021', 'map-producer', 'Map Producer', '試験の造り手');
@@ -37,14 +39,17 @@ values
 insert into public.wines (id, cuvee_id, producer_id, region_id, slug, name, name_ja, vintage)
 values
     ('ab110000-0000-4000-8000-000000000041', 'ab110000-0000-4000-8000-000000000031',
-        'ab110000-0000-4000-8000-000000000021', 'ab110000-0000-4000-8000-000000000012',
+        'ab110000-0000-4000-8000-000000000021', 'ab110000-0000-4000-8000-000000000015',
         'map-cuvee-a', 'Map Wine A', '銘柄A', 2021),
     ('ab110000-0000-4000-8000-000000000042', 'ab110000-0000-4000-8000-000000000032',
         'ab110000-0000-4000-8000-000000000021', 'ab110000-0000-4000-8000-000000000013',
         'map-cuvee-b', 'Map Wine B', '銘柄B', 2021),
     ('ab110000-0000-4000-8000-000000000043', 'ab110000-0000-4000-8000-000000000033',
         'ab110000-0000-4000-8000-000000000021', 'ab110000-0000-4000-8000-000000000014',
-        'map-cuvee-c', 'Map Wine C', '銘柄C', 2021);
+        'map-cuvee-c', 'Map Wine C', '銘柄C', 2021),
+    ('ab110000-0000-4000-8000-000000000044', 'ab110000-0000-4000-8000-000000000031',
+        'ab110000-0000-4000-8000-000000000021', 'ab110000-0000-4000-8000-000000000011',
+        'map-cuvee-a', 'Map Wine A', '銘柄A', 2020);
 
 insert into public.wine_records (
     id, user_id, cuvee_id, wine_id, harvest_year, manual_wine_name, manual_producer_name, photo_path, stars, tasted_on
@@ -67,7 +72,10 @@ values
         4, '2026-05-05'),
     ('ab110000-0000-4000-8000-000000000056', 'ab110000-0000-4000-8000-000000000002',
         'ab110000-0000-4000-8000-000000000033', 'ab110000-0000-4000-8000-000000000043',
-        2021, null, null, 'ab110000-0000-4000-8000-000000000002/other.jpg', 5, '2026-05-06');
+        2021, null, null, 'ab110000-0000-4000-8000-000000000002/other.jpg', 5, '2026-05-06'),
+    ('ab110000-0000-4000-8000-000000000058', 'ab110000-0000-4000-8000-000000000001',
+        'ab110000-0000-4000-8000-000000000031', 'ab110000-0000-4000-8000-000000000044',
+        2020, null, null, 'ab110000-0000-4000-8000-000000000001/principal-only.jpg', 4, '2026-05-01');
 
 select ok(
     not (select prosecdef from pg_proc where oid = 'public.wine_map_progress()'::regprocedure),
@@ -77,15 +85,22 @@ select ok(
 set local role anon;
 select throws_ok($$select public.wine_map_progress()$$, '42501', null,
     'unauthenticated roles cannot get map progress');
+select throws_ok(
+    $$select * from public.wine_map_region_records('ab110000-0000-4000-8000-000000000012')$$,
+    '42501', null, 'unauthenticated roles cannot read subregion records'
+);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"sub":"ab110000-0000-4000-8000-000000000001","role":"authenticated"}';
 
 select is(
     public.wine_map_progress(),
-    '[{"code":"QY","name":"試験国A","record_count":3,"regions":[
-        {"id":"ab110000-0000-4000-8000-000000000011","name":"主要産地A","record_count":2},
+    '[{"code":"QY","name":"試験国A","record_count":4,"regions":[
+        {"id":"ab110000-0000-4000-8000-000000000011","name":"主要産地A","record_count":3},
         {"id":"ab110000-0000-4000-8000-000000000013","name":"主要産地B","record_count":1}
+    ],"subregions":[
+        {"id":"ab110000-0000-4000-8000-000000000015","parent_region_id":"ab110000-0000-4000-8000-000000000012","name":"村A","record_count":2},
+        {"id":"ab110000-0000-4000-8000-000000000012","parent_region_id":"ab110000-0000-4000-8000-000000000011","name":"細かい産地A","record_count":2}
     ]}]'::jsonb,
     'only the owner verified records color the map, and descendants roll up to their principal region'
 );
@@ -94,8 +109,35 @@ select results_eq(
     $$select id from public.wine_record_details
         where principal_region_id = 'ab110000-0000-4000-8000-000000000011'
         order by tasted_on desc, created_at desc, id desc$$,
+    $$values ('ab110000-0000-4000-8000-000000000052'::uuid), ('ab110000-0000-4000-8000-000000000058'::uuid),
+        ('ab110000-0000-4000-8000-000000000051'::uuid)$$,
+    'the principal region includes bottles classified only at the root and deeper bottles'
+);
+
+select results_eq(
+    $$select id from public.wine_map_region_records('ab110000-0000-4000-8000-000000000012')
+        order by tasted_on desc, created_at desc, id desc$$,
     $$values ('ab110000-0000-4000-8000-000000000052'::uuid), ('ab110000-0000-4000-8000-000000000051'::uuid)$$,
-    'the principal region opens the matching owner bottles in newest-first order'
+    'a subregion only returns bottles in its own branch, including nested villages'
+);
+
+select results_eq(
+    $$select id from public.wine_map_region_records('ab110000-0000-4000-8000-000000000015')
+        order by tasted_on desc, created_at desc, id desc offset 1 limit 1$$,
+    $$values ('ab110000-0000-4000-8000-000000000051'::uuid)$$,
+    'a leaf returns its matching record page'
+);
+
+select is(
+    (select count(*) from public.wine_map_region_records('ab110000-0000-4000-8000-000000000014')),
+    0::bigint,
+    'asking for another owner''s region reveals no records'
+);
+
+select is(
+    (select count(*) from public.wine_record_details where principal_region_id = 'ab110000-0000-4000-8000-000000000013'),
+    1::bigint,
+    'a principal region with no subregions still opens the matching records'
 );
 
 set local "request.jwt.claims" = '{"sub":"ab110000-0000-4000-8000-000000000002","role":"authenticated"}';
@@ -103,7 +145,7 @@ select is(
     public.wine_map_progress(),
     '[{"code":"QZ","name":"試験国B","record_count":1,"regions":[
         {"id":"ab110000-0000-4000-8000-000000000014","name":"主要産地C","record_count":1}
-    ]}]'::jsonb,
+    ],"subregions":[]}]'::jsonb,
     'the other owner only sees their own country and cannot inherit another visit'
 );
 
@@ -120,7 +162,7 @@ select is(
     public.wine_map_progress() -> 1,
     '{"code":"QZ","name":"試験国B","record_count":1,"regions":[
         {"id":"ab110000-0000-4000-8000-000000000014","name":"主要産地C","record_count":1}
-    ]}'::jsonb,
+    ],"subregions":[]}'::jsonb,
     'saving a verified bottle adds its country and principal region on the next read'
 );
 
