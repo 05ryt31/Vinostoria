@@ -296,6 +296,18 @@
         "slug": "hokkaido",
         "name": "Hokkaido",
         "name_ja": "北海道"
+      },
+      {
+        "country_code": "FR",
+        "slug": "rhone-valley",
+        "name": "Rhône Valley",
+        "name_ja": "ローヌ渓谷"
+      },
+      {
+        "country_code": "CL",
+        "slug": "aconcagua-valley",
+        "name": "Aconcagua Valley",
+        "name_ja": "アコンカグア・ヴァレー"
       }
     ],
     "grapes": [
@@ -488,6 +500,26 @@
         "slug": "kai-noir",
         "name": "Kai Noir",
         "name_ja": "甲斐ノワール"
+      },
+      {
+        "slug": "viognier",
+        "name": "Viognier",
+        "name_ja": "ヴィオニエ"
+      },
+      {
+        "slug": "marsanne",
+        "name": "Marsanne",
+        "name_ja": "マルサンヌ"
+      },
+      {
+        "slug": "arneis",
+        "name": "Arneis",
+        "name_ja": "アルネイス"
+      },
+      {
+        "slug": "zinfandel",
+        "name": "Zinfandel",
+        "name_ja": "ジンファンデル"
       }
     ]
   },
@@ -6268,6 +6300,2732 @@
           "fragments": [
             "グランポレール",
             "北斗メルロー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cote-rotie-brune-et-blonde",
+      "name": "Côte-Rôtie Brune & Blonde",
+      "nameJa": "コート・ロティ ブリュヌ・エ・ブロンド",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cote-rotie-brune-blonde-de-guigal/",
+        "title": "Côte-Rôtie Brune & Blonde",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côte Rôtie",
+            "Brune",
+            "Blonde"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cote-rotie-chateau-dampuis",
+      "name": "Côte-Rôtie Château d’Ampuis",
+      "nameJa": "コート・ロティ シャトー・ダンピュイ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cote-rotie-chateau-dampuis/",
+        "title": "Côte-Rôtie Château d’Ampuis",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côte Rôtie",
+            "Château d Ampuis"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cote-rotie-la-mouline",
+      "name": "Côte-Rôtie La Mouline",
+      "nameJa": "コート・ロティ ラ・ムーリーヌ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cote-rotie-la-mouline/",
+        "title": "Côte-Rôtie La Mouline",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côte Rôtie",
+            "La Mouline"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cote-rotie-la-turque",
+      "name": "Côte-Rôtie La Turque",
+      "nameJa": "コート・ロティ ラ・テュルク",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cote-rotie-la-turque/",
+        "title": "Côte-Rôtie La Turque",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côte Rôtie",
+            "La Turque"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cote-rotie-la-landonne",
+      "name": "Côte-Rôtie La Landonne",
+      "nameJa": "コート・ロティ ラ・ランドンヌ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cote-rotie-la-landonne/",
+        "title": "Côte-Rôtie La Landonne",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côte Rôtie",
+            "La Landonne"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "viognier",
+      "style": "white",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "condrieu-la-doriane",
+      "name": "Condrieu La Doriane",
+      "nameJa": "コンドリュー ラ・ドリアーヌ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/condrieu-la-doriane/",
+        "title": "Condrieu La Doriane",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Condrieu",
+            "La Doriane"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "viognier",
+      "style": "white",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "condrieu",
+      "name": "Condrieu",
+      "nameJa": "コンドリュー",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/condrieu/",
+        "title": "Condrieu",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Condrieu"
+          ],
+          "excludedFragments": [
+            "La Doriane",
+            "Luminescence"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "ermitage-ex-voto-rouge",
+      "name": "Ermitage Ex-Voto Rouge",
+      "nameJa": "エルミタージュ エクス・ヴォト ルージュ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/ermitage-ex-voto-red/",
+        "title": "Ermitage Ex-Voto Rouge",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Ermitage",
+            "Ex Voto",
+            "Rouge"
+          ]
+        },
+        {
+          "fragments": [
+            "Guigal",
+            "Ermitage",
+            "Ex Voto"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "marsanne",
+      "style": "white",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "ermitage-ex-voto-blanc",
+      "name": "Ermitage Ex-Voto Blanc",
+      "nameJa": "エルミタージュ エクス・ヴォト ブラン",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/ermitage-ex-voto-white/",
+        "title": "Ermitage Ex-Voto Blanc",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Ermitage",
+            "Ex Voto",
+            "Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Guigal",
+            "Ermitage",
+            "Ex Voto"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "saint-joseph-lieu-dit-rouge",
+      "name": "Saint-Joseph Lieu-Dit Rouge",
+      "nameJa": "サン・ジョセフ リュー・ディ ルージュ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/saint-joseph-lieu-dit-red/",
+        "title": "Saint-Joseph Lieu-Dit Rouge",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Saint Joseph",
+            "Lieu Dit",
+            "Rouge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "marsanne",
+      "style": "white",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "saint-joseph-lieu-dit-blanc",
+      "name": "Saint-Joseph Lieu-Dit Blanc",
+      "nameJa": "サン・ジョセフ リュー・ディ ブラン",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/saint-joseph-lieu-dit-white/",
+        "title": "Saint-Joseph Lieu-Dit Blanc",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Saint Joseph",
+            "Lieu Dit",
+            "Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "saint-joseph-vignes-de-lhospice",
+      "name": "Saint-Joseph Vignes de l’Hospice",
+      "nameJa": "サン・ジョセフ ヴィーニュ・ド・ロスピス",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/saint-joseph-vignes-de-lhospice/",
+        "title": "Saint-Joseph Vignes de l’Hospice",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Saint Joseph",
+            "Vignes de l Hospice"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "rhone-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "e-guigal",
+      "producer": "E. Guigal",
+      "producerJa": "E・ギガル",
+      "slug": "cotes-du-rhone-rouge",
+      "name": "Côtes du Rhône Rouge",
+      "nameJa": "コート・デュ・ローヌ ルージュ",
+      "source": {
+        "url": "https://www.guigal.com/en/wine/cotes-du-rhone-red/",
+        "title": "Côtes du Rhône Rouge",
+        "publisher": "E. Guigal"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Guigal",
+            "Côtes du Rhône",
+            "Rouge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "chateau-margaux",
+      "producer": "Château Margaux",
+      "producerJa": "シャトー・マルゴー",
+      "slug": "grand-vin",
+      "name": "Grand Vin",
+      "nameJa": "グラン・ヴァン",
+      "source": {
+        "url": "https://chateau-margaux.com/en/vins/grand-vin-du-chateau-margaux",
+        "title": "Grand Vin",
+        "publisher": "Château Margaux"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Margaux",
+            "Premier Grand Cru Classé"
+          ],
+          "excludedFragments": [
+            "Pavillon",
+            "Second Vin"
+          ]
+        },
+        {
+          "fragments": [
+            "Château Margaux",
+            "Grand Vin"
+          ],
+          "excludedFragments": [
+            "Pavillon",
+            "Second Vin"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "chateau-margaux",
+      "producer": "Château Margaux",
+      "producerJa": "シャトー・マルゴー",
+      "slug": "pavillon-rouge",
+      "name": "Pavillon Rouge",
+      "nameJa": "パヴィヨン・ルージュ",
+      "source": {
+        "url": "https://chateau-margaux.com/en/vins/pavillon-rouge-du-chateau-margaux",
+        "title": "Pavillon Rouge",
+        "publisher": "Château Margaux"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Margaux",
+            "Pavillon Rouge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "chateau-margaux",
+      "producer": "Château Margaux",
+      "producerJa": "シャトー・マルゴー",
+      "slug": "margaux",
+      "name": "Margaux du Château Margaux",
+      "nameJa": "マルゴー・デュ・シャトー・マルゴー",
+      "source": {
+        "url": "https://chateau-margaux.com/en/vins/margaux-du-chateau-margaux",
+        "title": "Margaux du Château Margaux",
+        "publisher": "Château Margaux"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Margaux",
+            "Margaux du Château Margaux"
+          ],
+          "excludedFragments": [
+            "Pavillon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "chateau-margaux",
+      "producer": "Château Margaux",
+      "producerJa": "シャトー・マルゴー",
+      "slug": "pavillon-blanc",
+      "name": "Pavillon Blanc",
+      "nameJa": "パヴィヨン・ブラン",
+      "source": {
+        "url": "https://chateau-margaux.com/en/vins/pavillon-blanc-du-chateau-margaux",
+        "title": "Pavillon Blanc",
+        "publisher": "Château Margaux"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Margaux",
+            "Pavillon Blanc"
+          ],
+          "excludedFragments": [
+            "Second Vin"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "chateau-margaux",
+      "producer": "Château Margaux",
+      "producerJa": "シャトー・マルゴー",
+      "slug": "pavillon-blanc-second-vin",
+      "name": "Pavillon Blanc Second Vin",
+      "nameJa": "パヴィヨン・ブラン セカン・ヴァン",
+      "source": {
+        "url": "https://chateau-margaux.com/en/vins/pavillon-blanc-second-vin",
+        "title": "Pavillon Blanc Second Vin",
+        "publisher": "Château Margaux"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Château Margaux",
+            "Pavillon Blanc",
+            "Second Vin"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "tignanello",
+      "name": "Tignanello",
+      "nameJa": "ティニャネロ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/tignanello-en/",
+        "title": "Tignanello",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Tignanello"
+          ],
+          "excludedFragments": [
+            "Solaia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "solaia",
+      "name": "Solaia",
+      "nameJa": "ソライア",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/solaia-en/",
+        "title": "Solaia",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Solaia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "badia-a-passignano",
+      "name": "Badia a Passignano Chianti Classico Gran Selezione",
+      "nameJa": "バディア・ア・パッシニャーノ キアンティ・クラッシコ グラン・セレツィオーネ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/badia-a-passignano-en/",
+        "title": "Badia a Passignano Chianti Classico Gran Selezione",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Badia a Passignano",
+            "Gran Selezione"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "guado-al-tasso",
+      "name": "Guado al Tasso Bolgheri Superiore",
+      "nameJa": "グアド・アル・タッソ ボルゲリ・スペリオーレ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/guado-al-tasso-en/",
+        "title": "Guado al Tasso Bolgheri Superiore",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Guado al Tasso",
+            "Bolgheri Superiore"
+          ],
+          "excludedFragments": [
+            "Il Bruciato"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "il-bruciato",
+      "name": "Il Bruciato",
+      "nameJa": "イル・ブルチャート",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/il-bruciato-en/",
+        "title": "Il Bruciato",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Il Bruciato"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "pian-delle-vigne-brunello",
+      "name": "Pian delle Vigne Brunello di Montalcino",
+      "nameJa": "ピアン・デッレ・ヴィーニェ ブルネッロ・ディ・モンタルチーノ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/pian-delle-vigne-brunello-en/",
+        "title": "Pian delle Vigne Brunello di Montalcino",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Pian delle Vigne",
+            "Brunello di Montalcino"
+          ],
+          "excludedFragments": [
+            "Riserva",
+            "Vignaferrovia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "pian-delle-vigne-rosso",
+      "name": "Pian delle Vigne Rosso di Montalcino",
+      "nameJa": "ピアン・デッレ・ヴィーニェ ロッソ・ディ・モンタルチーノ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/rosso-di-montalcino-en/",
+        "title": "Pian delle Vigne Rosso di Montalcino",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Pian delle Vigne",
+            "Rosso di Montalcino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "umbria",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "cervaro-della-sala",
+      "name": "Cervaro della Sala",
+      "nameJa": "チェルヴァロ・デッラ・サラ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/cervaro-della-sala-en/",
+        "title": "Cervaro della Sala",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Cervaro della Sala"
+          ]
+        },
+        {
+          "fragments": [
+            "Castello della Sala",
+            "Cervaro della Sala"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "umbria",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "マルケージ・アンティノリ",
+      "slug": "bramito-della-sala",
+      "name": "Bramìto della Sala",
+      "nameJa": "ブラミート・デッラ・サラ",
+      "source": {
+        "url": "https://www.antinori.it/en/vino/bramito-en/",
+        "title": "Bramìto della Sala",
+        "publisher": "Marchesi Antinori"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Antinori",
+            "Bramito della Sala"
+          ]
+        },
+        {
+          "fragments": [
+            "Castello della Sala",
+            "Bramito della Sala"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barolo-brunate",
+      "name": "Barolo Brunate",
+      "nameJa": "バローロ ブルナーテ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barolo-Brunate_ita.pdf",
+        "title": "Barolo Brunate",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barolo",
+            "Brunate"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barolo-cerequio",
+      "name": "Barolo Cerequio",
+      "nameJa": "バローロ チェレクイオ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barolo-Cerequio_ita.pdf",
+        "title": "Barolo Cerequio",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barolo",
+            "Cerequio"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barolo-lazzarito",
+      "name": "Barolo Lazzarito",
+      "nameJa": "バローロ ラッツァリート",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barolo-Lazzarito_ita.pdf",
+        "title": "Barolo Lazzarito",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barolo",
+            "Lazzarito"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barolo-ravera",
+      "name": "Barolo Ravera",
+      "nameJa": "バローロ ラヴェーラ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barolo-Ravera_ita.pdf",
+        "title": "Barolo Ravera",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barolo",
+            "Ravera"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barolo-rocche-di-castiglione",
+      "name": "Barolo Rocche di Castiglione",
+      "nameJa": "バローロ ロッケ・ディ・カスティリオーネ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barolo-Rocche-Castiglione_2020_ita.pdf",
+        "title": "Barolo Rocche di Castiglione",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barolo",
+            "Rocche di Castiglione"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "langhe-nebbiolo-perbacco",
+      "name": "Langhe Nebbiolo Perbacco",
+      "nameJa": "ランゲ ネッビオーロ ペルバッコ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Langhe-Nebbiolo-Perbacco_2021_ita.pdf",
+        "title": "Langhe Nebbiolo Perbacco",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Perbacco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "barbera",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barbera-dasti-la-crena",
+      "name": "Barbera d’Asti La Crena",
+      "nameJa": "バルベーラ・ダスティ ラ・クレナ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barbera-Asti-La-Crena_2022_ita.pdf",
+        "title": "Barbera d’Asti La Crena",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barbera",
+            "La Crena"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "barbera",
+      "style": "red",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "barbera-dalba-vigna-scarrone",
+      "name": "Barbera d’Alba Vigna Scarrone",
+      "nameJa": "バルベーラ・ダルバ ヴィーニャ・スカッローネ",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Barbera-Alba-Vigna-Scarrone_2022_ita.pdf",
+        "title": "Barbera d’Alba Vigna Scarrone",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Barbera",
+            "Vigna Scarrone"
+          ],
+          "excludedFragments": [
+            "Vecchia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "arneis",
+      "style": "white",
+      "producerSlug": "vietti",
+      "producer": "Vietti",
+      "producerJa": "ヴィエッティ",
+      "slug": "roero-arneis",
+      "name": "Roero Arneis",
+      "nameJa": "ロエロ アルネイス",
+      "source": {
+        "url": "https://wineclub.vietti.com/wp-content/uploads/2025/01/Roero-Arneis_ita.pdf",
+        "title": "Roero Arneis",
+        "publisher": "Vietti"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vietti",
+            "Roero Arneis"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "reserva",
+      "name": "Reserva",
+      "nameJa": "レセルバ",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/muga/",
+        "title": "Reserva",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Rioja",
+            "Reserva"
+          ],
+          "excludedFragments": [
+            "Selección",
+            "Prado Enea",
+            "Torre Muga",
+            "Gran Reserva",
+            "Flor de Muga"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "seleccion-especial",
+      "name": "Selección Especial",
+      "nameJa": "セレクシオン・エスペシアル",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/muga-seleccion-especial/",
+        "title": "Selección Especial",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Selección Especial"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "prado-enea-gran-reserva",
+      "name": "Prado Enea Gran Reserva",
+      "nameJa": "プラド・エネア グラン・レセルバ",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/prado-enea-gran-reserva/",
+        "title": "Prado Enea Gran Reserva",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Prado Enea",
+            "Gran Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "torre-muga",
+      "name": "Torre Muga",
+      "nameJa": "トーレ・ムガ",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/torre-muga/",
+        "title": "Torre Muga",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Torre Muga",
+            "Rioja"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "aro",
+      "name": "Aro",
+      "nameJa": "アロ",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/aro/",
+        "title": "Aro",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Aro",
+            "Rioja"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "blanco",
+      "name": "Blanco",
+      "nameJa": "ブランコ",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/muga-white/",
+        "title": "Blanco",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Blanco",
+            "Rioja"
+          ],
+          "excludedFragments": [
+            "Flor de Muga"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "grenache",
+      "style": "rose",
+      "producerSlug": "bodegas-muga",
+      "producer": "Bodegas Muga",
+      "producerJa": "ボデガス・ムガ",
+      "slug": "rosado",
+      "name": "Rosado",
+      "nameJa": "ロサード",
+      "source": {
+        "url": "https://www.bodegasmuga.com/en/muga-rosado/",
+        "title": "Rosado",
+        "publisher": "Bodegas Muga"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Muga",
+            "Rosado",
+            "Rioja"
+          ],
+          "excludedFragments": [
+            "Flor de Muga"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "la-rioja-alta",
+      "producer": "La Rioja Alta, S.A.",
+      "producerJa": "ラ・リオハ・アルタ",
+      "slug": "gran-reserva-890",
+      "name": "Gran Reserva 890",
+      "nameJa": "グラン・レセルバ 890",
+      "source": {
+        "url": "https://www.riojalta.com/vinos_rioja-alta/gran-reserva-890/",
+        "title": "Gran Reserva 890",
+        "publisher": "La Rioja Alta, S.A."
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Rioja Alta",
+            "Gran Reserva",
+            "890"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "la-rioja-alta",
+      "producer": "La Rioja Alta, S.A.",
+      "producerJa": "ラ・リオハ・アルタ",
+      "slug": "gran-reserva-904",
+      "name": "Gran Reserva 904",
+      "nameJa": "グラン・レセルバ 904",
+      "source": {
+        "url": "https://www.riojalta.com/vinos_rioja-alta/gran-reserva-904/",
+        "title": "Gran Reserva 904",
+        "publisher": "La Rioja Alta, S.A."
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Rioja Alta",
+            "Gran Reserva",
+            "904"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "la-rioja-alta",
+      "producer": "La Rioja Alta, S.A.",
+      "producerJa": "ラ・リオハ・アルタ",
+      "slug": "vina-arana-gran-reserva",
+      "name": "Viña Arana Gran Reserva",
+      "nameJa": "ビーニャ・アラナ グラン・レセルバ",
+      "source": {
+        "url": "https://www.riojalta.com/vinos_rioja-alta/vina-arana/",
+        "title": "Viña Arana Gran Reserva",
+        "publisher": "La Rioja Alta, S.A."
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Rioja Alta",
+            "Viña Arana",
+            "Gran Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "la-rioja-alta",
+      "producer": "La Rioja Alta, S.A.",
+      "producerJa": "ラ・リオハ・アルタ",
+      "slug": "vina-ardanza",
+      "name": "Viña Ardanza",
+      "nameJa": "ビーニャ・アルダンサ",
+      "source": {
+        "url": "https://www.riojalta.com/vinos_rioja-alta/vina-ardanza/",
+        "title": "Viña Ardanza",
+        "publisher": "La Rioja Alta, S.A."
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Rioja Alta",
+            "Viña Ardanza"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "la-rioja-alta",
+      "producer": "La Rioja Alta, S.A.",
+      "producerJa": "ラ・リオハ・アルタ",
+      "slug": "vina-alberdi",
+      "name": "Viña Alberdi",
+      "nameJa": "ビーニャ・アルベルディ",
+      "source": {
+        "url": "https://www.riojalta.com/vinos_rioja-alta/vina-alberdi/",
+        "title": "Viña Alberdi",
+        "publisher": "La Rioja Alta, S.A."
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Rioja Alta",
+            "Viña Alberdi"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-y-leon",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "vega-sicilia",
+      "producer": "Vega Sicilia",
+      "producerJa": "ベガ・シシリア",
+      "slug": "unico",
+      "name": "Único",
+      "nameJa": "ウニコ",
+      "source": {
+        "url": "https://www.temposvegasicilia.com/en/wine/234/unico",
+        "title": "Único",
+        "publisher": "Vega Sicilia"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vega Sicilia",
+            "Único"
+          ],
+          "excludedFragments": [
+            "Reserva Especial"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-y-leon",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "vega-sicilia",
+      "producer": "Vega Sicilia",
+      "producerJa": "ベガ・シシリア",
+      "slug": "valbuena-5",
+      "name": "Valbuena 5º",
+      "nameJa": "バルブエナ 5º",
+      "source": {
+        "url": "https://www.temposvegasicilia.com/en/wine/236/valbuena-5",
+        "title": "Valbuena 5º",
+        "publisher": "Vega Sicilia"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vega Sicilia",
+            "Valbuena"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-y-leon",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-pintia",
+      "producer": "Bodegas Pintia",
+      "producerJa": "ボデガス・ピンティア",
+      "slug": "pintia",
+      "name": "Pintia",
+      "nameJa": "ピンティア",
+      "source": {
+        "url": "https://www.temposvegasicilia.com/en/wine/233/pintia",
+        "title": "Pintia",
+        "publisher": "Bodegas Pintia"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pintia",
+            "Toro"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "cask-23-cabernet-sauvignon",
+      "name": "CASK 23 Cabernet Sauvignon",
+      "nameJa": "カスク23 カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/cask-23-cabernet-sauvignon",
+        "title": "CASK 23 Cabernet Sauvignon",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "Cask 23"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "slv-cabernet-sauvignon",
+      "name": "S.L.V. Cabernet Sauvignon",
+      "nameJa": "S.L.V. カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/slv-cabernet-sauvignon",
+        "title": "S.L.V. Cabernet Sauvignon",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "S L V",
+            "Cabernet Sauvignon"
+          ]
+        },
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "SLV",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "fay-cabernet-sauvignon",
+      "name": "FAY Cabernet Sauvignon",
+      "nameJa": "フェイ カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/fay-cabernet-sauvignon",
+        "title": "FAY Cabernet Sauvignon",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "Fay",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Hillside"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "artemis-cabernet-sauvignon",
+      "name": "ARTEMIS Cabernet Sauvignon",
+      "nameJa": "アルテミス カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/artemis-cabernet-sauvignon",
+        "title": "ARTEMIS Cabernet Sauvignon",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "Artemis",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "aveta-sauvignon-blanc",
+      "name": "AVETA Sauvignon Blanc",
+      "nameJa": "アヴィータ ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/aveta-sauvignon-blanc",
+        "title": "AVETA Sauvignon Blanc",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "Aveta",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "stags-leap-wine-cellars",
+      "producer": "Stag’s Leap Wine Cellars",
+      "producerJa": "スタッグス・リープ・ワイン・セラーズ",
+      "slug": "karia-chardonnay",
+      "name": "KARIA Chardonnay",
+      "nameJa": "カリア シャルドネ",
+      "source": {
+        "url": "https://www.stagsleapwinecellars.com/product/karia-chardonnay",
+        "title": "KARIA Chardonnay",
+        "publisher": "Stag’s Leap Wine Cellars"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stag s Leap Wine Cellars",
+            "Karia",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "monte-bello",
+      "name": "Monte Bello",
+      "nameJa": "モンテベロ",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2023-monte-bello/",
+        "title": "Monte Bello",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "Monte Bello"
+          ],
+          "excludedFragments": [
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "zinfandel",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "lytton-springs",
+      "name": "Lytton Springs",
+      "nameJa": "リットン・スプリングス",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2024-lytton-springs/",
+        "title": "Lytton Springs",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "Lytton Springs"
+          ],
+          "excludedFragments": [
+            "Petite Sirah",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "zinfandel",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "geyserville",
+      "name": "Geyserville",
+      "nameJa": "ガイザーヴィル",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2024-geyserville/",
+        "title": "Geyserville",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "Geyserville"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "zinfandel",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "pagani-ranch-zinfandel",
+      "name": "Pagani Ranch Zinfandel",
+      "nameJa": "パガニ・ランチ ジンファンデル",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2024-pagani-ranch-zinfandel/",
+        "title": "Pagani Ranch Zinfandel",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "Pagani Ranch",
+            "Zinfandel"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "zinfandel",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "east-bench-zinfandel",
+      "name": "East Bench Zinfandel",
+      "nameJa": "イースト・ベンチ ジンファンデル",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2024-east-bench-zinfandel/",
+        "title": "East Bench Zinfandel",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "East Bench",
+            "Zinfandel"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "zinfandel",
+      "style": "red",
+      "producerSlug": "ridge-vineyards",
+      "producer": "Ridge Vineyards",
+      "producerJa": "リッジ・ヴィンヤーズ",
+      "slug": "paso-robles-zinfandel",
+      "name": "Paso Robles Zinfandel",
+      "nameJa": "パソ・ロブレス ジンファンデル",
+      "source": {
+        "url": "https://www.ridgewine.com/wines/2024-paso-robles-zinfandel/",
+        "title": "Paso Robles Zinfandel",
+        "publisher": "Ridge Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Ridge",
+            "Paso Robles",
+            "Zinfandel"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "duckhorn-vineyards",
+      "producer": "Duckhorn Vineyards",
+      "producerJa": "ダックホーン・ヴィンヤーズ",
+      "slug": "napa-valley-merlot",
+      "name": "Napa Valley Merlot",
+      "nameJa": "ナパ・ヴァレー メルロー",
+      "source": {
+        "url": "https://www.duckhorn.com/products/2022-duckhorn-vineyards-napa-valley-merlot",
+        "title": "Napa Valley Merlot",
+        "publisher": "Duckhorn Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Duckhorn",
+            "Napa Valley",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Three Palms",
+            "Rector Creek",
+            "Stout Vineyard",
+            "Atlas Peak",
+            "Carneros"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "duckhorn-vineyards",
+      "producer": "Duckhorn Vineyards",
+      "producerJa": "ダックホーン・ヴィンヤーズ",
+      "slug": "three-palms-vineyard-napa-valley-merlot",
+      "name": "Three Palms Vineyard Napa Valley Merlot",
+      "nameJa": "スリー・パームス・ヴィンヤード ナパ・ヴァレー メルロー",
+      "source": {
+        "url": "https://www.duckhorn.com/products/2021-duckhorn-vineyards-napa-valley-merlot-three-palms-vineyard",
+        "title": "Three Palms Vineyard Napa Valley Merlot",
+        "publisher": "Duckhorn Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Duckhorn",
+            "Three Palms",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "duckhorn-vineyards",
+      "producer": "Duckhorn Vineyards",
+      "producerJa": "ダックホーン・ヴィンヤーズ",
+      "slug": "napa-valley-cabernet-sauvignon",
+      "name": "Napa Valley Cabernet Sauvignon",
+      "nameJa": "ナパ・ヴァレー カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.duckhorn.com/products/2022-duckhorn-vineyards-napa-valley-cabernet-sauvignon",
+        "title": "Napa Valley Cabernet Sauvignon",
+        "publisher": "Duckhorn Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Duckhorn",
+            "Napa Valley",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Three Palms",
+            "Rutherford",
+            "Rector Creek",
+            "Cork Tree",
+            "Monitor Ledge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "hill-of-grace-shiraz",
+      "name": "Hill of Grace Shiraz",
+      "nameJa": "ヒル・オブ・グレース シラーズ",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2022-hill-of-grace",
+        "title": "Hill of Grace Shiraz",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Hill of Grace",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "mount-edelstone-shiraz",
+      "name": "Mount Edelstone Shiraz",
+      "nameJa": "マウント・エーデルストーン シラーズ",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2022-mount-edelstone",
+        "title": "Mount Edelstone Shiraz",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Mount Edelstone",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "cyril-henschke-cabernet-sauvignon",
+      "name": "Cyril Henschke Cabernet Sauvignon",
+      "nameJa": "シリル・ヘンシュケ カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2022-cyril-henschke",
+        "title": "Cyril Henschke Cabernet Sauvignon",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Cyril Henschke",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "keyneton-euphonium",
+      "name": "Keyneton Euphonium",
+      "nameJa": "キーネトン・ユーフォニアム",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2023-keyneton-euphonium",
+        "title": "Keyneton Euphonium",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Keyneton",
+            "Euphonium"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "henrys-seven",
+      "name": "Henry’s Seven",
+      "nameJa": "ヘンリーズ・セヴン",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2024-henrys-seven",
+        "title": "Henry’s Seven",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Henry s Seven"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "julius-riesling",
+      "name": "Julius Riesling",
+      "nameJa": "ジュリアス リースリング",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2005-julius-mr",
+        "title": "Julius Riesling",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Julius",
+            "Riesling"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "croft-chardonnay",
+      "name": "Croft Chardonnay",
+      "nameJa": "クロフト シャルドネ",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2015-croft",
+        "title": "Croft Chardonnay",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Croft",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "henschke",
+      "producer": "Henschke",
+      "producerJa": "ヘンシュケ",
+      "slug": "giles-pinot-noir",
+      "name": "Giles Pinot Noir",
+      "nameJa": "ジャイルズ ピノ・ノワール",
+      "source": {
+        "url": "https://www.henschke.com.au/products/2024-giles",
+        "title": "Giles Pinot Noir",
+        "publisher": "Henschke"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henschke",
+            "Giles",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "penfolds",
+      "producer": "Penfolds",
+      "producerJa": "ペンフォールズ",
+      "slug": "grange",
+      "name": "Grange",
+      "nameJa": "グランジ",
+      "source": {
+        "url": "https://www.penfolds.com/en/wines/featured/grange-collection",
+        "title": "Grange",
+        "publisher": "Penfolds"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Penfolds",
+            "Grange"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "penfolds",
+      "producer": "Penfolds",
+      "producerJa": "ペンフォールズ",
+      "slug": "bin-389-cabernet-shiraz",
+      "name": "Bin 389 Cabernet Shiraz",
+      "nameJa": "ビン389 カベルネ・シラーズ",
+      "source": {
+        "url": "https://www.penfolds.com/en/wines/featured/bin-389-collection",
+        "title": "Bin 389 Cabernet Shiraz",
+        "publisher": "Penfolds"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Penfolds",
+            "Bin 389"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "marlborough",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "cloudy-bay",
+      "producer": "Cloudy Bay",
+      "producerJa": "クラウディー・ベイ",
+      "slug": "marlborough-sauvignon-blanc",
+      "name": "Marlborough Sauvignon Blanc",
+      "nameJa": "マールボロ ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.cloudybay.com/en-nz/product/sauvignon-blanc-2026",
+        "title": "Marlborough Sauvignon Blanc",
+        "publisher": "Cloudy Bay"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cloudy Bay",
+            "Marlborough",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Te Koko",
+            "Widows",
+            "Founders"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "marlborough",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "cloudy-bay",
+      "producer": "Cloudy Bay",
+      "producerJa": "クラウディー・ベイ",
+      "slug": "marlborough-chardonnay",
+      "name": "Marlborough Chardonnay",
+      "nameJa": "マールボロ シャルドネ",
+      "source": {
+        "url": "https://www.cloudybay.com/en-nz/product/chardonnay-2024",
+        "title": "Marlborough Chardonnay",
+        "publisher": "Cloudy Bay"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cloudy Bay",
+            "Marlborough",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Founders",
+            "Amphora",
+            "Mustang",
+            "Unoaked"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "marlborough",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "cloudy-bay",
+      "producer": "Cloudy Bay",
+      "producerJa": "クラウディー・ベイ",
+      "slug": "marlborough-pinot-noir",
+      "name": "Marlborough Pinot Noir",
+      "nameJa": "マールボロ ピノ・ノワール",
+      "source": {
+        "url": "https://www.cloudybay.com/en-nz/product/pinot-noir",
+        "title": "Marlborough Pinot Noir",
+        "publisher": "Cloudy Bay"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cloudy Bay",
+            "Marlborough",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Te Wahi",
+            "Founders",
+            "Northburn",
+            "Mustang"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "marlborough",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "cloudy-bay",
+      "producer": "Cloudy Bay",
+      "producerJa": "クラウディー・ベイ",
+      "slug": "te-koko",
+      "name": "Te Koko",
+      "nameJa": "テ・ココ",
+      "source": {
+        "url": "https://www.cloudybay.com/en-nz/product/te-koko-2024",
+        "title": "Te Koko",
+        "publisher": "Cloudy Bay"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cloudy Bay",
+            "Te Koko"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "cloudy-bay",
+      "producer": "Cloudy Bay",
+      "producerJa": "クラウディー・ベイ",
+      "slug": "te-wahi",
+      "name": "Te Wāhi",
+      "nameJa": "テ・ワヒ",
+      "source": {
+        "url": "https://www.cloudybay.com/en-nz/product/te-wahi-2022",
+        "title": "Te Wāhi",
+        "publisher": "Cloudy Bay"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cloudy Bay",
+            "Te Wahi"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "felton-road",
+      "producer": "Felton Road",
+      "producerJa": "フェルトン・ロード",
+      "slug": "cornish-point-pinot-noir",
+      "name": "Cornish Point Pinot Noir",
+      "nameJa": "コーニッシュ・ポイント ピノ・ノワール",
+      "source": {
+        "url": "https://feltonroad.com/wp-content/uploads/2023/08/2022-Felton-Road-Pinot-Noir-Cornish-Point.pdf",
+        "title": "Cornish Point Pinot Noir",
+        "publisher": "Felton Road"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Felton Road",
+            "Cornish Point",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "felton-road",
+      "producer": "Felton Road",
+      "producerJa": "フェルトン・ロード",
+      "slug": "block-3-pinot-noir",
+      "name": "Block 3 Pinot Noir",
+      "nameJa": "ブロック3 ピノ・ノワール",
+      "source": {
+        "url": "https://feltonroad.com/wp-content/uploads/2023/08/2022-Felton-Road-Pinot-Noir-Block-3.pdf",
+        "title": "Block 3 Pinot Noir",
+        "publisher": "Felton Road"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Felton Road",
+            "Block 3",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "nicolas-catena-zapata",
+      "name": "Nicolás Catena Zapata",
+      "nameJa": "ニコラス・カテナ・サパータ",
+      "source": {
+        "url": "https://catenazapata.com/nicolas-catena-zapata-2022/",
+        "title": "Nicolás Catena Zapata",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Nicolas Catena Zapata"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "malbec-argentino",
+      "name": "Malbec Argentino",
+      "nameJa": "マルベック・アルヘンティーノ",
+      "source": {
+        "url": "https://catenazapata.com/catena-zapata-malbec-argentino-2023/",
+        "title": "Malbec Argentino",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Malbec Argentino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "nicasia-vineyard-malbec",
+      "name": "Nicasia Vineyard Malbec",
+      "nameJa": "ニカシア・ヴィンヤード マルベック",
+      "source": {
+        "url": "https://catenazapata.com/catena-zapata-nicasia-vineyard-2022/",
+        "title": "Nicasia Vineyard Malbec",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Nicasia Vineyard",
+            "Malbec"
+          ],
+          "excludedFragments": [
+            "D V Catena"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "adrianna-mundus-bacillus-terrae-malbec",
+      "name": "Adrianna Vineyard Mundus Bacillus Terrae Malbec",
+      "nameJa": "アドリアンナ・ヴィンヤード ムンドゥス・バシルス・テラエ マルベック",
+      "source": {
+        "url": "https://catenazapata.com/mundus-bacillus-terrae-2022/",
+        "title": "Adrianna Vineyard Mundus Bacillus Terrae Malbec",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "Mundus Bacillus Terrae"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "adrianna-fortuna-terrae-malbec",
+      "name": "Adrianna Vineyard Fortuna Terrae Malbec",
+      "nameJa": "アドリアンナ・ヴィンヤード フォルトゥーナ・テラエ マルベック",
+      "source": {
+        "url": "https://catenazapata.com/fortuna-terrae-2022/",
+        "title": "Adrianna Vineyard Fortuna Terrae Malbec",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "Fortuna Terrae"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "adrianna-river-malbec",
+      "name": "Adrianna Vineyard River Malbec",
+      "nameJa": "アドリアンナ・ヴィンヤード リヴァー マルベック",
+      "source": {
+        "url": "https://catenazapata.com/river-2022/",
+        "title": "Adrianna Vineyard River Malbec",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "River",
+            "Malbec"
+          ]
+        },
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "River Stones",
+            "Malbec"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "adrianna-white-bones-chardonnay",
+      "name": "Adrianna Vineyard White Bones Chardonnay",
+      "nameJa": "アドリアンナ・ヴィンヤード ホワイト・ボーンズ シャルドネ",
+      "source": {
+        "url": "https://catenazapata.com/white-bones-2023/",
+        "title": "Adrianna Vineyard White Bones Chardonnay",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "White Bones"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "adrianna-white-stones-chardonnay",
+      "name": "Adrianna Vineyard White Stones Chardonnay",
+      "nameJa": "アドリアンナ・ヴィンヤード ホワイト・ストーンズ シャルドネ",
+      "source": {
+        "url": "https://catenazapata.com/white-stones-2023/",
+        "title": "Adrianna Vineyard White Stones Chardonnay",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Adrianna Vineyard",
+            "White Stones"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "catena-alta-malbec",
+      "name": "Catena Alta Malbec",
+      "nameJa": "カテナ・アルタ マルベック",
+      "source": {
+        "url": "https://catenazapata.com/wp-content/uploads/downloads/current-wines-in-the-market-2023.pdf#page=5",
+        "title": "Catena Alta Malbec",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Catena Alta",
+            "Malbec"
+          ]
+        },
+        {
+          "fragments": [
+            "Catena Alta",
+            "Historic Rows",
+            "Malbec"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "mendoza",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "catena-zapata",
+      "producer": "Catena Zapata",
+      "producerJa": "カテナ・サパータ",
+      "slug": "catena-alta-chardonnay",
+      "name": "Catena Alta Chardonnay",
+      "nameJa": "カテナ・アルタ シャルドネ",
+      "source": {
+        "url": "https://catenazapata.com/catena-alta-chardonnay-2024/",
+        "title": "Catena Alta Chardonnay",
+        "publisher": "Catena Zapata"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Catena Zapata",
+            "Catena Alta",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "maipo-valley",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-almaviva",
+      "producer": "Viña Almaviva",
+      "producerJa": "ヴィーニャ・アルマヴィーヴァ",
+      "slug": "almaviva",
+      "name": "Almaviva",
+      "nameJa": "アルマヴィーヴァ",
+      "source": {
+        "url": "https://www.almavivawinery.com/the-wine",
+        "title": "Almaviva",
+        "publisher": "Viña Almaviva"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Almaviva",
+            "Puente Alto"
+          ],
+          "excludedFragments": [
+            "Epu"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-valley",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "don-maximiano-founders-reserve",
+      "name": "Don Maximiano Founder’s Reserve",
+      "nameJa": "ドン・マキシミアーノ ファウンダーズ・リザーヴ",
+      "source": {
+        "url": "https://www.errazuriz.com/wines/icono/don-maximiano/2021",
+        "title": "Don Maximiano Founder’s Reserve",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "Don Maximiano",
+            "Founder s Reserve"
+          ],
+          "excludedFragments": [
+            "Villa"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-valley",
+      "grape": "carmenere",
+      "style": "red",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "kai",
+      "name": "KAI",
+      "nameJa": "カイ",
+      "source": {
+        "url": "https://www.errazuriz.com/en/wines/icono/icono-carmenere/2021",
+        "title": "KAI",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "Kai",
+            "Aconcagua"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-valley",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "la-cumbre",
+      "name": "La Cumbre",
+      "nameJa": "ラ・クンブレ",
+      "source": {
+        "url": "https://www.errazuriz.com/en/wines/icono/icono-syrah/2021",
+        "title": "La Cumbre",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "La Cumbre"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-costa",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "las-pizarras-chardonnay",
+      "name": "Las Pizarras Chardonnay",
+      "nameJa": "ラス・ピサラス シャルドネ",
+      "source": {
+        "url": "https://www.errazuriz.com/en/wines/pizarras/pizarras-chardonnay/2023",
+        "title": "Las Pizarras Chardonnay",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "Las Pizarras",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-costa",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "las-pizarras-pinot-noir",
+      "name": "Las Pizarras Pinot Noir",
+      "nameJa": "ラス・ピサラス ピノ・ノワール",
+      "source": {
+        "url": "https://www.errazuriz.com/en/wines/pizarras/pizarras-pinot-noir/2023",
+        "title": "Las Pizarras Pinot Noir",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "Las Pizarras",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-costa",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "vina-errazuriz",
+      "producer": "Viña Errázuriz",
+      "producerJa": "ヴィーニャ・エラスリス",
+      "slug": "las-pizarras-syrah",
+      "name": "Las Pizarras Syrah",
+      "nameJa": "ラス・ピサラス シラー",
+      "source": {
+        "url": "https://www.errazuriz.com/en/wines/pizarras/pizarras-syrah/2023",
+        "title": "Las Pizarras Syrah",
+        "publisher": "Viña Errázuriz"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Errázuriz",
+            "Las Pizarras",
+            "Syrah"
           ]
         }
       ]
