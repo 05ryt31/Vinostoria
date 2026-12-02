@@ -103,20 +103,30 @@ struct WineWorldAtlas: View {
 struct WineMapPin: View {
     let name: String
     let id: UUID
+    var drawsDot = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(name)
-                .font(.subheadline.weight(.semibold))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Brand.ivory)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 5)
-                .background(Brand.burgundy, in: .capsule)
-                .overlay { Capsule().strokeBorder(Brand.gold.opacity(0.8)) }
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
+            HStack(spacing: 6) {
+                if drawsDot {
+                    Circle()
+                        .fill(Brand.gold)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
+                }
+                Text(name)
+                    .font((drawsDot ? Font.caption : .subheadline).weight(.semibold))
+                    .multilineTextAlignment(drawsDot ? .leading : .center)
+                    .foregroundStyle(Brand.ivory)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, drawsDot ? 8 : 12)
+            .padding(.vertical, 5)
+            .background(Brand.burgundy, in: .capsule)
+            .overlay { Capsule().strokeBorder(Brand.gold.opacity(drawsDot ? 0.45 : 0.8)) }
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
