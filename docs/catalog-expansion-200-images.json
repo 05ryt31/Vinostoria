@@ -1,0 +1,1006 @@
+{
+  "bucket": "catalog-image-drafts",
+  "pathPrefix": "catalog-200-v1/",
+  "files": [
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "ardeche-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_ArdecheChardonnay.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/ardeche-chardonnay.png",
+      "sha256": "681194d1254e29f3ff271a74fa2ae0cac6b7e608d7771333ba537c32931114b9",
+      "width": 132,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "grand-ardeche-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_GrandArdecheChardonnay.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/grand-ardeche-chardonnay.png",
+      "sha256": "2e7e38d0785f7556bf0a0ad6cdc9bf1df44c1875dff37a75c6a2a8bd280fd61f",
+      "width": 130,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "valmoissine-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_ValmoissinePinotNoir.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/valmoissine-pinot-noir.png",
+      "sha256": "7d56f4d2cead96491c5ed5628605da8afeb0e806f1b3c5f6d4378453af4b0843",
+      "width": 126,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "bourgogne-cuvee-latour-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_BourgogneCuveeLatourBlanc.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/bourgogne-cuvee-latour-blanc.png",
+      "sha256": "a798cea3131c683e866ce0d77ba65a36ca51f19c72e41c7fe59ab7d83b94c063",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "bourgogne-cuvee-latour-rouge",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_BourgogneCuveeLatourRouge.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/bourgogne-cuvee-latour-rouge.png",
+      "sha256": "811f123e380338eb95bf1c0efcf0576dc95338eca5d9c1ea4e340211fd3b8848",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "chablis-la-chanfleure",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_ChablisLaChanfleure.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/chablis-la-chanfleure.png",
+      "sha256": "2e24758f4af71ff14e9073f8986850d2f75f10743d9164afec3334a0b4ff5fa8",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "louis-latour",
+      "cuveeSlug": "macon-villages-chameroy",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/louis_latour/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LouisLatour_MaconVillagesChameroy.jpg",
+      "objectPath": "catalog-200-v1/louis-latour/macon-villages-chameroy.png",
+      "sha256": "40434de030cfc0f4b96439041290ec3734886089cc7007fd2c290b07be758f13",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "pascal-jolivet",
+      "cuveeSlug": "attitude-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_PascalJolivet_PascalJolivet_SauvignonBlancAttitude.jpg",
+      "objectPath": "catalog-200-v1/pascal-jolivet/attitude-sauvignon-blanc.png",
+      "sha256": "d2e254b30380e180c9ab42a39ef76e27cbc9ee292d26a78bff30a3e279c4f59a",
+      "width": 117,
+      "height": 392
+    },
+    {
+      "producerSlug": "pascal-jolivet",
+      "cuveeSlug": "attitude-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_PascalJolivet_PascalJolivet_PinotNoirAttitude.jpg",
+      "objectPath": "catalog-200-v1/pascal-jolivet/attitude-pinot-noir.png",
+      "sha256": "9d94195bb32c5ce2734ccfe59c2cd6f778e901240d9debc08036dc2addd41520",
+      "width": 116,
+      "height": 391
+    },
+    {
+      "producerSlug": "pascal-jolivet",
+      "cuveeSlug": "blanc-fume",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_PascalJolivet_BlancFume.jpg",
+      "objectPath": "catalog-200-v1/pascal-jolivet/blanc-fume.png",
+      "sha256": "d6bde90cf4883e1c1d5d349a2ab657bfb5876dddce78a8684c6dc704855a3f88",
+      "width": 117,
+      "height": 392
+    },
+    {
+      "producerSlug": "pascal-jolivet",
+      "cuveeSlug": "sancerre",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_PascalJolivet_Sancerrejpg.jpg",
+      "objectPath": "catalog-200-v1/pascal-jolivet/sancerre.png",
+      "sha256": "6c5a007dc150ed6d71293e19364f1e48b66288b3ed83cff14d6b59ff05fbb128",
+      "width": 117,
+      "height": 392
+    },
+    {
+      "producerSlug": "pascal-jolivet",
+      "cuveeSlug": "pouilly-fume-les-terres-blanches",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_PascalJolivet_PouillyFumeLesTerresBlanches.jpg",
+      "objectPath": "catalog-200-v1/pascal-jolivet/pouilly-fume-les-terres-blanches.png",
+      "sha256": "00242f722a5a4bfcb1e0e63e5509dbcf85273907ba2c516f7ffd2606c94a11f3",
+      "width": 115,
+      "height": 390
+    },
+    {
+      "producerSlug": "gerard-bertrand",
+      "cuveeSlug": "domaine-de-villemajou-rouge",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/gerard_bertrand/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GerardBertrand_DomaineDeVillemajouRouge.jpg",
+      "objectPath": "catalog-200-v1/gerard-bertrand/domaine-de-villemajou-rouge.png",
+      "sha256": "a925f5ccb0a5364019d6cc730ee15f4210283bc2a412a1379370e2e7c02d0735",
+      "width": 99,
+      "height": 391
+    },
+    {
+      "producerSlug": "gerard-bertrand",
+      "cuveeSlug": "domaine-de-villemajou-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/gerard_bertrand/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GerardBertrand_GerardBertrand_DomaineDeVillemajouBlanc.jpg",
+      "objectPath": "catalog-200-v1/gerard-bertrand/domaine-de-villemajou-blanc.png",
+      "sha256": "b25f61d2c446173f9d1b061ee96c54c46c2d009a5349882a159765a0035218b4",
+      "width": 108,
+      "height": 381
+    },
+    {
+      "producerSlug": "clarence-dillon",
+      "cuveeSlug": "clarendelle-rouge",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_ClarenceDillon_ClarenceDillon_ClarendelleRouge.jpg",
+      "objectPath": "catalog-200-v1/clarence-dillon/clarendelle-rouge.png",
+      "sha256": "0cbcd10844bb81329e4a329a109002b32a3ce0f907f002c60bf5e5fc455ffb6a",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "clarence-dillon",
+      "cuveeSlug": "clarendelle-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_ClarenceDillon_ClarenceDillon_ClarendelleBlanc.jpg",
+      "objectPath": "catalog-200-v1/clarence-dillon/clarendelle-blanc.png",
+      "sha256": "a9c061105e1c8d687c96034c9b4d8345149d70b231616365ac409ac391e67901",
+      "width": 100,
+      "height": 389
+    },
+    {
+      "producerSlug": "clarence-dillon",
+      "cuveeSlug": "clarendelle-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_ClarenceDillon_ClarendelleRose.jpg",
+      "objectPath": "catalog-200-v1/clarence-dillon/clarendelle-rose.png",
+      "sha256": "ec52012ef8d942c7fbfe7e93a9c7e674e59f0e59150bff723a698c1bcbdaafca",
+      "width": 100,
+      "height": 391
+    },
+    {
+      "producerSlug": "marques-de-murrieta",
+      "cuveeSlug": "marques-de-murrieta-reserva",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_MarquesDeMurrieta_MarquesDeMurrieta_MarquesDeMurrietaReserva.jpg",
+      "objectPath": "catalog-200-v1/marques-de-murrieta/marques-de-murrieta-reserva.png",
+      "sha256": "01680ca8b812df3b6072c1b9d79eefe1771e7626092714045717a4fba3054a1d",
+      "width": 103,
+      "height": 392
+    },
+    {
+      "producerSlug": "marques-de-murrieta",
+      "cuveeSlug": "marques-de-murrieta-gran-reserva",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_MarquesDeMurrieta_MarquesDeMurrieta_MarquesDeMurrietaGranReserva.jpg",
+      "objectPath": "catalog-200-v1/marques-de-murrieta/marques-de-murrieta-gran-reserva.png",
+      "sha256": "3ece4bd2ec492ba2a3318729365b05c4674c302355bbd1a05d4a3e2300a0b7f1",
+      "width": 105,
+      "height": 391
+    },
+    {
+      "producerSlug": "marques-de-murrieta",
+      "cuveeSlug": "capellania-blanco-reserva",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_MarquesDeMurrieta_MarquesDeMurrieta_CapellaniaBlancoReserva.jpg",
+      "objectPath": "catalog-200-v1/marques-de-murrieta/capellania-blanco-reserva.png",
+      "sha256": "28537f37f55e4b8800579297e0a75cb9a4874f6af2da513133edace88b73c5e2",
+      "width": 117,
+      "height": 391
+    },
+    {
+      "producerSlug": "marchesi-antinori",
+      "cuveeSlug": "villa-antinori-rosso",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_VillaAntinori_VillaAntinoriRosso_02.jpg",
+      "objectPath": "catalog-200-v1/marchesi-antinori/villa-antinori-rosso.png",
+      "sha256": "def1b22f4d5c365095288d08e70f1f503dec2ee292b899a43384118e95133c32",
+      "width": 104,
+      "height": 384
+    },
+    {
+      "producerSlug": "marchesi-antinori",
+      "cuveeSlug": "villa-antinori-bianco",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_VillaAntinori_VillaAntinoriBianco_02.jpg",
+      "objectPath": "catalog-200-v1/marchesi-antinori/villa-antinori-bianco.png",
+      "sha256": "7aff11d36fa1a240bd5420b1a40a57401c92c459be55ffffd43a61bc72bb492e",
+      "width": 100,
+      "height": 382
+    },
+    {
+      "producerSlug": "marchesi-antinori",
+      "cuveeSlug": "villa-antinori-chianti-classico-riserva",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_VillaAntinori_VillaAntinoriChiantiClassicoRiserva.jpg",
+      "objectPath": "catalog-200-v1/marchesi-antinori/villa-antinori-chianti-classico-riserva.png",
+      "sha256": "ab69c48414208fb8426ea7522b7a7bf5bc1830573e77489b3ed726dd15ef5a85",
+      "width": 106,
+      "height": 388
+    },
+    {
+      "producerSlug": "marchesi-antinori",
+      "cuveeSlug": "peppoli-chianti-classico",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/chianti_classico/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_ChiantiClassico_PeppoliChiantiClassico.jpg",
+      "objectPath": "catalog-200-v1/marchesi-antinori/peppoli-chianti-classico.png",
+      "sha256": "2d4541368b3f7876de9c5b6a2861f3c756f215fe2744ccd814b87e5d1f37216d",
+      "width": 105,
+      "height": 390
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-rosso",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_SantaCristina_SantaCristinaRosso_02.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-rosso.png",
+      "sha256": "5a3213d3b7f4af991e4ab2f14aec8f4aa5246de0137cd521b8efdb10c3e92c7a",
+      "width": 106,
+      "height": 390
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-bianco",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_SantaCristina_SantaCristinaBianco.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-bianco.png",
+      "sha256": "58fc2d38ea54e2245e3b7ce31b782cf8e9c34c826140a981d28ab12a4662896f",
+      "width": 105,
+      "height": 378
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-pinot-grigio",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_SantaCristina_SantaCristinaPinotGrigioScrew_02.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-pinot-grigio.png",
+      "sha256": "f2232702d73a02a1e7d9e7feb48ddeefc60efc483f3faff9a04e2a7a46d48da6",
+      "width": 104,
+      "height": 385
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-chianti-superiore",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_SantaCristina_SantaCristinaChiantiSuperiore_02.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-chianti-superiore.png",
+      "sha256": "f8b76449c56311fb445e89a65898f8cfb801913c1c7a454021c005e5989b5b0c",
+      "width": 105,
+      "height": 390
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-giardino-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/SantaCristina_SantaCristinaGiardinoRose.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-giardino-rose.png",
+      "sha256": "c8f2418595eb63c6ca353167993a44356de43edb27a28a245022e73a73d916a5",
+      "width": 114,
+      "height": 392
+    },
+    {
+      "producerSlug": "santa-cristina",
+      "cuveeSlug": "santa-cristina-vermentino",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Antinori_SantaCristinaVermentino.jpg",
+      "objectPath": "catalog-200-v1/santa-cristina/santa-cristina-vermentino.png",
+      "sha256": "17831c65bc6154bc42ecf81021df2f574c4ea368112ec3c376090207bbce2d02",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "jermann",
+      "cuveeSlug": "chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/jermann/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Jermann_Jermann_Chardonnay.jpg",
+      "objectPath": "catalog-200-v1/jermann/chardonnay.png",
+      "sha256": "a1f1c0830b4066fc7dbd457c6e0454748a25ec533ca5c56018e59281e3236efe",
+      "width": 115,
+      "height": 386
+    },
+    {
+      "producerSlug": "jermann",
+      "cuveeSlug": "pinot-grigio",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/jermann/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Jermann_Jermann_PinotGrigio.jpg",
+      "objectPath": "catalog-200-v1/jermann/pinot-grigio.png",
+      "sha256": "8e540f5f3bd403f443533c2628801aafd010071ade7cde2ad0631ebd7089da9d",
+      "width": 116,
+      "height": 385
+    },
+    {
+      "producerSlug": "jermann",
+      "cuveeSlug": "sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/jermann/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Jermann_Jermann_Sauvignon.jpg",
+      "objectPath": "catalog-200-v1/jermann/sauvignon.png",
+      "sha256": "c3d3f3910a47c38a1d05e4cd92479206db62a88f581c7769ffa8327fa3017b24",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "jermann",
+      "cuveeSlug": "vinnae",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/jermann/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Jermann_Jermann_Vinnae.jpg",
+      "objectPath": "catalog-200-v1/jermann/vinnae.png",
+      "sha256": "2604a7db646d0c1013c97bdd2b00438685ce1f29098b14b00930f448a7354fb7",
+      "width": 116,
+      "height": 391
+    },
+    {
+      "producerSlug": "jermann",
+      "cuveeSlug": "afix-riesling",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/jermann/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Jermann_Jermann_AfixRiesling.jpg",
+      "objectPath": "catalog-200-v1/jermann/afix-riesling.png",
+      "sha256": "8d6baa1b4d592f74c8ed48cabc493ed4f8fe67c700058ce741dde267a22444a4",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "prunotto",
+      "cuveeSlug": "barbera-dalba",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/prunotto/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Prunotto_BarberaDAlba.jpg",
+      "objectPath": "catalog-200-v1/prunotto/barbera-dalba.png",
+      "sha256": "68b894d53916224dc6ae66f6266291b08e276d7917d7e55fab88c9088d04d076",
+      "width": 111,
+      "height": 392
+    },
+    {
+      "producerSlug": "prunotto",
+      "cuveeSlug": "langhe-nebbiolo-occhetti",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/prunotto/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Prunotto_LangheNebbioloOcchetti.jpg",
+      "objectPath": "catalog-200-v1/prunotto/langhe-nebbiolo-occhetti.png",
+      "sha256": "4680747f04d1cf3c2a669a2b44138a45aa5e133205ff4b8a7aff87d1919306bf",
+      "width": 107,
+      "height": 385
+    },
+    {
+      "producerSlug": "pietradolce",
+      "cuveeSlug": "pietradolce-etna-rosso",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/pietradolce/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pietradolce_Etna_Rosso.jpg",
+      "objectPath": "catalog-200-v1/pietradolce/pietradolce-etna-rosso.png",
+      "sha256": "9d41ecb1c3eb18f2da3d07800324802d9575b0146ae13681234581409036a27a",
+      "width": 118,
+      "height": 392
+    },
+    {
+      "producerSlug": "pietradolce",
+      "cuveeSlug": "pietradolce-etna-bianco",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/pietradolce/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/9a81e70dbaa8665e1066a4fbec5d405ac6ddd387.jpg",
+      "objectPath": "catalog-200-v1/pietradolce/pietradolce-etna-bianco.png",
+      "sha256": "8ae4f0e6d4d2d076b4d0c646079fd40c4bffa0c49ac7c4e54ef8e1874644c0bd",
+      "width": 122,
+      "height": 392
+    },
+    {
+      "producerSlug": "pietradolce",
+      "cuveeSlug": "pietradolce-etna-rosato",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/pietradolce/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pietradolce_Etna_Rosato.jpg",
+      "objectPath": "catalog-200-v1/pietradolce/pietradolce-etna-rosato.png",
+      "sha256": "65cd84e064b7c00d13912f0f3c908ae33eeb45051c7d687d16c1e25a0d451683",
+      "width": 121,
+      "height": 392
+    },
+    {
+      "producerSlug": "kendall-jackson",
+      "cuveeSlug": "vintners-reserve-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_KendallJackson_VintnersReserve_VintnersReserveCabernetSauvignonjpg.jpg",
+      "objectPath": "catalog-200-v1/kendall-jackson/vintners-reserve-cabernet-sauvignon.png",
+      "sha256": "30320a353e686826ae3fd6d0255ee49a05dceb311b07da9f78d0c860cd457386",
+      "width": 103,
+      "height": 392
+    },
+    {
+      "producerSlug": "kendall-jackson",
+      "cuveeSlug": "vintners-reserve-zinfandel",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_KendallJackson_Vintner%27sReserve_VintnersReserveZinfandel.jpg",
+      "objectPath": "catalog-200-v1/kendall-jackson/vintners-reserve-zinfandel.png",
+      "sha256": "b571a24d7447b2e58680db341f7b4e1748348aab091fe2fd55a9511cad385197",
+      "width": 103,
+      "height": 392
+    },
+    {
+      "producerSlug": "kendall-jackson",
+      "cuveeSlug": "vintners-reserve-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_KendallJackson_Vintner%27sReserve_VintnersReserve_SauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/kendall-jackson/vintners-reserve-sauvignon-blanc.png",
+      "sha256": "99c514c9f749f3bf72e25a2653ee7637246effccbcbc3e309c905b54d0876dfb",
+      "width": 104,
+      "height": 392
+    },
+    {
+      "producerSlug": "kendall-jackson",
+      "cuveeSlug": "grand-reserve-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_KendallJackson_VintnersReserve_GrandReserveCabernetSauvignon_02.jpg",
+      "objectPath": "catalog-200-v1/kendall-jackson/grand-reserve-cabernet-sauvignon.png",
+      "sha256": "97ca5194916f4634822f07b378243c66cddd0fe7e23a55f0623d7330d166f9bb",
+      "width": 111,
+      "height": 382
+    },
+    {
+      "producerSlug": "kendall-jackson",
+      "cuveeSlug": "grand-reserve-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_KendallJackson_VintnersReserve_GrandReserveChardonnay.jpg",
+      "objectPath": "catalog-200-v1/kendall-jackson/grand-reserve-chardonnay.png",
+      "sha256": "b821d8000ef2bf89bb61cfdf22050afc18a3643755706393786c6c2d8e361b89",
+      "width": 125,
+      "height": 392
+    },
+    {
+      "producerSlug": "la-crema",
+      "cuveeSlug": "monterey-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/la_crema/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_KendallJackson_LaCrema_MontereyPinotNoir_03.jpg",
+      "objectPath": "catalog-200-v1/la-crema/monterey-pinot-noir.png",
+      "sha256": "d95157835343e5aea547581775b67eb8f81e9004a278e0f1df87c71300c1f3e7",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "la-crema",
+      "cuveeSlug": "monterey-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/la_crema/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_La-_Crema_Montrey_Chardonnay.jpg",
+      "objectPath": "catalog-200-v1/la-crema/monterey-chardonnay.png",
+      "sha256": "09d52024c6e2060813b1cbde4e1799ba0902279b91941a7a5b4452ad3a98db8b",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "la-crema",
+      "cuveeSlug": "sonoma-coast-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/la_crema/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LaCrema_PinotNoirSonoma.jpg",
+      "objectPath": "catalog-200-v1/la-crema/sonoma-coast-pinot-noir.png",
+      "sha256": "036257d527ebca97c0ead9c76932dfead87441f1346fa4f4b8d7af0b78840b2e",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "la-crema",
+      "cuveeSlug": "sonoma-coast-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/la_crema/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LaCrema_ChardonnaySonoma.jpg",
+      "objectPath": "catalog-200-v1/la-crema/sonoma-coast-chardonnay.png",
+      "sha256": "5bf2b64982e250d4c46d3747f51f26400c0220ac4e485a5a0f0bd1e1c0a1131d",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "black-stallion-estate-winery",
+      "cuveeSlug": "heritage-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/black_stallion_estate_winery/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Black_Stallion_Estate_Winery_Heritage_Cabernet_Sauvignon.jpg",
+      "objectPath": "catalog-200-v1/black-stallion-estate-winery/heritage-cabernet-sauvignon.png",
+      "sha256": "a03ce06506ddaf3b054b12dfc6c8034328463df61dda8c12550ddcb0268c9b5d",
+      "width": 111,
+      "height": 392
+    },
+    {
+      "producerSlug": "black-stallion-estate-winery",
+      "cuveeSlug": "heritage-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/america/black_stallion_estate_winery/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Black_Stallion_Estate_Winery_Heritage_Chardonnay.jpg",
+      "objectPath": "catalog-200-v1/black-stallion-estate-winery/heritage-chardonnay.png",
+      "sha256": "a4ef403053b375742cb220fbdb46434836ffb84bbefad06618866b2a60f21bd8",
+      "width": 126,
+      "height": 392
+    },
+    {
+      "producerSlug": "overstone",
+      "cuveeSlug": "merlot",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/overstone/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Overstone_Overstone_Merlot.jpg",
+      "objectPath": "catalog-200-v1/overstone/merlot.png",
+      "sha256": "289bb2866bfe2daaf292da578ff35a5bf1e051fd8ff28291d25cce4790e8dabb",
+      "width": 106,
+      "height": 392
+    },
+    {
+      "producerSlug": "overstone",
+      "cuveeSlug": "sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/overstone/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Orver_Stone_Sauvignon_Blanc.jpg",
+      "objectPath": "catalog-200-v1/overstone/sauvignon-blanc.png",
+      "sha256": "caec2ae532af4e8ac1cbd815b007a2f3ceaec221cb65ad7bf725748e537de745",
+      "width": 114,
+      "height": 390
+    },
+    {
+      "producerSlug": "sileni-estates",
+      "cuveeSlug": "grand-reserve-plateau-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SileniEstates_GrandReserve_GrandReservePlateauPinotNoir.jpg",
+      "objectPath": "catalog-200-v1/sileni-estates/grand-reserve-plateau-pinot-noir.png",
+      "sha256": "9a989822d4890a6d2e11d9deb50cb4b3d57a4919905148882e699b3032a7c67d",
+      "width": 108,
+      "height": 345
+    },
+    {
+      "producerSlug": "sileni-estates",
+      "cuveeSlug": "grand-reserve-triangle-merlot",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SileniEstates_GrandReserve_GrandReserveTriangleMerlot.jpg",
+      "objectPath": "catalog-200-v1/sileni-estates/grand-reserve-triangle-merlot.png",
+      "sha256": "9e52544b417a931cc13396afa88cccc484c40e0015750a2294ee16c968389076",
+      "width": 96,
+      "height": 352
+    },
+    {
+      "producerSlug": "sileni-estates",
+      "cuveeSlug": "grand-reserve-straits-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SileniEstates_GrandReserve_GrandReserveStraitsSauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/sileni-estates/grand-reserve-straits-sauvignon-blanc.png",
+      "sha256": "c8c59c7de1abc484f74ba8204a104b7347420c2ec8a0adacedc9f132820dfe36",
+      "width": 109,
+      "height": 380
+    },
+    {
+      "producerSlug": "sileni-estates",
+      "cuveeSlug": "grand-reserve-lodge-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SileniEstates_GrandReserve_GrandReserveLodgeChardonnay.jpg",
+      "objectPath": "catalog-200-v1/sileni-estates/grand-reserve-lodge-chardonnay.png",
+      "sha256": "d777510c698910be5b946e607fb322ee2ee9336fe52dfedc81f9af886f188f2d",
+      "width": 120,
+      "height": 392
+    },
+    {
+      "producerSlug": "prophets-rock",
+      "cuveeSlug": "infusion-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Prophet%27sRock_InfusionPinotNoir.jpg",
+      "objectPath": "catalog-200-v1/prophets-rock/infusion-pinot-noir.png",
+      "sha256": "0755b605ad40e6580883f219b0b3f16d13c52b77d7b85a57d4f5c2fb64571c3d",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "prophets-rock",
+      "cuveeSlug": "dry-riesling",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_ProphetsRock_DryRiesling.jpg",
+      "objectPath": "catalog-200-v1/prophets-rock/dry-riesling.png",
+      "sha256": "604d42ed483c61273dd1934dc96ebab27fe180a1468a3426f215ccdf3b506ee7",
+      "width": 94,
+      "height": 388
+    },
+    {
+      "producerSlug": "prophets-rock",
+      "cuveeSlug": "pinot-gris",
+      "sourcePageURL": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Prophet%27sRock_PinotGris.jpg",
+      "objectPath": "catalog-200-v1/prophets-rock/pinot-gris.png",
+      "sha256": "b56b8eaccb4cdf2d1c21a3299b6ceb888beec7d7094d421eb05af689dc9c48ad",
+      "width": 95,
+      "height": 391
+    },
+    {
+      "producerSlug": "giant-steps",
+      "cuveeSlug": "yarra-valley-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/giant_steps/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GiantSteps_YarraValleyChardonnay.jpg",
+      "objectPath": "catalog-200-v1/giant-steps/yarra-valley-chardonnay.png",
+      "sha256": "83a0f92fa6e753a5407f7ee734d0657ddb3231570c94d735b535c60e55d67ba4",
+      "width": 121,
+      "height": 391
+    },
+    {
+      "producerSlug": "giant-steps",
+      "cuveeSlug": "yarra-valley-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/giant_steps/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GiantSteps_YarraValleyPinotNoir.jpg",
+      "objectPath": "catalog-200-v1/giant-steps/yarra-valley-pinot-noir.png",
+      "sha256": "877b8e8de4056c0bb0947db9d5f74f1bf8eee383bd9624302b6aadd1bcc16085",
+      "width": 121,
+      "height": 390
+    },
+    {
+      "producerSlug": "giant-steps",
+      "cuveeSlug": "sexton-vineyard-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/giant_steps/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GiantSteps_SextonVineyardChardonnay.jpg",
+      "objectPath": "catalog-200-v1/giant-steps/sexton-vineyard-chardonnay.png",
+      "sha256": "308b28163a65870dedd9a5a2efd4aa3b51d0d8b575ad9005f2aecdf1a852164e",
+      "width": 119,
+      "height": 390
+    },
+    {
+      "producerSlug": "giant-steps",
+      "cuveeSlug": "sexton-vineyard-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/giant_steps/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_GiantSteps_SextonVineyardPinotNoir.jpg",
+      "objectPath": "catalog-200-v1/giant-steps/sexton-vineyard-pinot-noir.png",
+      "sha256": "fd1139b3f709ca9ba94c235dd0e9263c7e6adaf4999465cfb93afabe0dd19710",
+      "width": 117,
+      "height": 389
+    },
+    {
+      "producerSlug": "yangarra-estate-vineyard",
+      "cuveeSlug": "yangarra-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_YangarraEstate_YangarraNoir.jpg",
+      "objectPath": "catalog-200-v1/yangarra-estate-vineyard/yangarra-noir.png",
+      "sha256": "431aeeead4a074c22d009551a2ca90a87c3199437feb86de9c14f6540e961073",
+      "width": 120,
+      "height": 391
+    },
+    {
+      "producerSlug": "yangarra-estate-vineyard",
+      "cuveeSlug": "shiraz",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_YangarraEstateVineyard_Shiraz.jpg",
+      "objectPath": "catalog-200-v1/yangarra-estate-vineyard/shiraz.png",
+      "sha256": "4416654393784141a3765ad7091ba7d9b80217d2a2a4c5b7f3640cdcf4d87c73",
+      "width": 122,
+      "height": 392
+    },
+    {
+      "producerSlug": "yangarra-estate-vineyard",
+      "cuveeSlug": "old-vine-grenache",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_YangarraEstate_OldVineGrenache.jpg",
+      "objectPath": "catalog-200-v1/yangarra-estate-vineyard/old-vine-grenache.png",
+      "sha256": "71b8682f72a322fd37d8fa00d29cdd70937428eee99499f7c9b36efc928252ad",
+      "width": 120,
+      "height": 390
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "classic-series-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_ClassicSeries_MontesClassicSeriesCabernetSauvignon.jpg",
+      "objectPath": "catalog-200-v1/montes/classic-series-cabernet-sauvignon.png",
+      "sha256": "489432555cab1913e86d74112192913e5c77646a7766a57c09192115f148c6c9",
+      "width": 114,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "classic-series-merlot",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_ClassicSeries_MontesClassicSeriesMerlot.jpg",
+      "objectPath": "catalog-200-v1/montes/classic-series-merlot.png",
+      "sha256": "01206dff0efae4e9aaf6a8f873f40018ca3875da05eeda0786fde11754dc5599",
+      "width": 114,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "classic-series-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_ClassicSeries_MontesClassicSeriesChardonnay.jpg",
+      "objectPath": "catalog-200-v1/montes/classic-series-chardonnay.png",
+      "sha256": "49583df4965bc9c50aa2b76431c7a8b2867048b0f8cae652c4f293263ccc620b",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "classic-series-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Montes_ClassicSeries_MontesClassicSeriesSauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/montes/classic-series-sauvignon-blanc.png",
+      "sha256": "d1eb292779a7d5ee3c24bc666432f034e5830fbfb5ec71a885158cbf063f2edf",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "limited-selection-cabernet-sauvignon-carmenere",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_LimitedSelection_MontesLimitedSelectionCabernetSauvignonCarmenere.jpg",
+      "objectPath": "catalog-200-v1/montes/limited-selection-cabernet-sauvignon-carmenere.png",
+      "sha256": "ac2266961cb4789e63a73ad1bdfede9e386ca39edc00191e432ac16fd0dde61e",
+      "width": 110,
+      "height": 391
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "limited-selection-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_LimitedSelection_MontesLimitedSelectionPinotNoir.jpg",
+      "objectPath": "catalog-200-v1/montes/limited-selection-pinot-noir.png",
+      "sha256": "67f18a8ac2c6e922501472aa80dab2abf842abf33674e060bb3ddc6654399816",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "limited-selection-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Montes_MontesLimitedSelectionChardonnay.jpg",
+      "objectPath": "catalog-200-v1/montes/limited-selection-chardonnay.png",
+      "sha256": "6580c2d74c938aa2f43840aac7cbebb2457daa20b656f9bcdd78be5cb55963c6",
+      "width": 117,
+      "height": 392
+    },
+    {
+      "producerSlug": "haras-de-pirque",
+      "cuveeSlug": "hussonet-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_HarasDePirque_HussonetCabernetSauvignon.jpg",
+      "objectPath": "catalog-200-v1/haras-de-pirque/hussonet-cabernet-sauvignon.png",
+      "sha256": "ef99529c05b22b43982dfe02cb6003cb610cca0d907971ee4f61547c7e344eec",
+      "width": 101,
+      "height": 390
+    },
+    {
+      "producerSlug": "haras-de-pirque",
+      "cuveeSlug": "albaclara-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/HarasDe-Pirque_AlbaclalraSauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/haras-de-pirque/albaclara-sauvignon-blanc.png",
+      "sha256": "7b78b880ebd91aaedbb0e427a87cb58a05fc9e0f7f40534d177fabecce6ac871",
+      "width": 108,
+      "height": 392
+    },
+    {
+      "producerSlug": "haras-de-pirque",
+      "cuveeSlug": "haras-de-pirque-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Haras_De_Pirque_Chardonnay.jpg",
+      "objectPath": "catalog-200-v1/haras-de-pirque/haras-de-pirque-chardonnay.png",
+      "sha256": "c5ae374376dccb2892973bed5f4103be2c3502bb97b8f5f93b1a317c5f67ac58",
+      "width": 115,
+      "height": 392
+    },
+    {
+      "producerSlug": "aveleda",
+      "cuveeSlug": "casal-garcia-branco",
+      "sourcePageURL": "https://www.enoteca.jp/brand/portugal/aveleda/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Aveleda_Casal_Garcia_Branco.jpg",
+      "objectPath": "catalog-200-v1/aveleda/casal-garcia-branco.png",
+      "sha256": "621b90b3c89dd740012760ccb35af29941df57895b75decb96c3f96c3d733a8a",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "aveleda",
+      "cuveeSlug": "casal-garcia-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/portugal/aveleda/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Aveleda_Casal_Garcia_Rose.jpg",
+      "objectPath": "catalog-200-v1/aveleda/casal-garcia-rose.png",
+      "sha256": "38668b6e6f5ac772ed4874d4cc3cc83dbbc17949d44f06791c3ffb20c8529f68",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "schloss-vollrads",
+      "cuveeSlug": "volratz",
+      "sourcePageURL": "https://www.enoteca.jp/brand/germany/schloss_vollrads/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SchlossVollrads_SchlossVollrads_Volratz.jpg",
+      "objectPath": "catalog-200-v1/schloss-vollrads/volratz.png",
+      "sha256": "5f49f997904940828e48bc15137e6ef76a09904ee009abbd981707594b65d998",
+      "width": 100,
+      "height": 384
+    },
+    {
+      "producerSlug": "schloss-vollrads",
+      "cuveeSlug": "winkel-riesling-qualitatswein-trocken",
+      "sourcePageURL": "https://www.enoteca.jp/brand/germany/schloss_vollrads/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_SchlossVollrads_SchlossVollrads_QualitatsweinTrockenKabinett.jpg",
+      "objectPath": "catalog-200-v1/schloss-vollrads/winkel-riesling-qualitatswein-trocken.png",
+      "sha256": "5954838d43f2102032fa925959f4b333195cf42283fb1632e65c142b45d764fc",
+      "width": 94,
+      "height": 391
+    },
+    {
+      "producerSlug": "klumpp",
+      "cuveeSlug": "riesling",
+      "sourcePageURL": "https://www.enoteca.jp/brand/germany/klumpp/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Klumpp_Riesling.jpg",
+      "objectPath": "catalog-200-v1/klumpp/riesling.png",
+      "sha256": "81c65823a6dba03fb8f57b83cee63922ceabcac2847534f8493ab78cdf4a1ae1",
+      "width": 98,
+      "height": 391
+    },
+    {
+      "producerSlug": "klumpp",
+      "cuveeSlug": "weiburgunder",
+      "sourcePageURL": "https://www.enoteca.jp/brand/germany/klumpp/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Klumpp_Weissburgunder.jpg",
+      "objectPath": "catalog-200-v1/klumpp/weiburgunder.png",
+      "sha256": "26c713a6c0fac6992de3818568d0cf3702ad353761f2e61ca7cb6678e953d5f6",
+      "width": 254,
+      "height": 912
+    },
+    {
+      "producerSlug": "klumpp",
+      "cuveeSlug": "gipskeuper-spatburgunder",
+      "sourcePageURL": "https://www.enoteca.jp/brand/germany/klumpp/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Klumpp_Gipskeuper%20Spatburgunder.jpg",
+      "objectPath": "catalog-200-v1/klumpp/gipskeuper-spatburgunder.png",
+      "sha256": "4ac86f4dec230484222a6ca80856c28d8cfdcb19d2b42527ded21bba05b54d82",
+      "width": 113,
+      "height": 380
+    },
+    {
+      "producerSlug": "la-motte",
+      "cuveeSlug": "la-motte-millennium",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LaMotte_LaMotteMillennium.jpg",
+      "objectPath": "catalog-200-v1/la-motte/la-motte-millennium.png",
+      "sha256": "a5c3e14a2d8d742e60931d4ae71270692fd2bc025388944f26cace8a64ae757f",
+      "width": 106,
+      "height": 388
+    },
+    {
+      "producerSlug": "la-motte",
+      "cuveeSlug": "la-motte-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LaMotte_LaMotteSauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/la-motte/la-motte-sauvignon-blanc.png",
+      "sha256": "9313f9af9ec1620606b033d4a6ed607dee1aa924857e7fa3f45eedee9d3dde83",
+      "width": 113,
+      "height": 384
+    },
+    {
+      "producerSlug": "la-motte",
+      "cuveeSlug": "the-pierneef-collection-syrah-viognier",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LaMotte_PierneefSyrahViognier.jpg",
+      "objectPath": "catalog-200-v1/la-motte/the-pierneef-collection-syrah-viognier.png",
+      "sha256": "c398360cf9552be1c11d5cfd30d3baf491a234182bbdf10ffba220d4383f48fa",
+      "width": 114,
+      "height": 384
+    },
+    {
+      "producerSlug": "la-motte",
+      "cuveeSlug": "the-pierneef-collection-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LaMotte_PierneefSauvignonBlanc.jpg",
+      "objectPath": "catalog-200-v1/la-motte/the-pierneef-collection-sauvignon-blanc.png",
+      "sha256": "0f004b51030d8fd77afb7bdf26af6f871cac5a56a0e197e0417e071c0051a974",
+      "width": 114,
+      "height": 385
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "yoichi-zweigeltrebe",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec14",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec29.png",
+      "objectPath": "catalog-200-v1/grande-polaire/yoichi-zweigeltrebe.png",
+      "sha256": "1b07b29596fd688a7358d59d995f134df83e65cf7c9521f7ebcd79d392f77df2",
+      "width": 176,
+      "height": 667
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "yoichi-kerner",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec16",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec31.png",
+      "objectPath": "catalog-200-v1/grande-polaire/yoichi-kerner.png",
+      "sha256": "2675430dea381e4ac05ce75923f73d8ab9203178d5a44708a883dc622317f4dd",
+      "width": 173,
+      "height": 668
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "yoichi-muller-thurgau",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec18",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec33.png",
+      "objectPath": "catalog-200-v1/grande-polaire/yoichi-muller-thurgau.png",
+      "sha256": "80e347f1659b9d629fda337a8a71ab436a1f10ad8b7e127a91d690c2ce53468c",
+      "width": 178,
+      "height": 669
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "nagano-merlot",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec20",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec35.png",
+      "objectPath": "catalog-200-v1/grande-polaire/nagano-merlot.png",
+      "sha256": "db9c17f8f5f37feb5ef0925fb5a0d05a7da4cc147edca3b89c9cbe91c0b9f733",
+      "width": 173,
+      "height": 657
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "nagano-chardonnay",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec21",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec36.png",
+      "objectPath": "catalog-200-v1/grande-polaire/nagano-chardonnay.png",
+      "sha256": "1558e96925df0eaeda60369d8177a9b776f35d70ed287156da7baee4f2da6d8d",
+      "width": 173,
+      "height": 664
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "kai-noir",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec22",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec37.png",
+      "objectPath": "catalog-200-v1/grande-polaire/kai-noir.png",
+      "sha256": "041f647bc060e4fe435ad18ceec9e5a9d89e6ede4b15af4aea566eb6a6f3c441",
+      "width": 173,
+      "height": 657
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "yamanashi-koshu-barrel-fermented",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec25",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/ch-sec39.png?var2",
+      "objectPath": "catalog-200-v1/grande-polaire/yamanashi-koshu-barrel-fermented.png",
+      "sha256": "921dc17e6d6b4ebeae531a634cd57295659dce8e2bf31e58baf9f6613293d979",
+      "width": 172,
+      "height": 661
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "azuminoikeda-pinot-noir",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec3",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/sv-sec3-6.png",
+      "objectPath": "catalog-200-v1/grande-polaire/azuminoikeda-pinot-noir.png",
+      "sha256": "ddbb54d24ed0b2262201b27786e4d38b5bd82e8ad2e85aef6a64002bdd983366",
+      "width": 236,
+      "height": 912
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "azuminoikeda-merlot",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec5",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/sv-sec5-6.png",
+      "objectPath": "catalog-200-v1/grande-polaire/azuminoikeda-merlot.png",
+      "sha256": "03cea19942a7b7e16960b8f2f3c555abe28e928d8ca9c2380d196464ae570666",
+      "width": 236,
+      "height": 912
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "azuminoikeda-chardonnay",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec6",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/sv-sec6-8.png",
+      "objectPath": "catalog-200-v1/grande-polaire/azuminoikeda-chardonnay.png",
+      "sha256": "9505fc6e36b5a15be691865f2f2b6e5f934edd807a496dd8483cb9bc8de46f3b",
+      "width": 235,
+      "height": 912
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "azuminoikeda-sauvignon-blanc-kaoru-veil",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec7",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/sv-sec7-8.png",
+      "objectPath": "catalog-200-v1/grande-polaire/azuminoikeda-sauvignon-blanc-kaoru-veil.png",
+      "sha256": "5605f8a6babdcf6295909a849c19ed0341db9f5f720bef5b8b1f749c4d9d7525",
+      "width": 170,
+      "height": 652
+    },
+    {
+      "producerSlug": "grande-polaire",
+      "cuveeSlug": "hokuto-merlot",
+      "sourcePageURL": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec36",
+      "sourceImageURL": "https://www.sapporobeer.jp/wine/gp/assets/img/products/sv-sec14-2.png",
+      "objectPath": "catalog-200-v1/grande-polaire/hokuto-merlot.png",
+      "sha256": "74b73f33ff89c093b4438a794a513dc3e1ca9d511a64720f2a191b0248d38975",
+      "width": 237,
+      "height": 912
+    }
+  ]
+}

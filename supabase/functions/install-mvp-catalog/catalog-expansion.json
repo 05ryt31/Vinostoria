@@ -45,6 +45,21 @@
         "code": "ZA",
         "name": "South Africa",
         "name_ja": "南アフリカ"
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "name_ja": "フランス"
+      },
+      {
+        "code": "US",
+        "name": "United States",
+        "name_ja": "アメリカ"
+      },
+      {
+        "code": "PT",
+        "name": "Portugal",
+        "name_ja": "ポルトガル"
       }
     ],
     "regions": [
@@ -179,6 +194,108 @@
         "slug": "alsace",
         "name": "Alsace",
         "name_ja": "アルザス"
+      },
+      {
+        "country_code": "FR",
+        "slug": "southern-france",
+        "name": "Southern France",
+        "name_ja": "南フランス"
+      },
+      {
+        "country_code": "FR",
+        "slug": "loire",
+        "name": "Loire",
+        "name_ja": "ロワール"
+      },
+      {
+        "country_code": "IT",
+        "slug": "umbria",
+        "name": "Umbria",
+        "name_ja": "ウンブリア"
+      },
+      {
+        "country_code": "IT",
+        "slug": "veneto",
+        "name": "Veneto",
+        "name_ja": "ヴェネト"
+      },
+      {
+        "country_code": "IT",
+        "slug": "friuli-venezia-giulia",
+        "name": "Friuli-Venezia Giulia",
+        "name_ja": "フリウーリ・ヴェネツィア・ジューリア"
+      },
+      {
+        "country_code": "IT",
+        "slug": "piedmont",
+        "name": "Piemonte",
+        "name_ja": "ピエモンテ"
+      },
+      {
+        "country_code": "IT",
+        "slug": "sicily",
+        "name": "Sicilia",
+        "name_ja": "シチリア"
+      },
+      {
+        "country_code": "NZ",
+        "slug": "central-otago",
+        "name": "Central Otago",
+        "name_ja": "セントラル・オタゴ"
+      },
+      {
+        "country_code": "AU",
+        "slug": "victoria",
+        "name": "Victoria",
+        "name_ja": "ヴィクトリア"
+      },
+      {
+        "country_code": "AU",
+        "slug": "south-australia",
+        "name": "South Australia",
+        "name_ja": "サウス・オーストラリア"
+      },
+      {
+        "country_code": "CL",
+        "slug": "aconcagua-costa",
+        "name": "Aconcagua Costa",
+        "name_ja": "アコンカグア・コースト"
+      },
+      {
+        "country_code": "CL",
+        "slug": "maipo-valley",
+        "name": "Maipo Valley",
+        "name_ja": "マイポ・ヴァレー"
+      },
+      {
+        "country_code": "CL",
+        "slug": "leyda-valley",
+        "name": "Leyda Valley",
+        "name_ja": "レイダ・ヴァレー"
+      },
+      {
+        "country_code": "PT",
+        "slug": "vinho-verde",
+        "name": "Vinho Verde",
+        "name_ja": "ヴィーニョ・ヴェルデ"
+      },
+      {
+        "country_code": "DE",
+        "slug": "rheingau",
+        "name": "Rheingau",
+        "name_ja": "ラインガウ"
+      },
+      {
+        "country_code": "DE",
+        "slug": "baden",
+        "name": "Baden",
+        "name_ja": "バーデン"
+      },
+      {
+        "country_code": "JP",
+        "slug": "hokkaido",
+        "name": "Hokkaido",
+        "name_ja": "北海道"
       }
     ],
     "grapes": [
@@ -286,6 +403,91 @@
         "slug": "gewurztraminer",
         "name": "Gewürztraminer",
         "name_ja": "ゲヴュルツトラミネール"
+      },
+      {
+        "slug": "roussanne",
+        "name": "Roussanne",
+        "name_ja": "ルーサンヌ"
+      },
+      {
+        "slug": "macabeo",
+        "name": "Macabeo",
+        "name_ja": "マカベオ"
+      },
+      {
+        "slug": "trebbiano",
+        "name": "Trebbiano",
+        "name_ja": "トレッビアーノ"
+      },
+      {
+        "slug": "grechetto",
+        "name": "Grechetto",
+        "name_ja": "グレケット"
+      },
+      {
+        "slug": "vermentino",
+        "name": "Vermentino",
+        "name_ja": "ヴェルメンティーノ"
+      },
+      {
+        "slug": "ribolla-gialla",
+        "name": "Ribolla Gialla",
+        "name_ja": "リボッラ・ジャッラ"
+      },
+      {
+        "slug": "barbera",
+        "name": "Barbera",
+        "name_ja": "バルベラ"
+      },
+      {
+        "slug": "nebbiolo",
+        "name": "Nebbiolo",
+        "name_ja": "ネッビオーロ"
+      },
+      {
+        "slug": "nerello-mascalese",
+        "name": "Nerello Mascalese",
+        "name_ja": "ネレッロ・マスカレーゼ"
+      },
+      {
+        "slug": "carricante",
+        "name": "Carricante",
+        "name_ja": "カッリカンテ"
+      },
+      {
+        "slug": "trajadura",
+        "name": "Trajadura",
+        "name_ja": "トラジャドゥーラ"
+      },
+      {
+        "slug": "touriga-nacional",
+        "name": "Touriga Nacional",
+        "name_ja": "トゥーリガ・ナシオナル"
+      },
+      {
+        "slug": "pinot-blanc",
+        "name": "Pinot Blanc",
+        "name_ja": "ピノ・ブラン"
+      },
+      {
+        "slug": "zweigelt",
+        "name": "Zweigelt",
+        "name_ja": "ツヴァイゲルト"
+      },
+      {
+        "slug": "kerner",
+        "name": "Kerner",
+        "name_ja": "ケルナー"
+      },
+      {
+        "slug": "muller-thurgau",
+        "name": "Müller-Thurgau",
+        "name_ja": "ミュラー・トゥルガウ"
+      },
+      {
+        "slug": "kai-noir",
+        "name": "Kai Noir",
+        "name_ja": "甲斐ノワール"
       }
     ]
   },
@@ -3226,6 +3428,2846 @@
           ],
           "excludedFragments": [
             "Premium"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "southern-france",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "ardeche-chardonnay",
+      "name": "Ardèche Chardonnay",
+      "nameJa": "アルデッシュ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Ardèche",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Grand"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "southern-france",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "grand-ardeche-chardonnay",
+      "name": "Grand Ardèche Chardonnay",
+      "nameJa": "グラン・アルデッシュ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Grand Ardèche",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "southern-france",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "valmoissine-pinot-noir",
+      "name": "Valmoissine Pinot Noir",
+      "nameJa": "ヴァルモワシン・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Valmoissine",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "bourgogne-cuvee-latour-blanc",
+      "name": "Bourgogne Cuvée Latour Blanc",
+      "nameJa": "ブルゴーニュ･キュヴェ･ラトゥール･ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Cuvée Latour",
+            "Bourgogne",
+            "Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "bourgogne-cuvee-latour-rouge",
+      "name": "Bourgogne Cuvée Latour Rouge",
+      "nameJa": "ブルゴーニュ･キュヴェ･ラトゥール･ルージュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Cuvée Latour",
+            "Bourgogne",
+            "Rouge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "chablis-la-chanfleure",
+      "name": "Chablis La Chanfleure",
+      "nameJa": "シャブリ･ラ･シャンフルール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Chablis",
+            "La Chanfleure"
+          ],
+          "excludedFragments": [
+            "Premier Cru",
+            "1er Cru"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bourgogne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "louis-latour",
+      "producer": "Louis Latour",
+      "producerJa": "ルイ・ラトゥール",
+      "slug": "macon-villages-chameroy",
+      "name": "Mâcon-Villages Chameroy",
+      "nameJa": "マコン・ヴィラージュ・シャムロワ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/louis_latour/",
+        "title": "ルイ・ラトゥール 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Louis Latour",
+            "Mâcon Villages",
+            "Chameroy"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "pascal-jolivet",
+      "producer": "Pascal Jolivet",
+      "producerJa": "パスカル・ジョリヴェ",
+      "slug": "attitude-sauvignon-blanc",
+      "name": "Attitude Sauvignon Blanc",
+      "nameJa": "ソーヴィニヨン・ブラン・アティテュード",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+        "title": "パスカル・ジョリヴェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Attitude",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Attitude",
+            "Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "pascal-jolivet",
+      "producer": "Pascal Jolivet",
+      "producerJa": "パスカル・ジョリヴェ",
+      "slug": "attitude-pinot-noir",
+      "name": "Attitude Pinot Noir",
+      "nameJa": "ピノ・ノワ－ル・アティテュ－ド",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+        "title": "パスカル・ジョリヴェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Attitude",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "pascal-jolivet",
+      "producer": "Pascal Jolivet",
+      "producerJa": "パスカル・ジョリヴェ",
+      "slug": "blanc-fume",
+      "name": "Blanc Fumé",
+      "nameJa": "ブラン・フュメ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+        "title": "パスカル・ジョリヴェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Blanc Fumé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "pascal-jolivet",
+      "producer": "Pascal Jolivet",
+      "producerJa": "パスカル・ジョリヴェ",
+      "slug": "sancerre",
+      "name": "Sancerre",
+      "nameJa": "サンセール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+        "title": "パスカル・ジョリヴェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Sancerre"
+          ],
+          "excludedFragments": [
+            "Le Chêne Marchand",
+            "Sauvage",
+            "Clos du Roy"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "pascal-jolivet",
+      "producer": "Pascal Jolivet",
+      "producerJa": "パスカル・ジョリヴェ",
+      "slug": "pouilly-fume-les-terres-blanches",
+      "name": "Pouilly-Fumé Les Terres Blanches",
+      "nameJa": "プイィ・フュメ・レ・テール・ブランシュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/pascal_jolivet/",
+        "title": "パスカル・ジョリヴェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pascal Jolivet",
+            "Pouilly Fumé",
+            "Les Terres Blanches"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "carignan",
+      "style": "red",
+      "producerSlug": "gerard-bertrand",
+      "producer": "Gérard Bertrand",
+      "producerJa": "ジェラール・ベルトラン",
+      "slug": "domaine-de-villemajou-rouge",
+      "name": "Domaine de Villemajou Rouge",
+      "nameJa": "ドメーヌ・ド・ヴィルマジュー・ルージュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/gerard_bertrand/",
+        "title": "ジェラール・ベルトラン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Gérard Bertrand",
+            "Villemajou",
+            "Rouge"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "roussanne",
+      "style": "white",
+      "producerSlug": "gerard-bertrand",
+      "producer": "Gérard Bertrand",
+      "producerJa": "ジェラール・ベルトラン",
+      "slug": "domaine-de-villemajou-blanc",
+      "name": "Domaine de Villemajou Blanc",
+      "nameJa": "ドメーヌ・ド・ヴィルマジュー・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/gerard_bertrand/",
+        "title": "ジェラール・ベルトラン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Gérard Bertrand",
+            "Villemajou",
+            "Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "clarence-dillon",
+      "producer": "Clarence Dillon",
+      "producerJa": "クラレンス・ディロン",
+      "slug": "clarendelle-rouge",
+      "name": "Clarendelle Rouge",
+      "nameJa": "クラレンドル・ルージュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+        "title": "クラレンス・ディロン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Clarendelle",
+            "Bordeaux",
+            "Rouge"
+          ],
+          "excludedFragments": [
+            "Médoc",
+            "Pessac",
+            "Saint-Émilion"
+          ]
+        },
+        {
+          "fragments": [
+            "Clarendelle",
+            "Bordeaux",
+            "Inspired by Haut-Brion"
+          ],
+          "excludedFragments": [
+            "Médoc",
+            "Pessac",
+            "Saint-Émilion"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "clarence-dillon",
+      "producer": "Clarence Dillon",
+      "producerJa": "クラレンス・ディロン",
+      "slug": "clarendelle-blanc",
+      "name": "Clarendelle Blanc",
+      "nameJa": "クラレンドル・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+        "title": "クラレンス・ディロン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Clarendelle",
+            "Bordeaux",
+            "Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Clarendelle",
+            "Bordeaux",
+            "White"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "merlot",
+      "style": "rose",
+      "producerSlug": "clarence-dillon",
+      "producer": "Clarence Dillon",
+      "producerJa": "クラレンス・ディロン",
+      "slug": "clarendelle-rose",
+      "name": "Clarendelle Rosé",
+      "nameJa": "クラレンドル・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/clarence_dillon/",
+        "title": "クラレンス・ディロン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Clarendelle",
+            "Bordeaux",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "marques-de-murrieta",
+      "producer": "Marqués de Murrieta",
+      "producerJa": "マルケス・デ・ムリエタ",
+      "slug": "marques-de-murrieta-reserva",
+      "name": "Marqués de Murrieta Reserva",
+      "nameJa": "マルケス・デ・ムリエタ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+        "title": "マルケス・デ・ムリエタ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Marqués de Murrieta",
+            "Rioja",
+            "Reserva"
+          ],
+          "excludedFragments": [
+            "Gran Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "marques-de-murrieta",
+      "producer": "Marqués de Murrieta",
+      "producerJa": "マルケス・デ・ムリエタ",
+      "slug": "marques-de-murrieta-gran-reserva",
+      "name": "Marqués de Murrieta Gran Reserva",
+      "nameJa": "マルケス・デ・ムリエタ グラン・レゼルヴァ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+        "title": "マルケス・デ・ムリエタ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Marqués de Murrieta",
+            "Gran Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "marques-de-murrieta",
+      "producer": "Marqués de Murrieta",
+      "producerJa": "マルケス・デ・ムリエタ",
+      "slug": "capellania-blanco-reserva",
+      "name": "Capellanía Blanco Reserva",
+      "nameJa": "カペッラニア・ブランコ・レゼルヴァ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/marques_de_murrieta/",
+        "title": "マルケス・デ・ムリエタ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Capellanía",
+            "Marqués de Murrieta"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "アンティノリ",
+      "slug": "villa-antinori-rosso",
+      "name": "Villa Antinori Rosso",
+      "nameJa": "ヴィラ・アンティノリ・ロッソ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+        "title": "ヴィラ・アンティノリ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Villa Antinori",
+            "Rosso"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "trebbiano",
+      "style": "white",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "アンティノリ",
+      "slug": "villa-antinori-bianco",
+      "name": "Villa Antinori Bianco",
+      "nameJa": "ヴィラ・アンティノリ・ビアンコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+        "title": "ヴィラ・アンティノリ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Villa Antinori",
+            "Bianco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "アンティノリ",
+      "slug": "villa-antinori-chianti-classico-riserva",
+      "name": "Villa Antinori Chianti Classico Riserva",
+      "nameJa": "ヴィラ・アンティノリ・キャンティ・クラシコ・リゼルヴァ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/villa_antinori/",
+        "title": "ヴィラ・アンティノリ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Villa Antinori",
+            "Chianti Classico",
+            "Riserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "marchesi-antinori",
+      "producer": "Marchesi Antinori",
+      "producerJa": "アンティノリ",
+      "slug": "peppoli-chianti-classico",
+      "name": "Pèppoli Chianti Classico",
+      "nameJa": "ペポリ・キャンティ・クラシコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/chianti_classico/",
+        "title": "アンティノリ／キャンティ・クラシコ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pèppoli",
+            "Chianti Classico"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-rosso",
+      "name": "Santa Cristina Rosso",
+      "nameJa": "サンタ・クリスティ－ナ・ロッソ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Toscana",
+            "Rosso"
+          ],
+          "excludedFragments": [
+            "Chianti Superiore",
+            "Giardino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "umbria",
+      "grape": "grechetto",
+      "style": "white",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-bianco",
+      "name": "Santa Cristina Bianco",
+      "nameJa": "サンタ・クリスティ－ナ・ビアンコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Umbria",
+            "Bianco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-pinot-grigio",
+      "name": "Santa Cristina Pinot Grigio",
+      "nameJa": "サンタ・クリスティ－ナ・ピノ・グリ－ジョ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Pinot Grigio"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-chianti-superiore",
+      "name": "Santa Cristina Chianti Superiore",
+      "nameJa": "サンタ・クリスティ－ナ・キャンティ・ス－ペリオ－レ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Chianti Superiore"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "sangiovese",
+      "style": "rose",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-giardino-rose",
+      "name": "Santa Cristina Giardino Rosé",
+      "nameJa": "サンタ・クリスティーナ・ジャルディーノ・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Giardino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "tuscany",
+      "grape": "vermentino",
+      "style": "white",
+      "producerSlug": "santa-cristina",
+      "producer": "Santa Cristina",
+      "producerJa": "サンタ・クリスティーナ",
+      "slug": "santa-cristina-vermentino",
+      "name": "Santa Cristina Vermentino",
+      "nameJa": "サンタ・クリスティーナ・ヴェルメンティーノ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/santa_cristina/",
+        "title": "サンタ・クリスティーナ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santa Cristina",
+            "Vermentino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "friuli-venezia-giulia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "jermann",
+      "producer": "Jermann",
+      "producerJa": "イエルマン",
+      "slug": "chardonnay",
+      "name": "Chardonnay",
+      "nameJa": "シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/jermann/",
+        "title": "イエルマン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Jermann",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "friuli-venezia-giulia",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "jermann",
+      "producer": "Jermann",
+      "producerJa": "イエルマン",
+      "slug": "pinot-grigio",
+      "name": "Pinot Grigio",
+      "nameJa": "ピノ・グリージョ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/jermann/",
+        "title": "イエルマン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Jermann",
+            "Pinot Grigio"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "friuli-venezia-giulia",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "jermann",
+      "producer": "Jermann",
+      "producerJa": "イエルマン",
+      "slug": "sauvignon",
+      "name": "Sauvignon",
+      "nameJa": "ソーヴィニョン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/jermann/",
+        "title": "イエルマン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Jermann",
+            "Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "friuli-venezia-giulia",
+      "grape": "ribolla-gialla",
+      "style": "white",
+      "producerSlug": "jermann",
+      "producer": "Jermann",
+      "producerJa": "イエルマン",
+      "slug": "vinnae",
+      "name": "Vinnae",
+      "nameJa": "ヴィナーエ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/jermann/",
+        "title": "イエルマン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Jermann",
+            "Vinnae"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "friuli-venezia-giulia",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "jermann",
+      "producer": "Jermann",
+      "producerJa": "イエルマン",
+      "slug": "afix-riesling",
+      "name": "Afix Riesling",
+      "nameJa": "アフィックス・リースリング",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/jermann/",
+        "title": "イエルマン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Jermann",
+            "Afix",
+            "Riesling"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "barbera",
+      "style": "red",
+      "producerSlug": "prunotto",
+      "producer": "Prunotto",
+      "producerJa": "プルノット",
+      "slug": "barbera-dalba",
+      "name": "Barbera d’Alba",
+      "nameJa": "バルベラ・ダルバ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/prunotto/",
+        "title": "プルノット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Prunotto",
+            "Barbera",
+            "Alba"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "nebbiolo",
+      "style": "red",
+      "producerSlug": "prunotto",
+      "producer": "Prunotto",
+      "producerJa": "プルノット",
+      "slug": "langhe-nebbiolo-occhetti",
+      "name": "Langhe Nebbiolo Occhetti",
+      "nameJa": "ランゲ・ネッビオーロ・オケッティ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/prunotto/",
+        "title": "プルノット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Prunotto",
+            "Langhe",
+            "Nebbiolo",
+            "Occhetti"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "nerello-mascalese",
+      "style": "red",
+      "producerSlug": "pietradolce",
+      "producer": "Pietradolce",
+      "producerJa": "ピエトラドルチェ",
+      "slug": "pietradolce-etna-rosso",
+      "name": "Pietradolce Etna Rosso",
+      "nameJa": "ピエトラドルチェ・エトナ・ロッソ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/pietradolce/",
+        "title": "ピエトラドルチェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pietradolce",
+            "Etna Rosso"
+          ],
+          "excludedFragments": [
+            "Rampante",
+            "Barbagalli",
+            "Archineri"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "carricante",
+      "style": "white",
+      "producerSlug": "pietradolce",
+      "producer": "Pietradolce",
+      "producerJa": "ピエトラドルチェ",
+      "slug": "pietradolce-etna-bianco",
+      "name": "Pietradolce Etna Bianco",
+      "nameJa": "ピエトラドルチェ・エトナ・ビアンコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/pietradolce/",
+        "title": "ピエトラドルチェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pietradolce",
+            "Etna Bianco"
+          ],
+          "excludedFragments": [
+            "Archineri",
+            "Sant’Andrea"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "nerello-mascalese",
+      "style": "rose",
+      "producerSlug": "pietradolce",
+      "producer": "Pietradolce",
+      "producerJa": "ピエトラドルチェ",
+      "slug": "pietradolce-etna-rosato",
+      "name": "Pietradolce Etna Rosato",
+      "nameJa": "ピエトラドルチェ・エトナ・ロザート",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/pietradolce/",
+        "title": "ピエトラドルチェ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pietradolce",
+            "Etna Rosato"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "vintners-reserve-cabernet-sauvignon",
+      "name": "Vintner’s Reserve Cabernet Sauvignon",
+      "nameJa": "ヴィントナーズ・リザーヴ・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+        "title": "ケンダル・ジャクソン／ヴィントナーズ・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintner’s Reserve",
+            "Cabernet Sauvignon"
+          ]
+        },
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintners Reserve",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "primitivo",
+      "style": "red",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "vintners-reserve-zinfandel",
+      "name": "Vintner’s Reserve Zinfandel",
+      "nameJa": "ヴィントナ－ズ・リザ－ヴ・ジンファンデル",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+        "title": "ケンダル・ジャクソン／ヴィントナーズ・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintner’s Reserve",
+            "Zinfandel"
+          ]
+        },
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintners Reserve",
+            "Zinfandel"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "vintners-reserve-sauvignon-blanc",
+      "name": "Vintner’s Reserve Sauvignon Blanc",
+      "nameJa": "ヴィントナーズ・リザーヴ・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+        "title": "ケンダル・ジャクソン／ヴィントナーズ・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintner’s Reserve",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Vintners Reserve",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "grand-reserve-cabernet-sauvignon",
+      "name": "Grand Reserve Cabernet Sauvignon",
+      "nameJa": "グランド・リザーヴ・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+        "title": "ケンダル・ジャクソン／ヴィントナーズ・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Grand Reserve",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "kendall-jackson",
+      "producer": "Kendall-Jackson",
+      "producerJa": "ケンダル・ジャクソン",
+      "slug": "grand-reserve-chardonnay",
+      "name": "Grand Reserve Chardonnay",
+      "nameJa": "グランド・リザ－ヴ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/kendall_jackson/vintners_reserve/",
+        "title": "ケンダル・ジャクソン／ヴィントナーズ・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kendall-Jackson",
+            "Grand Reserve",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "la-crema",
+      "producer": "La Crema",
+      "producerJa": "ラ・クレマ",
+      "slug": "monterey-pinot-noir",
+      "name": "Monterey Pinot Noir",
+      "nameJa": "モントレ－・ピノ・ノワ－ル",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/la_crema/",
+        "title": "ラ・クレマ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Crema",
+            "Monterey",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "la-crema",
+      "producer": "La Crema",
+      "producerJa": "ラ・クレマ",
+      "slug": "monterey-chardonnay",
+      "name": "Monterey Chardonnay",
+      "nameJa": "モントレー・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/la_crema/",
+        "title": "ラ・クレマ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Crema",
+            "Monterey",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "la-crema",
+      "producer": "La Crema",
+      "producerJa": "ラ・クレマ",
+      "slug": "sonoma-coast-pinot-noir",
+      "name": "Sonoma Coast Pinot Noir",
+      "nameJa": "ピノ・ノワ－ル・ソノマ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/la_crema/",
+        "title": "ラ・クレマ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Crema",
+            "Sonoma Coast",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "la-crema",
+      "producer": "La Crema",
+      "producerJa": "ラ・クレマ",
+      "slug": "sonoma-coast-chardonnay",
+      "name": "Sonoma Coast Chardonnay",
+      "nameJa": "シャルドネ・ソノマ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/la_crema/",
+        "title": "ラ・クレマ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Crema",
+            "Sonoma Coast",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "black-stallion-estate-winery",
+      "producer": "Black Stallion Estate Winery",
+      "producerJa": "ブラック・スタリオン・エステート・ワイナリー",
+      "slug": "heritage-cabernet-sauvignon",
+      "name": "Heritage Cabernet Sauvignon",
+      "nameJa": "ヘリテージ・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/black_stallion_estate_winery/",
+        "title": "ブラック・スタリオン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Black Stallion",
+            "Heritage",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "black-stallion-estate-winery",
+      "producer": "Black Stallion Estate Winery",
+      "producerJa": "ブラック・スタリオン・エステート・ワイナリー",
+      "slug": "heritage-chardonnay",
+      "name": "Heritage Chardonnay",
+      "nameJa": "ヘリテージ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/america/black_stallion_estate_winery/",
+        "title": "ブラック・スタリオン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Black Stallion",
+            "Heritage",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "overstone",
+      "producer": "Overstone",
+      "producerJa": "オーバーストーン",
+      "slug": "merlot",
+      "name": "Merlot",
+      "nameJa": "メルロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/overstone/",
+        "title": "オーバーストーン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Overstone",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "overstone",
+      "producer": "Overstone",
+      "producerJa": "オーバーストーン",
+      "slug": "sauvignon-blanc",
+      "name": "Sauvignon Blanc",
+      "nameJa": "ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/overstone/",
+        "title": "オーバーストーン 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Overstone",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Sparkling"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "grand-reserve-plateau-pinot-noir",
+      "name": "Grand Reserve Plateau Pinot Noir",
+      "nameJa": "グランド・リザーヴ・プラトー・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+        "title": "シレーニ・エステーツ／グランド・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "The Plateau",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "Sileni",
+            "Grand Reserve",
+            "Plateau",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "grand-reserve-triangle-merlot",
+      "name": "Grand Reserve Triangle Merlot",
+      "nameJa": "グランド・リザーヴ・トライアングル・メルロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+        "title": "シレーニ・エステーツ／グランド・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "The Triangle",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "Sileni",
+            "Grand Reserve",
+            "Triangle",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "grand-reserve-straits-sauvignon-blanc",
+      "name": "Grand Reserve Straits Sauvignon Blanc",
+      "nameJa": "グランド・リザーヴ・ストレイツ・ソ－ヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+        "title": "シレーニ・エステーツ／グランド・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "The Straits",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Sileni",
+            "Grand Reserve",
+            "Straits",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "new-zealand",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "sileni-estates",
+      "producer": "Sileni Estates",
+      "producerJa": "シレーニ・エステーツ",
+      "slug": "grand-reserve-lodge-chardonnay",
+      "name": "Grand Reserve Lodge Chardonnay",
+      "nameJa": "グランド・リザーヴ・ロッジ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/sileni_estates/grand_reserve/",
+        "title": "シレーニ・エステーツ／グランド・リザーヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sileni",
+            "The Lodge",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "Sileni",
+            "Grand Reserve",
+            "Lodge",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "prophets-rock",
+      "producer": "Prophet’s Rock",
+      "producerJa": "プロフェッツ・ロック",
+      "slug": "infusion-pinot-noir",
+      "name": "Infusion Pinot Noir",
+      "nameJa": "インフュージョン・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+        "title": "プロフェッツ・ロック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Prophet’s Rock",
+            "Infusion",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "prophets-rock",
+      "producer": "Prophet’s Rock",
+      "producerJa": "プロフェッツ・ロック",
+      "slug": "dry-riesling",
+      "name": "Dry Riesling",
+      "nameJa": "ドライ・リースリング",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+        "title": "プロフェッツ・ロック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Prophet’s Rock",
+            "Dry Riesling"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "NZ",
+      "region": "central-otago",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "prophets-rock",
+      "producer": "Prophet’s Rock",
+      "producerJa": "プロフェッツ・ロック",
+      "slug": "pinot-gris",
+      "name": "Pinot Gris",
+      "nameJa": "ピノ・グリ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/new_zealand/prophets_rock/",
+        "title": "プロフェッツ・ロック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Prophet’s Rock",
+            "Pinot Gris"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "victoria",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "giant-steps",
+      "producer": "Giant Steps",
+      "producerJa": "ジャイアント・ステップス",
+      "slug": "yarra-valley-chardonnay",
+      "name": "Yarra Valley Chardonnay",
+      "nameJa": "ヤラ・ヴァレー・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/giant_steps/",
+        "title": "ジャイアント・ステップス 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Giant Steps",
+            "Yarra Valley",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Sexton",
+            "Applejack",
+            "Tarraford",
+            "Wombat Creek",
+            "Bastard Hill"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "victoria",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "giant-steps",
+      "producer": "Giant Steps",
+      "producerJa": "ジャイアント・ステップス",
+      "slug": "yarra-valley-pinot-noir",
+      "name": "Yarra Valley Pinot Noir",
+      "nameJa": "ヤラ・ヴァレー・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/giant_steps/",
+        "title": "ジャイアント・ステップス 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Giant Steps",
+            "Yarra Valley",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Sexton",
+            "Applejack",
+            "Primavera",
+            "Tarraford",
+            "Wombat Creek",
+            "Bastard Hill"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "victoria",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "giant-steps",
+      "producer": "Giant Steps",
+      "producerJa": "ジャイアント・ステップス",
+      "slug": "sexton-vineyard-chardonnay",
+      "name": "Sexton Vineyard Chardonnay",
+      "nameJa": "セクストン・ヴィンヤード・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/giant_steps/",
+        "title": "ジャイアント・ステップス 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Giant Steps",
+            "Sexton Vineyard",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "victoria",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "giant-steps",
+      "producer": "Giant Steps",
+      "producerJa": "ジャイアント・ステップス",
+      "slug": "sexton-vineyard-pinot-noir",
+      "name": "Sexton Vineyard Pinot Noir",
+      "nameJa": "セクストン・ヴィンヤード・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/giant_steps/",
+        "title": "ジャイアント・ステップス 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Giant Steps",
+            "Sexton Vineyard",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "yangarra-estate-vineyard",
+      "producer": "Yangarra Estate Vineyard",
+      "producerJa": "ヤンガラ・エステート・ヴィンヤード",
+      "slug": "yangarra-noir",
+      "name": "Yangarra Noir",
+      "nameJa": "ヤンガラ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+        "title": "ヤンガラ・エステート・ヴィンヤード 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yangarra",
+            "Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "yangarra-estate-vineyard",
+      "producer": "Yangarra Estate Vineyard",
+      "producerJa": "ヤンガラ・エステート・ヴィンヤード",
+      "slug": "shiraz",
+      "name": "Shiraz",
+      "nameJa": "シラーズ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+        "title": "ヤンガラ・エステート・ヴィンヤード 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yangarra",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "yangarra-estate-vineyard",
+      "producer": "Yangarra Estate Vineyard",
+      "producerJa": "ヤンガラ・エステート・ヴィンヤード",
+      "slug": "old-vine-grenache",
+      "name": "Old Vine Grenache",
+      "nameJa": "オールド・ヴァイン・グルナッシュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/yangarra_estate_vineyard/",
+        "title": "ヤンガラ・エステート・ヴィンヤード 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yangarra",
+            "Old Vine",
+            "Grenache"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "classic-series-cabernet-sauvignon",
+      "name": "Classic Series Cabernet Sauvignon",
+      "nameJa": "クラシック・シリーズ・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+        "title": "モンテス／クラシック・シリーズ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Classic Series",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "classic-series-merlot",
+      "name": "Classic Series Merlot",
+      "nameJa": "クラシック・シリーズ・メルロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+        "title": "モンテス／クラシック・シリーズ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Classic Series",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "classic-series-chardonnay",
+      "name": "Classic Series Chardonnay",
+      "nameJa": "クラシック・シリーズ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+        "title": "モンテス／クラシック・シリーズ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Classic Series",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "classic-series-sauvignon-blanc",
+      "name": "Classic Series Sauvignon Blanc",
+      "nameJa": "クラシック・シリーズ・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/classic_series/",
+        "title": "モンテス／クラシック・シリーズ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Classic Series",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "limited-selection-cabernet-sauvignon-carmenere",
+      "name": "Limited Selection Cabernet Sauvignon Carmenère",
+      "nameJa": "リミテッド・セレクション・カベルネ・ソーヴィニヨン・カルメネール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+        "title": "モンテス／リミテッド・セレクション 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Limited Selection",
+            "Cabernet Sauvignon",
+            "Carmenere"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "limited-selection-pinot-noir",
+      "name": "Limited Selection Pinot Noir",
+      "nameJa": "リミテッド・セレクション・ピノ・ノワ－ル",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+        "title": "モンテス／リミテッド・セレクション 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Limited Selection",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "aconcagua-costa",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "limited-selection-chardonnay",
+      "name": "Limited Selection Chardonnay",
+      "nameJa": "リミテッド・セレクション・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/limited_selection/",
+        "title": "モンテス／リミテッド・セレクション 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Limited Selection",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "maipo-valley",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "haras-de-pirque",
+      "producer": "Haras de Pirque",
+      "producerJa": "アラス・デ・ピルケ",
+      "slug": "hussonet-cabernet-sauvignon",
+      "name": "Hussonet Cabernet Sauvignon",
+      "nameJa": "ヒューソネット･カベルネ･ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+        "title": "アラス・デ・ピルケ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Haras de Pirque",
+            "Hussonet",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "leyda-valley",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "haras-de-pirque",
+      "producer": "Haras de Pirque",
+      "producerJa": "アラス・デ・ピルケ",
+      "slug": "albaclara-sauvignon-blanc",
+      "name": "Albaclara Sauvignon Blanc",
+      "nameJa": "アルバクララ・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+        "title": "アラス・デ・ピルケ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Albaclara",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "haras-de-pirque",
+      "producer": "Haras de Pirque",
+      "producerJa": "アラス・デ・ピルケ",
+      "slug": "haras-de-pirque-chardonnay",
+      "name": "Haras de Pirque Chardonnay",
+      "nameJa": "アラス・デ・ピルケ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/haras_de_pirque/",
+        "title": "アラス・デ・ピルケ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Haras de Pirque",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "vinho-verde",
+      "grape": "trajadura",
+      "style": "white",
+      "producerSlug": "aveleda",
+      "producer": "Aveleda",
+      "producerJa": "アヴェレーダ",
+      "slug": "casal-garcia-branco",
+      "name": "Casal Garcia Branco",
+      "nameJa": "カザル・ガルシア・ブランコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/portugal/aveleda/",
+        "title": "アヴェレーダ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casal Garcia",
+            "Vinho Verde"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Rose",
+            "Sweet",
+            "Sangria"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "vinho-verde",
+      "grape": "touriga-nacional",
+      "style": "rose",
+      "producerSlug": "aveleda",
+      "producer": "Aveleda",
+      "producerJa": "アヴェレーダ",
+      "slug": "casal-garcia-rose",
+      "name": "Casal Garcia Rosé",
+      "nameJa": "カザル・ガルシア・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/portugal/aveleda/",
+        "title": "アヴェレーダ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Casal Garcia",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "rheingau",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "schloss-vollrads",
+      "producer": "Schloss Vollrads",
+      "producerJa": "シュロス・フォルラーツ",
+      "slug": "volratz",
+      "name": "Volratz",
+      "nameJa": "フォルラーツ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/germany/schloss_vollrads/",
+        "title": "シュロス・フォルラーツ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Schloss Vollrads",
+            "Volratz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "rheingau",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "schloss-vollrads",
+      "producer": "Schloss Vollrads",
+      "producerJa": "シュロス・フォルラーツ",
+      "slug": "winkel-riesling-qualitatswein-trocken",
+      "name": "Winkel Riesling Qualitätswein Trocken",
+      "nameJa": "ヴィンケル・リースリング・クヴァリテーツ･ヴァイン・トロッケン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/germany/schloss_vollrads/",
+        "title": "シュロス・フォルラーツ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Schloss Vollrads",
+            "Winkel",
+            "Riesling",
+            "Trocken"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "baden",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "klumpp",
+      "producer": "Klumpp",
+      "producerJa": "クランプ",
+      "slug": "riesling",
+      "name": "Riesling",
+      "nameJa": "リースリング",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/germany/klumpp/",
+        "title": "クランプ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Klumpp",
+            "Riesling"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "baden",
+      "grape": "pinot-blanc",
+      "style": "white",
+      "producerSlug": "klumpp",
+      "producer": "Klumpp",
+      "producerJa": "クランプ",
+      "slug": "weiburgunder",
+      "name": "Weißburgunder",
+      "nameJa": "ヴァイスブルグンダー",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/germany/klumpp/",
+        "title": "クランプ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Klumpp",
+            "Weißburgunder"
+          ]
+        },
+        {
+          "fragments": [
+            "Klumpp",
+            "Weissburgunder"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "baden",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "klumpp",
+      "producer": "Klumpp",
+      "producerJa": "クランプ",
+      "slug": "gipskeuper-spatburgunder",
+      "name": "Gipskeuper Spätburgunder",
+      "nameJa": "ギプスコイパー・シュペートブルグンダー",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/germany/klumpp/",
+        "title": "クランプ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Klumpp",
+            "Gipskeuper",
+            "Spätburgunder"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "la-motte",
+      "producer": "La Motte",
+      "producerJa": "ラ・モット",
+      "slug": "la-motte-millennium",
+      "name": "La Motte Millennium",
+      "nameJa": "ラ・モット・ミレニアム",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+        "title": "ラ・モット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Motte",
+            "Millennium"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "la-motte",
+      "producer": "La Motte",
+      "producerJa": "ラ・モット",
+      "slug": "la-motte-sauvignon-blanc",
+      "name": "La Motte Sauvignon Blanc",
+      "nameJa": "ラ・モット・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+        "title": "ラ・モット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Motte",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Pierneef"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "la-motte",
+      "producer": "La Motte",
+      "producerJa": "ラ・モット",
+      "slug": "the-pierneef-collection-syrah-viognier",
+      "name": "The Pierneef Collection Syrah Viognier",
+      "nameJa": "ザ・ピアニーフ・コレクション・シラー・ヴィオニエ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+        "title": "ラ・モット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Motte",
+            "Pierneef",
+            "Syrah",
+            "Viognier"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "la-motte",
+      "producer": "La Motte",
+      "producerJa": "ラ・モット",
+      "slug": "the-pierneef-collection-sauvignon-blanc",
+      "name": "The Pierneef Collection Sauvignon Blanc",
+      "nameJa": "ザ・ピアニーフ・コレクション・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/la_motte/",
+        "title": "ラ・モット 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "La Motte",
+            "Pierneef",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "zweigelt",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "yoichi-zweigeltrebe",
+      "name": "Yoichi Zweigeltrebe",
+      "nameJa": "余市ツヴァイゲルトレーベ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec14",
+        "title": "グランポレール 余市ツヴァイゲルトレーベ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Yoichi",
+            "Zweigeltrebe"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "余市ツヴァイゲルトレーベ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "kerner",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "yoichi-kerner",
+      "name": "Yoichi Kerner",
+      "nameJa": "余市ケルナー",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec16",
+        "title": "グランポレール 余市ケルナー",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Yoichi",
+            "Kerner"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "余市ケルナー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "muller-thurgau",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "yoichi-muller-thurgau",
+      "name": "Yoichi Müller-Thurgau",
+      "nameJa": "余市ミュラートゥルガウ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec18",
+        "title": "グランポレール 余市ミュラートゥルガウ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Yoichi",
+            "Müller-Thurgau"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "余市ミュラートゥルガウ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "nagano-merlot",
+      "name": "Nagano Merlot",
+      "nameJa": "長野メルロー",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec20",
+        "title": "グランポレール 長野メルロー",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Nagano",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Azuminoikeda",
+            "Azumino Ikeda",
+            "Furusato",
+            "Hokuto"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "長野メルロー"
+          ],
+          "excludedFragments": [
+            "Azuminoikeda",
+            "Azumino Ikeda",
+            "Furusato",
+            "Hokuto"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "nagano-chardonnay",
+      "name": "Nagano Chardonnay",
+      "nameJa": "長野シャルドネ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec21",
+        "title": "グランポレール 長野シャルドネ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Nagano",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Azuminoikeda",
+            "Azumino Ikeda",
+            "Furusato"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "長野シャルドネ"
+          ],
+          "excludedFragments": [
+            "Azuminoikeda",
+            "Azumino Ikeda",
+            "Furusato"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "yamanashi",
+      "grape": "kai-noir",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "kai-noir",
+      "name": "Kai Noir",
+      "nameJa": "甲斐ノワール",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec22",
+        "title": "グランポレール 甲斐ノワール",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Kai Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "甲斐ノワール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "yamanashi",
+      "grape": "koshu",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "yamanashi-koshu-barrel-fermented",
+      "name": "Yamanashi Koshu Barrel Fermented",
+      "nameJa": "山梨甲州 樽発酵",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/character/index.html#sec25",
+        "title": "グランポレール 山梨甲州 樽発酵",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Yamanashi",
+            "Koshu",
+            "Barrel Fermented"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "山梨甲州 樽発酵"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "azuminoikeda-pinot-noir",
+      "name": "Azuminoikeda Pinot Noir",
+      "nameJa": "安曇野池田ピノ・ノワール",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec3",
+        "title": "グランポレール 安曇野池田ピノ・ノワール",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azuminoikeda",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azumino Ikeda",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "安曇野池田ピノ・ノワール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "azuminoikeda-merlot",
+      "name": "Azuminoikeda Merlot",
+      "nameJa": "安曇野池田メルロー",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec5",
+        "title": "グランポレール 安曇野池田メルロー",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azuminoikeda",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azumino Ikeda",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "安曇野池田メルロー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "azuminoikeda-chardonnay",
+      "name": "Azuminoikeda Chardonnay",
+      "nameJa": "安曇野池田シャルドネ",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec6",
+        "title": "グランポレール 安曇野池田シャルドネ",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azuminoikeda",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azumino Ikeda",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "安曇野池田シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "azuminoikeda-sauvignon-blanc-kaoru-veil",
+      "name": "Azuminoikeda Sauvignon Blanc Kaoru Veil",
+      "nameJa": "安曇野池田ソーヴィニヨン・ブラン 薫るヴェール",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec7",
+        "title": "グランポレール 安曇野池田ソーヴィニヨン・ブラン 薫るヴェール",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azuminoikeda",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Azumino Ikeda",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "安曇野池田ソーヴィニヨン・ブラン 薫るヴェール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "grande-polaire",
+      "producer": "Grande Polaire",
+      "producerJa": "グランポレール",
+      "slug": "hokuto-merlot",
+      "name": "Hokuto Merlot",
+      "nameJa": "北斗メルロー",
+      "source": {
+        "url": "https://www.sapporobeer.jp/wine/gp/products/single-vineyard/index.html#sec36",
+        "title": "グランポレール 北斗メルロー",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Polaire",
+            "Hokuto",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "グランポレール",
+            "北斗メルロー"
           ]
         }
       ]
