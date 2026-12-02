@@ -40,6 +40,21 @@
         "code": "IT",
         "name": "Italy",
         "name_ja": "イタリア"
+      },
+      {
+        "code": "ZA",
+        "name": "South Africa",
+        "name_ja": "南アフリカ"
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "name_ja": "フランス"
+      },
+      {
+        "code": "US",
+        "name": "United States",
+        "name_ja": "アメリカ"
       }
     ],
     "regions": [
@@ -114,6 +129,66 @@
         "slug": "tuscany",
         "name": "Toscana",
         "name_ja": "トスカーナ"
+      },
+      {
+        "country_code": "FR",
+        "slug": "bordeaux",
+        "name": "Bordeaux",
+        "name_ja": "ボルドー"
+      },
+      {
+        "country_code": "FR",
+        "slug": "languedoc-roussillon",
+        "name": "Languedoc-Roussillon",
+        "name_ja": "ラングドック・ルーション"
+      },
+      {
+        "country_code": "ES",
+        "slug": "catalonia",
+        "name": "Catalunya",
+        "name_ja": "カタルーニャ"
+      },
+      {
+        "country_code": "ES",
+        "slug": "galicia",
+        "name": "Galicia",
+        "name_ja": "ガリシア"
+      },
+      {
+        "country_code": "ES",
+        "slug": "castilla-y-leon",
+        "name": "Castilla y León",
+        "name_ja": "カスティーリャ・イ・レオン"
+      },
+      {
+        "country_code": "IT",
+        "slug": "puglia",
+        "name": "Puglia",
+        "name_ja": "プーリア"
+      },
+      {
+        "country_code": "ZA",
+        "slug": "western-cape",
+        "name": "Western Cape",
+        "name_ja": "ウェスタン・ケープ"
+      },
+      {
+        "country_code": "ZA",
+        "slug": "south-africa",
+        "name": "South Africa",
+        "name_ja": "南アフリカ"
+      },
+      {
+        "country_code": "AU",
+        "slug": "new-south-wales",
+        "name": "New South Wales",
+        "name_ja": "ニュー・サウス・ウェールズ"
+      },
+      {
+        "country_code": "FR",
+        "slug": "alsace",
+        "name": "Alsace",
+        "name_ja": "アルザス"
       }
     ],
     "grapes": [
@@ -171,6 +246,56 @@
         "slug": "sangiovese",
         "name": "Sangiovese",
         "name_ja": "サンジョヴェーゼ"
+      },
+      {
+        "slug": "grenache",
+        "name": "Grenache",
+        "name_ja": "グルナッシュ"
+      },
+      {
+        "slug": "parellada",
+        "name": "Parellada",
+        "name_ja": "パレリャーダ"
+      },
+      {
+        "slug": "albarino",
+        "name": "Albariño",
+        "name_ja": "アルバリーニョ"
+      },
+      {
+        "slug": "carignan",
+        "name": "Carignan",
+        "name_ja": "カリニャン"
+      },
+      {
+        "slug": "primitivo",
+        "name": "Primitivo",
+        "name_ja": "プリミティーヴォ"
+      },
+      {
+        "slug": "negroamaro",
+        "name": "Negroamaro",
+        "name_ja": "ネグロアマーロ"
+      },
+      {
+        "slug": "chenin-blanc",
+        "name": "Chenin Blanc",
+        "name_ja": "シュナン・ブラン"
+      },
+      {
+        "slug": "pinotage",
+        "name": "Pinotage",
+        "name_ja": "ピノタージュ"
+      },
+      {
+        "slug": "pinot-gris",
+        "name": "Pinot Gris",
+        "name_ja": "ピノ・グリ"
+      },
+      {
+        "slug": "gewurztraminer",
+        "name": "Gewürztraminer",
+        "name_ja": "ゲヴュルツトラミネール"
       }
     ]
   },
@@ -1735,6 +1860,1382 @@
           "excludedFragments": [
             "Riserva",
             "リゼルヴァ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "alpha-cabernet-sauvignon",
+      "name": "Alpha Cabernet Sauvignon",
+      "nameJa": "アルファ・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Alpha",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Special Cuvée",
+            "Gran Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "alpha-merlot",
+      "name": "Alpha Merlot",
+      "nameJa": "アルファ・メルロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Alpha",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "alpha-pinot-noir",
+      "name": "Alpha Pinot Noir",
+      "nameJa": "アルファ・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Alpha",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Special Cuvée"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "alpha-syrah",
+      "name": "Alpha Syrah",
+      "nameJa": "アルファ・シラー",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Alpha",
+            "Syrah"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "alpha-chardonnay",
+      "name": "Alpha Chardonnay",
+      "nameJa": "アルファ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Alpha",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Special Cuvée"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "syrah",
+      "style": "rose",
+      "producerSlug": "montes",
+      "producer": "Montes",
+      "producerJa": "モンテス",
+      "slug": "cherub-rose",
+      "name": "Cherub Rosé",
+      "nameJa": "シェラブ・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+        "title": "モンテス／アルファ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montes",
+            "Cherub"
+          ]
+        },
+        {
+          "fragments": [
+            "Cherub",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "mouton-cadet-rouge",
+      "name": "Mouton Cadet Rouge",
+      "nameJa": "ムートン・カデ・ルージュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／ムートン・カデ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Mouton Cadet",
+            "Rouge"
+          ],
+          "excludedFragments": [
+            "Organic",
+            "Classique",
+            "Selection",
+            "Réserve",
+            "Pierre"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "mouton-cadet-blanc",
+      "name": "Mouton Cadet Blanc",
+      "nameJa": "ムートン・カデ・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／ムートン・カデ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Mouton Cadet",
+            "Blanc"
+          ],
+          "excludedFragments": [
+            "Organic",
+            "Selection",
+            "Réserve",
+            "Nathan"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "merlot",
+      "style": "rose",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "mouton-cadet-rose",
+      "name": "Mouton Cadet Rosé",
+      "nameJa": "ムートン・カデ・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／ムートン・カデ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Mouton Cadet",
+            "Rosé"
+          ],
+          "excludedFragments": [
+            "Organic",
+            "Mathilde",
+            "Fresh"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "cadet-doc-cabernet-sauvignon",
+      "name": "Cadet d’Oc Cabernet Sauvignon",
+      "nameJa": "カデ・ドック・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／カデ・ドック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cadet d’Oc",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "cadet-doc-merlot",
+      "name": "Cadet d’Oc Merlot",
+      "nameJa": "カデ・ドック・メルロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／カデ・ドック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cadet d’Oc",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "cadet-doc-pinot-noir",
+      "name": "Cadet d’Oc Pinot Noir",
+      "nameJa": "カデ・ドック・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／カデ・ドック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cadet d’Oc",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "baron-philippe-de-rothschild",
+      "producer": "Baron Philippe de Rothschild",
+      "producerJa": "バロン・フィリップ・ド・ロスチャイルド",
+      "slug": "cadet-doc-chardonnay",
+      "name": "Cadet d’Oc Chardonnay",
+      "nameJa": "カデ・ドック・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+        "title": "バロン・フィリップ・ド・ロスチャイルド／カデ・ドック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Cadet d’Oc",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-original",
+      "name": "Sangre de Toro Original",
+      "nameJa": "サングレ・デ・トロ・オリジナル",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Original"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "parellada",
+      "style": "white",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-blanco",
+      "name": "Sangre de Toro Blanco",
+      "nameJa": "サングレ・デ・トロ・ブランコ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Blanco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "grenache",
+      "style": "rose",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-rose",
+      "name": "Sangre de Toro Rosé",
+      "nameJa": "サングレ・デ・トロ・ロゼ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Rosé"
+          ]
+        },
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Rosado"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-tempranillo",
+      "name": "Sangre de Toro Tempranillo",
+      "nameJa": "サングレ・デ・トロ・テンプラニーリョ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Tempranillo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-reserva",
+      "name": "Sangre de Toro Reserva",
+      "nameJa": "サングレ・デ・トロ・レゼルヴァ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sangre-de-toro-chardonnay-selection",
+      "name": "Sangre de Toro Chardonnay Selection",
+      "nameJa": "サングレ・デ・トロ・シャルドネ・セレクション",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+        "title": "トーレス／サングレ・デ・トロ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sangre de Toro",
+            "Chardonnay",
+            "Selection"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "san-valentin-garnacha",
+      "name": "San Valentín Garnacha",
+      "nameJa": "サン・ヴァレンティン・ガルナッチャ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/essential/",
+        "title": "トーレス／エッセンシャル 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "San Valentín",
+            "Garnacha"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "parellada",
+      "style": "white",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "san-valentin-parellada",
+      "name": "San Valentín Parellada",
+      "nameJa": "サン・ヴァレンティン・パレリャーダ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/essential/",
+        "title": "トーレス／エッセンシャル 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "San Valentín",
+            "Parellada"
+          ]
+        },
+        {
+          "fragments": [
+            "San Valentín",
+            "Blanco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "galicia",
+      "grape": "albarino",
+      "style": "white",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "pazo-das-bruxas",
+      "name": "Pazo das Bruxas",
+      "nameJa": "パソ・ダス・ブルーシャス",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/selective/",
+        "title": "トーレス／セレクティヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pazo",
+            "das Bruxas"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-y-leon",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "celeste-crianza",
+      "name": "Celeste Crianza",
+      "nameJa": "セレステ・クリアンサ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/selective/",
+        "title": "トーレス／セレクティヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Celeste",
+            "Crianza"
+          ]
+        },
+        {
+          "fragments": [
+            "Celeste",
+            "Ribera del Duero"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "sons-de-prades",
+      "name": "Sons de Prades",
+      "nameJa": "ソン・デ・プラデス",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/selective/",
+        "title": "トーレス／セレクティヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Sons",
+            "de Prades"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "carignan",
+      "style": "red",
+      "producerSlug": "familia-torres",
+      "producer": "Familia Torres",
+      "producerJa": "トーレス",
+      "slug": "salmos",
+      "name": "Salmos",
+      "nameJa": "サルモス",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/spain/torres/selective/",
+        "title": "トーレス／セレクティヴ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Salmos",
+            "Priorat"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "primitivo",
+      "style": "red",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "neprica-primitivo",
+      "name": "Neprica Primitivo",
+      "nameJa": "ネプリカ・プリミティーヴォ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Neprica",
+            "Primitivo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "negroamaro",
+      "style": "red",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "neprica-negroamaro",
+      "name": "Neprica Negroamaro",
+      "nameJa": "ネプリカ・ネグロアマーロ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Neprica",
+            "Negroamaro"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "tormaresca-chardonnay",
+      "name": "Tormaresca Chardonnay",
+      "nameJa": "トルマレスカ・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Tormaresca",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "negroamaro",
+      "style": "red",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "fichimori",
+      "name": "Fichimori",
+      "nameJa": "フィキモリ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Fichimori",
+            "Puglia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "negroamaro",
+      "style": "rose",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "calafuria",
+      "name": "Calafuria",
+      "nameJa": "カラフリア",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Calafuria",
+            "Tormaresca"
+          ]
+        },
+        {
+          "fragments": [
+            "Calafuria",
+            "Salento"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "pietrabianca",
+      "name": "Pietrabianca",
+      "nameJa": "ピエトラビアンカ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pietrabianca",
+            "Tormaresca"
+          ]
+        },
+        {
+          "fragments": [
+            "Pietrabianca",
+            "Castel del Monte"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "tormaresca",
+      "producer": "Tormaresca",
+      "producerJa": "トルマレスカ",
+      "slug": "locone",
+      "name": "Locone",
+      "nameJa": "ロコーネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+        "title": "アンティノリ／トルマレスカ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Locone",
+            "Tormaresca"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "leopards-leap",
+      "producer": "Leopard's Leap",
+      "producerJa": "レオパーズ・リープ",
+      "slug": "lions-land-majestic-red",
+      "name": "Lion’s Land Majestic Red",
+      "nameJa": "ライオンズ・ランド・マジェスティック・レッド",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+        "title": "レオパーズ・リープ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Lion’s Land",
+            "Majestic Red"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "leopards-leap",
+      "producer": "Leopard's Leap",
+      "producerJa": "レオパーズ・リープ",
+      "slug": "lions-land-majestic-white",
+      "name": "Lion’s Land Majestic White",
+      "nameJa": "ライオンズ・ランド・マジェスティック・ホワイト",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+        "title": "レオパーズ・リープ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Lion’s Land",
+            "Majestic White"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "pinotage",
+      "style": "red",
+      "producerSlug": "leopards-leap",
+      "producer": "Leopard's Leap",
+      "producerJa": "レオパーズ・リープ",
+      "slug": "pinotage-shiraz",
+      "name": "Pinotage Shiraz",
+      "nameJa": "ピノタージュ・シラーズ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+        "title": "レオパーズ・リープ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Leopard's Leap",
+            "Pinotage",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "leopards-leap",
+      "producer": "Leopard's Leap",
+      "producerJa": "レオパーズ・リープ",
+      "slug": "chenin-blanc",
+      "name": "Chenin Blanc",
+      "nameJa": "シュナン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+        "title": "レオパーズ・リープ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Leopard's Leap",
+            "Chenin Blanc"
+          ],
+          "excludedFragments": [
+            "Lion’s Land",
+            "Special Edition",
+            "Cuvée Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "pinotage",
+      "style": "red",
+      "producerSlug": "leopards-leap",
+      "producer": "Leopard's Leap",
+      "producerJa": "レオパーズ・リープ",
+      "slug": "special-edition-pinotage",
+      "name": "Special Edition Pinotage",
+      "nameJa": "スペシャル・エディション・ピノタージュ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+        "title": "レオパーズ・リープ 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Special Edition",
+            "Pinotage"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-shiraz",
+      "name": "Pete’s Pure Shiraz",
+      "nameJa": "ピーツ・ピュア・シラーズ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-cabernet-sauvignon",
+      "name": "Pete’s Pure Cabernet Sauvignon",
+      "nameJa": "ピーツ・ピュア・カベルネ・ソーヴィニヨン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-pinot-noir",
+      "name": "Pete’s Pure Pinot Noir",
+      "nameJa": "ピーツ・ピュア・ピノ・ノワール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-chardonnay",
+      "name": "Pete’s Pure Chardonnay",
+      "nameJa": "ピーツ・ピュア・シャルドネ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-sauvignon-blanc",
+      "name": "Pete’s Pure Sauvignon Blanc",
+      "nameJa": "ピーツ・ピュア・ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "duxton-vineyards",
+      "producer": "Duxton Vineyards",
+      "producerJa": "ダクストン・ヴィンヤーズ",
+      "slug": "petes-pure-pinot-grigio",
+      "name": "Pete’s Pure Pinot Grigio",
+      "nameJa": "ピーツ・ピュア・ピノ・グリージョ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/australia/petes_pure/",
+        "title": "ピーツ・ピュア 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pete’s Pure",
+            "Pinot Grigio"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "trimbach",
+      "producer": "Trimbach",
+      "producerJa": "トリンバック",
+      "slug": "alsace-riesling",
+      "name": "Alsace Riesling",
+      "nameJa": "アルザス リースリング",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/trimbach/",
+        "title": "トリンバック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Trimbach",
+            "Riesling"
+          ],
+          "excludedFragments": [
+            "Réserve",
+            "Grand Cru",
+            "Frédéric Emile",
+            "Clos Sainte Hune",
+            "Sélection",
+            "Vieilles Vignes"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "gewurztraminer",
+      "style": "white",
+      "producerSlug": "trimbach",
+      "producer": "Trimbach",
+      "producerJa": "トリンバック",
+      "slug": "alsace-gewurztraminer",
+      "name": "Alsace Gewürztraminer",
+      "nameJa": "アルザス ゲヴュルツトラミネール",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/trimbach/",
+        "title": "トリンバック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Trimbach",
+            "Gewürztraminer"
+          ],
+          "excludedFragments": [
+            "Cuvée des Seigneurs",
+            "Vendange Tardive",
+            "Grand Cru"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "trimbach",
+      "producer": "Trimbach",
+      "producerJa": "トリンバック",
+      "slug": "pinot-gris-reserve",
+      "name": "Pinot Gris Réserve",
+      "nameJa": "ピノ・グリ・レゼルヴ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/trimbach/",
+        "title": "トリンバック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Trimbach",
+            "Pinot Gris",
+            "Réserve"
+          ],
+          "excludedFragments": [
+            "Personnelle",
+            "Vendange Tardive"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "trimbach",
+      "producer": "Trimbach",
+      "producerJa": "トリンバック",
+      "slug": "pinot-noir-reserve",
+      "name": "Pinot Noir Réserve",
+      "nameJa": "ピノ・ノワール・レゼルヴ",
+      "source": {
+        "url": "https://www.enoteca.jp/brand/france/trimbach/",
+        "title": "トリンバック 商品紹介",
+        "publisher": "エノテカ株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Trimbach",
+            "Pinot Noir",
+            "Réserve"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "santa-helena",
+      "producer": "Santa Helena",
+      "producerJa": "サンタ・ヘレナ",
+      "slug": "alpaca-cabernet-merlot",
+      "name": "Alpaca Cabernet Merlot",
+      "nameJa": "アルパカ・カベルネ・メルロー",
+      "source": {
+        "url": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G1785.html",
+        "title": "アルパカ・カベルネ・メルロー",
+        "publisher": "アサヒビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Alpaca",
+            "Cabernet",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Premium"
+          ]
+        },
+        {
+          "fragments": [
+            "Alpaça",
+            "Cabernet",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Premium"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "santa-helena",
+      "producer": "Santa Helena",
+      "producerJa": "サンタ・ヘレナ",
+      "slug": "alpaca-chardonnay-semillon",
+      "name": "Alpaca Chardonnay Sémillon",
+      "nameJa": "アルパカ・シャルドネ・セミヨン",
+      "source": {
+        "url": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G1685.html",
+        "title": "アルパカ・シャルドネ・セミヨン",
+        "publisher": "アサヒビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Alpaca",
+            "Chardonnay",
+            "Sémillon"
+          ],
+          "excludedFragments": [
+            "Premium"
+          ]
+        },
+        {
+          "fragments": [
+            "Alpaça",
+            "Chardonnay",
+            "Sémillon"
+          ],
+          "excludedFragments": [
+            "Premium"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "santa-helena",
+      "producer": "Santa Helena",
+      "producerJa": "サンタ・ヘレナ",
+      "slug": "alpaca-pinot-noir",
+      "name": "Alpaca Pinot Noir",
+      "nameJa": "アルパカ・ピノ・ノワール",
+      "source": {
+        "url": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G5785.html",
+        "title": "アルパカ・ピノ・ノワール",
+        "publisher": "アサヒビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Alpaca",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Premium"
           ]
         }
       ]
