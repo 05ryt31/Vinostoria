@@ -1,0 +1,506 @@
+{
+  "bucket": "catalog-image-drafts",
+  "pathPrefix": "catalog-100-v1/",
+  "files": [
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "alpha-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesAlphaCabernetSauvignon.jpg",
+      "objectPath": "catalog-100-v1/montes/alpha-cabernet-sauvignon.png",
+      "sha256": "ccb17a98bfa5ff036f7f04ddca175d9c697a2596e68989d2a9f39dac60ea1844",
+      "width": 107,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "alpha-merlot",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesAlphaMerlot.jpg",
+      "objectPath": "catalog-100-v1/montes/alpha-merlot.png",
+      "sha256": "0ab9e5074f365c01b6d013daf9be2a0436b7c648a273b353a99a7410a18c5202",
+      "width": 108,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "alpha-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesAlphaPinotNoir.jpg",
+      "objectPath": "catalog-100-v1/montes/alpha-pinot-noir.png",
+      "sha256": "650b05e6371959e412d55beb3cb81abcc12e162b50af8c5cfedc2906426ce970",
+      "width": 125,
+      "height": 391
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "alpha-syrah",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesAlphaSyrah.jpg",
+      "objectPath": "catalog-100-v1/montes/alpha-syrah.png",
+      "sha256": "7d33ef1c287b02ece5eb6f04d897ccd1ac1ed9c9ac7202cf7f3245b7e69760ae",
+      "width": 127,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "alpha-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesAlphaChardonnay.jpg",
+      "objectPath": "catalog-100-v1/montes/alpha-chardonnay.png",
+      "sha256": "9e6ca27a3cdfa0feeae3e92155b96612443fd289ae7a9c5d4deef6a660c08ee3",
+      "width": 127,
+      "height": 392
+    },
+    {
+      "producerSlug": "montes",
+      "cuveeSlug": "cherub-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/chile/montes/alpha/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Montes_Alpha_MontesCherubRose.jpg",
+      "objectPath": "catalog-100-v1/montes/cherub-rose.png",
+      "sha256": "54170245e40d28484a06ecb2e8c53819f0833d8410d9d577f433ce15ea5c4b79",
+      "width": 116,
+      "height": 391
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "mouton-cadet-rouge",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_BaronPhilippeDeRothschild_MoutonCadet_MoutonCadetRouge.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/mouton-cadet-rouge.png",
+      "sha256": "9cde25290a87c82fad83af309f5492b9fa1cbe1bdc6740aef090cc45b815ace6",
+      "width": 106,
+      "height": 392
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "mouton-cadet-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_BaronPhilippeDeRothschild_MoutonCadet_MoutonCadetBlanc_02.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/mouton-cadet-blanc.png",
+      "sha256": "e44dc1562728c752cdd8540e8ee3af5a3e52f3968535b627586c44fdd706ed7f",
+      "width": 116,
+      "height": 387
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "mouton-cadet-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/mouton_cadet/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_BaronPhilippeDeRothschild_MoutonCadet_MoutonCadetRose_02.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/mouton-cadet-rose.png",
+      "sha256": "6f7332befb71f75d1f4da1f81824e84fa9474bd15576c9eabb6a58c958941b1d",
+      "width": 102,
+      "height": 381
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "cadet-doc-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Baron_Philippe_De_%20Rothschild_Cadet_Doc_Cabernet_Sauvgnon.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/cadet-doc-cabernet-sauvignon.png",
+      "sha256": "1cfd9921724aa88d4092754dad523446c0a9059781bf933f621d1edf4351b886",
+      "width": 102,
+      "height": 392
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "cadet-doc-merlot",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Baron_Philippe_De_-Rothschild_Cadet_Doc_Merlot.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/cadet-doc-merlot.png",
+      "sha256": "94825b78253e2ed17ae8fbdea877c21e21883b4f3210ac39f65b3ffbee1c09b7",
+      "width": 101,
+      "height": 392
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "cadet-doc-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Baron_Philippe_De_-Rothschild_Cadet_Doc_Pinot_Noir.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/cadet-doc-pinot-noir.png",
+      "sha256": "61baa99a9c99344c24b2945fcb69cee37e80c610bf077ccfdd8be8f2e37be413",
+      "width": 108,
+      "height": 392
+    },
+    {
+      "producerSlug": "baron-philippe-de-rothschild",
+      "cuveeSlug": "cadet-doc-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/baron_philippe_de_rothschild/cadet_doc/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_BaronPhilippeDeRothschild_CadetDoc_CadetDocChardnnay.jpg",
+      "objectPath": "catalog-100-v1/baron-philippe-de-rothschild/cadet-doc-chardonnay.png",
+      "sha256": "c1631bc598bc1daa65016708060f4b0485436a4f523681e3deb3732c767cb47f",
+      "width": 113,
+      "height": 391
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-original",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToro_SangreDeToroOriginal.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-original.png",
+      "sha256": "9e0b64afeddd1fc2d6f1b6b482fb6dd7b76fd2ecb8b91f80d4d30bac26b8f0ed",
+      "width": 116,
+      "height": 391
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-blanco",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToro_SangreDeToroBlanco.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-blanco.png",
+      "sha256": "a7b528b2ac4807acd5612582fca19c6ace175239f9ff85afd35ed37dd886e7dd",
+      "width": 116,
+      "height": 390
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-rose",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToro_SangreDeToroRose.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-rose.png",
+      "sha256": "3eabe7a09e98e68c906e7380f97f70be05d0192ada10c79399af9133ae7ec8bd",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-tempranillo",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToro_SangreDeToroTempranillo.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-tempranillo.png",
+      "sha256": "979e7e89dd624d1d859018733d1d048800b3fc4f0c00554ed6eb47ae58f9396b",
+      "width": 112,
+      "height": 390
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-reserva",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToroReserva_SangreDeToroReserva.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-reserva.png",
+      "sha256": "e5b524cfe179aa769b123d0da4956ca139e1e7955f58fc6bd1772d669ae855b3",
+      "width": 115,
+      "height": 387
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sangre-de-toro-chardonnay-selection",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/sangre_de_toro/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_SangreDeToroReserva_SangreDeToroChardonnaySelection.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sangre-de-toro-chardonnay-selection.png",
+      "sha256": "08b47a7c07338049d9e1e40bccd1d71bb6fa86633a9c8c8093f2b8f302f08bb4",
+      "width": 116,
+      "height": 388
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "san-valentin-garnacha",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/essential/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_Essential_SanValentinGarnacha.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/san-valentin-garnacha.png",
+      "sha256": "f43a811aaf827fb298a39689b5c1ea1c3b8d445bae402ca6bb61f2bdc449beee",
+      "width": 100,
+      "height": 386
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "san-valentin-parellada",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/essential/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Torres_Essential_SanValentinPallerada.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/san-valentin-parellada.png",
+      "sha256": "aa17e922eaa24a5dc4dc3d022ac15a8c1d9a97439b2644113e77375888312bff",
+      "width": 109,
+      "height": 392
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "pazo-das-bruxas",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/selective/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_Selective_PazoDasBruxas.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/pazo-das-bruxas.png",
+      "sha256": "4d80a8d5c561fa2faeef10f8e96d4db75c77eeefa3dd1644121f38c7369f2c80",
+      "width": 142,
+      "height": 391
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "celeste-crianza",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/selective/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_Selective_CelesteCrianza.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/celeste-crianza.png",
+      "sha256": "90ac109be9f0d3a3fa4883594a9376eb3649a047203819f601896dd95355fb0c",
+      "width": 101,
+      "height": 389
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "sons-de-prades",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/selective/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Torres_Selective_SonsDePrades.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/sons-de-prades.png",
+      "sha256": "6d435bb15500c60cb9640c5486b903428d9e61eb6e7e4972af0cfb4620a29668",
+      "width": 126,
+      "height": 392
+    },
+    {
+      "producerSlug": "familia-torres",
+      "cuveeSlug": "salmos",
+      "sourcePageURL": "https://www.enoteca.jp/brand/spain/torres/selective/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Torres_Selective_Salmos.jpg",
+      "objectPath": "catalog-100-v1/familia-torres/salmos.png",
+      "sha256": "8c0f9470484fe1e6fd29f23e82c843a904db9156a0a01d7a09de194cff23f164",
+      "width": 117,
+      "height": 390
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "neprica-primitivo",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Tormaresca_NepricaPrimitivo.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/neprica-primitivo.png",
+      "sha256": "a42e3eae51a35299e6b5802f1b81cdf37c3436b861810c9c760dbb16d5178f63",
+      "width": 104,
+      "height": 390
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "neprica-negroamaro",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Tormaresca_NepricaNegroamaro.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/neprica-negroamaro.png",
+      "sha256": "b7f44e9d6d6e36814ce1f48116a84cc41bead3102092bab989badf74d34b73cf",
+      "width": 105,
+      "height": 389
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "tormaresca-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Tormaresca_TormarescaChardonnay.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/tormaresca-chardonnay.png",
+      "sha256": "fd2a12ca753ec1cbfe9e05f0c3abe09d42b67d232ebe15113e387094900d120a",
+      "width": 120,
+      "height": 387
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "fichimori",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Tormaresca_Fichimori.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/fichimori.png",
+      "sha256": "6534b2063d64c79bb05db79cf3347cba1c30c122605c342f39d0708fe8c13f8e",
+      "width": 118,
+      "height": 391
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "calafuria",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Tormaresca_Calafuria.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/calafuria.png",
+      "sha256": "cf671f7be7bd6c4800121305187ad1b395cd256f700ed5e9f7904ffde280cd6e",
+      "width": 119,
+      "height": 392
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "pietrabianca",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Tormaresca_Pietrabianca.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/pietrabianca.png",
+      "sha256": "98c5aa79e1bc2ff2f84fcbd425e861d1798ebbb775a0d391de6ae95e70363185",
+      "width": 115,
+      "height": 390
+    },
+    {
+      "producerSlug": "tormaresca",
+      "cuveeSlug": "locone",
+      "sourcePageURL": "https://www.enoteca.jp/brand/italia/antinori/tormaresca/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Antinori_Tormaresca_Locone.jpg",
+      "objectPath": "catalog-100-v1/tormaresca/locone.png",
+      "sha256": "151ef12e58ab577bc333bc01e85b84b2d316cb1ddfeb3d0f22baf676e2a1be28",
+      "width": 104,
+      "height": 388
+    },
+    {
+      "producerSlug": "leopards-leap",
+      "cuveeSlug": "lions-land-majestic-red",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_LeopardsLeap_LeopardsLeap_LionsLandMajesticRed.jpg",
+      "objectPath": "catalog-100-v1/leopards-leap/lions-land-majestic-red.png",
+      "sha256": "34f00f37715cd291e4cad8e365d91936c3605fc89ec7e78ae1a3dcac11e4fd6e",
+      "width": 114,
+      "height": 392
+    },
+    {
+      "producerSlug": "leopards-leap",
+      "cuveeSlug": "lions-land-majestic-white",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LeopardsLeap_LeopardsLeap_LionsLandMajesticWhite.jpg",
+      "objectPath": "catalog-100-v1/leopards-leap/lions-land-majestic-white.png",
+      "sha256": "64a879daa01c08e1d27f382cd48162c5c79a9b7316dd8937892d00cee8768139",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "leopards-leap",
+      "cuveeSlug": "pinotage-shiraz",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LeopardsLeap_LeopardsLeap_PinotageShiraz.jpg",
+      "objectPath": "catalog-100-v1/leopards-leap/pinotage-shiraz.png",
+      "sha256": "bf0dcb73af2f1ade460d872552d8af409e39c53714fa5eeac48709fcf3a9702e",
+      "width": 102,
+      "height": 392
+    },
+    {
+      "producerSlug": "leopards-leap",
+      "cuveeSlug": "chenin-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LeopardsLeap_ClassicSeries_CheninBlanc.jpg",
+      "objectPath": "catalog-100-v1/leopards-leap/chenin-blanc.png",
+      "sha256": "ee928316ca44c3b402ef6347d042763b28cbb092cc1238834ae6dba0a928f5f9",
+      "width": 116,
+      "height": 392
+    },
+    {
+      "producerSlug": "leopards-leap",
+      "cuveeSlug": "special-edition-pinotage",
+      "sourcePageURL": "https://www.enoteca.jp/brand/south_africa/leopards_leap/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_LeopardsLeap_LeopardsLeap_SpecialEditionPinotage.jpg",
+      "objectPath": "catalog-100-v1/leopards-leap/special-edition-pinotage.png",
+      "sha256": "705077f1e2cb17c85d0f53de605e6064755dbc7f1f372fa54d386332ebb7fd5c",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-shiraz",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Shiraz.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-shiraz.png",
+      "sha256": "88b4281ee6c0de993946040d62d9242c632d3ddf908956562b73d377a2d7b9eb",
+      "width": 109,
+      "height": 389
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-cabernet-sauvignon",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Cabernet_Sauvignon.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-cabernet-sauvignon.png",
+      "sha256": "cb51a26e7d825fb593c01da80d29f91951b957346dba679e2b347c012b704fb3",
+      "width": 109,
+      "height": 392
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-pinot-noir",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Pinot_Noir.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-pinot-noir.png",
+      "sha256": "f251c6bbf7a5fc190927433661ff3a22da9dd6174dcd524e201f09e2d2bf1636",
+      "width": 114,
+      "height": 392
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-chardonnay",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Chardonnay.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-chardonnay.png",
+      "sha256": "317a5f2eb5e50421f0428e804d0c48a4797b69e00ea011f29b4688cac34aabc5",
+      "width": 115,
+      "height": 392
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-sauvignon-blanc",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Sauvignon_Blanc-.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-sauvignon-blanc.png",
+      "sha256": "880345e989a976815824978447035ce313b6070c90f41355312b96ead0646967",
+      "width": 115,
+      "height": 391
+    },
+    {
+      "producerSlug": "duxton-vineyards",
+      "cuveeSlug": "petes-pure-pinot-grigio",
+      "sourcePageURL": "https://www.enoteca.jp/brand/australia/petes_pure/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product_Pete%27s_Pure_Pinot_Grigio.jpg",
+      "objectPath": "catalog-100-v1/duxton-vineyards/petes-pure-pinot-grigio.png",
+      "sha256": "65eda69ab1ba70d249d2e80022e7ed8d8bdbb43f8b7dbd368159090a7d7a8caf",
+      "width": 113,
+      "height": 391
+    },
+    {
+      "producerSlug": "trimbach",
+      "cuveeSlug": "alsace-riesling",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/trimbach/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Trimbach_Riesling.jpg",
+      "objectPath": "catalog-100-v1/trimbach/alsace-riesling.png",
+      "sha256": "0944c2e980df6efcb2cf8e50b9fc6e9a78004819b684636216b966ec281d20bf",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "trimbach",
+      "cuveeSlug": "alsace-gewurztraminer",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/trimbach/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/ad3ead423d8d3b176c15fee72c68a54b36a252d7.jpg",
+      "objectPath": "catalog-100-v1/trimbach/alsace-gewurztraminer.png",
+      "sha256": "bdc6b9679eabbc5263151d509215ea12e783a8cac9a31d2d64d7972b027b19d9",
+      "width": 100,
+      "height": 389
+    },
+    {
+      "producerSlug": "trimbach",
+      "cuveeSlug": "pinot-gris-reserve",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/trimbach/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Trimbach_PinotGrisReserve.jpg",
+      "objectPath": "catalog-100-v1/trimbach/pinot-gris-reserve.png",
+      "sha256": "ab1b681c93c52adc963356d5e1086687d03a2f8638b64c5dc5ae1bc90c48cf12",
+      "width": 100,
+      "height": 392
+    },
+    {
+      "producerSlug": "trimbach",
+      "cuveeSlug": "pinot-noir-reserve",
+      "sourcePageURL": "https://www.enoteca.jp/brand/france/trimbach/",
+      "sourceImageURL": "https://www.enoteca.jp/brand/product/product_Trimbach_PinotNoirReserve.jpg",
+      "objectPath": "catalog-100-v1/trimbach/pinot-noir-reserve.png",
+      "sha256": "721e1965d2f02e5cbf3040b9a97594ee56bc476f14b6fbcd4d7da80c0e640923",
+      "width": 97,
+      "height": 391
+    },
+    {
+      "producerSlug": "santa-helena",
+      "cuveeSlug": "alpaca-cabernet-merlot",
+      "sourcePageURL": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G1785.html",
+      "sourceImageURL": "https://img.asahibeer.co.jp/web-service/common/products/asahibeer/original/wine/20260320_G4785_DB2_001.jpg",
+      "objectPath": "catalog-100-v1/santa-helena/alpaca-cabernet-merlot.png",
+      "sha256": "10d2a5bda3165d7b4cdf46cce241a467d57be5645958dea4324687887374b6b7",
+      "width": 133,
+      "height": 492
+    },
+    {
+      "producerSlug": "santa-helena",
+      "cuveeSlug": "alpaca-chardonnay-semillon",
+      "sourcePageURL": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G1685.html",
+      "sourceImageURL": "https://img.asahibeer.co.jp/web-service/common/products/asahibeer/original/wine/20260313_G4685_DB2_001.jpg",
+      "objectPath": "catalog-100-v1/santa-helena/alpaca-chardonnay-semillon.png",
+      "sha256": "0a2ec352de034fe776825eaee7b082bd924ac99c6fb6508ec504ded2f7df182e",
+      "width": 136,
+      "height": 480
+    },
+    {
+      "producerSlug": "santa-helena",
+      "cuveeSlug": "alpaca-pinot-noir",
+      "sourcePageURL": "https://img.asahibeer.co.jp/products/wine/brand/alpaca/G5785.html",
+      "sourceImageURL": "https://img.asahibeer.co.jp/web-service/common/products/asahibeer/original/wine/20260313_G5785_DB2_001.jpg",
+      "objectPath": "catalog-100-v1/santa-helena/alpaca-pinot-noir.png",
+      "sha256": "d975c5180a6ad2be5505e5a832fc4514b94c928fa6b9d19e3097b001ad4dafb2",
+      "width": 146,
+      "height": 487
+    }
+  ]
+}
