@@ -89,7 +89,8 @@ struct GrapeGuide: View {
                         .accessibilityIdentifier("grapeGuide.progress")
                 }
             }
-            .listRowBackground(Brand.cardSurface)
+            .listRowBackground(Brand.ivory)
+            .environment(\.colorScheme, .light)
 
             Section {
                 ForEach(GrapeGuideEntry.catalog) { entry in
@@ -111,7 +112,8 @@ struct GrapeGuide: View {
                     .accessibilityIdentifier("grapeGuide.\(entry.id)")
                 }
             }
-            .listRowBackground(Brand.cardSurface)
+            .listRowBackground(Brand.ivory)
+            .environment(\.colorScheme, .light)
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
@@ -168,6 +170,8 @@ struct GrapeGuide: View {
             }
             .padding(24)
             .frame(maxWidth: 520, alignment: .leading)
+            .paperCard(cornerRadius: 16)
+            .padding(24)
             .frame(maxWidth: .infinity)
         }
         .background(Brand.canvas, ignoresSafeAreaEdges: .all)
