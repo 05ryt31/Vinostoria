@@ -14,8 +14,8 @@ final class AuthenticationTests: XCTestCase {
         let guestStarted = XCTestExpectation(description: "Guest request started")
         let guestFinished = XCTestExpectation(description: "Guest request returned")
         let memberFinished = XCTestExpectation(description: "Confirmed owner received the same read")
-        let guestAward = AchievementBadge(number: 2, name: "物語のはじまり", requirement: "", earned: true)
-        let memberAward = AchievementBadge(number: 16, name: "物語をたどって", requirement: "", earned: true)
+        let guestAward = AchievementBadge(number: 2, name: "物語のはじまり", requirement: "", tier: .standard, earned: true)
+        let memberAward = AchievementBadge(number: 16, name: "物語をたどって", requirement: "", tier: .standard, earned: true)
         var guestResponse: CheckedContinuation<Void, Never>?
         var memberRequests: [StoryReadRequest] = []
 

@@ -289,11 +289,11 @@ private actor CandidateRecordUITestStore {
     }
 
     private func firstRecordBadge(earned: Bool) -> AchievementBadge {
-        AchievementBadge(number: 1, name: "最初の一本", requirement: "初めてワインを1本記録する", earned: earned)
+        AchievementBadge(number: 1, name: "最初の一本", requirement: "初めてワインを1本記録する", tier: .standard, earned: earned)
     }
 
     private func firstStoryBadge(earned: Bool) -> AchievementBadge {
-        AchievementBadge(number: 2, name: "物語のはじまり", requirement: "初めて4枚のストーリーを読み終える", earned: earned)
+        AchievementBadge(number: 2, name: "物語のはじまり", requirement: "初めて4枚のストーリーを読み終える", tier: .standard, earned: earned)
     }
 
     func discovery(for record: WineRecord) throws -> WineRecordDiscovery {

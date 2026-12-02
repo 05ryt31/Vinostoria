@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id)
 values ('ac280000-0000-4000-8000-000000000001'), ('ac280000-0000-4000-8000-000000000002');
@@ -30,6 +30,18 @@ where cuvee.slug = 'achievement-fr' and variety.slug = 'pinot-noir';
 
 set local role anon;
 select is((select count(*) from public.badge_definitions), 26::bigint, 'visitor can read all 26 published conditions');
+select results_eq(
+    $$select tier, count(*) from public.badge_definitions group by tier order by tier$$,
+    $$values ('advanced'::text, 6::bigint), ('special', 2), ('standard', 18)$$,
+    'the public catalog exposes the 26 badges with their expected difficulty counts'
+);
+select results_eq(
+    $$select slug, tier from public.badge_definitions where tier <> 'standard' order by slug$$,
+    $$values ('five-countries'::text, 'special'::text), ('five-grapes', 'advanced'),
+        ('five-regions', 'advanced'), ('ten-stories', 'advanced'), ('ten-wines', 'advanced'),
+        ('thirty-wines', 'special'), ('three-colors', 'advanced'), ('three-countries', 'advanced')$$,
+    'each nonstandard tier belongs to its badge slug'
+);
 
 set local role authenticated;
 set local "request.jwt.claims" = '{"sub":"ac280000-0000-4000-8000-000000000001","role":"authenticated"}';
