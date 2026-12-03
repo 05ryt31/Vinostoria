@@ -151,11 +151,30 @@ struct AchievementsView: View {
     }
 }
 
+@MainActor
+final class BadgeRevealHistory {
+    private var revealed: Set<Int> = []
+
+    func consume(_ numbers: [Int]) -> Set<Int> {
+        let new = Set(numbers).subtracting(revealed)
+        revealed.formUnion(new)
+        return new
+    }
+}
+
 struct EarnedBadgeNotice: View {
     let badges: [AchievementBadge]
+    let revealHistory: BadgeRevealHistory
     var onShowAchievements: (() -> Void)? = nil
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var glowing: Set<Int> = []
+
+    private var orderedBadges: [AchievementBadge] {
+        var numbers: Set<Int> = []
+        return badges.sorted { $0.number < $1.number }.filter { numbers.insert($0.number).inserted }
+    }
 
     var body: some View {
         if !badges.isEmpty {
@@ -173,10 +192,13 @@ struct EarnedBadgeNotice: View {
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 130), spacing: 8)]) {
-                    ForEach(badges.sorted { $0.number < $1.number }) { badge in
+                    ForEach(orderedBadges) { badge in
                         HStack(spacing: 6) {
+                            let glows = !reduceMotion && glowing.contains(badge.number)
                             AchievementBadgeArtwork(badge: badge)
                                 .frame(width: 42, height: 42)
+                                .shadow(color: glows ? Brand.gold : .clear, radius: 6)
+                                .shadow(color: glows ? Brand.gold.opacity(0.65) : .clear, radius: 2)
                             Text(badge.name)
                                 .font(.subheadline)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -195,12 +217,19 @@ struct EarnedBadgeNotice: View {
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("achievements.notice")
+            .task(id: orderedBadges.map(\.number)) {
+                let new = revealHistory.consume(orderedBadges.map(\.number))
+                guard !reduceMotion, !new.isEmpty else { return }
+                withAnimation(.easeOut(duration: 0.18)) { glowing.formUnion(new) }
+                try? await Task.sleep(for: .milliseconds(260))
+                withAnimation(.easeIn(duration: 0.48)) { glowing.subtract(new) }
+            }
         }
     }
 
     private var heading: some View {
-        Text("\(badges.count)つのバッジを獲得")
-            .font(.headline)
+        Text("\(orderedBadges.count)つのバッジを獲得")
+            .font(Brand.heading(.headline))
             .accessibilityAddTraits(.isHeader)
     }
 
