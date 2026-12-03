@@ -11,6 +11,7 @@ struct WorldMapView<Detail: View>: View {
     @State private var state: LoadState = .loading
     @State private var path: [Destination] = []
     @State private var retry = 0
+    @State private var isZoomed = false
 
     private enum LoadState {
         case loading
@@ -43,16 +44,25 @@ struct WorldMapView<Detail: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             WineMapPage {
-                Text("ワイン世界地図")
-                    .font(Brand.heading(.title))
-                    .foregroundStyle(Brand.primaryInk)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("screen.worldMap")
-
-                WineWorldAtlas(visited: Set((snapshot?.countries ?? []).map(\.code))) { code in
-                    path.append(.country(code))
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("ワイン世界地図")
+                        .font(Brand.heading(.title))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("screen.worldMap")
+                    Text("飲んだ産地が、色づいていく。")
+                        .font(.subheadline)
                 }
-                .aspectRatio(1.85, contentMode: .fit)
+                .foregroundStyle(Brand.ivory)
+
+                if let snapshot, !snapshot.countries.isEmpty {
+                    let regionCount = snapshot.countries.reduce(0) { $0 + $1.regions.count }
+                    Text("\(snapshot.countries.count)か国・\(regionCount)産地")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Brand.gold)
+                }
+
+                worldAtlas
+                legend
 
                 mapProgress
             }
@@ -65,6 +75,54 @@ struct WorldMapView<Detail: View>: View {
         }
     }
 
+    private var worldAtlas: some View {
+        let countries = snapshot?.countries ?? []
+        let markers = isZoomed ? WineMapLocations.principalMarkers(in: countries) : []
+        return WineWorldAtlas(
+            visited: Set(countries.map(\.code)),
+            isZoomed: isZoomed,
+            markers: markers,
+            onSelect: { path.append(.country($0)) },
+            onSelectRegion: { path.append(.region($0.country, $0.id)) }
+        )
+        .frame(height: 294)
+        .overlay(alignment: .bottomTrailing) {
+            Button {
+                isZoomed.toggle()
+            } label: {
+                Label(isZoomed ? "全体へ" : "拡大", systemImage: isZoomed ? "minus" : "plus")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .foregroundStyle(Brand.ivory)
+                    .glassEffect(.regular.tint(Brand.burgundy), in: .capsule)
+                    .contentShape(.capsule)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("map.zoom")
+            .padding(10)
+        }
+        .clipShape(.rect(cornerRadius: 16))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold.opacity(0.32))
+                .allowsHitTesting(false)
+        }
+    }
+
+    private var legend: some View {
+        HStack(spacing: 16) {
+            Label {
+                Text("記録あり")
+            } icon: {
+                Image(systemName: "circle.fill")
+                    .foregroundStyle(WineWorldAtlas.visitedFill)
+            }
+            Label("未記録", systemImage: "circle")
+        }
+        .font(.caption)
+        .foregroundStyle(Brand.ivory)
+    }
+
     @ViewBuilder
     private var mapProgress: some View {
         if let snapshot {
@@ -73,17 +131,10 @@ struct WorldMapView<Detail: View>: View {
                     .foregroundStyle(Brand.mutedInk)
                     .accessibilityIdentifier("map.empty")
             } else {
-                Label {
-                    Text("記録のある国・地域")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Brand.primaryInk)
-                } icon: {
-                    Image(systemName: "circle.fill")
-                        .font(.caption2)
-                        .foregroundStyle(WineWorldAtlas.visitedFill)
-                        .accessibilityHidden(true)
-                }
-                .accessibilityAddTraits(.isHeader)
+                Text("記録した国")
+                    .font(Brand.heading(.title3))
+                    .foregroundStyle(Brand.ivory)
+                    .accessibilityAddTraits(.isHeader)
 
                 ForEach(snapshot.countries) { country in
                     NavigationLink(value: Destination.country(country.code)) {
@@ -183,6 +234,7 @@ struct WorldMapView<Detail: View>: View {
     private func loadProgress() async {
         guard snapshot == nil else { return }
         path.removeAll()
+        isZoomed = false
         state = .loading
         do {
             let owner = try await resolveOwner()
