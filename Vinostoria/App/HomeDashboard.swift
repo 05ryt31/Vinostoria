@@ -45,6 +45,7 @@ struct HomeDashboard<Detail: View>: View {
     let openMap: () -> Void
     @ViewBuilder let detail: (UUID, UUID, Bool) -> Detail
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var filter = Filter()
     @State private var latest: WineRecordDetail?
     @State private var page = WineCollectionPage(records: [], next: nil)
@@ -106,14 +107,38 @@ struct HomeDashboard<Detail: View>: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Image(.wordmark)
-                .resizable()
-                .scaledToFit()
-                .accessibilityLabel("Vinostoria")
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 16))
+        return layout {
+            VStack(alignment: .leading, spacing: 8) {
+                Image(.wordmark)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 200, alignment: .leading)
+                    .accessibilityLabel("Vinostoria")
 
-            Rectangle()
-                .aspectRatio(1.55, contentMode: .fit)
+                Group {
+                    if typeSize.isAccessibilitySize {
+                        Text("その一杯にはまだ知らない物語がある。")
+                    } else {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("その一杯には")
+                            Text("まだ知らない物語がある。")
+                        }
+                    }
+                }
+                .font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityRepresentation {
+                    Text("その一杯にはまだ知らない物語がある。")
+                        .accessibilityIdentifier("screen.home")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Color.clear
+                .aspectRatio(1.36, contentMode: .fit)
                 .overlay {
                     GeometryReader { geometry in
                         Image(.storybook)
@@ -122,13 +147,9 @@ struct HomeDashboard<Detail: View>: View {
                             .frame(width: geometry.size.width, height: geometry.size.height)
                     }
                 }
-                .clipShape(.rect(cornerRadius: 16))
+                .clipShape(.rect(cornerRadius: 12))
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : 150)
                 .accessibilityHidden(true)
-
-            Text("その一杯には、まだ知らない物語がある。")
-                .font(Brand.heading(.title2))
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("screen.home")
         }
     }
 
@@ -186,7 +207,7 @@ struct HomeDashboard<Detail: View>: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+            .paperCard()
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)

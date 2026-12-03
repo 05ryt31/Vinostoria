@@ -41,71 +41,27 @@ struct AppShell: View {
     }
 
     let services: AppServices
+    @Environment(\.colorScheme) private var systemColorScheme
     private var authentication: AuthenticationSession { services.authentication }
     @AppStorage("vinostoria.minimumAgeConfirmed") private var hasConfirmedAge = false
+    @AppStorage("vinostoria.onboardingCompleted") private var onboardingCompleted = false
     @State private var selection: AppTab = .home
     @State private var scanRoute: ScanRoute = .idle
     @State private var ownerObservation: OwnerObservation = .unresolved
     @State private var readRevision = 0
 
     var body: some View {
-        TabView(selection: $selection) {
-            Tab(value: .home) {
-                HomeDashboard(
-                    readRevision: readRevision,
-                    resolveOwner: { try await resolveOwner() },
-                    loadRecords: services.loadCollection,
-                    loadFilters: services.loadCollectionFilters,
-                    loadPhoto: services.loadBottlePhoto,
-                    startScan: beginScan,
-                    openMap: { selection = .worldMap },
-                    detail: recordDetail
-                )
-                .toolbarVisibility(.hidden, for: .tabBar)
-            }
-            Tab(value: .worldMap) {
-                WorldMapView(
-                    readRevision: readRevision,
-                    resolveOwner: { try await resolveOwner() },
-                    progress: services.loadMapProgress,
-                    records: services.loadMapRecords,
-                    loadPhoto: services.loadBottlePhoto
-                ) { summary in
-                    recordDetail(recordID: summary.id, ownerID: summary.record.ownerID, opensStory: false)
+        Group {
+            if onboardingCompleted {
+                tabContent
+            } else {
+                OnboardingView {
+                    onboardingCompleted = true
+                    beginScan()
+                } showHome: {
+                    onboardingCompleted = true
                 }
             }
-            Tab(value: .encyclopedia) {
-                EncyclopediaScreen(
-                    readRevision: readRevision,
-                    resolveOwner: resolveOwner,
-                    loadGrapeDiscoveries: services.loadGrapeDiscoveries,
-                    loadWineTerms: services.loadWineTerms,
-                    loadAchievements: services.loadAchievements
-                )
-            }
-            Tab(value: .myPage) {
-                MyPageScreen(
-                    authentication: authentication,
-                    scanOwnerID: scanOwner.wrappedValue?.id,
-                    observedOwnerID: observedOwnerID,
-                    readRevision: readRevision,
-                    loadProfile: services.loadAccountProfile,
-                    saveDisplayName: services.saveAccountDisplayName,
-                    hasConfirmedAge: hasConfirmedAge,
-                    resolveOwner: resolveOwner,
-                    onOwnerResolved: observeOwner
-                )
-                .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-                .toolbarVisibility(.hidden, for: .tabBar)
-            }
-        }
-        .tabViewStyle(.tabBarOnly)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            TabBar(selection: $selection) {
-                beginScan()
-            }
-            .padding(.horizontal, 14)
-            .padding(.bottom, 4)
         }
         .background(Brand.canvas, ignoresSafeAreaEdges: .all)
         .overlay {
@@ -148,6 +104,73 @@ struct AppShell: View {
         } message: {
             if case .failed(let failure) = scanRoute { Text(failure.message) }
         }
+    }
+
+    private var tabContent: some View {
+        TabView(selection: $selection) {
+            Tab(value: .home) {
+                HomeDashboard(
+                    readRevision: readRevision,
+                    resolveOwner: { try await resolveOwner() },
+                    loadRecords: services.loadCollection,
+                    loadFilters: services.loadCollectionFilters,
+                    loadPhoto: services.loadBottlePhoto,
+                    startScan: beginScan,
+                    openMap: { selection = .worldMap },
+                    detail: recordDetail
+                )
+                .toolbarVisibility(.hidden, for: .tabBar)
+            }
+            Tab(value: .worldMap) {
+                WorldMapView(
+                    readRevision: readRevision,
+                    resolveOwner: { try await resolveOwner() },
+                    progress: services.loadMapProgress,
+                    records: services.loadMapRecords,
+                    loadPhoto: services.loadBottlePhoto
+                ) { summary in
+                    recordDetail(recordID: summary.id, ownerID: summary.record.ownerID, opensStory: false)
+                }
+            }
+            Tab(value: .encyclopedia) {
+                EncyclopediaScreen(
+                    readRevision: readRevision,
+                    resolveOwner: resolveOwner,
+                    loadGrapeDiscoveries: services.loadGrapeDiscoveries,
+                    loadWineTerms: services.loadWineTerms,
+                    loadAchievements: services.loadAchievements,
+                    achievementRecords: .init(
+                        detail: services.loadRecordDetail, photo: services.loadBottlePhoto, story: services.loadSavedStory,
+                        completeStory: completeStory, achievements: services.loadAchievements, discover: services.discover
+                    )
+                )
+            }
+            Tab(value: .myPage) {
+                MyPageScreen(
+                    authentication: authentication,
+                    scanOwnerID: scanOwner.wrappedValue?.id,
+                    observedOwnerID: observedOwnerID,
+                    readRevision: readRevision,
+                    loadProfile: services.loadAccountProfile,
+                    saveDisplayName: services.saveAccountDisplayName,
+                    hasConfirmedAge: hasConfirmedAge,
+                    resolveOwner: resolveOwner,
+                    onOwnerResolved: observeOwner
+                )
+                .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+                .toolbarVisibility(.hidden, for: .tabBar)
+            }
+        }
+        .tabViewStyle(.tabBarOnly)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            TabBar(selection: $selection) {
+                beginScan()
+            }
+            .padding(.horizontal, 14)
+            .padding(.bottom, 4)
+        }
+        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
+        .environment(\.colorScheme, .dark)
     }
 
     private var showsAgeConfirmation: Binding<Bool> {
@@ -288,6 +311,7 @@ struct AppShell: View {
             loadPhoto: services.loadBottlePhoto,
             discover: services.discover
         )
+        .environment(\.colorScheme, systemColorScheme)
     }
 }
 

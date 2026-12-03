@@ -58,7 +58,11 @@ struct BottleScanFlow: View {
             .sheet(isPresented: $showsAchievements) {
                 AchievementSheet(
                     resolveOwnerID: { try await authentication.currentOwner()?.id },
-                    loadAchievements: loadAchievements
+                    loadAchievements: loadAchievements,
+                    records: .init(
+                        detail: loadRecordDetail, photo: loadBottlePhoto, story: loadSavedStory,
+                        completeStory: completeStory, achievements: loadAchievements, discover: discover
+                    )
                 )
             }
     }
@@ -80,11 +84,15 @@ struct BottleScanFlow: View {
                 phase = .capturing
             }
         case .identifying(let photo):
-            ProgressView("ワインを特定しています")
-                .accessibilityIdentifier("scan.identifying")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .safeAreaInset(edge: .top) { navigationBar() }
-                .background(Brand.canvas.ignoresSafeArea())
+            WineScanLoadingView(phase: .identifying)
+                .safeAreaInset(edge: .top) {
+                    navigationBar(
+                        back: { phase = .reviewing(photo) },
+                        backLabel: "写真の確認に戻る",
+                        backID: "scan.backToPhotoReview",
+                        isLoading: true
+                    )
+                }
                 .task(id: photo.id) { await identify(photo) }
         case .choosing(let photo, let fallback):
             page("ワインの候補", id: "scan.candidates") {
@@ -186,12 +194,13 @@ struct BottleScanFlow: View {
             ScanStoryReader(
                 photo: photo, wine: wine, loadStory: loadStory, resumeEdition: resume?.edition,
                 achievement: storyAchievement, completeStory: completeStory,
-                onShowAchievements: { showsAchievements = true }
+                onShowAchievements: { showsAchievements = true },
+                navigationBar: { navigationBar(isLoading: $0) }
             ) { handoff in
                 phase = .tasting(handoff, resume?.draft ?? QuickRecordDraft(authentication: authentication))
             }
-            .safeAreaInset(edge: .top) { navigationBar() }
-            .background(Brand.canvas.ignoresSafeArea())
+            .background(Brand.burgundy.ignoresSafeArea())
+            .environment(\.colorScheme, .dark)
         case .tasting(let handoff, let draft):
             let backToStory: (() -> Void)? = handoff.edition.map { edition in
                 { phase = .story(handoff.photo, handoff.wine, resume: StoryReturn(edition: edition, draft: draft)) }
@@ -253,6 +262,7 @@ struct BottleScanFlow: View {
                     onShowMap: onShowMap
                 )
             }
+            .environment(\.colorScheme, .dark)
         case .recordDetail(let handoff, let record):
             RecordDetailView(
                 recordID: record.id,
@@ -272,13 +282,15 @@ struct BottleScanFlow: View {
                     backID: "record.backToDiscovery"
                 )
             }
+            .environment(\.colorScheme, .dark)
         }
     }
 
     private func navigationBar(
         back: (() -> Void)? = nil,
         backLabel: LocalizedStringKey = "候補に戻る",
-        backID: String = "scan.backToCandidates"
+        backID: String = "scan.backToCandidates",
+        isLoading: Bool = false
     ) -> some View {
         HStack {
             if let back {
@@ -297,7 +309,8 @@ struct BottleScanFlow: View {
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)
-        .background(Brand.canvas)
+        .foregroundStyle(isLoading ? Brand.ivory : Brand.primaryInk)
+        .background(isLoading ? Brand.burgundy : Brand.canvas)
     }
 
     private func page<Content: View>(

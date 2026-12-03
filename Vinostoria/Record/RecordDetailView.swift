@@ -48,6 +48,10 @@ struct RecordDetailView: View {
                         loadStory: loadStory,
                         completeStory: completeStory,
                         loadAchievements: loadAchievements,
+                        achievementRecords: .init(
+                            detail: loadDetail, photo: loadPhoto, story: loadStory,
+                            completeStory: completeStory, achievements: loadAchievements, discover: discover
+                        ),
                         opensStory: opensStory
                     )
                     DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)
@@ -64,7 +68,8 @@ struct RecordDetailView: View {
             .frame(maxWidth: .infinity)
         }
         .foregroundStyle(Brand.primaryInk)
-        .background(Brand.canvas.ignoresSafeArea())
+        .background(Brand.burgundy.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .task(id: request) { await load() }
     }
 
@@ -99,7 +104,9 @@ struct RecordDetailView: View {
             }
         }
         .font(.subheadline)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .paperCard()
     }
 
     private func tasting(_ record: WineRecord) -> some View {
@@ -135,7 +142,7 @@ struct RecordDetailView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
     }
 
     private func savedTaste(_ title: LocalizedStringKey, value: Double, lower: LocalizedStringKey, upper: LocalizedStringKey) -> some View {
@@ -225,6 +232,7 @@ private struct SavedStorySection: View {
     let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let achievementRecords: AchievementRecordAccess
     let opensStory: Bool
 
     @State private var state: LoadState = .loading
@@ -279,7 +287,8 @@ private struct SavedStorySection: View {
         }
         .fullScreenCover(item: $replay) { story in
             SavedStoryReplay(
-                edition: story, record: record, completeStory: completeStory, loadAchievements: loadAchievements
+                edition: story, record: record, completeStory: completeStory,
+                loadAchievements: loadAchievements, achievementRecords: achievementRecords
             ) { replay = nil }
         }
     }
@@ -290,6 +299,7 @@ private struct SavedStoryReplay: View {
     let record: WineRecord
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let achievementRecords: AchievementRecordAccess
     let onClose: () -> Void
 
     @State private var isShowingSummary = false
@@ -339,9 +349,12 @@ private struct SavedStoryReplay: View {
             .background(Brand.canvas)
         }
         .foregroundStyle(Brand.primaryInk)
-        .background(Brand.canvas.ignoresSafeArea())
+        .background(Brand.burgundy.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .sheet(isPresented: $showsAchievements) {
-            AchievementSheet(resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements)
+            AchievementSheet(
+                resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements, records: achievementRecords
+            )
         }
     }
 }

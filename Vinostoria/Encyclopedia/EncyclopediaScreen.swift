@@ -1,11 +1,14 @@
 import SwiftUI
 
 struct EncyclopediaScreen: View {
+    private enum Route: Hashable { case achievements }
+
     let readRevision: Int
     let resolveOwner: () async throws -> AuthOwner?
     let loadGrapeDiscoveries: @Sendable (UUID) async throws -> Set<String>
     let loadWineTerms: @Sendable () async throws -> [WineTerm]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    let achievementRecords: AchievementRecordAccess
 
     var body: some View {
         NavigationStack {
@@ -27,13 +30,11 @@ struct EncyclopediaScreen: View {
                     destinationLink("ワイン用語", id: "encyclopedia.wineTerms") {
                         WineTermsGuide(load: loadWineTerms)
                     }
-                    destinationLink("実績バッジ", id: "encyclopedia.achievements") {
-                        AchievementCollection(
-                            readRevision: readRevision,
-                            resolveOwnerID: { try await resolveOwner()?.id },
-                            loadAchievements: loadAchievements
-                        )
+                    NavigationLink(value: Route.achievements) {
+                        destinationRow("実績バッジ")
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("encyclopedia.achievements")
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 20)
@@ -42,6 +43,17 @@ struct EncyclopediaScreen: View {
             }
             .background(Brand.canvas, ignoresSafeAreaEdges: .all)
             .navigationTitle("図鑑")
+            .navigationDestination(for: Route.self) { route in
+                switch route {
+                case .achievements:
+                    AchievementCollection(
+                        readRevision: readRevision,
+                        resolveOwnerID: { try await resolveOwner()?.id },
+                        loadAchievements: loadAchievements,
+                        records: achievementRecords
+                    )
+                }
+            }
             .toolbarVisibility(.hidden, for: .navigationBar)
         }
         .toolbarVisibility(.hidden, for: .tabBar)
@@ -51,23 +63,27 @@ struct EncyclopediaScreen: View {
         _ title: LocalizedStringKey, id: String, @ViewBuilder destination: () -> Destination
     ) -> some View {
         NavigationLink(destination: destination) {
-            HStack {
-                Text(title)
-                    .font(.headline)
-                Spacer(minLength: 12)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Brand.mutedInk)
-                    .accessibilityHidden(true)
-            }
-            .foregroundStyle(Brand.primaryInk)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .frame(minHeight: 44)
-            .background(Brand.cardSurface, in: RoundedRectangle(cornerRadius: 16))
+            destinationRow(title)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(id)
+    }
+
+    private func destinationRow(_ title: LocalizedStringKey) -> some View {
+        HStack {
+            Text(title)
+                .font(.headline)
+            Spacer(minLength: 12)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Brand.mutedInk)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(Brand.primaryInk)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .frame(minHeight: 44)
+        .paperCard(cornerRadius: 16)
     }
 }
 

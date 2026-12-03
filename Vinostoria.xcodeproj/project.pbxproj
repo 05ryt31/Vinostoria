@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A03A00000000000000000012 /* WineRegionMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03A00000000000000000002 /* WineRegionMap.swift */; };
+		A03A00000000000000000011 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03A00000000000000000001 /* OnboardingView.swift */; };
 		A18E00000000000000000011 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000001 /* AchievementsView.swift */; };
 		A18E00000000000000000012 /* AchievementClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18E00000000000000000002 /* AchievementClient.swift */; };
 		A16E00000000000000000011 /* GrapeGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16E00000000000000000001 /* GrapeGuide.swift */; };
@@ -34,6 +36,7 @@
 		A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */; };
 		A01D0000000000000000000E /* RecordSaveButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000004 /* RecordSaveButton.swift */; };
 		A01D0000000000000000000F /* AuthenticationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000005 /* AuthenticationTests.swift */; };
+		C91B00000000000000000002 /* AchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B00000000000000000001 /* AchievementTests.swift */; };
 		A01D00000000000000000020 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A01D0000000000000000001F /* Supabase */; };
 		A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000006 /* AppleAuthorizationButton.swift */; };
 		A01D00000000000000000011 /* MyPageScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000007 /* MyPageScreen.swift */; };
@@ -82,6 +85,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A03A00000000000000000002 /* WineRegionMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineRegionMap.swift; sourceTree = "<group>"; };
+		A03A00000000000000000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A18E00000000000000000001 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		A18E00000000000000000002 /* AchievementClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementClient.swift; sourceTree = "<group>"; };
 		A16E00000000000000000001 /* GrapeGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrapeGuide.swift; sourceTree = "<group>"; };
@@ -111,6 +116,7 @@
 		A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthenticationBackend.swift; sourceTree = "<group>"; };
 		A01D00000000000000000004 /* RecordSaveButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSaveButton.swift; sourceTree = "<group>"; };
 		A01D00000000000000000005 /* AuthenticationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationTests.swift; sourceTree = "<group>"; };
+		C91B00000000000000000001 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		A01D00000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A01D00000000000000000018 /* Vinostoria.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vinostoria.entitlements; sourceTree = "<group>"; };
 		A01D00000000000000000029 /* VinostoriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -174,6 +180,7 @@
 			isa = PBXGroup;
 			children = (
 				A02B00000000000000000001 /* WineWorldAtlas.swift */,
+				A03A00000000000000000002 /* WineRegionMap.swift */,
 				A02B00000000000000000004 /* WorldMapView.swift */,
 				A02B00000000000000000003 /* WineWorldMapClient.swift */,
 			);
@@ -212,6 +219,7 @@
 			isa = PBXGroup;
 			children = (
 				68532C039B999CCFB99604C5 /* AppShell.swift */,
+				A03A00000000000000000001 /* OnboardingView.swift */,
 				A02C00000000000000000002 /* HomeDashboard.swift */,
 				3967CC45207290F99C70CBBB /* VinostoriaApp.swift */,
 			);
@@ -279,6 +287,7 @@
 			isa = PBXGroup;
 			children = (
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
+				C91B00000000000000000001 /* AchievementTests.swift */,
 				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
 				A01E00000000000000000005 /* ScanPhotoTests.swift */,
 				A01F00000000000000000003 /* WineIdentificationTests.swift */,
@@ -459,6 +468,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B8036505F1793E2081DBC23E /* AppShell.swift in Sources */,
+				A03A00000000000000000011 /* OnboardingView.swift in Sources */,
 				A01D0000000000000000000B /* AuthenticationSession.swift in Sources */,
 				A01D0000000000000000000C /* RecordSaveGate.swift in Sources */,
 				A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */,
@@ -480,6 +490,7 @@
 				0E064E3E6237997BDF8CAA5A /* StoryCard.swift in Sources */,
 				62F0A393F552C7AB844A1B28 /* TabBar.swift in Sources */,
 				A02B00000000000000000011 /* WineWorldAtlas.swift in Sources */,
+				A03A00000000000000000012 /* WineRegionMap.swift in Sources */,
 				A02B00000000000000000015 /* SavedBottleRecordRow.swift in Sources */,
 				A02B00000000000000000014 /* WorldMapView.swift in Sources */,
 				A02B00000000000000000013 /* WineWorldMapClient.swift in Sources */,
@@ -510,6 +521,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
+				C91B00000000000000000002 /* AchievementTests.swift in Sources */,
 				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
 				A01E00000000000000000015 /* ScanPhotoTests.swift in Sources */,
 				A01F00000000000000000013 /* WineIdentificationTests.swift in Sources */,

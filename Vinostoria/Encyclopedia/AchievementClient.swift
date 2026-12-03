@@ -15,13 +15,18 @@ struct AchievementClient: Sendable {
         let nameJa: String
         let descriptionJa: String
         let tier: AchievementBadge.Tier
+        let geographyCountryCode: String?
+        let geographyNameJa: String?
+        let geographyRegionSlug: String?
         let userBadges: [Award]?
 
         struct Award: Decodable {
-            let badgeID: UUID
+            let earnedAt: Date
+            let recordID: UUID?
 
             enum CodingKeys: String, CodingKey {
-                case badgeID = "badge_id"
+                case earnedAt = "earned_at"
+                case recordID = "earned_record_id"
             }
         }
 
@@ -30,11 +35,24 @@ struct AchievementClient: Sendable {
             case nameJa = "name_ja"
             case descriptionJa = "description_ja"
             case tier
+            case geographyCountryCode = "geography_country_code"
+            case geographyNameJa = "geography_name_ja"
+            case geographyRegionSlug = "geography_region_slug"
             case userBadges = "user_badges"
         }
 
         func badge(earned: Bool) -> AchievementBadge {
-            AchievementBadge(number: displayOrder, name: nameJa, requirement: descriptionJa, tier: tier, earned: earned)
+            let geography: AchievementBadge.Geography?
+            if let geographyCountryCode, let geographyNameJa {
+                geography = .init(countryCode: geographyCountryCode, name: geographyNameJa, regionSlug: geographyRegionSlug)
+            } else {
+                geography = nil
+            }
+            let award = userBadges?.first
+            return AchievementBadge(
+                number: displayOrder, name: nameJa, requirement: descriptionJa, tier: tier, earned: earned,
+                geography: geography, earnedAt: award?.earnedAt, recordID: award?.recordID
+            )
         }
     }
 
@@ -50,11 +68,11 @@ struct AchievementClient: Sendable {
 
     let configuration: SupabaseAuthConfiguration
     let authentication: SupabaseAuthenticationBackend
-    private let definitionFields = "display_order,name_ja,description_ja,tier"
+    private let definitionFields = "*"
 
     func collection(ownerID: UUID?) async throws -> [AchievementBadge] {
         let client = try await client(ownerID: ownerID)
-        let fields = ownerID == nil ? definitionFields : definitionFields + ",user_badges(badge_id)"
+        let fields = ownerID == nil ? definitionFields : definitionFields + ",user_badges(earned_at,earned_record_id)"
         let rows: [Definition] = try await client.from("badge_definitions")
             .select(fields)
             .not("display_order", operator: .is, value: "null")
@@ -111,13 +129,14 @@ struct AchievementClient: Sendable {
 struct AchievementCollection: View {
     private enum LoadState {
         case loading
-        case loaded([AchievementBadge])
+        case loaded(ownerID: UUID?, badges: [AchievementBadge])
         case failed
     }
 
     let readRevision: Int
     let resolveOwnerID: () async throws -> UUID?
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    var records: AchievementRecordAccess? = nil
 
     @State private var attempt = 0
     @State private var loadedRevision: Int?
@@ -128,8 +147,8 @@ struct AchievementCollection: View {
             switch loadedRevision == readRevision ? state : .loading {
             case .loading:
                 ProgressView("実績を読み込んでいます")
-            case .loaded(let badges):
-                AchievementsView(badges: badges)
+            case .loaded(let ownerID, let badges):
+                AchievementsView(badges: badges, ownerID: ownerID, records: records)
             case .failed:
                 ContentUnavailableView {
                     Label("実績を読み込めませんでした", systemImage: "medal")
@@ -140,8 +159,10 @@ struct AchievementCollection: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Brand.canvas, ignoresSafeAreaEdges: .all)
-        .navigationTitle("実績バッジ")
+        .foregroundStyle(Brand.ivory)
+        .background(Brand.burgundy, ignoresSafeAreaEdges: .all)
+        .navigationTitle("")
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .task(id: [readRevision, attempt]) { [readRevision] in
@@ -150,7 +171,7 @@ struct AchievementCollection: View {
                 let ownerID = try await resolveOwnerID()
                 let badges = try await loadAchievements(ownerID)
                 try Task.checkCancellation()
-                state = .loaded(badges)
+                state = .loaded(ownerID: ownerID, badges: badges)
                 loadedRevision = readRevision
             } catch {
                 guard !Task.isCancelled else { return }
@@ -164,13 +185,14 @@ struct AchievementCollection: View {
 struct AchievementSheet: View {
     let resolveOwnerID: () async throws -> UUID?
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
+    var records: AchievementRecordAccess? = nil
 
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             AchievementCollection(
-                readRevision: 0, resolveOwnerID: resolveOwnerID, loadAchievements: loadAchievements
+                readRevision: 0, resolveOwnerID: resolveOwnerID, loadAchievements: loadAchievements, records: records
             )
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -192,6 +214,7 @@ final class StoryAchievement {
         case failed
     }
 
+    let badgeReveals = BadgeRevealHistory()
     private var state: State = .idle
     private var request: StoryReadRequest?
 
@@ -256,7 +279,10 @@ struct StoryAchievementNotice: View {
 
     var body: some View {
         if !achievement.badges.isEmpty {
-            EarnedBadgeNotice(badges: achievement.badges, onShowAchievements: onShowAchievements)
+            EarnedBadgeNotice(
+                badges: achievement.badges, revealHistory: achievement.badgeReveals,
+                onShowAchievements: onShowAchievements
+            )
         } else if achievement.canRetry {
             Button("読了の記録を再試行") { achievement.retry(using: complete) }
                 .buttonStyle(.glass)

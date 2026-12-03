@@ -23,18 +23,24 @@ struct DiscoveryResultView: View {
     @State private var awards: [AchievementBadge] = []
     @State private var awardLoadFailed = false
     @State private var awardAttempt = 0
+    @State private var newAwards: [AchievementBadge] = []
+    @State private var showsCelebration = false
+    @State private var opensCollection = false
 
     private var earnedBadges: [AchievementBadge] {
-        (awards + storyAchievement.badges).sorted { $0.number < $1.number }
+        awards + storyAchievement.badges
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             if !earnedBadges.isEmpty {
-                EarnedBadgeNotice(badges: earnedBadges, onShowAchievements: onShowAchievements)
+                EarnedBadgeNotice(
+                    badges: earnedBadges, revealHistory: storyAchievement.badgeReveals,
+                    allowsReveal: !showsCelebration, onShowAchievements: onShowAchievements
+                )
             }
             if awardLoadFailed {
-                Button("獲得した実績を再読み込み") { awardAttempt += 1 }
+                Button("取得した実績を再読み込み") { awardAttempt += 1 }
                     .buttonStyle(.glass)
             }
             if storyAchievement.canRetry {
@@ -85,11 +91,24 @@ struct DiscoveryResultView: View {
             do {
                 let earned = try await loadAwards(record)
                 try Task.checkCancellation()
+                let revealed = storyAchievement.badgeReveals.consume(earned.map(\.id))
                 awards = earned
+                if !revealed.isEmpty {
+                    newAwards = earned.filter { revealed.contains($0.id) }
+                    showsCelebration = true
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 awardLoadFailed = true
             }
+        }
+        .sheet(isPresented: $showsCelebration, onDismiss: {
+            if opensCollection {
+                opensCollection = false
+                onShowAchievements()
+            }
+        }) {
+            AchievementCelebration(badges: newAwards) { opensCollection = true }
         }
         .task(id: attempts) {
             state = .loading
@@ -123,7 +142,7 @@ struct DiscoveryResultView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
     }
 }
 

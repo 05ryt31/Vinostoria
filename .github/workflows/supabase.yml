@@ -44,3 +44,19 @@ jobs:
       - run: supabase start --exclude edge-runtime,realtime,imgproxy
       - run: supabase test db --local
       - run: supabase db lint --local --schema public,vinostoria_private --fail-on error
+      - name: Check geographic achievements against the expanded catalog
+        if: ${{ hashFiles('supabase/tests/geographic_achievements.test.sql') != '' && hashFiles('supabase/functions/install-mvp-catalog/catalog-expansion.json') != '' }}
+        run: |
+          catalog_dir=supabase/functions/install-mvp-catalog
+          {
+            printf '%s\n' 'create temporary table catalog_fixture (reference_data jsonb, entries jsonb);'
+            printf '%s\n' '\copy catalog_fixture from stdin with (format csv)'
+            jq -rs '
+              . as [$initial, $expanded] |
+              [$expanded.referenceData, ($initial + ($expanded.entries | map(
+                .cuveeProfile = {country, region, style, grapes: [.grape], source} | del(.source)
+              )))] | map(tojson) | @csv
+            ' "$catalog_dir/catalog.json" "$catalog_dir/catalog-expansion.json"
+            printf '%s\n' '\.' 'select public.install_expanded_wine_catalog(reference_data, entries) from catalog_fixture;'
+          } | docker exec -i supabase_db_vinostoria psql -X -U postgres -v ON_ERROR_STOP=1
+          supabase test db --local supabase/tests/geographic_achievements.test.sql
