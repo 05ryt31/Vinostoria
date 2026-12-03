@@ -10,14 +10,14 @@ select results_eq(
         count(*) filter (where geography_country_code is not null and geography_region_slug is null),
         count(*) filter (where geography_region_slug is not null)
       from public.badge_definitions where display_order is not null
-        and slug not in ('region-napa-valley', 'region-sonoma')$$,
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')$$,
     $$values (18::bigint, 12::bigint, 16::bigint)$$,
     'anonymous clients can browse all three groups of achievement definitions'
 );
 select set_eq(
     $$select geography_country_code || '/' || coalesce(geography_region_slug, '')
       from public.badge_definitions where display_order is not null and geography_country_code is not null
-        and slug not in ('region-napa-valley', 'region-sonoma')$$,
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')$$,
     $$values ('AR/'), ('AU/'), ('CL/'), ('DE/'), ('ES/'), ('FR/'), ('IT/'), ('JP/'), ('NZ/'), ('PT/'), ('US/'), ('ZA/'),
         ('AR/mendoza'), ('ES/rioja'), ('FR/alsace'), ('FR/bordeaux'), ('FR/bourgogne'), ('FR/loire'), ('FR/rhone-valley'),
         ('IT/piedmont'), ('IT/sicily'), ('IT/tuscany'), ('IT/veneto'),
@@ -28,8 +28,8 @@ reset role;
 select is(
     (select count(*) from public.badge_definitions
      where geography_country_code is not null and display_order is null
-        and slug not in ('region-napa-valley', 'region-sonoma')),
-    15::bigint, 'unpublished definitions are retained for later catalog additions'
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')),
+    13::bigint, 'unpublished definitions are retained for later catalog additions'
 );
 
 -- The default seed supplies only part of the catalog. CI also runs this test after the expanded catalog import.
@@ -37,9 +37,10 @@ select exists (select 1 from public.wine_cuvees offset 12) as expanded_catalog \
 \if :expanded_catalog
 select results_eq(
     $$select slug, display_order::integer from public.badge_definitions
-      where slug in ('region-napa-valley', 'region-sonoma') order by display_order$$,
-    $$values ('region-napa-valley'::text, 54), ('region-sonoma'::text, 55)$$,
-    'the sourced catalog makes the Napa Valley and Sonoma achievements available'
+      where slug in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley') order by display_order$$,
+    $$values ('region-champagne'::text, 45), ('region-napa-valley', 54),
+              ('region-sonoma', 55), ('region-willamette-valley', 56)$$,
+    'the sourced catalog makes all four newly covered regional achievements available'
 );
 select is_empty(
     $$with recursive catalog_origins (region_id) as (
@@ -71,7 +72,7 @@ select is_empty(
 \else
 select is_empty(
     $$select slug from public.badge_definitions
-      where slug in ('region-napa-valley', 'region-sonoma') and display_order is not null$$,
+      where slug in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley') and display_order is not null$$,
     'regional achievements are withheld when their wines are not imported'
 );
 select skip('requires the expanded catalog import');

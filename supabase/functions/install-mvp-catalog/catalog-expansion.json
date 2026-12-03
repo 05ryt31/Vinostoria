@@ -422,6 +422,18 @@
         "slug": "valencia",
         "name": "Valencia",
         "name_ja": "バレンシア"
+      },
+      {
+        "country_code": "FR",
+        "slug": "champagne",
+        "name": "Champagne",
+        "name_ja": "シャンパーニュ"
+      },
+      {
+        "country_code": "US",
+        "slug": "oregon",
+        "name": "Oregon",
+        "name_ja": "オレゴン"
       }
     ],
     "grapes": [
@@ -18062,6 +18074,425 @@
           ]
         }
       ]
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "moet-et-chandon",
+      "producer": "Moët & Chandon",
+      "producerJa": "モエ・エ・シャンドン",
+      "slug": "moet-imperial",
+      "name": "Moët Impérial",
+      "nameJa": "モエ アンペリアル",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.moet.com/ja-jp/moet-imperial",
+        "title": "Moët Impérial",
+        "publisher": "Moët & Chandon"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Moët",
+            "Impérial"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Ice",
+            "Nectar",
+            "Grand Vintage"
+          ]
+        },
+        {
+          "fragments": [
+            "モエ",
+            "アンペリアル"
+          ],
+          "excludedFragments": [
+            "ロゼ",
+            "アイス",
+            "ネクター",
+            "グラン"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "veuve-clicquot",
+      "producer": "Veuve Clicquot",
+      "producerJa": "ヴーヴ・クリコ",
+      "slug": "yellow-label-brut",
+      "name": "Yellow Label Brut",
+      "nameJa": "イエローラベル ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.moethennessyjapan.com/brands/veuve-clicquot",
+        "title": "Yellow Label Brut",
+        "publisher": "モエヘネシージャパン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Veuve Clicquot",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Vintage",
+            "La Grande Dame",
+            "Extra Brut",
+            "Extra Old"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴーヴ・クリコ",
+            "イエローラベル"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "taittinger",
+      "producer": "Taittinger",
+      "producerJa": "テタンジェ",
+      "slug": "brut-reserve",
+      "name": "Brut Réserve",
+      "nameJa": "ブリュット・レゼルヴ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.sapporobeer.jp/product/wine/MK15/",
+        "title": "Brut Réserve",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Taittinger",
+            "Brut",
+            "Réserve"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Millésimé",
+            "Prestige"
+          ]
+        },
+        {
+          "fragments": [
+            "テタンジェ",
+            "ブリュット",
+            "レゼルヴ"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "champagne-bollinger",
+      "producer": "Champagne Bollinger",
+      "producerJa": "ボランジェ",
+      "slug": "special-cuvee",
+      "name": "Special Cuvée",
+      "nameJa": "スペシャル・キュヴェ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.winetostyle.co.jp/client/wine_in_style/ckfinder/files/TechSheets/BOL2NSC-NV.pdf",
+        "title": "Special Cuvée",
+        "publisher": "ワイン・イン・スタイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Bollinger",
+            "Special Cuvée"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Grande Année"
+          ]
+        },
+        {
+          "fragments": [
+            "ボランジェ",
+            "スペシャル・キュヴェ"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "rose",
+      "producerSlug": "laurent-perrier",
+      "producer": "Laurent-Perrier",
+      "producerJa": "ローラン・ペリエ",
+      "slug": "cuvee-rose",
+      "name": "Cuvée Rosé",
+      "nameJa": "キュヴェ ロゼ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.suntory.co.jp/wine/special/laurent_perrier/rose/",
+        "title": "Cuvée Rosé",
+        "publisher": "サントリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Laurent-Perrier",
+            "Cuvée",
+            "Rosé"
+          ],
+          "excludedFragments": [
+            "Grand Siècle",
+            "Alexandra"
+          ]
+        },
+        {
+          "fragments": [
+            "ローラン・ペリエ",
+            "ロゼ"
+          ],
+          "excludedFragments": [
+            "アレクサンドラ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "domaine-drouhin-oregon",
+      "producer": "Domaine Drouhin Oregon",
+      "producerJa": "ドメーヌ・ドルーアン・オレゴン",
+      "slug": "dundee-hills-pinot-noir",
+      "name": "Dundee Hills Pinot Noir",
+      "nameJa": "ダンディー・ヒルズ ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.drouhin.com/en_US/wine/domaine-drouhin-oregon-pinot-noir-dundee-hills/2023",
+        "title": "Dundee Hills Pinot Noir",
+        "publisher": "Maison Joseph Drouhin"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Domaine Drouhin",
+            "Dundee Hills",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Laurène",
+            "Louise",
+            "Roserock",
+            "Origine"
+          ]
+        },
+        {
+          "fragments": [
+            "ドメーヌ・ドルーアン・オレゴン",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "ローレン",
+            "ロレーヌ",
+            "ルイーズ",
+            "ローズロック"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "forager-wines",
+      "producer": "Forager",
+      "producerJa": "フォリジャー",
+      "slug": "forager-willamette-valley-pinot-noir",
+      "name": "Forager Willamette Valley Pinot Noir",
+      "nameJa": "フォリジャー ウィラメット・ヴァレー ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://cocos.co.jp/c/area/61009881_r",
+        "title": "Forager Pinot Noir Willamette Valley",
+        "publisher": "ココス ワイン アンド ウイスキー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Forager",
+            "Willamette Valley",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "フォリジャー",
+            "ウィラメット",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "siduri",
+      "producer": "Siduri",
+      "producerJa": "シデューリ",
+      "slug": "willamette-valley-pinot-noir",
+      "name": "Willamette Valley Pinot Noir",
+      "nameJa": "ウィラメット・ヴァレー ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.siduri.com/siduri-willamette-valley-pinot-noir-2024-750-ml/50024458.html",
+        "title": "Willamette Valley Pinot Noir",
+        "publisher": "Siduri"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Siduri",
+            "Willamette Valley",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Yamhill-Carlton",
+            "Gran Moraine"
+          ]
+        },
+        {
+          "fragments": [
+            "シデューリ",
+            "ウィラメット",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "willamette-valley-vineyards",
+      "producer": "Willamette Valley Vineyards",
+      "producerJa": "ウィラメット・ヴァレー・ヴィンヤーズ",
+      "slug": "estate-pinot-noir",
+      "name": "Estate Pinot Noir",
+      "nameJa": "エステート ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.wvv.com/wp-content/uploads/2026/01/WVV_POS_Landscape-Factsheet_2023-Estate-Pinot-Noir_FLY.pdf",
+        "title": "Estate Pinot Noir",
+        "publisher": "Willamette Valley Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Willamette Valley Vineyards",
+            "Estate",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Bernau",
+            "Tualatin",
+            "Whole Cluster",
+            "Founders"
+          ]
+        },
+        {
+          "fragments": [
+            "ウィラメット・ヴァレー・ヴィンヤーズ",
+            "エステート",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "king-estate",
+      "producer": "King Estate Winery",
+      "producerJa": "キング・エステート",
+      "slug": "willamette-valley-pinot-gris",
+      "name": "Willamette Valley Pinot Gris",
+      "nameJa": "ウィラメット・ヴァレー ピノ・グリ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://kingestate.com/wp-content/uploads/2024-King-Estate-Pinot-Gris-tech-sheet.pdf",
+        "title": "Willamette Valley Pinot Gris",
+        "publisher": "King Estate Winery"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "King Estate",
+            "Willamette Valley",
+            "Pinot Gris"
+          ],
+          "excludedFragments": [
+            "Domaine",
+            "Artisan",
+            "Signature",
+            "Reserve"
+          ]
+        },
+        {
+          "fragments": [
+            "キング・エステート",
+            "ウィラメット",
+            "ピノ・グリ"
+          ],
+          "excludedFragments": [
+            "ドメーヌ",
+            "アルチザン",
+            "リザーヴ"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
     }
   ]
 }
