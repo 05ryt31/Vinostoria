@@ -801,6 +801,21 @@
         "slug": "grenache-blanc",
         "name": "Grenache Blanc",
         "name_ja": "グルナッシュ・ブラン"
+      },
+      {
+        "slug": "seibel-13053",
+        "name": "Seibel 13053",
+        "name_ja": "セイベル13053"
+      },
+      {
+        "slug": "melon-de-bourgogne",
+        "name": "Melon de Bourgogne",
+        "name_ja": "ムロン・ド・ブルゴーニュ"
+      },
+      {
+        "slug": "rabigato",
+        "name": "Rabigato",
+        "name_ja": "ラビガト"
       }
     ]
   },
@@ -18493,6 +18508,268 @@
         }
       ],
       "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "kerner",
+      "style": "white",
+      "producerSlug": "camel-farm-winery",
+      "producer": "Camel Farm Winery",
+      "producerJa": "キャメルファームワイナリー",
+      "slug": "yoichi-kerner",
+      "name": "Yoichi Kerner",
+      "nameJa": "余市 ケルナー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://vinarte.jp/collections/camel-farm-winery/products/z-cmf08",
+        "title": "Yoichi Kerner",
+        "publisher": "VinArte"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Camel Farm",
+            "Kerner"
+          ],
+          "excludedFragments": [
+            "Private Reserve",
+            "Brut",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "キャメルファーム",
+            "ケルナー"
+          ],
+          "excludedFragments": [
+            "プライベートリザーブ",
+            "プライベート・リザーブ",
+            "ブリュット",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "seibel-13053",
+      "style": "red",
+      "producerSlug": "furano-wine",
+      "producer": "Furano Wine",
+      "producerJa": "富良野市ぶどう果樹研究所",
+      "slug": "furano-wine-red",
+      "name": "Furano Wine Red",
+      "nameJa": "ふらのワイン 赤",
+      "isSparkling": false,
+      "source": {
+        "url": "https://furanowine-onlineshop.jp/products/%E3%81%B5%E3%82%89%E3%81%AE%E3%83%AF%E3%82%A4%E3%83%B3%E8%B5%A4",
+        "title": "Furano Wine Red",
+        "publisher": "富良野市ぶどう果樹研究所"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Furano Wine",
+            "Red"
+          ],
+          "excludedFragments": [
+            "Muscat",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "ふらのワイン",
+            "赤"
+          ],
+          "excludedFragments": [
+            "限定",
+            "セレクション",
+            "カベルネ",
+            "ラベンダー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "melon-de-bourgogne",
+      "style": "white",
+      "producerSlug": "domaines-landron",
+      "producer": "Domaines Landron",
+      "producerJa": "ドメーヌ・ランドロン",
+      "slug": "muscadet-sevre-et-maine-la-louvetrie",
+      "name": "Muscadet Sèvre et Maine Sur Lie La Louvetrie",
+      "nameJa": "ミュスカデ・セーヴル・エ・メーヌ シュール・リー ラ・ルヴトゥリ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/622465",
+        "title": "Muscadet Sèvre et Maine Sur Lie La Louvetrie",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Landron",
+            "La Louvetrie",
+            "Muscadet"
+          ],
+          "excludedFragments": [
+            "Nouveau",
+            "Houx",
+            "Amphibolite",
+            "Fief du Breil"
+          ]
+        },
+        {
+          "fragments": [
+            "ランドロン",
+            "ミュスカデ",
+            "ルヴトゥリ"
+          ],
+          "excludedFragments": [
+            "ヌーヴォー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "domaine-vigneau-chevreau",
+      "producer": "Domaine Vigneau-Chevreau",
+      "producerJa": "ドメーヌ・ヴィニョー・シュヴロー",
+      "slug": "vouvray-sec",
+      "name": "Vouvray Sec",
+      "nameJa": "ヴーヴレ セック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/623801",
+        "title": "Vouvray Sec",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vigneau",
+            "Chevreau",
+            "Vouvray",
+            "Sec"
+          ],
+          "excludedFragments": [
+            "Demi-Sec",
+            "Tendre",
+            "Moelleux",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Vigneau Sélection",
+            "Vouvray",
+            "Sec"
+          ],
+          "excludedFragments": [
+            "Demi-Sec",
+            "Tendre",
+            "Moelleux",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "douro",
+      "grape": "touriga-nacional",
+      "style": "red",
+      "producerSlug": "carm",
+      "producer": "CARM",
+      "producerJa": "カルム",
+      "slug": "douro-tinto",
+      "name": "Douro Tinto",
+      "nameJa": "ドウロ ティント",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.m-portugal.jp/items/crm-02.html",
+        "title": "Douro Tinto",
+        "publisher": "メルカード・ポルトガル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "CARM",
+            "Douro",
+            "Tinto"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Grande Reserva",
+            "Branco"
+          ]
+        },
+        {
+          "fragments": [
+            "カルム",
+            "ティント"
+          ],
+          "excludedFragments": [
+            "レゼルヴァ",
+            "グランデ",
+            "ブランコ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "douro",
+      "grape": "rabigato",
+      "style": "white",
+      "producerSlug": "quinta-do-vallado",
+      "producer": "Quinta do Vallado",
+      "producerJa": "キンタ・ド・ヴァラード",
+      "slug": "vallado-douro-branco",
+      "name": "Vallado Douro Branco",
+      "nameJa": "ヴァラード ドウロ ブランコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.quintadovallado.com/pt/vinhos/vinhos/Branco/74/",
+        "title": "Vallado Douro Branco",
+        "publisher": "Quinta do Vallado"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vallado",
+            "Douro",
+            "Branco"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Superior",
+            "Prima",
+            "Três Melros"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴァラード",
+            "ブランコ"
+          ],
+          "excludedFragments": [
+            "レゼルヴァ",
+            "プリマ",
+            "スーペリオール"
+          ]
+        }
+      ]
     }
   ]
 }
