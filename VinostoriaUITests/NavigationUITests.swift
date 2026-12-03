@@ -288,6 +288,7 @@ final class NavigationUITests: XCTestCase {
         let nickname = app.textFields["onboarding.nickname"]
         nickname.tap()
         nickname.typeText("Local name\n")
+        XCTAssertEqual(nickname.value as? String, "Local name")
         app.buttons["onboarding.frequency.occasional"].tap()
         app.buttons["onboarding.next"].tap()
         app.buttons["onboarding.later"].tap()

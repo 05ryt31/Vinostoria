@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct OnboardingView: View {
     let startScan: () -> Void
@@ -14,6 +15,7 @@ struct OnboardingView: View {
     @AppStorage("vinostoria.onboardingWineFrequency") private var savedFrequency: String?
     @State private var page: Page = .welcome
     @State private var nickname = ""
+    @State private var nicknameField: UITextField?
     @State private var frequency: WineFrequency?
 
     private enum Page: Int, CaseIterable {
@@ -42,7 +44,11 @@ struct OnboardingView: View {
         .background(Brand.burgundy.ignoresSafeArea())
         .foregroundStyle(Brand.ivory)
         .preferredColorScheme(.dark)
-        .onChange(of: page) { _, _ in nicknameFocused = false }
+        .onChange(of: page) { previous, current in
+            guard previous == .survey else { return }
+            finishEditingNickname()
+            if current == .start, !canAdvanceFromSurvey { page = .survey }
+        }
         .task(id: page) { [page] in
             await Task.yield()
             guard !Task.isCancelled else { return }
@@ -132,7 +138,15 @@ struct OnboardingView: View {
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .focused($nicknameFocused)
-                    .onSubmit { nicknameFocused = false }
+                    .onSubmit(finishEditingNickname)
+                    .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { event in
+                        guard page == .survey, let field = event.object as? UITextField,
+                              field.textContentType == .nickname else { return }
+                        nicknameField = field
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidEndEditingNotification)) { event in
+                        if event.object as? UITextField === nicknameField { nicknameField = nil }
+                    }
                     .font(.subheadline)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -203,7 +217,7 @@ struct OnboardingView: View {
     private func frequencyOption(_ option: WineFrequency) -> some View {
         let selected = frequency == option
         return Button {
-            nicknameFocused = false
+            finishEditingNickname()
             frequency = option
         } label: {
             HStack(spacing: 12) {
@@ -385,9 +399,18 @@ struct OnboardingView: View {
     }
 
     private func movePage(by offset: Int) {
+        if page == .survey { finishEditingNickname() }
         guard let destination = Page(rawValue: page.rawValue + offset),
               destination != .start || canAdvanceFromSurvey else { return }
         withAnimation(reduceMotion ? nil : .easeInOut) { page = destination }
+    }
+
+    private func finishEditingNickname() {
+        if let nicknameField {
+            nicknameField.unmarkText()
+            nickname = nicknameField.text ?? nickname
+        }
+        nicknameFocused = false
     }
 
     private func complete(_ action: () -> Void) {
