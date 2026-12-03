@@ -2,13 +2,81 @@ import XCTest
 
 final class NavigationUITests: XCTestCase {
     @MainActor
+    func testOnboardingCanStartTheFirstScan() {
+        let app = freshOnboardingApplication()
+        app.launch()
+
+        app.buttons["onboarding.next"].tap()
+        XCTAssertTrue(app.staticTexts["Vinostoriaでできること"].exists)
+        app.buttons["onboarding.back"].tap()
+        XCTAssertTrue(app.staticTexts["ようこそ、ワインの物語の世界へ"].exists)
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.scan"].tap()
+
+        XCTAssertTrue(app.buttons["ageConfirmation.confirm"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["scan.close"].exists)
+    }
+
+    @MainActor
+    func testOnboardingOpensScanDirectlyAfterAgeWasConfirmed() {
+        let app = freshOnboardingApplication()
+        app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
+        app.launch()
+
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.scan"].tap()
+
+        XCTAssertTrue(app.buttons["scan.close"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["ageConfirmation.confirm"].exists)
+    }
+
+    @MainActor
+    func testOnboardingCanBeCompletedWithoutStartingAScan() {
+        let app = freshOnboardingApplication()
+        app.launch()
+
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.later"].tap()
+        XCTAssertTrue(app.buttons["home.scan"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["ageConfirmation.confirm"].exists)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["home.scan"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["onboarding.next"].exists)
+    }
+
+    @MainActor
+    private func freshOnboardingApplication() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        app.launchEnvironment["VINOSTORIA_AGE_UI_TEST_SUITE"] = "vinostoria.onboarding-ui-test.\(UUID().uuidString)"
+        return app
+    }
+
+    @MainActor
+    private func launchPastOnboarding(_ app: XCUIApplication) {
+        app.launch()
+        let next = app.buttons["onboarding.next"]
+        if next.exists {
+            next.tap()
+            next.tap()
+            app.buttons["onboarding.later"].tap()
+        }
+    }
+
+    @MainActor
     func testTabNavigationAndScanDismissal() {
         let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
-        app.launch()
+        launchPastOnboarding(app)
 
         XCTAssertTrue(app.staticTexts["screen.home"].exists)
-        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label == %@", "ホーム")).firstMatch.exists)
+        XCTAssertEqual(app.buttons["tab.home"].label, "ホーム")
+        XCTAssertEqual(app.buttons["tab.scan"].label, "スキャン")
 
         for tab in ["worldMap", "encyclopedia", "myPage", "home", "worldMap"] {
             app.buttons["tab.\(tab)"].tap()
@@ -42,7 +110,7 @@ final class NavigationUITests: XCTestCase {
     func testWineTermsAreReadableBeforeSigningInOrScanning() {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
-        app.launch()
+        launchPastOnboarding(app)
 
         app.buttons["tab.encyclopedia"].tap()
         let guide = app.buttons["encyclopedia.wineTerms"]
@@ -64,7 +132,7 @@ final class NavigationUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
         app.launchEnvironment["VINOSTORIA_AGE_UI_TEST_SUITE"] = "vinostoria.age-ui-test.\(UUID().uuidString)"
-        app.launch()
+        launchPastOnboarding(app)
 
         let homeScan = app.buttons["home.scan"]
         let tabScan = app.buttons["tab.scan"]
@@ -98,7 +166,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertEqual(ageStatus.value as? String, "確認済み")
 
         app.terminate()
-        app.launch()
+        launchPastOnboarding(app)
         XCTAssertTrue(homeScan.waitForExistence(timeout: 5))
         homeScan.tap()
         XCTAssertTrue(closeScanner.waitForExistence(timeout: 5))
@@ -109,7 +177,7 @@ final class NavigationUITests: XCTestCase {
     func testMyPageShowsMemberStatusAndSignsOut() {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
-        app.launch()
+        launchPastOnboarding(app)
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
@@ -163,7 +231,7 @@ final class NavigationUITests: XCTestCase {
 
         let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
-        app.launch()
+        launchPastOnboarding(app)
         app.buttons["tab.scan"].tap()
 
         let library = app.buttons["scan.library"]
@@ -197,7 +265,7 @@ final class NavigationUITests: XCTestCase {
         let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_SUPABASE_URL"] = url
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
-        app.launch()
+        launchPastOnboarding(app)
 
         openImportedLabel(in: app)
 
@@ -214,7 +282,7 @@ final class NavigationUITests: XCTestCase {
 
         let app = applicationWithConfirmedAge()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
-        app.launch()
+        launchPastOnboarding(app)
 
         openImportedLabel(in: app)
 
@@ -615,7 +683,7 @@ final class NavigationUITests: XCTestCase {
         if hasPreviousRecord {
             app.launchEnvironment["VINOSTORIA_DISCOVERY_UI_TEST"] = "returning"
         }
-        app.launch()
+        launchPastOnboarding(app)
 
         if verifyEmptyMap {
             app.buttons["tab.worldMap"].tap()
@@ -724,7 +792,7 @@ final class NavigationUITests: XCTestCase {
         app.launchEnvironment["VINOSTORIA_SUPABASE_PUBLISHABLE_KEY"] = key
 
         for _ in 0..<2 {
-            app.launch()
+            launchPastOnboarding(app)
             XCTAssertTrue(app.staticTexts["screen.home"].waitForExistence(timeout: 5))
             app.buttons["tab.scan"].tap()
             XCTAssertTrue(app.buttons["scan.close"].waitForExistence(timeout: 10))
