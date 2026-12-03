@@ -89,9 +89,8 @@ struct RecordDetailView: View {
             } else if detail.record.isNonVintage {
                 LabeledContent("収穫年", value: "ラベルに年の表記なし")
             }
-            let places = [detail.countryName, detail.regionName].compactMap { $0 }
-            if !places.isEmpty {
-                LabeledContent("産地", value: places.joined(separator: " ・ "))
+            if let origin = detail.originLabel {
+                LabeledContent("産地", value: origin)
             }
             if !detail.grapes.isEmpty {
                 LabeledContent("ぶどう", value: detail.grapes.joined(separator: " ・ "))

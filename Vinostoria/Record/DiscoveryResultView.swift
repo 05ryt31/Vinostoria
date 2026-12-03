@@ -132,7 +132,7 @@ struct DiscoveryResultView: View {
                 Text(country.name)
                     .accessibilityIdentifier("discovery.newCountry")
             }
-            if let region {
+            if let region, region.name != country?.name {
                 Text(region.name)
                     .accessibilityIdentifier("discovery.newRegion")
             }
