@@ -33,22 +33,37 @@ struct VisitedWineCountry: Decodable, Hashable, Identifiable, Sendable {
 }
 
 struct VisitedWineRegion: Decodable, Hashable, Identifiable, Sendable {
+    struct MapLocation: Decodable, Hashable, Sendable {
+        let latitude: Double
+        let longitude: Double
+        let sourceURL: String
+
+        private enum CodingKeys: String, CodingKey {
+            case latitude, longitude
+            case sourceURL = "source_url"
+        }
+    }
+
     let id: UUID
     let name: String
     let recordCount: Int
     let parentRegionID: UUID?
     let slug: String?
+    let mapLocation: MapLocation?
 
-    init(id: UUID, name: String, recordCount: Int, parentRegionID: UUID? = nil, slug: String? = nil) {
+    init(id: UUID, name: String, recordCount: Int, parentRegionID: UUID? = nil, slug: String? = nil,
+         mapLocation: MapLocation? = nil) {
         self.id = id
         self.name = name
         self.recordCount = recordCount
         self.parentRegionID = parentRegionID
         self.slug = slug
+        self.mapLocation = mapLocation
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, name, slug
+        case mapLocation = "map_location"
         case recordCount = "record_count"
         case parentRegionID = "parent_region_id"
     }

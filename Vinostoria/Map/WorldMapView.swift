@@ -77,10 +77,10 @@ struct WorldMapView<Detail: View>: View {
 
     private var worldAtlas: some View {
         let countries = snapshot?.countries ?? []
-        let markers = WineMapLocations.principalMarkers(in: countries)
+        let markers = isZoomed ? WineMapLocations.principalMarkers(in: countries) : []
         return WineWorldAtlas(
             visited: Set(countries.map(\.code)),
-            zoomAnchor: isZoomed ? WineMapLocations.zoomAnchor(for: markers) : nil,
+            isZoomed: isZoomed,
             markers: markers,
             onSelect: { path.append(.country($0)) },
             onSelectRegion: { path.append(.region($0.country, $0.id)) }
@@ -111,9 +111,12 @@ struct WorldMapView<Detail: View>: View {
 
     private var legend: some View {
         HStack(spacing: 16) {
-            Label("記録あり", systemImage: "circle.fill")
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(Brand.gold, Brand.ivory)
+            Label {
+                Text("記録あり")
+            } icon: {
+                Image(systemName: "circle.fill")
+                    .foregroundStyle(WineWorldAtlas.visitedFill)
+            }
             Label("未記録", systemImage: "circle")
         }
         .font(.caption)
@@ -167,7 +170,7 @@ struct WorldMapView<Detail: View>: View {
                    let region = country.region(id: regionID) {
                     WineMapRegionPage(
                         ownerID: ownerID, region: region,
-                        navigationTitle: region.parentRegionID == nil ? country.name : region.name,
+                        navigationTitle: region.name,
                         records: records, loadPhoto: loadPhoto
                     ) { record in
                         path.append(.record(MapRecordDestination(detail: record)))
@@ -268,7 +271,7 @@ struct WorldMapView<Detail: View>: View {
 
     private func regionLink(_ region: VisitedWineRegion, countryCode: String) -> some View {
         NavigationLink(value: Destination.region(countryCode, region.id)) {
-            WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+            WineMapProgressRow(name: region.name, recordCount: region.recordCount, showsIcon: false)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
@@ -277,6 +280,7 @@ struct WorldMapView<Detail: View>: View {
     private func loadProgress() async {
         guard snapshot == nil else { return }
         path.removeAll()
+        isZoomed = false
         state = .loading
         do {
             let owner = try await resolveOwner()
@@ -415,15 +419,18 @@ private struct WineMapProgressRow: View {
     let name: String
     let recordCount: Int
     var regionCount: Int?
+    var showsIcon = true
 
     var body: some View {
         HStack(spacing: 12) {
-            Circle()
-                .fill(WineWorldAtlas.visitedFill)
-                .frame(width: 8, height: 8)
-                .padding(6)
-                .background(WineWorldAtlas.visitedFill.opacity(0.2), in: .circle)
-                .accessibilityHidden(true)
+            if showsIcon {
+                Circle()
+                    .fill(WineWorldAtlas.visitedFill)
+                    .frame(width: 8, height: 8)
+                    .padding(6)
+                    .background(WineWorldAtlas.visitedFill.opacity(0.2), in: .circle)
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                     .font(.subheadline.weight(.semibold))

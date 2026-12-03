@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(12);
+select plan(13);
 
 insert into auth.users (id, email)
 values
@@ -23,6 +23,20 @@ values
     ('ab110000-0000-4000-8000-000000000014', 'QZ', null, 1, 'map-root-c', 'Root C', '主要産地C'),
     ('ab110000-0000-4000-8000-000000000015', 'QY', 'ab110000-0000-4000-8000-000000000012', 3,
         'map-child-a-village', 'Village A', '村A');
+
+insert into public.sources (url, title, publisher)
+values ('https://map.example.invalid', 'Test map', 'Test publisher');
+
+update public.regions
+set map_latitude = 34.1, map_longitude = 135.5,
+    map_source_id = (select id from public.sources where url = 'https://map.example.invalid')
+where slug = 'map-root-a';
+
+select is(
+    (select count(*) from public.regions
+        where slug in ('bourgogne', 'california') and parent_region_id is null and map_source_id is not null),
+    2::bigint, 'the initial world map representative points have source records'
+);
 
 insert into public.producers (id, slug, name, name_ja)
 values ('ab110000-0000-4000-8000-000000000021', 'map-producer', 'Map Producer', '試験の造り手');
@@ -96,7 +110,8 @@ set local "request.jwt.claims" = '{"sub":"ab110000-0000-4000-8000-000000000001",
 select is(
     public.wine_map_progress(),
     '[{"code":"QY","name":"試験国A","record_count":4,"regions":[
-        {"id":"ab110000-0000-4000-8000-000000000011","slug":"map-root-a","name":"主要産地A","record_count":3},
+        {"id":"ab110000-0000-4000-8000-000000000011","slug":"map-root-a","name":"主要産地A","record_count":3,
+            "map_location":{"latitude":34.1,"longitude":135.5,"source_url":"https://map.example.invalid"}},
         {"id":"ab110000-0000-4000-8000-000000000013","slug":"map-root-b","name":"主要産地B","record_count":1}
     ],"subregions":[
         {"id":"ab110000-0000-4000-8000-000000000015","slug":"map-child-a-village","parent_region_id":"ab110000-0000-4000-8000-000000000012","name":"村A","record_count":2},

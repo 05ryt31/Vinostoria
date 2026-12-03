@@ -142,7 +142,7 @@ struct DiscoveryResultView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
     }
 }
 

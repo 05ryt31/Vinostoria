@@ -89,7 +89,8 @@ struct BottleScanFlow: View {
                     navigationBar(
                         back: { phase = .reviewing(photo) },
                         backLabel: "写真の確認に戻る",
-                        backID: "scan.backToPhotoReview"
+                        backID: "scan.backToPhotoReview",
+                        isLoading: true
                     )
                 }
                 .task(id: photo.id) { await identify(photo) }
@@ -193,12 +194,13 @@ struct BottleScanFlow: View {
             ScanStoryReader(
                 photo: photo, wine: wine, loadStory: loadStory, resumeEdition: resume?.edition,
                 achievement: storyAchievement, completeStory: completeStory,
-                onShowAchievements: { showsAchievements = true }
+                onShowAchievements: { showsAchievements = true },
+                navigationBar: { navigationBar(isLoading: $0) }
             ) { handoff in
                 phase = .tasting(handoff, resume?.draft ?? QuickRecordDraft(authentication: authentication))
             }
-            .safeAreaInset(edge: .top) { navigationBar() }
-            .background(Brand.canvas.ignoresSafeArea())
+            .background(Brand.burgundy.ignoresSafeArea())
+            .environment(\.colorScheme, .dark)
         case .tasting(let handoff, let draft):
             let backToStory: (() -> Void)? = handoff.edition.map { edition in
                 { phase = .story(handoff.photo, handoff.wine, resume: StoryReturn(edition: edition, draft: draft)) }
@@ -260,6 +262,7 @@ struct BottleScanFlow: View {
                     onShowMap: onShowMap
                 )
             }
+            .environment(\.colorScheme, .dark)
         case .recordDetail(let handoff, let record):
             RecordDetailView(
                 recordID: record.id,
@@ -279,13 +282,15 @@ struct BottleScanFlow: View {
                     backID: "record.backToDiscovery"
                 )
             }
+            .environment(\.colorScheme, .dark)
         }
     }
 
     private func navigationBar(
         back: (() -> Void)? = nil,
         backLabel: LocalizedStringKey = "候補に戻る",
-        backID: String = "scan.backToCandidates"
+        backID: String = "scan.backToCandidates",
+        isLoading: Bool = false
     ) -> some View {
         HStack {
             if let back {
@@ -304,7 +309,8 @@ struct BottleScanFlow: View {
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)
-        .background(Brand.canvas)
+        .foregroundStyle(isLoading ? Brand.ivory : Brand.primaryInk)
+        .background(isLoading ? Brand.burgundy : Brand.canvas)
     }
 
     private func page<Content: View>(

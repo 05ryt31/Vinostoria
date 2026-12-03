@@ -68,7 +68,8 @@ struct RecordDetailView: View {
             .frame(maxWidth: .infinity)
         }
         .foregroundStyle(Brand.primaryInk)
-        .background(Brand.canvas.ignoresSafeArea())
+        .background(Brand.burgundy.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .task(id: request) { await load() }
     }
 
@@ -104,7 +105,9 @@ struct RecordDetailView: View {
             }
         }
         .font(.subheadline)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .paperCard()
     }
 
     private func tasting(_ record: WineRecord) -> some View {
@@ -140,7 +143,7 @@ struct RecordDetailView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
     }
 
     private func savedTaste(_ title: LocalizedStringKey, value: Double, lower: LocalizedStringKey, upper: LocalizedStringKey) -> some View {
@@ -347,7 +350,8 @@ private struct SavedStoryReplay: View {
             .background(Brand.canvas)
         }
         .foregroundStyle(Brand.primaryInk)
-        .background(Brand.canvas.ignoresSafeArea())
+        .background(Brand.burgundy.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .sheet(isPresented: $showsAchievements) {
             AchievementSheet(
                 resolveOwnerID: { record.ownerID }, loadAchievements: loadAchievements, records: achievementRecords

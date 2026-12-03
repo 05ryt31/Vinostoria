@@ -19,6 +19,20 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testOnboardingOpensScanDirectlyAfterAgeWasConfirmed() {
+        let app = freshOnboardingApplication()
+        app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
+        app.launch()
+
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.next"].tap()
+        app.buttons["onboarding.scan"].tap()
+
+        XCTAssertTrue(app.buttons["scan.close"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["ageConfirmation.confirm"].exists)
+    }
+
+    @MainActor
     func testOnboardingCanBeCompletedWithoutStartingAScan() {
         let app = freshOnboardingApplication()
         app.launch()
@@ -542,7 +556,9 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[recordID].waitForExistence(timeout: 5))
         app.navigationBars["シャブリ"].buttons.firstMatch.tap()
-        app.navigationBars["フランス"].buttons.firstMatch.tap()
+        let burgundyBar = app.navigationBars["ブルゴーニュ"]
+        XCTAssertTrue(burgundyBar.waitForExistence(timeout: 5))
+        burgundyBar.buttons.firstMatch.tap()
         XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
         listedSubregion.tap()
         XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
