@@ -206,3 +206,25 @@ final class BottlePhotoStorageIntegrationTests: XCTestCase {
         }
     }
 }
+
+#if DEBUG
+final class CatalogPreviewSeedTests: XCTestCase {
+    private let item = """
+    {"id":"f8c356e6-6d1d-4da4-a074-de67a1f8f458","name":"ブルゴーニュ","nameOriginal":"Bourgogne","producer":"ルイ・ジャド","producerOriginal":"Louis Jadot","country":"フランス","region":"ブルゴーニュ","grapes":["ピノ・ノワール"],"style":"赤","vintages":["2023"],"hasImage":true}
+    """
+
+    func testSeedIsSearchableByJapaneseAndOriginalText() throws {
+        let seed = try CatalogPreviewSeed(data: Data("[\(item)]".utf8))
+        XCTAssertEqual(seed.entries.count, 1)
+        XCTAssertEqual(seed.imageCount, 1)
+        XCTAssertEqual(seed.entries(matching: "  louis  ").count, 1)
+        XCTAssertEqual(seed.entries(matching: "ピノ・ノワール").count, 1)
+        XCTAssertEqual(seed.entries(matching: "山梨").count, 0)
+    }
+
+    func testSeedRejectsDuplicateOrEmptyCatalogs() throws {
+        XCTAssertThrowsError(try CatalogPreviewSeed(data: Data("[\(item),\(item)]".utf8)))
+        XCTAssertThrowsError(try CatalogPreviewSeed(data: Data("[]".utf8)))
+    }
+}
+#endif
