@@ -4,7 +4,7 @@ import Supabase
 struct AccountDisplayName: Equatable, Sendable {
     static let maxLength = 40
     static let metadataKey = "display_name"
-    static let deviceStorageKey = "vinostoria.onboardingNickname"
+    static let deviceStorageKey = "vinostoria.myPageNickname"
     let value: String?
 
     var metadataValue: AnyJSON { value.map(AnyJSON.string) ?? .null }
