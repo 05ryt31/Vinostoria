@@ -6,11 +6,8 @@ final class NavigationUITests: XCTestCase {
         let app = freshOnboardingApplication()
         app.launch()
 
-        app.buttons["onboarding.next"].tap()
-        XCTAssertTrue(app.staticTexts["Vinostoriaでできること"].exists)
-        app.buttons["onboarding.back"].tap()
-        XCTAssertTrue(app.staticTexts["ようこそ、ワインの物語の世界へ"].exists)
-        app.buttons["onboarding.next"].tap()
+        advanceToWineSurvey(app)
+        app.buttons["onboarding.frequency.occasional"].tap()
         app.buttons["onboarding.next"].tap()
         app.buttons["onboarding.scan"].tap()
 
@@ -24,7 +21,8 @@ final class NavigationUITests: XCTestCase {
         app.launchArguments += ["-vinostoria.minimumAgeConfirmed", "YES"]
         app.launch()
 
-        app.buttons["onboarding.next"].tap()
+        advanceToWineSurvey(app)
+        app.buttons["onboarding.frequency.occasional"].tap()
         app.buttons["onboarding.next"].tap()
         app.buttons["onboarding.scan"].tap()
 
@@ -37,7 +35,8 @@ final class NavigationUITests: XCTestCase {
         let app = freshOnboardingApplication()
         app.launch()
 
-        app.buttons["onboarding.next"].tap()
+        advanceToWineSurvey(app)
+        app.buttons["onboarding.frequency.occasional"].tap()
         app.buttons["onboarding.next"].tap()
         app.buttons["onboarding.later"].tap()
         XCTAssertTrue(app.buttons["home.scan"].waitForExistence(timeout: 5))
@@ -47,6 +46,119 @@ final class NavigationUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["home.scan"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["onboarding.next"].exists)
+    }
+
+    @MainActor
+    func testOnboardingRequiresWineFrequencyBeforeAdvancingAndKeepsItWhenSwipingBack() {
+        continueAfterFailure = false
+        let app = freshOnboardingApplication()
+        app.launch()
+
+        let next = app.buttons["onboarding.next"]
+        let progress = app.descendants(matching: .any)["onboarding.progress"].firstMatch
+        let survey = app.staticTexts["あなたとワインの物語"]
+        let features = app.staticTexts["Vinostoriaでできること"]
+        let scan = app.buttons["onboarding.scan"]
+
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.value as? String, "1 / 4")
+        XCTAssertFalse(app.buttons["onboarding.back"].exists)
+        attachOnboardingScreenshot(app, name: "onboarding-welcome")
+        app.swipeLeft()
+        XCTAssertTrue(features.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        XCTAssertEqual(progress.value as? String, "2 / 4")
+        attachOnboardingScreenshot(app, name: "onboarding-features")
+        app.swipeLeft()
+        XCTAssertTrue(survey.wait(for: \.isHittable, toEqual: true, timeout: 5))
+
+        XCTAssertEqual(progress.value as? String, "3 / 4")
+        XCTAssertFalse(next.isEnabled)
+        XCTAssertEqual(app.textFields.count, 0, "The survey only asks about wine frequency.")
+        XCTAssertFalse(app.buttons["スキップ"].exists)
+        attachOnboardingScreenshot(app, name: "onboarding-survey")
+
+        app.swipeLeft()
+        XCTAssertTrue(survey.isHittable)
+        XCTAssertFalse(scan.exists)
+        app.swipeRight()
+        XCTAssertTrue(features.isHittable)
+        app.swipeLeft()
+        XCTAssertTrue(survey.isHittable)
+        XCTAssertFalse(next.isEnabled)
+
+        let monthly = app.buttons["onboarding.frequency.monthly"]
+        monthly.tap()
+        XCTAssertTrue(monthly.isSelected)
+        XCTAssertTrue(next.isEnabled)
+        attachOnboardingScreenshot(app, name: "onboarding-survey-answered")
+        app.swipeLeft()
+        XCTAssertTrue(scan.waitForExistence(timeout: 5))
+        XCTAssertEqual(progress.value as? String, "4 / 4")
+        XCTAssertFalse(app.buttons["onboarding.back"].exists)
+        attachOnboardingScreenshot(app, name: "onboarding-scan")
+        app.swipeRight()
+        XCTAssertTrue(monthly.waitForExistence(timeout: 5))
+        XCTAssertTrue(monthly.isSelected)
+        app.swipeRight()
+        XCTAssertTrue(features.waitForExistence(timeout: 5))
+        app.swipeLeft()
+        XCTAssertTrue(monthly.waitForExistence(timeout: 5))
+        XCTAssertTrue(monthly.isSelected)
+
+        let rarely = app.buttons["onboarding.frequency.rarely"]
+        rarely.tap()
+        XCTAssertTrue(rarely.isSelected)
+        XCTAssertFalse(monthly.isSelected)
+    }
+
+    @MainActor
+    func testMyPageDisplayNameCanBeEditedAfterOnboardingAndRelaunch() {
+        continueAfterFailure = false
+        let app = freshOnboardingApplication()
+        launchPastOnboarding(app)
+        app.buttons["tab.myPage"].tap()
+        let name = app.staticTexts["account.profileName"]
+        XCTAssertTrue(name.wait(for: \.label, toEqual: "名前は未設定", timeout: 5))
+        setMyPageDisplayName("Misa", in: app)
+
+        app.terminate()
+        app.launch()
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(name.wait(for: \.label, toEqual: "Misa", timeout: 5))
+
+        app.buttons["account.editDisplayName"].tap()
+        app.buttons["account.clearDisplayName"].tap()
+        app.buttons["account.saveDisplayName"].tap()
+        XCTAssertTrue(name.wait(for: \.label, toEqual: "名前は未設定", timeout: 5))
+    }
+
+    @MainActor
+    private func setMyPageDisplayName(_ name: String, in app: XCUIApplication) {
+        app.buttons["account.editDisplayName"].tap()
+        let input = app.textFields["account.displayNameInput"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        input.typeText(name)
+        XCTAssertEqual(input.value as? String, name)
+        app.buttons["account.saveDisplayName"].tap()
+        XCTAssertTrue(app.staticTexts["account.profileName"].wait(for: \.label, toEqual: name, timeout: 5))
+    }
+
+    @MainActor
+    private func attachOnboardingScreenshot(_ app: XCUIApplication, name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
+    private func advanceToWineSurvey(_ app: XCUIApplication) {
+        let next = app.buttons["onboarding.next"]
+        next.tap()
+        next.tap()
+        XCTAssertTrue(app.staticTexts["あなたとワインの物語"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -62,7 +174,8 @@ final class NavigationUITests: XCTestCase {
         app.launch()
         let next = app.buttons["onboarding.next"]
         if next.exists {
-            next.tap()
+            advanceToWineSurvey(app)
+            app.buttons["onboarding.frequency.occasional"].tap()
             next.tap()
             app.buttons["onboarding.later"].tap()
         }
@@ -97,7 +210,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["account.profileName"].wait(for: \.label, toEqual: "ゲスト", timeout: 5))
         XCTAssertFalse(app.staticTexts["account.recordCount"].exists)
-        XCTAssertFalse(app.buttons["account.editDisplayName"].exists)
+        XCTAssertTrue(app.buttons["account.editDisplayName"].exists)
         let ageVerification = app.descendants(matching: .any)["account.ageVerification"].firstMatch
         XCTAssertEqual(ageVerification.label, "年齢確認")
         XCTAssertEqual(ageVerification.value as? String, "確認済み")
@@ -175,9 +288,16 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     func testMyPageShowsMemberStatusAndSignsOut() {
-        let app = XCUIApplication()
-        app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
+        continueAfterFailure = false
+        let app = freshOnboardingApplication()
         launchPastOnboarding(app)
+        app.buttons["tab.myPage"].tap()
+        setMyPageDisplayName("Local name", in: app)
+
+        app.terminate()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = nil
+        app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
+        app.launch()
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
@@ -196,6 +316,23 @@ final class NavigationUITests: XCTestCase {
 
         editName.tap()
         XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Local name")
+
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(input.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(profileName.label, "名前は未設定")
+
+        editName.tap()
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Local name")
+        saveName.tap()
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "Local name", timeout: 5))
+
+        editName.tap()
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        let clearName = app.buttons["account.clearDisplayName"]
+        XCTAssertTrue(clearName.waitForExistence(timeout: 5))
+        clearName.tap()
         input.tap()
         input.typeText("Misaki")
         saveName.tap()
@@ -203,7 +340,8 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(editName.waitForExistence(timeout: 5))
         editName.tap()
-        let clearName = app.buttons["account.clearDisplayName"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Misaki")
         XCTAssertTrue(clearName.waitForExistence(timeout: 5))
         clearName.tap()
         saveName.tap()
@@ -217,7 +355,8 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
         XCTAssertFalse(memberStatus.exists)
         XCTAssertFalse(recordCount.exists)
-        XCTAssertFalse(editName.exists)
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "Local name", timeout: 5))
+        XCTAssertTrue(editName.exists)
         XCTAssertFalse(app.buttons["account.signOut"].exists)
         let appleButton = app.descendants(matching: .any)["auth.apple"].firstMatch
         XCTAssertTrue(appleButton.waitForExistence(timeout: 5), "The signed-out state did not render the Apple sign-in button.")

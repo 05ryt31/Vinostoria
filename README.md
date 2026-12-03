@@ -80,7 +80,7 @@ APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の�
 
 ### 初期カタログを取り込む
 
-[初期カタログ](supabase/functions/install-mvp-catalog/catalog.json) の12銘柄には、対象年とストーリーカードの出典があります。[照合カタログの追加分](supabase/functions/install-mvp-catalog/catalog-expansion.json) には、国内の取扱銘柄と海外の主要産地から選んだ388銘柄の出典とラベル表記があります。照合カタログは計400銘柄で、必要な年は銘柄選択後に確認できます。
+[初期カタログ](supabase/functions/install-mvp-catalog/catalog.json) の12銘柄には、対象年とストーリーカードの出典があります。[照合カタログの追加分](supabase/functions/install-mvp-catalog/catalog-expansion.json) には、国内の取扱銘柄と海外の主要産地から選んだ488銘柄の出典とラベル表記があります。照合カタログは計500銘柄で、必要な年は銘柄選択後に確認できます。
 
 カタログ画像は非公開のSupabase Storage `catalog-images` に保存します。確認済みの透過PNGを、対象環境の `wine_cuvees.id` に対応する `<id>.png` として運用担当がアップロードします。認証済みのアプリはこの画像をコレクションのカードに表示します。画像がない場合は記録の撮影写真を使います。
 

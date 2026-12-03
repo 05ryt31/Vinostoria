@@ -121,6 +121,7 @@ private struct MyPageSignInSection: View {
         VStack(alignment: .leading, spacing: 24) {
             MyPageProfileHeader(
                 owner: profileOwner,
+                canUseDeviceNickname: canUseDeviceNickname,
                 readRevision: readRevision,
                 loadProfile: loadProfile,
                 saveDisplayName: saveDisplayName
@@ -154,6 +155,14 @@ private struct MyPageSignInSection: View {
     private var profileOwner: AuthOwner? {
         guard case .owner(let owner, _) = state, observedOwnerID == owner.id else { return nil }
         return owner
+    }
+
+    private var canUseDeviceNickname: Bool {
+        switch state {
+        case .signedOut: true
+        case .owner: profileOwner?.isAnonymous == true
+        default: false
+        }
     }
 
     @ViewBuilder
