@@ -1,14 +1,14 @@
 import SwiftUI
 
-struct ScanStoryReader: View {
+struct ScanStoryReader<NavigationBar: View>: View {
     private enum Cover {
-        case loading
         case published(WineStoryEdition)
         case unavailable
         case failed
     }
 
     private enum Stage {
+        case loading
         case cover(Cover)
         case reading(WineStoryEdition, startAt: StoryTheme)
         case summary(WineStoryEdition)
@@ -21,6 +21,7 @@ struct ScanStoryReader: View {
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let onShowAchievements: () -> Void
     let onTaste: (ScanTastingHandoff) -> Void
+    let navigationBar: (Bool) -> NavigationBar
 
     @State private var stage: Stage
     @State private var loadAttempt = 0
@@ -33,6 +34,7 @@ struct ScanStoryReader: View {
         achievement: StoryAchievement,
         completeStory: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge],
         onShowAchievements: @escaping () -> Void,
+        @ViewBuilder navigationBar: @escaping (Bool) -> NavigationBar,
         onTaste: @escaping (ScanTastingHandoff) -> Void
     ) {
         self.photo = photo
@@ -42,12 +44,23 @@ struct ScanStoryReader: View {
         self.completeStory = completeStory
         self.onShowAchievements = onShowAchievements
         self.onTaste = onTaste
-        _stage = State(initialValue: resumeEdition.map { .reading($0, startAt: .glass) } ?? .cover(.loading))
+        self.navigationBar = navigationBar
+        let initialStage: Stage
+        if let resumeEdition {
+            initialStage = .reading(resumeEdition, startAt: .glass)
+        } else if case .catalog = wine.recordIdentity {
+            initialStage = .loading
+        } else {
+            initialStage = .cover(.unavailable)
+        }
+        _stage = State(initialValue: initialStage)
     }
 
     var body: some View {
         Group {
             switch stage {
+            case .loading:
+                WineScanLoadingView(phase: .story(wine))
             case .cover(let cover):
                 scrollPage { coverPage(cover) }
             case .reading(let edition, let startAt):
@@ -66,6 +79,13 @@ struct ScanStoryReader: View {
             }
         }
         .foregroundStyle(Brand.primaryInk)
+        .safeAreaInset(edge: .top) {
+            if case .loading = stage {
+                navigationBar(true)
+            } else {
+                navigationBar(false)
+            }
+        }
         .task(id: loadAttempt) { await load() }
     }
 
@@ -81,8 +101,6 @@ struct ScanStoryReader: View {
         ScanWineDetails(wine: wine, titleStyle: .title2)
 
         switch cover {
-        case .loading:
-            ProgressView("ストーリーを読み込んでいます")
         case .published(let edition):
             if !edition.discoveries.isEmpty {
                 Text("この1本の発見は\(edition.discoveries.count)つ")
@@ -100,11 +118,12 @@ struct ScanStoryReader: View {
             Text("ストーリーを読み込めませんでした。")
                 .foregroundStyle(Brand.mutedInk)
             Button("もう一度読み込む") {
-                stage = .cover(.loading)
+                stage = .loading
                 loadAttempt += 1
             }
             .buttonStyle(.glass)
             .controlSize(.large)
+            .accessibilityIdentifier("story.retry")
             tasteAction(edition: nil)
         }
     }
@@ -148,7 +167,7 @@ struct ScanStoryReader: View {
     }
 
     private func load() async {
-        guard case .cover(.loading) = stage else { return }
+        guard case .loading = stage else { return }
         guard case let .catalog(cuveeID, wineID, _) = wine.recordIdentity else {
             stage = .cover(.unavailable)
             return
@@ -317,5 +336,90 @@ private struct StoryAction: View {
         .controlSize(.large)
         .tint(Brand.gold)
         .accessibilityIdentifier(id)
+    }
+}
+
+struct WineScanLoadingView: View {
+    enum Phase {
+        case identifying
+        case story(ScannedWineIdentity)
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .identifying: "ラベルを確認しています"
+            case .story: "ワインの物語を読み込んでいます"
+            }
+        }
+
+        var accessibilityID: String {
+            switch self {
+            case .identifying: "scan.identifying"
+            case .story: "scan.storyLoading"
+            }
+        }
+    }
+
+    let phase: Phase
+    @AccessibilityFocusState(for: .voiceOver) private var isHeadingFocused: Bool
+
+    var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 22) {
+                    Image(.wineryLoading)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 196)
+                        .accessibilityHidden(true)
+
+                    VStack(spacing: 6) {
+                        Text(phase.title)
+                            .font(Brand.heading(.title2))
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier(phase.accessibilityID)
+                            .accessibilityFocused($isHeadingFocused)
+
+                        detail
+                            .font(.subheadline)
+                            .foregroundStyle(Brand.ivory.opacity(0.85))
+                    }
+
+                    ProgressView()
+                        .tint(Brand.gold)
+                        .accessibilityHidden(true)
+
+                    if case .story = phase {
+                        Label("ワインを特定しました", systemImage: "checkmark.circle")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Brand.gold)
+                    }
+                }
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Brand.ivory)
+                .padding(24)
+                .frame(maxWidth: 420)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+        }
+        .background(Brand.burgundy.ignoresSafeArea())
+        .task(id: phase.accessibilityID) {
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            isHeadingFocused = true
+        }
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        switch phase {
+        case .identifying:
+            Text("ラベルの文字を読み取り、ワインの銘柄と照合しています。")
+        case .story(let wine):
+            if case .year(let year) = wine.vintage {
+                Text("\(wine.producer) \(wine.wineName) \(year, format: .number.grouping(.never))年")
+            } else {
+                Text("\(wine.producer) \(wine.wineName)")
+            }
+        }
     }
 }
