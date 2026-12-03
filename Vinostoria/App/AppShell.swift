@@ -115,6 +115,7 @@ struct AppShell: View {
                     loadRecords: services.loadCollection,
                     loadFilters: services.loadCollectionFilters,
                     loadPhoto: services.loadBottlePhoto,
+                    loadCatalogPhoto: services.loadCatalogPhoto,
                     startScan: beginScan,
                     openMap: { selection = .worldMap },
                     detail: recordDetail
@@ -127,7 +128,8 @@ struct AppShell: View {
                     resolveOwner: { try await resolveOwner() },
                     progress: services.loadMapProgress,
                     records: services.loadMapRecords,
-                    loadPhoto: services.loadBottlePhoto
+                    loadPhoto: services.loadBottlePhoto,
+                    loadCatalogPhoto: services.loadCatalogPhoto
                 ) { summary in
                     recordDetail(recordID: summary.id, ownerID: summary.record.ownerID, opensStory: false)
                 }

@@ -41,6 +41,7 @@ struct HomeDashboard<Detail: View>: View {
     let loadRecords: @Sendable (UUID, WineCollectionQuery) async throws -> WineCollectionPage
     let loadFilters: @Sendable (UUID) async throws -> WineCollectionFilters
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let startScan: () -> Void
     let openMap: () -> Void
     @ViewBuilder let detail: (UUID, UUID, Bool) -> Detail
@@ -158,7 +159,7 @@ struct HomeDashboard<Detail: View>: View {
             Text("最新の1本")
                 .font(Brand.heading(.title3))
                 .accessibilityAddTraits(.isHeader)
-            SavedBottleRecordRow(record: record, loadPhoto: loadPhoto)
+            SavedBottleRecordRow(record: record, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto)
             if record.record.storyID != nil {
                 Button("ストーリーを読み返す") { open(record, story: true) }
                     .buttonStyle(.glass)
@@ -261,7 +262,7 @@ struct HomeDashboard<Detail: View>: View {
                     Button {
                         open(record)
                     } label: {
-                        SavedBottleRecordRow(record: record, loadPhoto: loadPhoto)
+                        SavedBottleRecordRow(record: record, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("home.record.\(record.id.uuidString.lowercased())")

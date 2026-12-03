@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BottleRecordCard: View {
     let photo: Image?
+    var photoIsCatalog = false
     let name: String
     let producer: String
     let region: String?
@@ -16,7 +17,7 @@ struct BottleRecordCard: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            BottleThumbnail(photo: photo, width: 40)
+            BottleThumbnail(photo: photo, width: 40, isCatalog: photoIsCatalog)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(producer)
@@ -95,16 +96,19 @@ struct ConnectionCard: View {
 private struct BottleThumbnail: View {
     let photo: Image?
     let width: CGFloat
+    var isCatalog = false
 
     var body: some View {
         Rectangle()
-            .fill(Brand.storySurface)
+            .fill(isCatalog ? Color.clear : Brand.storySurface)
             .frame(width: width, height: width * 2.2)
             .overlay {
                 if let photo {
-                    photo
-                        .resizable()
-                        .scaledToFill()
+                    if isCatalog {
+                        photo.resizable().scaledToFit()
+                    } else {
+                        photo.resizable().scaledToFill()
+                    }
                 } else {
                     Image(systemName: "wineglass")
                         .font(.body)

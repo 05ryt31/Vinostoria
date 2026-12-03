@@ -6,8 +6,17 @@ struct SavedBottleRecordRow: View {
     let record: WineRecordDetail
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
 
+    var loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data = { _, _ in
+        throw AuthenticationFailure.configurationUnavailable
+    }
+
+    struct Thumbnail: Sendable {
+        let image: CGImage
+        let isCatalog: Bool
+    }
+
     @Environment(\.displayScale) private var displayScale
-    @State private var thumbnail: (path: String, image: Image)?
+    @State private var thumbnail: (record: WineRecord, image: Image, isCatalog: Bool)?
 
     var body: some View {
         Group {
@@ -15,7 +24,8 @@ struct SavedBottleRecordRow: View {
                let day = try? Date.ISO8601FormatStyle(timeZone: .autoupdatingCurrent).year().month().day()
                 .parse(record.record.tastedOn) {
                 BottleRecordCard(
-                    photo: thumbnail?.path == record.record.photoPath ? thumbnail?.image : nil,
+                    photo: thumbnail?.record == record.record ? thumbnail?.image : nil,
+                    photoIsCatalog: thumbnail?.record == record.record && thumbnail?.isCatalog == true,
                     name: record.wineName,
                     producer: record.producer,
                     region: record.regionName,
@@ -37,19 +47,37 @@ struct SavedBottleRecordRow: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .task(id: record.record.photoPath) {
-            let path = record.record.photoPath
-            guard thumbnail?.path != path,
-                  let data = try? await loadPhoto(path, record.record.ownerID),
-                  !Task.isCancelled else { return }
+        .task(id: record.record) {
+            let saved = record.record
+            guard thumbnail?.record != saved else { return }
             let longestSide = Int((88 * displayScale).rounded(.up))
-            let photo = await Task.detached(priority: .utility) {
-                Self.makeThumbnail(from: data, longestSide: longestSide)
-            }.value
-            if let photo, !Task.isCancelled {
-                thumbnail = (path, Image(uiImage: UIImage(cgImage: photo)))
+            let loadCatalog = loadCatalogPhoto
+            let loadCaptured = loadPhoto
+            let cover = await Self.loadThumbnail(
+                cuveeID: saved.cuveeID,
+                longestSide: longestSide,
+                loadCatalog: { try await loadCatalog($0, saved.ownerID) },
+                loadCaptured: { try await loadCaptured(saved.photoPath, saved.ownerID) }
+            )
+            if let cover, !Task.isCancelled {
+                thumbnail = (saved, Image(uiImage: UIImage(cgImage: cover.image)), cover.isCatalog)
             }
         }
+    }
+
+    nonisolated static func loadThumbnail(
+        cuveeID: UUID?,
+        longestSide: Int,
+        loadCatalog: @Sendable (UUID) async throws -> Data,
+        loadCaptured: @Sendable () async throws -> Data
+    ) async -> Thumbnail? {
+        if let cuveeID, let data = try? await loadCatalog(cuveeID), !Task.isCancelled,
+           let image = makeThumbnail(from: data, longestSide: longestSide) {
+            return Thumbnail(image: image, isCatalog: true)
+        }
+        guard !Task.isCancelled, let data = try? await loadCaptured(), !Task.isCancelled,
+              let image = makeThumbnail(from: data, longestSide: longestSide) else { return nil }
+        return Thumbnail(image: image, isCatalog: false)
     }
 
     nonisolated private static func makeThumbnail(from data: Data, longestSide: Int) -> CGImage? {

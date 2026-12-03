@@ -108,6 +108,14 @@ struct WineRecordDiscoveryClient: Sendable {
         }
         guard pathOwnerID == ownerID else { throw BottlePhotoStorage.AccessError.ownerMismatch }
 
+        return try await download(bucket: "bottle-photos", path: path, ownerID: ownerID)
+    }
+
+    func catalogPhoto(cuveeID: UUID, ownerID: UUID) async throws -> Data {
+        try await download(bucket: "catalog-images", path: "\(cuveeID.uuidString.lowercased()).png", ownerID: ownerID)
+    }
+
+    private func download(bucket: String, path: String, ownerID: UUID) async throws -> Data {
         let headers = try await authorizationHeaders(for: ownerID)
         let client = SupabaseStorageClient(configuration: .init(
             url: configuration.url.appendingPathComponent("storage/v1"),
@@ -115,7 +123,7 @@ struct WineRecordDiscoveryClient: Sendable {
             session: .init(session: Self.session),
             logger: nil
         ))
-        let bytes = try await client.from("bottle-photos").download(path: path)
+        let bytes = try await client.from(bucket).download(path: path)
         try await validateOwner(ownerID)
         return bytes
     }

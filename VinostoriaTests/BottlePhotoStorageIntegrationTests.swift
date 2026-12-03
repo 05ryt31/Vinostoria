@@ -5,6 +5,34 @@ import XCTest
 
 final class BottlePhotoStorageIntegrationTests: XCTestCase {
     @MainActor
+    func testCatalogCoverWinsAndAnUnreadableCoverFallsBackToTheRecordedPhoto() async throws {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 3, height: 6))
+        let valid = renderer.pngData { context in
+            UIColor.red.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 3, height: 6))
+        }
+        let cuveeID = UUID()
+        let catalog = await SavedBottleRecordRow.loadThumbnail(
+            cuveeID: cuveeID, longestSide: 12,
+            loadCatalog: { id in id == cuveeID ? valid : Data() },
+            loadCaptured: { Data() }
+        )
+        XCTAssertEqual(catalog?.isCatalog, true)
+
+        let fallback = await SavedBottleRecordRow.loadThumbnail(
+            cuveeID: cuveeID, longestSide: 12,
+            loadCatalog: { _ in Data() }, loadCaptured: { valid }
+        )
+        XCTAssertEqual(fallback?.isCatalog, false)
+
+        let manual = await SavedBottleRecordRow.loadThumbnail(
+            cuveeID: nil, longestSide: 12,
+            loadCatalog: { _ in valid }, loadCaptured: { Data() }
+        )
+        XCTAssertNil(manual)
+    }
+
+    @MainActor
     func testPrivatePhotoCanBeSavedAndReadThroughItsWineRecord() async throws {
         let fixture = try await authenticatedFixtures()
         let photo = try await makePhoto(ownerID: fixture.owner.id)
