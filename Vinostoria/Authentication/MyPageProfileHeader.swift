@@ -15,14 +15,16 @@ struct MyPageProfileHeader: View {
 
     private struct NameEdit: Identifiable {
         let id = UUID()
-        let owner: AuthOwner
+        let owner: AuthOwner?
         let name: String?
     }
 
     let owner: AuthOwner?
+    let canUseDeviceNickname: Bool
     let readRevision: Int
     let loadProfile: @Sendable (AuthOwner) async throws -> AccountProfile
     let saveDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
+    @AppStorage(AccountDisplayName.deviceStorageKey) private var deviceNickname: String?
     @State private var state: LoadState = .loading
     @State private var retry = 0
     @State private var nameEdit: NameEdit?
@@ -58,13 +60,10 @@ struct MyPageProfileHeader: View {
                 }
             }
 
-            if let owner, !owner.isAnonymous, case .loaded(let profile) = state {
-                Button(profile.displayName == nil ? "表示名を設定" : "表示名を編集") {
-                    nameEdit = NameEdit(owner: owner, name: profile.displayName)
-                }
-                .buttonStyle(.glass)
-                .controlSize(.large)
-                .accessibilityIdentifier("account.editDisplayName")
+            if canUseDeviceNickname {
+                nameEditButton(name: deviceNickname, owner: nil)
+            } else if let owner, !owner.isAnonymous, case .loaded(let profile) = state {
+                nameEditButton(name: profile.displayName, owner: owner)
             } else if case .failed = state {
                 Button("再試行") { retry += 1 }
                     .buttonStyle(.glass)
@@ -76,7 +75,11 @@ struct MyPageProfileHeader: View {
         .task(id: Request(revision: readRevision, retry: retry)) { await refresh() }
         .sheet(item: $nameEdit) { edit in
             DisplayNameEditor(displayName: edit.name) { displayName in
-                try await saveDisplayName(edit.owner, displayName)
+                guard let owner = edit.owner else {
+                    deviceNickname = displayName.value
+                    return
+                }
+                try await saveDisplayName(owner, displayName)
                 try Task.checkCancellation()
                 if case .loaded(let profile) = state {
                     state = .loaded(AccountProfile(displayName: displayName.value, recordCount: profile.recordCount))
@@ -86,8 +89,19 @@ struct MyPageProfileHeader: View {
         }
     }
 
+    private func nameEditButton(name: String?, owner: AuthOwner?) -> some View {
+        Button(name == nil ? "表示名を設定" : "表示名を編集") {
+            nameEdit = NameEdit(owner: owner, name: name ?? deviceNickname)
+        }
+        .buttonStyle(.glass)
+        .controlSize(.large)
+        .accessibilityIdentifier("account.editDisplayName")
+    }
+
     private var title: String {
-        if owner?.isAnonymous == true { return "ゲスト" }
+        if canUseDeviceNickname {
+            return deviceNickname ?? (owner?.isAnonymous == true ? "ゲスト" : "名前は未設定")
+        }
         if case .loaded(let profile) = state { return profile.displayName ?? "名前は未設定" }
         return "プロフィール"
     }
