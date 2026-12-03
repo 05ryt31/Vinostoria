@@ -5044,7 +5044,8 @@
             "Pinot Noir"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -5070,7 +5071,8 @@
             "Chardonnay"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -7994,7 +7996,8 @@
             "Cask 23"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8027,7 +8030,8 @@
             "Cabernet Sauvignon"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8056,7 +8060,8 @@
             "Hillside"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8082,7 +8087,8 @@
             "Cabernet Sauvignon"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8108,7 +8114,8 @@
             "Sauvignon Blanc"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8134,7 +8141,8 @@
             "Chardonnay"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8191,7 +8199,8 @@
             "Rosé"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8216,7 +8225,8 @@
             "Geyserville"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8242,7 +8252,8 @@
             "Zinfandel"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8268,7 +8279,8 @@
             "Zinfandel"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8327,7 +8339,8 @@
             "Carneros"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8353,7 +8366,8 @@
             "Merlot"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8386,7 +8400,8 @@
             "Monitor Ledge"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "AU",
