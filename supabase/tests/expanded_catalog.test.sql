@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(14);
+select plan(23);
 
 select set_config('test.expanded_reference', '{
     "countries":[{"code":"NZ","name":"New Zealand","name_ja":"ニュージーランド"}],
@@ -18,6 +18,15 @@ select set_config('test.expanded_entries', '[{
     "labelAliases":[{"fragments":["Export Estate","Selected Hills","Sauvignon Blanc"],"excludedFragments":["Reserve"]}]
 }]', true);
 
+select set_config('test.sparkling_entries', jsonb_build_array(
+    current_setting('test.expanded_entries')::jsonb->0
+        || '{"slug":"expanded-sparkling","name":"Harbour Block Brut","nameJa":"ハーバー・ブロック ブリュット","isSparkling":true,"isNonVintage":true,
+             "labelAliases":[{"fragments":["Export Estate","Harbour Block","Brut"]}]}'::jsonb
+)::text, true);
+
+select ok(not has_function_privilege('service_role', 'vinostoria_private.install_expanded_wine_catalog(jsonb, jsonb)', 'EXECUTE'),
+    'service role uses the public importer with sparkling validation');
+
 select ok(not has_function_privilege('authenticated', 'public.install_expanded_wine_catalog(jsonb, jsonb)', 'EXECUTE'),
     'authenticated users cannot import the expanded catalog');
 set local role service_role;
@@ -28,6 +37,31 @@ select is(public.install_expanded_wine_catalog(current_setting('test.expanded_re
 select is((select count(*) from public.wines where slug = 'expanded-cuvee'), 1::bigint,
     'reimport does not duplicate vintages');
 select is((select count(*) from public.wine_label_aliases), 1::bigint, 'reimport does not duplicate aliases');
+select is((select is_sparkling from public.wine_cuvees where slug = 'expanded-cuvee'), null::boolean,
+    'a legacy payload does not infer whether a wine is sparkling');
+select is(public.install_expanded_wine_catalog(current_setting('test.expanded_reference')::jsonb,
+    current_setting('test.sparkling_entries')::jsonb), 0, 'a sourced NV sparkling cuvée imports');
+select is(public.install_expanded_wine_catalog(current_setting('test.expanded_reference')::jsonb,
+    current_setting('test.sparkling_entries')::jsonb), 0, 'a sparkling cuvée can be imported again');
+select results_eq(
+    $$select c.style, c.is_sparkling, w.is_non_vintage, w.vintage_key
+      from public.wine_cuvees c join public.wines w on w.cuvee_id = c.id
+      where c.slug = 'expanded-sparkling'$$,
+    $$values ('white'::text, true, true, 0::smallint)$$,
+    'sparkling, white, and non-vintage are independent properties');
+select throws_ok(
+    $$select public.install_expanded_wine_catalog(current_setting('test.expanded_reference')::jsonb,
+        jsonb_set(current_setting('test.sparkling_entries')::jsonb, '{0,isSparkling}', '"true"'))$$,
+    '22023', 'Sparkling classification requires a boolean and a sourced cuvée profile',
+    'a string does not stand in for a verified boolean');
+select throws_ok(
+    $$select public.install_expanded_wine_catalog(current_setting('test.expanded_reference')::jsonb,
+        jsonb_set(current_setting('test.sparkling_entries')::jsonb, '{0,isSparkling}', 'false'))$$,
+    '22023', 'Sparkling classification conflicts with the sourced cuvée',
+    'reimport does not overwrite a conflicting sourced classification');
+select is(public.install_expanded_wine_catalog(current_setting('test.expanded_reference')::jsonb,
+    jsonb_set(current_setting('test.expanded_entries')::jsonb, '{0,isSparkling}', 'false')), 0,
+    'a sourced still wine can explicitly record false');
 reset role;
 
 insert into auth.users (id) values ('c7800000-0000-4000-8000-000000000001');
@@ -41,6 +75,13 @@ select results_eq(
       where match.ordinality = 1$$,
     $$values ('expanded-cuvee'::text, false, '[]'::jsonb)$$,
     'the two label fragments produce a first candidate without inventing a known vintage');
+select results_eq(
+    $$select cuvee.slug, match.is_exact, match.is_non_vintage
+      from public.match_wine_label_v2(array['Export Estate','Harbour Block','Brut'])
+      with ordinality as match join public.wine_cuvees as cuvee on cuvee.id = match.cuvee_id
+      where match.ordinality = 1$$,
+    $$values ('expanded-sparkling'::text, false, true)$$,
+    'NV matches through the label alias and remains a candidate');
 select is_empty(
     $$select * from public.match_wine_label_v2(array['Export Estate', '2025'], 2025::smallint)$$,
     'the alias does not match the brand alone');
