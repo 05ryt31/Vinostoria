@@ -849,7 +849,11 @@
             "山梨 甲州"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748517",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -880,7 +884,11 @@
             "山梨 マスカット・ベーリーＡ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748458",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -911,7 +919,11 @@
             "穂坂 マスカット・ベーリーＡ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748432",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -942,7 +954,11 @@
             "北信 シャルドネ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748605",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -1544,7 +1560,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1996236",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -1587,7 +1607,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1591024",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -1630,7 +1654,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2032519",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -16179,7 +16207,11 @@
             "Rosé"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1429976",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "CL",
@@ -18133,7 +18165,11 @@
           ]
         }
       ],
-      "isNonVintage": true
+      "isNonVintage": true,
+      "lwin": {
+        "id": "1488100",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "FR",
@@ -18770,6 +18806,235 @@
           ]
         }
       ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-merlot",
+      "name": "Frontera Merlot",
+      "nameJa": "フロンテラ メルロー",
+      "source": {
+        "url": "https://fronterawines.com/wp-content/uploads/2021/05/FRON_Ficha-Comercial_ME_Corcho_750_ESP14.07.2020.pdf",
+        "title": "Frontera Merlot 技術資料",
+        "publisher": "Viña Concha y Toro"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva",
+            "Cabernet"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "メルロー"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ",
+            "カベルネ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1281293",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-chardonnay",
+      "name": "Frontera Chardonnay",
+      "nameJa": "フロンテラ シャルドネ",
+      "source": {
+        "url": "https://fronterawines.com/wp-content/uploads/2021/05/FRON_Ficha-Comercial_CH_SC_750_ESP15.07.2020.pdf",
+        "title": "Frontera Chardonnay 技術資料",
+        "publisher": "Viña Concha y Toro"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva",
+            "Spritzer",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ",
+            "スプリッツァー",
+            "スパークリング"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1598892",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-pinot-noir",
+      "name": "Frontera Pinot Noir",
+      "nameJa": "フロンテラ ピノ・ノワール",
+      "source": {
+        "url": "https://www.kirinholdings.com/jp/newsroom/release/2019/0121_04.html",
+        "title": "フロンテラ ピノ・ノワール 国内流通・商品情報",
+        "publisher": "メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "2991519",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-sauvignon-blanc",
+      "name": "[yellow tail] Sauvignon Blanc",
+      "nameJa": "［イエローテイル］ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.wineaustralia.com/getmedia/d178e068-265b-43e3-9032-90f260b53543/ADT2018_Catalogue_London.pdf#page=34",
+        "title": "Casella Family Brands 出展資料（銘柄・原産地）",
+        "publisher": "Wine Australia"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "Semillon"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "ソーヴィニヨン・ブラン"
+          ],
+          "excludedFragments": [
+            "リザーヴ",
+            "セミヨン"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "2068095",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "muscat-blanc",
+      "style": "white",
+      "producerSlug": "martini-rossi",
+      "producer": "Martini & Rossi",
+      "producerJa": "マルティーニ",
+      "slug": "asti-spumante",
+      "name": "Asti Spumante",
+      "nameJa": "アスティ・スプマンテ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.martini.com/products/martini-asti/",
+        "title": "MARTINI Asti DOCG",
+        "publisher": "Martini & Rossi"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Martini",
+            "Asti"
+          ],
+          "excludedFragments": [
+            "Ice",
+            "Rosé",
+            "Prosecco"
+          ]
+        },
+        {
+          "fragments": [
+            "マルティーニ",
+            "アスティ"
+          ],
+          "excludedFragments": [
+            "アイス",
+            "ロゼ",
+            "プロセッコ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1985029",
+        "snapshotDate": "2026-12-02"
+      }
     }
   ]
 }
