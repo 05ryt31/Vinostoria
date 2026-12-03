@@ -45,10 +45,7 @@ struct BottleRecordCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
-        .overlay {
-            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.rule)
-        }
+        .paperCard()
         .accessibilityElement(children: .combine)
     }
 
@@ -90,10 +87,7 @@ struct ConnectionCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
-        .overlay {
-            RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.rule)
-        }
+        .paperCard()
         .accessibilityElement(children: .combine)
     }
 }

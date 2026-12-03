@@ -131,7 +131,7 @@ struct StoryCard: View {
         .foregroundStyle(Brand.primaryInk)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.storySurface, in: .rect(cornerRadius: 16))
+        .paperCard(cornerRadius: 16)
         .overlay {
             RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold)
         }

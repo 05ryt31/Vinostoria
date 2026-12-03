@@ -37,7 +37,7 @@ struct MyPageScreen: View {
                     statusRow("サブスクリプション", value: "未導入")
                 }
                 .padding(16)
-                .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+                .paperCard()
             }
             .foregroundStyle(Brand.primaryInk)
             .frame(maxWidth: 520)
@@ -135,7 +135,7 @@ private struct MyPageSignInSection: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
-            .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+            .paperCard()
         }
         .task(id: AccountRefresh(scanOwnerID: scanOwnerID, readRevision: readRevision)) { await refresh() }
         .confirmationDialog(

@@ -336,7 +336,7 @@ private struct WineMapProgressRow: View {
         }
         .frame(minHeight: 48)
         .padding(.horizontal, 14)
-        .background(Brand.cardSurface, in: .rect(cornerRadius: 12))
+        .paperCard()
         .accessibilityElement(children: .combine)
     }
 }

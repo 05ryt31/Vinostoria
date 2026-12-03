@@ -41,6 +41,7 @@ struct AppShell: View {
     }
 
     let services: AppServices
+    @Environment(\.colorScheme) private var systemColorScheme
     private var authentication: AuthenticationSession { services.authentication }
     @AppStorage("vinostoria.minimumAgeConfirmed") private var hasConfirmedAge = false
     @State private var selection: AppTab = .home
@@ -115,6 +116,7 @@ struct AppShell: View {
                     .background(Brand.canvas, in: RoundedRectangle(cornerRadius: 16))
             }
         }
+        .environment(\.colorScheme, .dark)
         .sheet(isPresented: showsAgeConfirmation, onDismiss: {
             if case .dismissingAgeConfirmation = scanRoute { openScan() }
         }) {
@@ -288,6 +290,7 @@ struct AppShell: View {
             loadPhoto: services.loadBottlePhoto,
             discover: services.discover
         )
+        .environment(\.colorScheme, systemColorScheme)
     }
 }
 
