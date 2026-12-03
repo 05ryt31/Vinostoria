@@ -279,6 +279,7 @@ final class NavigationUITests: XCTestCase {
 
     @MainActor
     func testMyPageShowsMemberStatusAndSignsOut() {
+        continueAfterFailure = false
         let app = freshOnboardingApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = nil
         app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
@@ -310,6 +311,23 @@ final class NavigationUITests: XCTestCase {
 
         editName.tap()
         XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Local name")
+
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(input.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(profileName.label, "名前は未設定")
+
+        editName.tap()
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Local name")
+        saveName.tap()
+        XCTAssertTrue(profileName.wait(for: \.label, toEqual: "Local name", timeout: 5))
+
+        editName.tap()
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        let clearName = app.buttons["account.clearDisplayName"]
+        XCTAssertTrue(clearName.waitForExistence(timeout: 5))
+        clearName.tap()
         input.tap()
         input.typeText("Misaki")
         saveName.tap()
@@ -317,7 +335,8 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertTrue(editName.waitForExistence(timeout: 5))
         editName.tap()
-        let clearName = app.buttons["account.clearDisplayName"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertEqual(input.value as? String, "Misaki")
         XCTAssertTrue(clearName.waitForExistence(timeout: 5))
         clearName.tap()
         saveName.tap()

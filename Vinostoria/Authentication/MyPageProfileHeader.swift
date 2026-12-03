@@ -91,7 +91,7 @@ struct MyPageProfileHeader: View {
 
     private func nameEditButton(name: String?, owner: AuthOwner?) -> some View {
         Button(name == nil ? "表示名を設定" : "表示名を編集") {
-            nameEdit = NameEdit(owner: owner, name: name)
+            nameEdit = NameEdit(owner: owner, name: name ?? deviceNickname)
         }
         .buttonStyle(.glass)
         .controlSize(.large)
