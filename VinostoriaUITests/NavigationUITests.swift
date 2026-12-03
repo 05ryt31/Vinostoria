@@ -73,7 +73,7 @@ final class NavigationUITests: XCTestCase {
 
         XCTAssertEqual(progress.value as? String, "3 / 4")
         XCTAssertFalse(next.isEnabled)
-        XCTAssertEqual(app.textFields["onboarding.nickname"].placeholderValue, "みさき")
+        XCTAssertEqual(app.textFields.count, 0, "The survey only asks about wine frequency.")
         XCTAssertFalse(app.buttons["スキップ"].exists)
         attachOnboardingScreenshot(app, name: "onboarding-survey")
 
@@ -112,28 +112,37 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
-    func testOnboardingNicknameCanBeEditedInMyPageAfterRelaunch() {
+    func testMyPageDisplayNameCanBeEditedAfterOnboardingAndRelaunch() {
+        continueAfterFailure = false
         let app = freshOnboardingApplication()
-        app.launch()
-        advanceToWineSurvey(app)
-        let nickname = app.textFields["onboarding.nickname"]
-        nickname.tap()
-        nickname.typeText("Misa")
-        app.buttons["onboarding.frequency.occasional"].tap()
-        app.buttons["onboarding.next"].tap()
-        app.buttons["onboarding.later"].tap()
-        XCTAssertTrue(app.buttons["home.scan"].waitForExistence(timeout: 5))
+        launchPastOnboarding(app)
+        app.buttons["tab.myPage"].tap()
+        let name = app.staticTexts["account.profileName"]
+        XCTAssertTrue(name.wait(for: \.label, toEqual: "名前は未設定", timeout: 5))
+        setMyPageDisplayName("Misa", in: app)
 
         app.terminate()
         app.launch()
         app.buttons["tab.myPage"].tap()
-        let name = app.staticTexts["account.profileName"]
         XCTAssertTrue(name.wait(for: \.label, toEqual: "Misa", timeout: 5))
 
         app.buttons["account.editDisplayName"].tap()
         app.buttons["account.clearDisplayName"].tap()
         app.buttons["account.saveDisplayName"].tap()
         XCTAssertTrue(name.wait(for: \.label, toEqual: "名前は未設定", timeout: 5))
+    }
+
+    @MainActor
+    private func setMyPageDisplayName(_ name: String, in app: XCUIApplication) {
+        app.buttons["account.editDisplayName"].tap()
+        let input = app.textFields["account.displayNameInput"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        input.typeText(name)
+        XCTAssertEqual(input.value as? String, name)
+        app.buttons["account.saveDisplayName"].tap()
+        XCTAssertTrue(app.staticTexts["account.profileName"].wait(for: \.label, toEqual: name, timeout: 5))
     }
 
     @MainActor
@@ -281,18 +290,14 @@ final class NavigationUITests: XCTestCase {
     func testMyPageShowsMemberStatusAndSignsOut() {
         continueAfterFailure = false
         let app = freshOnboardingApplication()
+        launchPastOnboarding(app)
+        app.buttons["tab.myPage"].tap()
+        setMyPageDisplayName("Local name", in: app)
+
+        app.terminate()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = nil
         app.launchEnvironment["VINOSTORIA_MEMBER_UI_TEST"] = "1"
         app.launch()
-
-        advanceToWineSurvey(app)
-        let nickname = app.textFields["onboarding.nickname"]
-        nickname.tap()
-        nickname.typeText("Local name\n")
-        XCTAssertEqual(nickname.value as? String, "Local name")
-        app.buttons["onboarding.frequency.occasional"].tap()
-        app.buttons["onboarding.next"].tap()
-        app.buttons["onboarding.later"].tap()
 
         app.buttons["tab.myPage"].tap()
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))

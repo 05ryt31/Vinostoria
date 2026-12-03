@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 struct OnboardingView: View {
     let startScan: () -> Void
@@ -9,13 +8,9 @@ struct OnboardingView: View {
     @Environment(\.displayScale) private var displayScale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AccessibilityFocusState(for: .voiceOver) private var focusedHeading: Page?
-    @FocusState private var nicknameFocused: Bool
     @ScaledMetric(relativeTo: .body) private var actionIconWidth = 24.0
-    @AppStorage(AccountDisplayName.deviceStorageKey) private var savedNickname: String?
     @AppStorage("vinostoria.onboardingWineFrequency") private var savedFrequency: String?
     @State private var page: Page = .welcome
-    @State private var nickname = ""
-    @State private var nicknameField: UITextField?
     @State private var frequency: WineFrequency?
 
     private enum Page: Int, CaseIterable {
@@ -26,7 +21,7 @@ struct OnboardingView: View {
     }
 
     private var canAdvanceFromSurvey: Bool {
-        frequency != nil && AccountDisplayName(nickname) != nil
+        frequency != nil
     }
 
     var body: some View {
@@ -44,11 +39,6 @@ struct OnboardingView: View {
         .background(Brand.burgundy.ignoresSafeArea())
         .foregroundStyle(Brand.ivory)
         .preferredColorScheme(.dark)
-        .onChange(of: page) { previous, current in
-            guard previous == .survey else { return }
-            finishEditingNickname()
-            if current == .start, !canAdvanceFromSurvey { page = .survey }
-        }
         .task(id: page) { [page] in
             await Task.yield()
             guard !Task.isCancelled else { return }
@@ -63,7 +53,6 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
         }
-        .scrollDismissesKeyboard(.interactively)
         .defaultScrollAnchor(.top)
     }
 
@@ -123,53 +112,13 @@ struct OnboardingView: View {
         VStack(spacing: 16) {
             surveyHeader
 
-            VStack(alignment: .leading, spacing: 19) {
-                VStack(alignment: .leading, spacing: 7) {
-                    Text("なんとお呼びすればよいですか？（任意）")
-                        .font(.subheadline.weight(.medium))
-                        .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("普段、どれくらいワインを飲みますか？")
+                    .font(.subheadline.weight(.medium))
+                    .accessibilityAddTraits(.isHeader)
 
-                    TextField(
-                        "なんとお呼びすればよいですか？（任意）",
-                        text: $nickname,
-                        prompt: Text("みさき").foregroundStyle(Brand.ivory.opacity(0.55))
-                    )
-                    .textContentType(.nickname)
-                    .autocorrectionDisabled()
-                    .submitLabel(.done)
-                    .focused($nicknameFocused)
-                    .onSubmit(finishEditingNickname)
-                    .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { event in
-                        guard page == .survey, let field = event.object as? UITextField,
-                              field.textContentType == .nickname else { return }
-                        nicknameField = field
-                    }
-                    .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidEndEditingNotification)) { event in
-                        if event.object as? UITextField === nicknameField { nicknameField = nil }
-                    }
-                    .font(.subheadline)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .frame(minHeight: 44)
-                    .background(Brand.burgundy, in: .rect(cornerRadius: 10))
-                    .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Brand.gold.opacity(0.65)) }
-                    .accessibilityIdentifier("onboarding.nickname")
-
-                    Text(AccountDisplayName(nickname) == nil
-                         ? "呼び名は1行、\(AccountDisplayName.maxLength)文字以内で入力してください。"
-                         : "あとから変更できます。")
-                        .font(.caption)
-                        .foregroundStyle(Brand.ivory.opacity(0.76))
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("普段、どれくらいワインを飲みますか？")
-                        .font(.subheadline.weight(.medium))
-                        .accessibilityAddTraits(.isHeader)
-
-                    ForEach(WineFrequency.allCases, id: \.self) { option in
-                        frequencyOption(option)
-                    }
+                ForEach(WineFrequency.allCases, id: \.self) { option in
+                    frequencyOption(option)
                 }
             }
             .padding(.horizontal, 24)
@@ -217,7 +166,6 @@ struct OnboardingView: View {
     private func frequencyOption(_ option: WineFrequency) -> some View {
         let selected = frequency == option
         return Button {
-            finishEditingNickname()
             frequency = option
         } label: {
             HStack(spacing: 12) {
@@ -399,23 +347,13 @@ struct OnboardingView: View {
     }
 
     private func movePage(by offset: Int) {
-        if page == .survey { finishEditingNickname() }
         guard let destination = Page(rawValue: page.rawValue + offset),
               destination != .start || canAdvanceFromSurvey else { return }
         withAnimation(reduceMotion ? nil : .easeInOut) { page = destination }
     }
 
-    private func finishEditingNickname() {
-        if let nicknameField {
-            nicknameField.unmarkText()
-            nickname = nicknameField.text ?? nickname
-        }
-        nicknameFocused = false
-    }
-
     private func complete(_ action: () -> Void) {
-        guard let frequency, let displayName = AccountDisplayName(nickname) else { return }
-        savedNickname = displayName.value
+        guard let frequency else { return }
         savedFrequency = frequency.rawValue
         action()
     }
