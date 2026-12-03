@@ -138,7 +138,7 @@ struct WorldMapView<Detail: View>: View {
 
                 ForEach(snapshot.countries) { country in
                     NavigationLink(value: Destination.country(country.code)) {
-                        WineMapProgressRow(name: country.name, recordCount: country.recordCount)
+                        WineMapProgressRow(name: country.name, recordCount: country.recordCount, regionCount: country.regions.count)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("map.country.\(country.code)")
@@ -168,22 +168,14 @@ struct WorldMapView<Detail: View>: View {
             case .region(let code, let regionID):
                 if let country = snapshot.countries.first(where: { $0.code == code }),
                    let region = country.region(id: regionID) {
-                    WineMapRegionPage(ownerID: ownerID, region: region, records: records, loadPhoto: loadPhoto) { record in
+                    WineMapRegionPage(
+                        ownerID: ownerID, region: region,
+                        navigationTitle: region.name,
+                        records: records, loadPhoto: loadPhoto
+                    ) { record in
                         path.append(.record(MapRecordDestination(detail: record)))
-                    } subregionLinks: {
-                        let subregions = country.children(of: region)
-                        if !subregions.isEmpty {
-                            Text("下位産地")
-                                .font(Brand.heading(.title3))
-                                .foregroundStyle(Brand.primaryInk)
-                                .accessibilityAddTraits(.isHeader)
-                            regionLinks(subregions, countryCode: code)
-
-                            Text("この産地の記録")
-                                .font(Brand.heading(.title3))
-                                .foregroundStyle(Brand.primaryInk)
-                                .accessibilityAddTraits(.isHeader)
-                        }
+                    } header: {
+                        regionHeader(region, in: country)
                     }
                 }
             case .record(let record):
@@ -195,26 +187,80 @@ struct WorldMapView<Detail: View>: View {
     }
 
     private func countryPage(_ country: VisitedWineCountry) -> some View {
-        WineMapPage {
-            WineWorldAtlas(visited: [country.code], focusedCountry: country.code)
-                .aspectRatio(1.65, contentMode: .fit)
+        let markers = WineMapLocations.principalMarkers(in: [country])
+        return WineMapPage {
+            Text("\(country.regions.count)産地・\(country.recordCount)本を記録")
+                .font(.subheadline)
+                .foregroundStyle(Brand.ivory)
+
+            WineWorldAtlas(
+                visited: [country.code],
+                focusedCountry: country.code,
+                markers: markers,
+                onSelectRegion: { path.append(.region($0.country, $0.id)) }
+            )
+            .aspectRatio(1.65, contentMode: .fit)
+            .clipShape(.rect(cornerRadius: 16))
+            .overlay {
+                RoundedRectangle(cornerRadius: 16)
+                    .strokeBorder(Brand.ivory.opacity(0.35))
+                    .allowsHitTesting(false)
+            }
 
             Text("主要産地")
                 .font(Brand.heading(.title3))
-                .foregroundStyle(Brand.primaryInk)
+                .foregroundStyle(Brand.ivory)
                 .accessibilityAddTraits(.isHeader)
 
             ForEach(country.regions) { region in
                 VStack(alignment: .leading, spacing: 8) {
                     regionLink(region, countryCode: country.code)
                     regionLinks(country.children(of: region), countryCode: country.code)
-                        .padding(.leading, 16)
+                        .padding(.leading, 12)
                 }
             }
         }
         .navigationTitle(country.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
+    }
+
+    @ViewBuilder
+    private func regionHeader(_ region: VisitedWineRegion, in country: VisitedWineCountry) -> some View {
+        let children = country.children(of: region)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(region.name)
+                .font(Brand.heading(.title))
+                .accessibilityAddTraits(.isHeader)
+            if children.isEmpty {
+                Text("\(region.recordCount)本を記録")
+            } else {
+                Text("下位産地\(children.count)か所・\(region.recordCount)本を記録")
+            }
+        }
+        .foregroundStyle(Brand.ivory)
+
+        if let geography = WineRegionGeography(country: country.code, slug: region.slug) {
+            WineRegionMap(geography: geography, children: children) { child in
+                path.append(.region(country.code, child.id))
+            }
+        }
+
+        if !children.isEmpty {
+            Text("記録のある下位産地")
+                .font(Brand.heading(.title3))
+                .foregroundStyle(Brand.ivory)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 8) {
+                regionLinks(children, countryCode: country.code)
+            }
+            .padding(.leading, 12)
+        }
+
+        Text("\(region.name)の記録")
+            .font(Brand.heading(.title3))
+            .foregroundStyle(Brand.ivory)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func regionLinks(_ regions: [VisitedWineRegion], countryCode: String) -> some View {
@@ -225,7 +271,7 @@ struct WorldMapView<Detail: View>: View {
 
     private func regionLink(_ region: VisitedWineRegion, countryCode: String) -> some View {
         NavigationLink(value: Destination.region(countryCode, region.id)) {
-            WineMapProgressRow(name: region.name, recordCount: region.recordCount)
+            WineMapProgressRow(name: region.name, recordCount: region.recordCount, showsIcon: false)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("map.region.\(region.id.uuidString.lowercased())")
@@ -267,13 +313,14 @@ private struct MapRecordDestination: Hashable {
     }
 }
 
-private struct WineMapRegionPage<SubregionLinks: View>: View {
+private struct WineMapRegionPage<Header: View>: View {
     let ownerID: UUID
     let region: VisitedWineRegion
+    let navigationTitle: String
     let records: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
     let openRecord: (WineRecordDetail) -> Void
-    @ViewBuilder let subregionLinks: () -> SubregionLinks
+    @ViewBuilder let header: () -> Header
 
     @State private var items: [WineRecordDetail] = []
     @State private var state: PageState = .loading
@@ -289,7 +336,7 @@ private struct WineMapRegionPage<SubregionLinks: View>: View {
 
     var body: some View {
         WineMapPage {
-            subregionLinks()
+            header()
 
             ForEach(items) { record in
                 Button { openRecord(record) } label: {
@@ -321,7 +368,7 @@ private struct WineMapRegionPage<SubregionLinks: View>: View {
                 }
             }
         }
-        .navigationTitle(region.name)
+        .navigationTitle(navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .task(id: pageRequest) {
@@ -371,23 +418,42 @@ private struct WineMapPage<Content: View>: View {
 private struct WineMapProgressRow: View {
     let name: String
     let recordCount: Int
+    var regionCount: Int?
+    var showsIcon = true
 
     var body: some View {
         HStack(spacing: 12) {
-            Text(name)
-                .font(.body.weight(.medium))
-                .foregroundStyle(Brand.primaryInk)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text("\(recordCount)本")
-                .font(.subheadline)
+            if showsIcon {
+                Circle()
+                    .fill(WineWorldAtlas.visitedFill)
+                    .frame(width: 8, height: 8)
+                    .padding(6)
+                    .background(WineWorldAtlas.visitedFill.opacity(0.2), in: .circle)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Brand.primaryInk)
+                Group {
+                    if let regionCount {
+                        Text("\(regionCount)産地・\(recordCount)本")
+                    } else {
+                        Text("\(recordCount)本")
+                    }
+                }
+                .font(.caption)
                 .foregroundStyle(Brand.mutedInk)
-            Image(systemName: "chevron.right")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Brand.mutedInk)
                 .accessibilityHidden(true)
         }
-        .frame(minHeight: 48)
         .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .frame(minHeight: 52)
         .paperCard()
         .accessibilityElement(children: .combine)
     }

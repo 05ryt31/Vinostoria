@@ -252,7 +252,7 @@ private actor CandidateRecordUITestStore {
             producer: record.manualProducerName ?? "ルイ・ジャド",
             wineName: record.manualWineName ?? "ブルゴーニュ クーヴァン・デ・ジャコバン ルージュ",
             regionID: knownEdition ? Self.testSubregionID : nil,
-            regionName: knownEdition ? "テスト下位産地" : nil,
+            regionName: knownEdition ? "シャブリ" : nil,
             principalRegionID: principalRegionID,
             principalRegionName: knownEdition ? "ブルゴーニュ" : nil,
             countryCode: knownEdition ? "FR" : nil,
@@ -356,7 +356,7 @@ private actor CandidateRecordUITestStore {
             mapLocation: .init(latitude: 47.02, longitude: 4.84, sourceURL: "https://bourgogne-maps.fr/")
         )
         let subregion = VisitedWineRegion(
-            id: Self.testSubregionID, name: "テスト下位産地", recordCount: count, parentRegionID: region.id
+            id: Self.testSubregionID, name: "シャブリ", recordCount: count, parentRegionID: region.id, slug: "chablis"
         )
         return [VisitedWineCountry(
             code: "FR", name: "フランス", recordCount: count, regions: [region], subregions: [subregion]

@@ -103,20 +103,24 @@ struct WineWorldAtlas: View {
 struct WineMapPin: View {
     let name: String
     let id: UUID
+    var compact = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Text(name)
-                .font(.subheadline.weight(.semibold))
+                .font((compact ? Font.caption : .subheadline).weight(.semibold))
                 .multilineTextAlignment(.center)
+                .lineLimit(compact ? 1 : nil)
+                .minimumScaleFactor(compact ? 0.70 : 1)
                 .foregroundStyle(Brand.ivory)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 5)
-                .background(Brand.burgundy, in: .capsule)
-                .overlay { Capsule().strokeBorder(Brand.gold.opacity(0.8)) }
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, compact ? 8 : 12)
+            .padding(.vertical, 5)
+            .background(Brand.burgundy, in: .capsule)
+            .overlay { Capsule().strokeBorder(Brand.gold.opacity(compact ? 0.45 : 0.8)) }
+            .frame(minWidth: 44, minHeight: compact ? 52 : 44)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)

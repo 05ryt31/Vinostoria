@@ -499,9 +499,19 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["screen.worldMap"].waitForExistence(timeout: 5))
         let france = app.buttons["map.country.FR"]
         XCTAssertTrue(france.waitForExistence(timeout: 5))
+        let zoom = app.buttons["map.zoom"]
+        XCTAssertTrue(zoom.waitForExistence(timeout: 5))
+        zoom.tap()
+        XCTAssertTrue(zoom.label.contains("全体へ"))
+        let worldMarker = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "map.marker.", "ブルゴーニュ"
+        )).firstMatch
+        XCTAssertTrue(worldMarker.waitForExistence(timeout: 5))
+        zoom.tap()
+        XCTAssertTrue(zoom.label.contains("拡大"))
         france.tap()
         let listedSubregion = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "map.region.", "テスト下位産地"
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "map.region.", "シャブリ"
         )).firstMatch
         XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
         let burgundy = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "map.region.")).firstMatch
@@ -514,12 +524,24 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["screen.myPage"].waitForExistence(timeout: 5))
         app.buttons["tab.worldMap"].tap()
         XCTAssertTrue(bottle.waitForExistence(timeout: 5))
-        app.navigationBars["ブルゴーニュ"].buttons.firstMatch.tap()
+        let recordID = bottle.identifier
+        let subregionMarker = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "map.marker.", "シャブリ"
+        )).firstMatch
+        XCTAssertTrue(subregionMarker.waitForExistence(timeout: 5))
+        subregionMarker.tap()
+        XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons[recordID].waitForExistence(timeout: 5))
+        app.navigationBars["シャブリ"].buttons.firstMatch.tap()
+        let burgundyBar = app.navigationBars["ブルゴーニュ"]
+        XCTAssertTrue(burgundyBar.waitForExistence(timeout: 5))
+        burgundyBar.buttons.firstMatch.tap()
         XCTAssertTrue(listedSubregion.waitForExistence(timeout: 5))
         listedSubregion.tap()
-        XCTAssertTrue(app.navigationBars["テスト下位産地"].waitForExistence(timeout: 5))
-        XCTAssertTrue(bottle.waitForExistence(timeout: 5))
-        bottle.tap()
+        XCTAssertTrue(app.navigationBars["シャブリ"].waitForExistence(timeout: 5))
+        let listedBottle = app.buttons[recordID]
+        XCTAssertTrue(listedBottle.waitForExistence(timeout: 5))
+        listedBottle.tap()
         XCTAssertTrue(app.staticTexts["record.detailName"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.images["record.photo"].waitForExistence(timeout: 5))
 
