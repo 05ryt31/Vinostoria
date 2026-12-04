@@ -6,6 +6,8 @@
 
 - 542銘柄版に続けて600銘柄版を実際の Edge Function から専用ローカル Supabase に取り込んだ。同じ600銘柄版を再適用しても、照合用銘柄600、出典付きプロフィール600、ラベル別表記743、公開済みストーリー17の件数は同じ。既存542銘柄のIDは維持され、銘柄の重複は0件。
 - 追加分のスパークリング12銘柄と通常の赤・白46銘柄を色と別に登録し、出典に明記されたノンヴィンテージ11銘柄を収穫年不明と区別した。
+- セレナのグラン・キュヴェ エクストラ・ドライは、モトックスの品番649907に2025年と2019年受賞のノンヴィンテージが併記されている。生産者も年付きのミッレジマートを掲載している。ラベルごとに年を確認するため、銘柄の取り込みではノンヴィンテージを指定しない。 [モトックスの商品情報](https://www.mottox.co.jp/catalog/wine/649907) · [2019年受賞一覧](https://www.sakuraaward.com/files/result/2019/en/2019_RESULTS_EN_ALL.pdf#page=53) · [生産者の製品情報](https://www.serena1881.it/en/our-wines/gran-cuvee-extra-dry-millesimato/)
+- ドモード3銘柄の生産者名は、国内輸入元の「カンティーナ・エ・オレイフィーチョ・ソシアーレ」に揃えた。ドモードを扱う協同組合とイル・プーモを扱う San Marzano Vini S.p.A. は別の法人として登録されているため、生産者と銘柄のIDは保持した。 [ドモードの輸入元資料](https://www.mottox.co.jp/producer/winery/001609) · [協同組合のイタリア政府登録](https://www.sian.it/mrggRegistriPubb/mrgg010.do?cercaStabilimentiPubb=Cerca&ricStab.codProv=&ricStab.codiIcqrfStabProgLdes=64&ricStab.codiIcqrfStabProvLdes=TA) · [イル・プーモの輸入元資料](https://www.mottox.co.jp/producer/winery/001479) · [San Marzano Viniの法人情報](https://sanmarzano.wine/legals/informativa-clienti/)
 - 初期状態のDBでテスト376件とDB lint、Edge Functionの型検査・lint・テスト15件が通過。600銘柄を取り込んだ後の地域バッジテスト17件も通過した。
 
 ## ラベル照合
