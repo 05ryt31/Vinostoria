@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(13);
+select plan(16);
 
 select set_config('test.lwin_references', '{
     "countries":[{"code":"NZ","name":"New Zealand","name_ja":"ニュージーランド"}],
@@ -48,12 +48,30 @@ select throws_ok(
 select throws_ok(
     $$select public.install_expanded_wine_catalog(current_setting('test.lwin_references')::jsonb,
         jsonb_build_array(current_setting('test.lwin_entry')::jsonb || '{"slug":"other-block","name":"Other Block"}'))$$,
-    '23505', null, 'one LWIN cannot belong to two distinct cuvées');
+    '23505', 'LWIN identifier is already linked to a different cuvée',
+    'one LWIN cannot belong to two distinct cuvées');
 select throws_ok(
     $$select public.install_expanded_wine_catalog(current_setting('test.lwin_references')::jsonb,
         jsonb_build_array(jsonb_set(current_setting('test.lwin_entry')::jsonb, '{lwin,id}', '"2345678"')))$$,
     '23505', 'LWIN link conflicts with the previously verified cuvée',
     'an import cannot replace a previously verified cuvée link');
+select throws_ok(
+    $$select public.install_expanded_wine_catalog(current_setting('test.lwin_references')::jsonb,
+        jsonb_build_array(
+            current_setting('test.lwin_entry')::jsonb || '{"slug":"invalid-batch","vintage":2023}',
+            jsonb_set(current_setting('test.lwin_entry')::jsonb || '{"slug":"invalid-batch","vintage":2024}',
+                '{lwin,id}', '"2345678"')
+        ))$$,
+    '23505', 'LWIN batch assigns multiple identifiers to one cuvée',
+    'conflicting identifiers for separate vintages of a new cuvée fail with a stable error');
+select throws_ok(
+    $$select public.install_expanded_wine_catalog(current_setting('test.lwin_references')::jsonb,
+        jsonb_build_array(
+            jsonb_set(current_setting('test.lwin_entry')::jsonb || '{"vintage":2023}', '{lwin,id}', '"2345678"'),
+            current_setting('test.lwin_entry')::jsonb || '{"vintage":2024}'
+        ))$$,
+    '23505', 'LWIN batch assigns multiple identifiers to one cuvée',
+    'reversing the identifiers on a linked cuvée yields the same batch error');
 select is(public.install_expanded_wine_catalog(
     current_setting('test.lwin_references')::jsonb,
     jsonb_build_array(
@@ -71,6 +89,10 @@ select results_eq(
     'exactly one link remains attached to the cuvée after reimports and conflicts');
 select is_empty($$select 1 from public.wine_cuvees where slug = 'other-block'$$,
     'a conflicting import rolls back its new catalogue entry');
+
+select is_empty(
+    $$select 1 from public.wine_cuvees where slug = 'invalid-batch'$$,
+    'a conflicting batch does not create its cuvée');
 
 select * from finish();
 rollback;

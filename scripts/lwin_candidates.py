@@ -33,6 +33,13 @@ def normalize(value):
     return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFC", folded)))
 
 
+def normalize_country(value):
+    country = normalize(value)
+    if country in {"us", "usa", "united states of america"}:
+        return "united states"
+    return country
+
+
 def parse_id(value, row_number):
     if type(value) is float and value.is_integer():
         value = int(value)
@@ -74,7 +81,7 @@ def lwin_keys(row, country):
 
 
 def find_candidates(workbook_path, catalog, country_codes):
-    codes = {normalize(name): code for name, code in country_codes.items()}
+    codes = {normalize_country(name): code for name, code in country_codes.items()}
     index = defaultdict(list)
     for position, entry in enumerate(catalog):
         for key in set(catalog_keys(entry)):
@@ -104,7 +111,7 @@ def find_candidates(workbook_path, catalog, country_codes):
             seen_ids.add(identifier)
 
             row = {name: text_or_none(values[position]) for name, position in columns.items()}
-            country = codes.get(normalize(row["COUNTRY"]))
+            country = codes.get(normalize_country(row["COUNTRY"]))
             if not country:
                 continue
             for key in lwin_keys(row, country):

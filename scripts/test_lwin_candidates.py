@@ -18,11 +18,11 @@ HEADERS = (
 )
 
 
-def entry(slug, producer, name, *, style="white", sparkling=False):
+def entry(slug, producer, name, *, style="white", sparkling=False, country="FR"):
     return {
         "producerSlug": "example-estate",
         "slug": slug,
-        "country": "FR",
+        "country": country,
         "producer": producer,
         "name": name,
         "style": style,
@@ -32,10 +32,10 @@ def entry(slug, producer, name, *, style="white", sparkling=False):
 
 def row(lwin, producer, wine, *, title="NA", place="NA", subplace="NA",
         status="Live", wine_type="Wine", colour="White", subtype="Still",
-        classification="NA"):
+        classification="NA", country="France"):
     return (
         lwin, status, wine_type, f"{producer}, {wine}", title, producer, wine,
-        "France", place, subplace, colour, subtype, classification,
+        country, place, subplace, colour, subtype, classification,
     )
 
 
@@ -51,11 +51,11 @@ def write_workbook(path, rows, headers=HEADERS, sheet_name="LWINdatabase"):
 
 
 class LwinCandidatesTest(unittest.TestCase):
-    def compare(self, catalog, rows, *, headers=HEADERS):
+    def compare(self, catalog, rows, *, headers=HEADERS, country_codes=None):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "fixture.xlsx"
             write_workbook(path, rows, headers)
-            return find_candidates(path, catalog, {"France": "FR"})
+            return find_candidates(path, catalog, country_codes or {"France": "FR"})
 
     def test_live_candidates_can_include_the_producer_title_or_a_place(self):
         catalog = [
@@ -71,6 +71,24 @@ class LwinCandidatesTest(unittest.TestCase):
         ])
         self.assertEqual([r["candidates"][0]["lwin7"] for r in results], ["1234567", "1234569"])
         self.assertEqual([len(r["candidates"]) for r in results], [1, 1])
+
+    def test_us_country_names_and_iso_codes_do_not_match_other_countries(self):
+        catalog = [
+            entry("us-wine", "Example Estate", "Riesling", country="US"),
+            entry("french-wine", "Example Estate", "Riesling", country="FR"),
+        ]
+        results = self.compare(catalog, [
+            row(1234567, "Example Estate", "Riesling", country="USA"),
+            row(1234568, "Example Estate", "Riesling", country="France"),
+            row(1234569, "Example Estate", "Riesling", country="United States Minor Outlying Islands"),
+            row(1234570, "Example Estate", "Riesling", country="United States"),
+            row(1234571, "Example Estate", "Riesling", country="United States of America"),
+            row(1234572, "Example Estate", "Riesling", country="US"),
+        ], country_codes={"United States": "US", "France": "FR"})
+        self.assertEqual(
+            [[candidate["lwin7"] for candidate in result["candidates"]] for result in results],
+            [["1234567", "1234570", "1234571", "1234572"], ["1234568"]],
+        )
 
     def test_ambiguity_is_visible_and_other_editions_are_not_folded_together(self):
         catalog = [
