@@ -17,6 +17,8 @@ python3 supabase/operations/generate_catalog_preview.py "$seed"
 
 切り抜き画像も確認する場合は、確認済みのPNGを同じローカルDBの銘柄IDで `<wine_cuvees.id>.png` と名付け、まとめたディレクトリを `--image-dir` に渡します。銘柄IDは環境ごとに採番されます。画像が見つかった銘柄だけに画像が表示され、画像なしでも全銘柄を確認できます。
 
+確認済み画像をローカル Supabase の `catalog-images` に登録してある場合は、Supabase CLI の `--local` を指定し、`supabase --experimental storage cp --local "ss:///catalog-images/<銘柄ID>.png" "$verified_image_dir/<銘柄ID>.png"` で画像を保存できます。`$verified_image_dir` には検証用に作ったローカルディレクトリを指定します。
+
 ## Debug アプリに投入する
 
 検証用の iOS Simulator に Xcode の Debug ビルドをインストールし、アプリを終了してから実行します。
@@ -30,6 +32,18 @@ container="$(xcrun simctl get_app_container "$simulator_udid" app.vinostoria.ios
   ditto "$seed" "$container/Documents/VinostoriaCatalogPreview"
 ```
 
-更新する場合は、検証アプリを終了し、アプリコンテナ内の `Documents/VinostoriaCatalogPreview` だけを取り除いてからコピーします。実機で確認する場合は、Xcodeから入れた検証用 Debug ビルドのアプリコンテナを対象とし、`xcrun devicectl device copy to --help` で `appDataContainer` へのコピー手順を確認できます。投入先は同じ `Documents/VinostoriaCatalogPreview` です。
+Simulator で更新する場合は、検証アプリを終了し、アプリコンテナ内の `Documents/VinostoriaCatalogPreview` だけを取り除いてからコピーします。
+
+実機で確認する場合は、Xcodeから入れた検証用 Debug ビルドのアプリを終了します。`xcrun devicectl list devices` で検証用端末のIDを確かめ、以下を実行します。
+
+```sh
+device_id='<検証用端末のID>'
+xcrun devicectl device copy to --device "$device_id" \
+  --domain-type appDataContainer --domain-identifier app.vinostoria.ios \
+  --source "$seed" --destination Documents/VinostoriaCatalogPreview
+xcrun devicectl device info files --device "$device_id" \
+  --domain-type appDataContainer --domain-identifier app.vinostoria.ios \
+  --subdirectory Documents/VinostoriaCatalogPreview
+```
 
 アプリを起動し、「テスト用コレクション」を押すと、一覧上部の銘柄数と画像数が生成時の件数に一致することを確認できます。検証後は、アプリ内の検証ディレクトリと、この手順で作成した一時ディレクトリを片付けます。
