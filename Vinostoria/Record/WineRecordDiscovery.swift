@@ -21,6 +21,7 @@ struct WineRecordDiscovery: Decodable, Equatable, Sendable {
         }
 
         let recordID: UUID
+        let cuveeID: UUID?
         let photoPath: String
         let tastedOn: String
         let producer: String
@@ -33,6 +34,7 @@ struct WineRecordDiscovery: Decodable, Equatable, Sendable {
         enum CodingKeys: String, CodingKey {
             case producer, kind, difference
             case recordID = "record_id"
+            case cuveeID = "cuvee_id"
             case photoPath = "photo_path"
             case tastedOn = "tasted_on"
             case wineName = "wine_name"
@@ -77,6 +79,7 @@ struct WineRecordDiscoveryClient: Sendable {
 
     let configuration: SupabaseAuthConfiguration
     let authentication: SupabaseAuthenticationBackend
+    private let catalogPhotos = CatalogBottlePhotoCache()
     private static let session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 12
@@ -108,15 +111,26 @@ struct WineRecordDiscoveryClient: Sendable {
         }
         guard pathOwnerID == ownerID else { throw BottlePhotoStorage.AccessError.ownerMismatch }
 
-        return try await download(bucket: "bottle-photos", path: path, ownerID: ownerID)
+        let headers = try await authorizationHeaders(for: ownerID)
+        return try await download(bucket: "bottle-photos", path: path, headers: headers, ownerID: ownerID)
     }
 
     func catalogPhoto(cuveeID: UUID, ownerID: UUID) async throws -> Data {
-        try await download(bucket: "catalog-images", path: "\(cuveeID.uuidString.lowercased()).png", ownerID: ownerID)
+        let headers = try await authorizationHeaders(for: ownerID)
+        let path = "\(cuveeID.uuidString.lowercased()).png"
+        let bytes = try await catalogPhotos.load(cuveeID: cuveeID, ownerID: ownerID) {
+            do {
+                return try await download(bucket: "catalog-images", path: path, headers: headers, ownerID: ownerID)
+            } catch let error as StorageError {
+                try await validateOwner(ownerID)
+                throw error
+            }
+        }
+        try await validateOwner(ownerID)
+        return bytes
     }
 
-    private func download(bucket: String, path: String, ownerID: UUID) async throws -> Data {
-        let headers = try await authorizationHeaders(for: ownerID)
+    private func download(bucket: String, path: String, headers: [String: String], ownerID: UUID) async throws -> Data {
         let client = SupabaseStorageClient(configuration: .init(
             url: configuration.url.appendingPathComponent("storage/v1"),
             headers: headers,
@@ -139,5 +153,61 @@ struct WineRecordDiscoveryClient: Sendable {
         try Task.checkCancellation()
         guard await authentication.isCurrentOwner(ownerID) else { throw AuthenticationFailure.ownerChanged }
         try Task.checkCancellation()
+    }
+}
+
+actor CatalogBottlePhotoCache {
+    private struct RequestKey: Hashable {
+        let cuveeID: UUID
+        let ownerID: UUID
+    }
+
+    private final class Entry {
+        let result: Result<Data, StorageError>
+        let expiresAt: Date
+
+        init(_ result: Result<Data, StorageError>, expiresAt: Date) {
+            self.result = result
+            self.expiresAt = expiresAt
+        }
+    }
+
+    private let entries = NSCache<NSUUID, Entry>()
+    private var inFlight: [RequestKey: Task<Data, Error>] = [:]
+
+    init() {
+        entries.countLimit = 512
+        entries.totalCostLimit = 16 * 1024 * 1024
+    }
+
+    func load(
+        cuveeID: UUID,
+        ownerID: UUID,
+        now: Date = .now,
+        fetch: @escaping @Sendable () async throws -> Data
+    ) async throws -> Data {
+        try Task.checkCancellation()
+        let key = cuveeID as NSUUID
+        if let cached = entries.object(forKey: key) {
+            if now < cached.expiresAt { return try cached.result.get() }
+            entries.removeObject(forKey: key)
+        }
+
+        let requestKey = RequestKey(cuveeID: cuveeID, ownerID: ownerID)
+        if let pending = inFlight[requestKey] { return try await pending.value }
+        let request = Task { try await fetch() }
+        inFlight[requestKey] = request
+        defer { inFlight.removeValue(forKey: requestKey) }
+
+        do {
+            let bytes = try await request.value
+            let entry = Entry(.success(bytes), expiresAt: now.addingTimeInterval(15 * 60))
+            entries.setObject(entry, forKey: key, cost: bytes.count)
+            return bytes
+        } catch let error as StorageError where error.statusCode == "404" {
+            let entry = Entry(.failure(error), expiresAt: now.addingTimeInterval(5 * 60))
+            entries.setObject(entry, forKey: key)
+            throw error
+        }
     }
 }

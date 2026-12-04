@@ -71,12 +71,13 @@ struct BottleRecordCard: View {
 
 struct ConnectionCard: View {
     let photo: Image?
+    var photoIsCatalog = false
     let previousBottle: String
     let connection: String
 
     var body: some View {
         HStack(spacing: 12) {
-            BottleThumbnail(photo: photo, width: 37)
+            BottleThumbnail(photo: photo, width: 37, isCatalog: photoIsCatalog)
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(previousBottle)

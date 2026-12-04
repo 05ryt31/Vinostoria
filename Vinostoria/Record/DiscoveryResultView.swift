@@ -12,6 +12,7 @@ struct DiscoveryResultView: View {
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadAwards: @Sendable (WineRecord) async throws -> [AchievementBadge]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let storyAchievement: StoryAchievement
     let retryStoryRead: () -> Void
     let onShowAchievements: () -> Void
@@ -59,7 +60,10 @@ struct DiscoveryResultView: View {
                     Text("過去の1本とのつながり")
                         .font(Brand.heading(.title3))
                         .accessibilityAddTraits(.isHeader)
-                    SavedWineConnectionCard(connection: connection, ownerID: record.ownerID, loadPhoto: loadPhoto)
+                    SavedWineConnectionCard(
+                        connection: connection, ownerID: record.ownerID, loadPhoto: loadPhoto,
+                        loadCatalogPhoto: loadCatalogPhoto
+                    )
                 } else {
                     Text("つながりのある記録はまだありません。")
                         .foregroundStyle(Brand.mutedInk)
@@ -150,21 +154,32 @@ struct SavedWineConnectionCard: View {
     let connection: WineRecordDiscovery.Connection
     let ownerID: UUID
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
 
-    @State private var photo: UIImage?
+    @Environment(\.displayScale) private var displayScale
+    @State private var cover: (connection: WineRecordDiscovery.Connection, image: Image, isCatalog: Bool)?
 
     var body: some View {
         ConnectionCard(
-            photo: photo.map(Image.init(uiImage:)),
+            photo: cover?.connection == connection ? cover?.image : nil,
+            photoIsCatalog: cover?.connection == connection && cover?.isCatalog == true,
             previousBottle: previousBottle,
             connection: summary
         )
         .accessibilityIdentifier("discovery.connection")
-        .task(id: connection.photoPath) {
-            photo = nil
-            guard let data = try? await loadPhoto(connection.photoPath, ownerID),
-                  !Task.isCancelled else { return }
-            photo = UIImage(data: data)
+        .task(id: connection) {
+            let previous = connection
+            guard cover?.connection != previous else { return }
+            let longestSide = Int((82 * displayScale).rounded(.up))
+            let thumbnail = await SavedBottleRecordRow.loadThumbnail(
+                cuveeID: previous.cuveeID,
+                longestSide: longestSide,
+                loadCatalog: { try await loadCatalogPhoto($0, ownerID) },
+                loadCaptured: { try await loadPhoto(previous.photoPath, ownerID) }
+            )
+            if let thumbnail, !Task.isCancelled {
+                cover = (previous, Image(uiImage: UIImage(cgImage: thumbnail.image)), thumbnail.isCatalog)
+            }
         }
     }
 

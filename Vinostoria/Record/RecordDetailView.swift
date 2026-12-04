@@ -17,6 +17,7 @@ struct RecordDetailView: View {
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
 
     @State private var state: LoadState = .loading
@@ -49,12 +50,14 @@ struct RecordDetailView: View {
                         completeStory: completeStory,
                         loadAchievements: loadAchievements,
                         achievementRecords: .init(
-                            detail: loadDetail, photo: loadPhoto, story: loadStory,
+                            detail: loadDetail, photo: loadPhoto, catalogPhoto: loadCatalogPhoto, story: loadStory,
                             completeStory: completeStory, achievements: loadAchievements, discover: discover
                         ),
                         opensStory: opensStory
                     )
-                    DetailConnectionSection(record: detail.record, discover: discover, loadPhoto: loadPhoto)
+                    DetailConnectionSection(
+                        record: detail.record, discover: discover, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto
+                    )
                 case .failed:
                     Text("記録を読み込めませんでした。")
                         .foregroundStyle(Brand.mutedInk)
@@ -369,6 +372,7 @@ private struct DetailConnectionSection: View {
     let record: WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
 
     @State private var state: LoadState = .loading
     @State private var attempt = 0
@@ -382,7 +386,9 @@ private struct DetailConnectionSection: View {
                 Text("過去の1本とのつながり")
                     .font(Brand.heading(.title3))
                     .accessibilityAddTraits(.isHeader)
-                SavedWineConnectionCard(connection: connection, ownerID: record.ownerID, loadPhoto: loadPhoto)
+                SavedWineConnectionCard(
+                    connection: connection, ownerID: record.ownerID, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto
+                )
             case .failed:
                 Text("過去の1本とのつながりを読み込めませんでした。")
                     .foregroundStyle(Brand.mutedInk)

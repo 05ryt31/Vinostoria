@@ -38,6 +38,7 @@ struct AchievementBadge: Identifiable, Equatable, Sendable {
 struct AchievementRecordAccess: Sendable {
     let detail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let photo: @Sendable (String, UUID) async throws -> Data
+    let catalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let story: @Sendable (WineRecord) async throws -> SavedWineStory?
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let achievements: @Sendable (UUID?) async throws -> [AchievementBadge]
@@ -47,7 +48,8 @@ struct AchievementRecordAccess: Sendable {
     func recordDetail(for record: WineRecord) -> RecordDetailView {
         RecordDetailView(
             recordID: record.id, ownerID: record.ownerID, loadDetail: detail, loadStory: story,
-            completeStory: completeStory, loadAchievements: achievements, loadPhoto: photo, discover: discover
+            completeStory: completeStory, loadAchievements: achievements, loadPhoto: photo,
+            loadCatalogPhoto: catalogPhoto, discover: discover
         )
     }
 }
@@ -393,7 +395,9 @@ private struct AchievementBadgeDetail: View {
                     NavigationLink {
                         records.recordDetail(for: linkedRecord.record)
                     } label: {
-                        SavedBottleRecordRow(record: linkedRecord, loadPhoto: records.photo)
+                        SavedBottleRecordRow(
+                            record: linkedRecord, loadPhoto: records.photo, loadCatalogPhoto: records.catalogPhoto
+                        )
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("achievements.detail.record")
