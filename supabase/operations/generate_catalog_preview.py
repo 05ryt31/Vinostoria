@@ -18,11 +18,12 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 def read_catalog(port):
     # Ignore ambient libpq routing such as PGHOSTADDR and PGSERVICE.
     env = {key: value for key, value in os.environ.items() if not key.startswith("PG")}
-    env["PGPASSWORD"] = os.environ.get("PGPASSWORD", "postgres")
+    if "PGPASSWORD" in os.environ:
+        env["PGPASSWORD"] = os.environ["PGPASSWORD"]
     env["PGCLIENTENCODING"] = "UTF8"
     env["PGOPTIONS"] = "-c default_transaction_read_only=on"
     result = subprocess.run(
-        ["psql", "-XAtw", "--host=127.0.0.1", f"--port={port}", "--username=postgres",
+        ["psql", "-XAt", "--host=127.0.0.1", f"--port={port}", "--username=postgres",
          "--dbname=postgres", "--set=ON_ERROR_STOP=1", "--file", str(SQL)],
         env=env, check=True, capture_output=True, encoding="utf-8",
     )
