@@ -1,6 +1,12 @@
 const draftBucket = "catalog-image-drafts";
 const deliveryBucket = "catalog-images";
 const maxImageBytes = 4_000_000;
+const deliverySettings = {
+  public: false,
+  file_size_limit: maxImageBytes,
+  allowed_mime_types: ["image/png"],
+};
+const hashMetadataKey = "vinostoria_sha256";
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const uuidPattern =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -15,6 +21,7 @@ type DraftImage = {
   width?: number;
   height?: number;
   bytes?: number;
+  permissionConfirmed: boolean;
 };
 
 type Manifest = { files: DraftImage[] };
@@ -78,6 +85,21 @@ export function parseManifest(input: unknown): Manifest {
       throw new Error(`配信用バケットの容量上限を超えています。 ${key}`);
     }
 
+    const permission = file.usagePermission;
+    const permissionConfirmed = permission !== undefined;
+    if (
+      permissionConfirmed &&
+      (!isObject(permission) || permission.appDisplayAllowed !== true ||
+        permission.cutoutAllowed !== true ||
+        !nonblank(permission.rightsHolder) ||
+        !nonblank(permission.evidence) || !nonblank(permission.terms) ||
+        typeof permission.checkedOn !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(permission.checkedOn) ||
+        file.sha256 === undefined)
+    ) {
+      throw new Error(`画像の掲載・加工の許諾記録が不正です。 ${key}`);
+    }
+
     paths.add(objectPath);
     return {
       producerSlug: file.producerSlug,
@@ -87,6 +109,7 @@ export function parseManifest(input: unknown): Manifest {
       width,
       height,
       bytes,
+      permissionConfirmed,
     };
   });
 
@@ -97,9 +120,27 @@ export async function publishCatalogBottleImages(
   manifest: Manifest,
   options: Options,
 ): Promise<PlannedImage[]> {
+  if (options.apply) {
+    const unconfirmed = manifest.files.find((file) =>
+      !file.permissionConfirmed
+    );
+    if (unconfirmed) {
+      throw new Error(
+        `画像の掲載・加工の許諾記録がありません。 ${keyFor(unconfirmed)}`,
+      );
+    }
+  }
   const request = options.fetch ?? fetch;
   const draft = connect(options.draft, request, "下書き");
   const target = connect(options.target, request, "配信先");
+  if ((await draft.readBucket(draftBucket)).public) {
+    throw new Error(`下書きバケット ${draftBucket} を非公開にしてください。`);
+  }
+  if (!hasDeliverySettings(await target.readBucket(deliveryBucket))) {
+    throw new Error(
+      "配信先バケットの設定が異なります。 --configure-target で修正してください。",
+    );
+  }
   const producers = new Map<string, string>();
   const targets = new Set<string>();
   const plan: PlannedImage[] = [];
@@ -127,8 +168,11 @@ export async function publishCatalogBottleImages(
     targets.add(targetObjectPath);
 
     const { hash } = await sourceImage(draft, file);
-    const existing = await target.readImage(deliveryBucket, targetObjectPath);
-    if (existing && (await sha256(existing)) !== hash) {
+    const existingHash = await target.readDeliveryHash(
+      targetObjectPath,
+      options.apply === true,
+    );
+    if (existingHash !== null && existingHash !== hash) {
       throw new Error(`配信済み画像のSHA-256が異なります。 ${key}`);
     }
 
@@ -138,7 +182,7 @@ export async function publishCatalogBottleImages(
       draftObjectPath: file.objectPath,
       targetObjectPath,
       sha256: hash,
-      action: existing ? "unchanged" : "upload",
+      action: existingHash === null ? "upload" : "unchanged",
     });
   }
 
@@ -153,12 +197,13 @@ export async function publishCatalogBottleImages(
     const response = await target.uploadImage(
       item.targetObjectPath,
       data,
+      hash,
     );
     if (!response.ok) {
-      const concurrentCopy = response.status === 400 || response.status === 409
-        ? await target.readImage(deliveryBucket, item.targetObjectPath)
+      const concurrentHash = response.status === 400 || response.status === 409
+        ? await target.readDeliveryHash(item.targetObjectPath, true)
         : null;
-      if (concurrentCopy && (await sha256(concurrentCopy)) === item.sha256) {
+      if (concurrentHash === item.sha256) {
         item.action = "unchanged";
         continue;
       }
@@ -182,6 +227,35 @@ export async function publishCatalogBottleImages(
 
 function isObject(input: unknown): input is Record<string, unknown> {
   return typeof input === "object" && input !== null && !Array.isArray(input);
+}
+
+function nonblank(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function hasDeliverySettings(bucket: Record<string, unknown>): boolean {
+  return bucket.public === deliverySettings.public &&
+    bucket.file_size_limit === deliverySettings.file_size_limit &&
+    Array.isArray(bucket.allowed_mime_types) &&
+    bucket.allowed_mime_types.length === 1 &&
+    bucket.allowed_mime_types[0] === deliverySettings.allowed_mime_types[0];
+}
+
+export async function configureCatalogImageBucket(
+  project: Project,
+  request: typeof fetch = fetch,
+): Promise<"unchanged" | "updated"> {
+  const target = connect(project, request, "配信先");
+  if (hasDeliverySettings(await target.readBucket(deliveryBucket))) {
+    return "unchanged";
+  }
+  await target.updateDeliverySettings();
+  if (!hasDeliverySettings(await target.readBucket(deliveryBucket))) {
+    throw new Error(
+      `配信先バケット ${deliveryBucket} の設定を確認できません。`,
+    );
+  }
+  return "updated";
 }
 
 function optionalPositiveInteger(
@@ -234,21 +308,24 @@ function connect(project: Project, request: typeof fetch, label: string) {
   async function send(
     path: string,
     action: string,
-    params?: URLSearchParams,
-    body?: Uint8Array<ArrayBuffer>,
+    options: {
+      params?: URLSearchParams;
+      method?: "POST" | "PUT";
+      body?: BodyInit;
+      headers?: Record<string, string>;
+    } = {},
   ): Promise<Response> {
     const url = new URL(path, baseURL);
-    if (params) url.search = params.toString();
+    if (options.params) url.search = options.params.toString();
     const requestHeaders = new Headers(headers);
-    if (body) {
-      requestHeaders.set("content-type", "image/png");
-      requestHeaders.set("x-upsert", "false");
+    for (const [name, value] of Object.entries(options.headers ?? {})) {
+      requestHeaders.set(name, value);
     }
     try {
       return await request(url, {
-        method: body ? "POST" : "GET",
+        method: options.method ?? "GET",
         headers: requestHeaders,
-        body,
+        body: options.body,
         redirect: "error",
       });
     } catch {
@@ -256,7 +333,75 @@ function connect(project: Project, request: typeof fetch, label: string) {
     }
   }
 
+  async function lookupObject(
+    route: string,
+    path: string,
+  ): Promise<Response | null> {
+    const response = await send(`/storage/v1/object/${route}`, path);
+    if (response.ok) return response;
+    if (response.status === 400 || response.status === 404) {
+      const error: unknown = await response.json().catch(() => null);
+      if (
+        isObject(error) &&
+        (error.statusCode === "404" || error.statusCode === 404) &&
+        (error.error === "not_found" || error.error === "Not Found" ||
+          error.code === "NoSuchKey")
+      ) return null;
+    }
+    throw new Error(
+      `画像の取得に失敗しました (HTTP ${response.status})。 ${path}`,
+    );
+  }
+
+  async function readImage(bucket: string, path: string) {
+    const response = await lookupObject(
+      `authenticated/${bucket}/${path}`,
+      path,
+    );
+    if (!response) return null;
+    if (Number(response.headers.get("content-length")) > maxImageBytes) {
+      throw new Error(`配信用バケットの容量上限を超えています。 ${path}`);
+    }
+    const data = new Uint8Array(await response.arrayBuffer());
+    if (data.byteLength > maxImageBytes) {
+      throw new Error(`配信用バケットの容量上限を超えています。 ${path}`);
+    }
+    return data;
+  }
+
   return {
+    async readBucket(bucket: string): Promise<Record<string, unknown>> {
+      const response = await send(`/storage/v1/bucket/${bucket}`, bucket);
+      if (!response.ok) {
+        throw new Error(
+          `バケットを確認できません (HTTP ${response.status})。 ${bucket}`,
+        );
+      }
+      const data: unknown = await response.json();
+      if (
+        !isObject(data) || data.id !== bucket ||
+        typeof data.public !== "boolean"
+      ) {
+        throw new Error(`バケット情報が不正です。 ${bucket}`);
+      }
+      return data;
+    },
+    async updateDeliverySettings(): Promise<void> {
+      const response = await send(
+        `/storage/v1/bucket/${deliveryBucket}`,
+        deliveryBucket,
+        {
+          method: "PUT",
+          body: JSON.stringify(deliverySettings),
+          headers: { "content-type": "application/json" },
+        },
+      );
+      if (!response.ok) {
+        throw new Error(
+          `配信先バケットの設定を更新できません (HTTP ${response.status})。`,
+        );
+      }
+    },
     async findID(
       table: "producers" | "wine_cuvees",
       filters: Record<string, string>,
@@ -266,7 +411,7 @@ function connect(project: Project, request: typeof fetch, label: string) {
       for (const [name, value] of Object.entries(filters)) {
         params.set(name, `eq.${value}`);
       }
-      const response = await send(`/rest/v1/${table}`, description, params);
+      const response = await send(`/rest/v1/${table}`, description, { params });
       if (!response.ok) {
         throw new Error(
           `照合に失敗しました (HTTP ${response.status})。 ${description}`,
@@ -281,46 +426,46 @@ function connect(project: Project, request: typeof fetch, label: string) {
       }
       return data[0].id;
     },
-    async readImage(
-      bucket: string,
+    readImage,
+    async readDeliveryHash(
       path: string,
-    ): Promise<Uint8Array<ArrayBuffer> | null> {
-      const response = await send(
-        `/storage/v1/object/authenticated/${bucket}/${path}`,
-        path,
-      );
-      if (!response.ok) {
-        if (response.status === 400 || response.status === 404) {
-          const error: unknown = await response.json().catch(() => null);
-          if (
-            isObject(error) &&
-            (error.statusCode === "404" || error.statusCode === 404) &&
-            (error.error === "not_found" || error.error === "Not Found" ||
-              error.code === "NoSuchKey")
-          ) return null;
-        }
-        throw new Error(
-          `画像の取得に失敗しました (HTTP ${response.status})。 ${path}`,
+      verifyContent: boolean,
+    ): Promise<string | null> {
+      if (!verifyContent) {
+        const response = await lookupObject(
+          `info/authenticated/${deliveryBucket}/${path}`,
+          path,
         );
+        if (!response) return null;
+        const data: unknown = await response.json();
+        if (!isObject(data) || data.name !== path) {
+          throw new Error(`配信済み画像のメタデータが不正です。 ${path}`);
+        }
+        const hash = isObject(data.metadata)
+          ? data.metadata[hashMetadataKey]
+          : null;
+        if (typeof hash === "string" && sha256Pattern.test(hash)) return hash;
       }
-      if (Number(response.headers.get("content-length")) > maxImageBytes) {
-        throw new Error(`配信用バケットの容量上限を超えています。 ${path}`);
-      }
-      const data = new Uint8Array(await response.arrayBuffer());
-      if (data.byteLength > maxImageBytes) {
-        throw new Error(`配信用バケットの容量上限を超えています。 ${path}`);
-      }
-      return data;
+      const image = await readImage(deliveryBucket, path);
+      return image ? sha256(image) : null;
     },
     uploadImage(
       path: string,
       data: Uint8Array<ArrayBuffer>,
+      hash: string,
     ): Promise<Response> {
       return send(
         `/storage/v1/object/${deliveryBucket}/${path}`,
         path,
-        undefined,
-        data,
+        {
+          method: "POST",
+          body: data,
+          headers: {
+            "content-type": "image/png",
+            "x-upsert": "false",
+            "x-metadata": btoa(JSON.stringify({ [hashMetadataKey]: hash })),
+          },
+        },
       );
     },
   };
@@ -395,17 +540,10 @@ async function sha256(data: Uint8Array<ArrayBuffer>): Promise<string> {
 
 async function main(args: string[]) {
   const usage =
-    "使い方: deno run [権限] supabase/operations/publish_catalog_bottle_images.ts <manifest.json> [--apply]";
+    "使い方: deno run [権限] supabase/operations/publish_catalog_bottle_images.ts <manifest.json> [--apply] | --configure-target";
   if (args.length === 1 && ["-h", "--help"].includes(args[0])) {
     console.log(usage);
     return;
-  }
-  const [path, flag] = args;
-  if (
-    !path || path.startsWith("-") || args.length > 2 ||
-    (flag && flag !== "--apply")
-  ) {
-    throw new Error(usage);
   }
   const project = (kind: "DRAFT" | "TARGET"): Project => {
     const url = Deno.env.get(`VINOSTORIA_${kind}_API_URL`);
@@ -417,6 +555,18 @@ async function main(args: string[]) {
     }
     return { url, key };
   };
+  if (args.length === 1 && args[0] === "--configure-target") {
+    const result = await configureCatalogImageBucket(project("TARGET"));
+    console.log(JSON.stringify({ bucket: deliveryBucket, result }));
+    return;
+  }
+  const [path, flag] = args;
+  if (
+    !path || path.startsWith("-") || args.length > 2 ||
+    (flag && flag !== "--apply")
+  ) {
+    throw new Error(usage);
+  }
   let input: unknown;
   try {
     input = JSON.parse(await Deno.readTextFile(path));

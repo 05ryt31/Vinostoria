@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  configureCatalogImageBucket,
   parseManifest,
   publishCatalogBottleImages,
 } from "./publish_catalog_bottle_images.ts";
@@ -16,7 +17,10 @@ const targetCuveeID = "00000000-0000-4000-a000-000000000002";
 const secondCuveeID = "00000000-0000-4000-a000-000000000003";
 const draftPath = "/storage/v1/object/authenticated/catalog-image-drafts/";
 const deliveryReadPath = "/storage/v1/object/authenticated/catalog-images/";
+const deliveryInfoPath =
+  "/storage/v1/object/info/authenticated/catalog-images/";
 const deliveryWritePath = "/storage/v1/object/catalog-images/";
+const deliveryBucketPath = "/storage/v1/bucket/catalog-images";
 
 function draftFile(cuveeSlug: string, sha256 = hash) {
   return {
@@ -27,10 +31,18 @@ function draftFile(cuveeSlug: string, sha256 = hash) {
     width: 1,
     height: 1,
     bytes: png.byteLength,
+    usagePermission: {
+      rightsHolder: "Fixture owner",
+      evidence: "Fixture consent record",
+      terms: "In-app display and cutout",
+      checkedOn: "2026-12-03",
+      appDisplayAllowed: true,
+      cutoutAllowed: true,
+    },
   };
 }
 
-function manifest(files = [draftFile("wine")]) {
+function manifest(files: unknown[] = [draftFile("wine")]) {
   return {
     bucket: "catalog-image-drafts",
     pathPrefix: "example-v1/",
@@ -40,6 +52,16 @@ function manifest(files = [draftFile("wine")]) {
 
 function fixture() {
   const objects = new Map<string, Uint8Array<ArrayBuffer>>();
+  const objectHashes = new Map<string, string>();
+  const downloaded: string[] = [];
+  const bucketUpdates: string[] = [];
+  const bucketSettings = {
+    id: "catalog-images",
+    public: false,
+    file_size_limit: 4_000_000,
+    allowed_mime_types: ["image/png"],
+  };
+  let draftPublic = false;
   const sourceObjects = new Map([
     [draftFile("wine").objectPath, png],
     [draftFile("second-wine").objectPath, png],
@@ -61,6 +83,12 @@ function fixture() {
       assert.equal(headers.get("apikey"), "sb_secret_draft_fixture");
       assert.equal(headers.has("authorization"), false);
       assert.equal(init?.method ?? "GET", "GET");
+      if (url.pathname === "/storage/v1/bucket/catalog-image-drafts") {
+        return Response.json({
+          id: "catalog-image-drafts",
+          public: draftPublic,
+        });
+      }
       assert.ok(url.pathname.startsWith(draftPath));
       const bytes = sourceObjects.get(url.pathname.slice(draftPath.length));
       return bytes ? new Response(bytes) : notFound();
@@ -68,6 +96,15 @@ function fixture() {
 
     assert.equal(url.hostname, "target.example.test");
     assert.equal(headers.get("apikey"), "sb_secret_target_fixture");
+    if (url.pathname === deliveryBucketPath) {
+      if (init?.method === "PUT") {
+        assert.equal(typeof init.body, "string");
+        if (typeof init.body !== "string") throw new Error("invalid body");
+        Object.assign(bucketSettings, JSON.parse(init.body));
+        bucketUpdates.push(url.pathname);
+      }
+      return Response.json(bucketSettings);
+    }
     if (url.pathname === "/rest/v1/producers") {
       assert.equal(url.searchParams.get("slug"), "eq.producer");
       return Response.json([{ id: producerID }]);
@@ -77,13 +114,29 @@ function fixture() {
       const slug = url.searchParams.get("slug")?.replace(/^eq\./, "") ?? "";
       return Response.json(cuvees.get(slug)?.map((id) => ({ id })) ?? []);
     }
+    if (url.pathname.startsWith(deliveryInfoPath)) {
+      if (destinationReadStatus !== undefined) {
+        return Response.json({ error: "forbidden" }, {
+          status: destinationReadStatus,
+        });
+      }
+      const name = url.pathname.slice(deliveryInfoPath.length);
+      if (!objects.has(name)) return notFound();
+      const hash = objectHashes.get(name);
+      return Response.json({
+        name,
+        metadata: hash && { vinostoria_sha256: hash },
+      });
+    }
     if (url.pathname.startsWith(deliveryReadPath)) {
       if (destinationReadStatus !== undefined) {
         return Response.json({ error: "forbidden" }, {
           status: destinationReadStatus,
         });
       }
-      const bytes = objects.get(url.pathname.slice(deliveryReadPath.length));
+      const name = url.pathname.slice(deliveryReadPath.length);
+      const bytes = objects.get(name);
+      if (bytes) downloaded.push(name);
       return bytes ? new Response(bytes) : notFound();
     }
     assert.ok(url.pathname.startsWith(deliveryWritePath));
@@ -94,7 +147,10 @@ function fixture() {
     posts.push(key);
     if (objects.has(key)) return new Response(null, { status: 409 });
     assert.ok(init?.body instanceof Uint8Array);
+    const metadata = JSON.parse(atob(headers.get("x-metadata") ?? ""));
+    assert.equal(metadata.vinostoria_sha256, hash);
     objects.set(key, new Uint8Array(init.body));
+    objectHashes.set(key, metadata.vinostoria_sha256);
     return Response.json({});
   };
   return {
@@ -111,9 +167,16 @@ function fixture() {
         Promise.resolve(respond(input, init)),
     },
     objects,
+    objectHashes,
+    downloaded,
+    bucketSettings,
+    bucketUpdates,
     sourceObjects,
     cuvees,
     posts,
+    setDraftPublic: () => {
+      draftPublic = true;
+    },
     setDestinationReadStatus: (status: number) => {
       destinationReadStatus = status;
     },
@@ -121,7 +184,7 @@ function fixture() {
 }
 
 Deno.test("plans from the target's slugs and applies the exact PNG once", async () => {
-  const { options, objects, posts, cuvees } = fixture();
+  const { options, objects, posts, downloaded, cuvees } = fixture();
   const input = parseManifest(manifest());
 
   const pending = await publishCatalogBottleImages(input, options);
@@ -145,6 +208,11 @@ Deno.test("plans from the target's slugs and applies the exact PNG once", async 
   assert.deepEqual(posts, [`${targetCuveeID}.png`]);
   assert.deepEqual(objects.get(`${targetCuveeID}.png`), png);
   assert.deepEqual(cuvees.get("wine"), [targetCuveeID]);
+  assert.equal(
+    (await publishCatalogBottleImages(input, options))[0].action,
+    "unchanged",
+  );
+  assert.deepEqual(downloaded, [`${targetCuveeID}.png`]);
 
   const repeated = await publishCatalogBottleImages(input, {
     ...options,
@@ -152,6 +220,110 @@ Deno.test("plans from the target's slugs and applies the exact PNG once", async 
   });
   assert.equal(repeated[0].action, "unchanged");
   assert.deepEqual(posts, [`${targetCuveeID}.png`]);
+  assert.deepEqual(downloaded, [
+    `${targetCuveeID}.png`,
+    `${targetCuveeID}.png`,
+  ]);
+});
+
+Deno.test("an apply rejects different bytes even when the preview metadata matches", async () => {
+  const { options, objects, objectHashes, posts } = fixture();
+  const path = `${targetCuveeID}.png`;
+  objects.set(path, new Uint8Array([1, 2, 3]));
+  objectHashes.set(path, hash);
+
+  const input = parseManifest(manifest());
+  assert.equal(
+    (await publishCatalogBottleImages(input, options))[0].action,
+    "unchanged",
+  );
+  await assert.rejects(
+    publishCatalogBottleImages(input, { ...options, apply: true }),
+    /配信済み.*SHA-256/,
+  );
+  assert.deepEqual(posts, []);
+});
+
+Deno.test("uses metadata for new objects and downloads a legacy object to verify it", async () => {
+  const { options, objects, objectHashes, downloaded, posts } = fixture();
+  const path = `${targetCuveeID}.png`;
+  objects.set(path, png);
+  const input = parseManifest(manifest());
+  assert.equal(
+    (await publishCatalogBottleImages(input, options))[0].action,
+    "unchanged",
+  );
+  assert.deepEqual(downloaded, [path]);
+  objectHashes.set(path, "0".repeat(64));
+  await assert.rejects(
+    publishCatalogBottleImages(input, options),
+    /配信済み.*producer\/wine/,
+  );
+  assert.deepEqual(downloaded, [path]);
+  assert.deepEqual(posts, []);
+});
+
+Deno.test("can preview drafts but will not publish without a per-image permission record", async () => {
+  const { options, posts } = fixture();
+  const { usagePermission: _permission, ...unconfirmed } = draftFile(
+    "second-wine",
+  );
+  const input = parseManifest(manifest([draftFile("wine"), unconfirmed]));
+  assert.equal((await publishCatalogBottleImages(input, options)).length, 2);
+  await assert.rejects(
+    publishCatalogBottleImages(input, { ...options, apply: true }),
+    /許諾記録.*second-wine/,
+  );
+  assert.deepEqual(posts, []);
+  const denied = {
+    ...draftFile("wine"),
+    usagePermission: {
+      ...draftFile("wine").usagePermission,
+      cutoutAllowed: false,
+    },
+  };
+  assert.throws(() => parseManifest(manifest([denied])), /許諾記録/);
+});
+
+Deno.test("checks bucket privacy and reconciles existing delivery limits without changing objects", async () => {
+  const {
+    options,
+    setDraftPublic,
+    objects,
+    bucketSettings,
+    bucketUpdates,
+    posts,
+  } = fixture();
+  const path = `${targetCuveeID}.png`;
+  objects.set(path, png);
+  Object.assign(bucketSettings, {
+    public: true,
+    file_size_limit: 8_000_000,
+    allowed_mime_types: ["image/jpeg"],
+  });
+  await assert.rejects(
+    publishCatalogBottleImages(parseManifest(manifest()), options),
+    /--configure-target/,
+  );
+  assert.equal(
+    await configureCatalogImageBucket(options.target, options.fetch),
+    "updated",
+  );
+  assert.equal(
+    await configureCatalogImageBucket(options.target, options.fetch),
+    "unchanged",
+  );
+  assert.equal(bucketSettings.file_size_limit, 4_000_000);
+  assert.equal(bucketSettings.public, false);
+  assert.deepEqual(bucketSettings.allowed_mime_types, ["image/png"]);
+  assert.deepEqual(bucketUpdates, [deliveryBucketPath]);
+  assert.deepEqual(objects.get(path), png);
+  setDraftPublic();
+  await assert.rejects(
+    publishCatalogBottleImages(parseManifest(manifest()), options),
+    /下書き.*非公開/,
+  );
+  assert.deepEqual(posts, []);
 });
 
 Deno.test("preflights the whole batch before a bad hash or invalid PNG can write", async () => {
@@ -216,7 +388,12 @@ Deno.test("a denied destination read never becomes an upload", async () => {
 });
 
 Deno.test("validates bucket, paths, duplicates and optional manifest metadata", () => {
-  const { bytes: _bytes, sha256: _sha256, ...original } = draftFile("wine");
+  const {
+    bytes: _bytes,
+    sha256: _sha256,
+    usagePermission: _permission,
+    ...original
+  } = draftFile("wine");
   assert.equal(
     parseManifest({ ...manifest(), files: [original] }).files.length,
     1,
