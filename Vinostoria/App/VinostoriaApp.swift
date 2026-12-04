@@ -556,6 +556,7 @@ private struct CatalogPreviewAccess: ViewModifier {
             .overlay(alignment: .topTrailing) {
                 if seed != nil {
                     Button("テスト用コレクション") { isPresented = true }
+                        .accessibilityIdentifier("catalog-preview.open")
                         .font(.caption)
                         .buttonStyle(.glass)
                         .padding(.trailing, 12)
@@ -566,7 +567,6 @@ private struct CatalogPreviewAccess: ViewModifier {
                    let data = try? Data(contentsOf: directory.appending(path: "catalog.json")),
                    let loaded = try? CatalogPreviewSeed(data: data) {
                     seed = loaded
-                    isPresented = true
                 }
             }
             .sheet(isPresented: $isPresented) {
