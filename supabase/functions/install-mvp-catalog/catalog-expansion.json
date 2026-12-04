@@ -6745,6 +6745,9 @@
             "Guigal",
             "Ermitage",
             "Ex Voto"
+          ],
+          "excludedFragments": [
+            "Blanc"
           ]
         }
       ]
@@ -6779,6 +6782,9 @@
             "Guigal",
             "Ermitage",
             "Ex Voto"
+          ],
+          "excludedFragments": [
+            "Rouge"
           ]
         }
       ]
