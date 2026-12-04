@@ -29,4 +29,6 @@
 
 ボトルのみの透過PNGを10枚用意し、非公開のSupabase Storage `catalog-image-drafts/catalog-20-regions-v1/` に保存した。全件の読み戻しでSHA-256の一致を確認し、公開URLと匿名資格情報による読み出しは拒否された。 [画像一覧](catalog-expansion-610-images.json)
 
+ヴーヴ・クリコ イエローラベルの現行画像は 96 × 357 px。生産者の公式商品ページにあるボトル単体の写真を高解像度版の候補とし、アプリへの掲載と切り抜き加工の許諾を確認してから採否を決める。 [公式商品ページ](https://www.veuveclicquot.com/en-gb/veuve-clicquot-new-look-yellow-label-2023-11003681.html) · [利用条件](https://www.veuveclicquot.com/en-int/termsandconditions.html)
+
 本番DBへの取り込みと実機確認は未実施。
