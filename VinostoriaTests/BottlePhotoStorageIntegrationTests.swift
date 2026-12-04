@@ -4,6 +4,96 @@ import XCTest
 @testable import Vinostoria
 
 final class BottlePhotoStorageIntegrationTests: XCTestCase {
+    private actor CatalogPhotoFixture {
+        private(set) var requests = 0
+        private var status: String?
+
+        init(status: String? = nil) {
+            self.status = status
+        }
+
+        func setStatus(_ status: String?) {
+            self.status = status
+        }
+
+        func fetch() throws -> Data {
+            requests += 1
+            if let status { throw StorageError(statusCode: status, message: "Fixture") }
+            return Data([1])
+        }
+    }
+
+    @MainActor
+    func testCatalogPhotoCacheReusesBytesForTheSameCuvee() async throws {
+        let cache = CatalogBottlePhotoCache()
+        let source = CatalogPhotoFixture()
+        let cuveeID = UUID()
+        let ownerID = UUID()
+
+        async let first = cache.load(cuveeID: cuveeID, ownerID: ownerID) { try await source.fetch() }
+        async let second = cache.load(cuveeID: cuveeID, ownerID: ownerID) { try await source.fetch() }
+        let (firstBytes, secondBytes) = try await (first, second)
+        let repeated = try await cache.load(cuveeID: cuveeID, ownerID: ownerID) { try await source.fetch() }
+
+        XCTAssertEqual(firstBytes, Data([1]))
+        XCTAssertEqual(secondBytes, firstBytes)
+        XCTAssertEqual(repeated, firstBytes)
+        let count = await source.requests
+        XCTAssertEqual(count, 1)
+    }
+
+    @MainActor
+    func testCatalogPhotoCacheRetriesAMissingImageAfterFiveMinutes() async throws {
+        let cache = CatalogBottlePhotoCache()
+        let source = CatalogPhotoFixture(status: "404")
+        let cuveeID = UUID()
+        let ownerID = UUID()
+        let now = Date(timeIntervalSince1970: 1_000)
+
+        for time in [now, now.addingTimeInterval(299)] {
+            do {
+                _ = try await cache.load(cuveeID: cuveeID, ownerID: ownerID, now: time) { try await source.fetch() }
+                XCTFail("The missing object should allow the card to fall back to its captured photo.")
+            } catch let error as StorageError {
+                XCTAssertEqual(error.statusCode, "404")
+            }
+        }
+        let countBeforeExpiry = await source.requests
+        XCTAssertEqual(countBeforeExpiry, 1)
+
+        await source.setStatus(nil)
+        let published = try await cache.load(cuveeID: cuveeID, ownerID: ownerID, now: now.addingTimeInterval(300)) {
+            try await source.fetch()
+        }
+        XCTAssertEqual(published, Data([1]))
+        let countAfterExpiry = await source.requests
+        XCTAssertEqual(countAfterExpiry, 2)
+    }
+
+    @MainActor
+    func testCatalogPhotoCacheDoesNotCacheAuthorizationOrServerFailures() async throws {
+        let cache = CatalogBottlePhotoCache()
+        let source = CatalogPhotoFixture(status: "403")
+        let cuveeID = UUID()
+        let ownerID = UUID()
+
+        for status in ["403", "503"] {
+            await source.setStatus(status)
+            do {
+                _ = try await cache.load(cuveeID: cuveeID, ownerID: ownerID) { try await source.fetch() }
+                XCTFail("The request should fail.")
+            } catch let error as StorageError {
+                XCTAssertEqual(error.statusCode, status)
+            }
+        }
+
+        await source.setStatus(nil)
+        let bytes = try await cache.load(cuveeID: cuveeID, ownerID: ownerID) { try await source.fetch() }
+        XCTAssertEqual(bytes, Data([1]))
+        let count = await source.requests
+        XCTAssertEqual(count, 3)
+    }
+
     @MainActor
     func testCatalogCoverWinsAndAnUnreadableCoverFallsBackToTheRecordedPhoto() async throws {
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 3, height: 6))

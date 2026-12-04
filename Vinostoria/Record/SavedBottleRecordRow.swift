@@ -5,10 +5,7 @@ import UIKit
 struct SavedBottleRecordRow: View {
     let record: WineRecordDetail
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
-
-    var loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data = { _, _ in
-        throw AuthenticationFailure.configurationUnavailable
-    }
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
 
     struct Thumbnail: Sendable {
         let image: CGImage

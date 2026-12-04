@@ -311,6 +311,7 @@ private actor CandidateRecordUITestStore {
         let connection = hasPreviousRecord
             ? WineRecordDiscovery.Connection(
                 recordID: previousID,
+                cuveeID: record.cuveeID,
                 photoPath: BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID),
                 tastedOn: "2026-11-27",
                 producer: "ルイ・ジャド",

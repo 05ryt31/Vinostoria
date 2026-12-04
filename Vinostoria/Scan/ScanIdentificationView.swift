@@ -36,6 +36,7 @@ struct BottleScanFlow: View {
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let onAccountSwitch: (UUID) -> Void
@@ -60,7 +61,8 @@ struct BottleScanFlow: View {
                     resolveOwnerID: { try await authentication.currentOwner()?.id },
                     loadAchievements: loadAchievements,
                     records: .init(
-                        detail: loadRecordDetail, photo: loadBottlePhoto, story: loadSavedStory,
+                        detail: loadRecordDetail, photo: loadBottlePhoto,
+                        catalogPhoto: loadCatalogPhoto, story: loadSavedStory,
                         completeStory: completeStory, achievements: loadAchievements, discover: discover
                     )
                 )
@@ -255,6 +257,7 @@ struct BottleScanFlow: View {
                     discover: discover,
                     loadAwards: loadRecordAwards,
                     loadPhoto: loadBottlePhoto,
+                    loadCatalogPhoto: loadCatalogPhoto,
                     storyAchievement: storyAchievement,
                     retryStoryRead: { storyAchievement.retry(using: completeStory) },
                     onShowAchievements: { showsAchievements = true },
@@ -273,6 +276,7 @@ struct BottleScanFlow: View {
                 completeStory: completeStory,
                 loadAchievements: loadAchievements,
                 loadPhoto: loadBottlePhoto,
+                loadCatalogPhoto: loadCatalogPhoto,
                 discover: discover
             )
             .safeAreaInset(edge: .top) {
