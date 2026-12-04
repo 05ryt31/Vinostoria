@@ -82,8 +82,6 @@ APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の�
 
 [初期カタログ](supabase/functions/install-mvp-catalog/catalog.json) の12銘柄には、対象年とストーリーカードの出典があります。[照合カタログの追加分](supabase/functions/install-mvp-catalog/catalog-expansion.json) には、国内の取扱銘柄と海外の主要産地から選んだ488銘柄の出典とラベル表記があります。照合カタログは計500銘柄で、必要な年は銘柄選択後に確認できます。
 
-カタログ画像は非公開のSupabase Storage `catalog-images` に保存します。[カタログ画像の配信手順](supabase/operations/catalog-bottle-images.md)に沿って、生産者・銘柄の識別名を対象環境の `wine_cuvees.id` に変換し、確認済みの透過PNGを `<id>.png` として配信します。認証済みのアプリは同じ銘柄の画像をコレクション・地図・実績・つながりの記録カードに使います。画像を表示できない場合は撮影写真を使い、記録詳細では本人の撮影写真を表示します。カタログ画像はアプリのメモリに15分保持します。Storageが画像未登録（エラーコード404）を返した場合は、その結果を5分保持します。
-
 マイグレーションの適用後、運用担当が `install-mvp-catalog` を呼び出すと、初期カタログと照合カタログの追加分が入ります。接続先を `VINOSTORIA_API_URL` に、そのプロジェクトの既定シークレットキーを `VINOSTORIA_SERVICE_KEY` に設定します。応答は今回公開したストーリーの件数です。銘柄の件数は `wine_cuvees` で確認できます。同じ版を再度取り込むと新規に公開したストーリーは `0` 件です。Phase 2の移行後に再実行すると、対象年の出典を確認できた6銘柄に5つの下位産地を登録します。
 
 ```sh
@@ -92,6 +90,12 @@ printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
 ```
 
 従来の `service_role` キーを使うローカル環境では、`Authorization: Bearer` ヘッダーで渡します。
+
+### カタログ画像を配信する
+
+カタログ画像は非公開のSupabase Storage `catalog-images` に保存します。生産者・銘柄の識別名を対象環境の `wine_cuvees.id` に変換し、確認済みの透過PNGを `<id>.png` として配信します。 [カタログ画像の配信手順](supabase/operations/catalog-bottle-images.md)
+
+認証済みのアプリは同じ銘柄の画像をコレクション・地図・実績・つながりの記録カードに使います。画像を表示できない場合は撮影写真を使い、記録詳細では本人の撮影写真を表示します。カタログ画像はアプリのメモリに15分保持します。Storageが画像未登録（エラーコード404）を返した場合は、その結果を5分保持します。
 
 ### 本番に反映する
 
