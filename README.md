@@ -82,7 +82,7 @@ APIは `127.0.0.1:55321`、Studioは `127.0.0.1:55323` で開けます。空の�
 
 [初期カタログ](supabase/functions/install-mvp-catalog/catalog.json) の12銘柄には、対象年とストーリーカードの出典があります。[照合カタログの追加分](supabase/functions/install-mvp-catalog/catalog-expansion.json) には、国内の取扱銘柄と海外の主要産地から選んだ588銘柄の出典とラベル表記があります。照合カタログは計600銘柄で、必要な年は銘柄選択後に確認できます。
 
-マイグレーションの適用後、運用担当が `install-mvp-catalog` を呼び出すと、初期カタログと照合カタログの追加分が入ります。接続先を `VINOSTORIA_API_URL` に、そのプロジェクトの既定シークレットキーを `VINOSTORIA_SERVICE_KEY` に設定します。応答は今回公開したストーリーの件数です。銘柄の件数は `wine_cuvees` で確認できます。同じ版を再度取り込むと新規に公開したストーリーは `0` 件です。Phase 2の移行後に再実行すると、対象年の出典を確認できた6銘柄に5つの下位産地を登録します。
+マイグレーションの適用後、運用担当が `install-mvp-catalog` を呼び出すと、初期カタログと照合カタログの追加分が入ります。接続先を `VINOSTORIA_API_URL` に、そのプロジェクトの既定シークレットキーを `VINOSTORIA_SERVICE_KEY` に設定します。応答は今回公開したストーリーの件数です。銘柄の件数は `wine_cuvees` で確認できます。同じ版を再度取り込むと新規に公開したストーリーは `0` 件です。600銘柄版では、初期の5つの下位産地にナパ・ヴァレーとソノマを加え、計7か所を収録します。
 
 ```sh
 printf 'header = "apikey: %s"\n' "$VINOSTORIA_SERVICE_KEY" |
