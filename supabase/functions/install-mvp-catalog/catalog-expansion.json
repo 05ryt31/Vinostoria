@@ -15996,7 +15996,7 @@
     {
       "country": "IT",
       "region": "piedmont",
-      "grape": "pinot-blanc",
+      "grape": "pinot-noir",
       "style": "rose",
       "producerSlug": "santero",
       "producer": "Santero",
@@ -16031,7 +16031,7 @@
     {
       "country": "CL",
       "region": "valle-central",
-      "grape": "chardonnay",
+      "grape": "pinot-noir",
       "style": "rose",
       "producerSlug": "vina-valdivieso",
       "producer": "Viña Valdivieso",
