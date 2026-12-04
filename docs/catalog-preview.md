@@ -4,7 +4,9 @@
 
 ## 検証データを生成する
 
-1. リポジトリのルートで `supabase start` を実行し、ローカルの `install-mvp-catalog` に検証するブランチのカタログを取り込みます。実行方法とローカルの認証キーは [初期カタログを取り込む](../README.md#初期カタログを取り込む) を参照してください。呼び出し先は `http://127.0.0.1:55321` です。
+616銘柄版をマージ前に確認する場合は、検証用の作業ツリーでカタログ側とアプリ側の変更を合わせます。 [カタログ PR #120](https://github.com/05ryt31/Vinostoria/pull/120) · [アプリ PR #124](https://github.com/05ryt31/Vinostoria/pull/124)
+
+1. リポジトリのルートで `supabase start` を実行し、別ターミナルで `supabase functions serve install-mvp-catalog` を起動します。起動後に、ローカルの `install-mvp-catalog` を呼び出してカタログを取り込みます。実行方法とローカルの認証キーは [初期カタログを取り込む](../README.md#初期カタログを取り込む) を参照してください。呼び出し先は `http://127.0.0.1:55321` です。
 2. `python3` と `psql` が使える環境で以下を実行します。`--db-port` はローカル PostgreSQL のポートを変更した場合に指定できます。
 
 ```sh
