@@ -1,5 +1,5 @@
 import SwiftUI
-#if DEBUG && targetEnvironment(simulator)
+#if DEBUG
 import UIKit
 #endif
 
@@ -10,6 +10,9 @@ struct VinostoriaApp: App {
     var body: some Scene {
         WindowGroup {
             AppShell(services: services)
+            #if DEBUG
+                .modifier(CatalogPreviewAccess())
+            #endif
         }
         #if DEBUG && targetEnvironment(simulator)
         .defaultAppStorage(testDefaults)
@@ -502,6 +505,158 @@ enum CandidateScanUITestFixture {
                 withAttributes: [.font: UIFont.systemFont(ofSize: 24), .foregroundColor: UIColor.black]
             )
         }
+    }
+}
+#endif
+
+#if DEBUG
+struct CatalogPreviewSeed {
+    struct Entry: Decodable, Identifiable {
+        let id: UUID
+        let name: String
+        let nameOriginal: String
+        let producer: String
+        let producerOriginal: String
+        let country: String
+        let region: String?
+        let grapes: [String]
+        let style: String
+        let vintages: [String]
+        let hasImage: Bool
+    }
+
+    let entries: [Entry]
+
+    init(data: Data) throws {
+        let entries = try JSONDecoder().decode([Entry].self, from: data)
+        guard !entries.isEmpty, Set(entries.map(\.id)).count == entries.count else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        self.entries = entries
+    }
+
+    var imageCount: Int { entries.count(where: \.hasImage) }
+
+    func entries(matching text: String) -> [Entry] {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return entries }
+        return entries.filter { entry in
+            ([entry.name, entry.nameOriginal, entry.producer, entry.producerOriginal, entry.country, entry.region ?? ""]
+                + entry.grapes).contains { $0.localizedStandardContains(text) }
+        }
+    }
+}
+
+private struct CatalogPreviewAccess: ViewModifier {
+    private let directory = URL.documentsDirectory.appending(path: "VinostoriaCatalogPreview", directoryHint: .isDirectory)
+    @State private var seed: CatalogPreviewSeed?
+    @State private var isPresented = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .topTrailing) {
+                if seed != nil {
+                    Button("テスト用コレクション") { isPresented = true }
+                        .accessibilityIdentifier("catalog-preview.open")
+                        .font(.caption)
+                        .buttonStyle(.glass)
+                        .padding(.trailing, 12)
+                }
+            }
+            .task {
+                if seed == nil,
+                   let data = try? Data(contentsOf: directory.appending(path: "catalog.json")),
+                   let loaded = try? CatalogPreviewSeed(data: data) {
+                    seed = loaded
+                }
+            }
+            .sheet(isPresented: $isPresented) {
+                if let seed {
+                    CatalogPreviewCollection(seed: seed, directory: directory)
+                }
+            }
+    }
+}
+
+private struct CatalogPreviewCollection: View {
+    let seed: CatalogPreviewSeed
+    let directory: URL
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(seed.entries(matching: search)) { wine in
+                        NavigationLink {
+                            detail(wine)
+                        } label: {
+                            HStack(spacing: 12) {
+                                CatalogPreviewPhoto(wine: wine, directory: directory, width: 40)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(wine.producer).font(.caption).foregroundStyle(Brand.mutedInk)
+                                    Text(wine.name).font(Brand.heading(.headline)).foregroundStyle(Brand.primaryInk)
+                                    Text([wine.country, wine.region].compactMap { $0 }.joined(separator: " ・ "))
+                                        .font(.caption).foregroundStyle(Brand.mutedInk)
+                                }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("全\(seed.entries.count)銘柄 ・ ボトル画像\(seed.imageCount)枚")
+                        .accessibilityIdentifier("catalog-preview.summary")
+                }
+            }
+            .navigationTitle("テスト用コレクション")
+            .searchable(text: $search, prompt: "銘柄・生産者・産地・品種")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("通常画面へ") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func detail(_ wine: CatalogPreviewSeed.Entry) -> some View {
+        List {
+            Section {
+                CatalogPreviewPhoto(wine: wine, directory: directory, width: 104)
+                    .frame(maxWidth: .infinity)
+                if !wine.hasImage {
+                    Text("ボトル画像は準備中").foregroundStyle(Brand.mutedInk)
+                }
+            }
+            LabeledContent("生産者", value: wine.producer)
+            LabeledContent("銘柄", value: wine.nameOriginal)
+            LabeledContent("国", value: wine.country)
+            if let region = wine.region { LabeledContent("産地", value: region) }
+            if !wine.grapes.isEmpty { LabeledContent("品種", value: wine.grapes.joined(separator: "／")) }
+            LabeledContent("スタイル", value: wine.style)
+            if !wine.vintages.isEmpty {
+                LabeledContent("登録年", value: wine.vintages.joined(separator: "／"))
+            }
+        }
+        .navigationTitle(wine.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct CatalogPreviewPhoto: View {
+    let wine: CatalogPreviewSeed.Entry
+    let directory: URL
+    let width: CGFloat
+    @State private var photo: Image?
+
+    var body: some View {
+        BottleThumbnail(photo: photo, width: width, isCatalog: photo != nil)
+            .task(id: wine.id) {
+                guard wine.hasImage else { return }
+                let url = directory.appending(path: "images", directoryHint: .isDirectory)
+                    .appending(path: "\(wine.id.uuidString.lowercased()).png")
+                let image = await Task.detached(priority: .utility) { UIImage(contentsOfFile: url.path) }.value
+                if let image, !Task.isCancelled { photo = Image(uiImage: image) }
+            }
     }
 }
 #endif

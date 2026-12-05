@@ -94,7 +94,7 @@ struct ConnectionCard: View {
     }
 }
 
-private struct BottleThumbnail: View {
+struct BottleThumbnail: View {
     let photo: Image?
     let width: CGFloat
     var isCatalog = false
