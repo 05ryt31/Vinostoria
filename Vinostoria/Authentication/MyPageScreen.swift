@@ -45,6 +45,7 @@ struct MyPageScreen: View {
                         Text("一部のカタログ写真の提供元")
                         Link("D-I Wine (d-i.wine)", destination: source)
                         Link("CC BY 4.0", destination: license)
+                        Text("切り抜き画像は提供時のまま掲載しています。")
                     }
                     .font(.footnote)
                     .foregroundStyle(Brand.mutedInk)

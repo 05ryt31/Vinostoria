@@ -9,12 +9,12 @@
       "producer": "Tada Wine",
       "producerJa": "多田ワイナリー",
       "slug": "chardonnay",
-      "name": "Chardonnay Wild Yeast",
+      "name": "Chardonnay (Wild Yeast)",
       "nameJa": "シャルドネ 野生酵母",
       "vintage": 2024,
       "source": {
         "url": "https://ninjin-koubou.com/2024cd.html",
-        "title": "2024年度産シャルドネ",
+        "title": "2024年度産シャルドネ 野生酵母",
         "publisher": "多田ワイナリー"
       },
       "labelAliases": [
@@ -77,12 +77,12 @@
       "producer": "Tada Wine",
       "producerJa": "多田ワイナリー",
       "slug": "pinot-noir",
-      "name": "Pinot Noir Wild Yeast",
+      "name": "Pinot Noir (Wild Yeast)",
       "nameJa": "ピノ・ノワール 野生酵母",
       "vintage": 2024,
       "source": {
         "url": "https://ninjin-koubou.com/2024pn.html",
-        "title": "2024年度産ピノ・ノワール",
+        "title": "2024年度産ピノ・ノワール 野生酵母",
         "publisher": "多田ワイナリー"
       },
       "labelAliases": [
