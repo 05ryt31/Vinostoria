@@ -8,6 +8,12 @@ import {
 const png = Uint8Array.fromBase64(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=",
 );
+const previousPng = Uint8Array.fromBase64(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+);
+const previousHash = new Uint8Array(
+  await crypto.subtle.digest("SHA-256", previousPng),
+).toHex();
 const hash = Array.from(
   new Uint8Array(await crypto.subtle.digest("SHA-256", png)),
   (byte) => byte.toString(16).padStart(2, "0"),
@@ -71,6 +77,9 @@ function fixture() {
     ["second-wine", [secondCuveeID]],
   ]);
   const posts: string[] = [];
+  const writes: [string, string][] = [];
+  const locks = new Map<string, string>();
+  let failReplacement = false;
   let destinationReadStatus: number | undefined;
   const notFound = () =>
     Response.json({ statusCode: "404", error: "not_found" }, { status: 400 });
@@ -114,6 +123,27 @@ function fixture() {
       const slug = url.searchParams.get("slug")?.replace(/^eq\./, "") ?? "";
       return Response.json(cuvees.get(slug)?.map((id) => ({ id })) ?? []);
     }
+    if (url.pathname.startsWith("/rest/v1/rpc/")) {
+      assert.equal(init?.method, "POST");
+      assert.equal(typeof init?.body, "string");
+      if (typeof init?.body !== "string") throw new Error("invalid body");
+      const { p_cuvee_id: cuvee, p_operation_id: operation } = JSON.parse(
+        init.body,
+      );
+      if (url.pathname.endsWith("/acquire_catalog_image_replacement_lock")) {
+        writes.push(["acquire", cuvee]);
+        if (locks.has(cuvee)) return Response.json(false);
+        locks.set(cuvee, operation);
+        return Response.json(true);
+      }
+      assert.ok(
+        url.pathname.endsWith("/release_catalog_image_replacement_lock"),
+      );
+      writes.push(["release", cuvee]);
+      if (locks.get(cuvee) !== operation) return Response.json(false);
+      locks.delete(cuvee);
+      return Response.json(true);
+    }
     if (url.pathname.startsWith(deliveryInfoPath)) {
       if (destinationReadStatus !== undefined) {
         return Response.json({ error: "forbidden" }, {
@@ -140,15 +170,25 @@ function fixture() {
       return bytes ? new Response(bytes) : notFound();
     }
     assert.ok(url.pathname.startsWith(deliveryWritePath));
-    assert.equal(init?.method, "POST");
-    assert.equal(headers.get("content-type"), "image/png");
-    assert.notEqual(headers.get("x-upsert"), "true");
     const key = url.pathname.slice(deliveryWritePath.length);
-    posts.push(key);
-    if (objects.has(key)) return new Response(null, { status: 409 });
+    const method = init?.method;
+    assert.ok(method === "POST" || method === "PUT");
+    writes.push([method, key]);
+    assert.equal(headers.get("content-type"), "image/png");
+    if (method === "POST") {
+      assert.notEqual(headers.get("x-upsert"), "true");
+      posts.push(key);
+      if (objects.has(key)) return new Response(null, { status: 409 });
+    } else {
+      if (failReplacement) return new Response(null, { status: 503 });
+      if (!objects.has(key)) return notFound();
+    }
     assert.ok(init?.body instanceof Uint8Array);
     const metadata = JSON.parse(atob(headers.get("x-metadata") ?? ""));
-    assert.equal(metadata.vinostoria_sha256, hash);
+    const actualHash = init.body.toBase64() === png.toBase64()
+      ? hash
+      : previousHash;
+    assert.equal(metadata.vinostoria_sha256, actualHash);
     objects.set(key, new Uint8Array(init.body));
     objectHashes.set(key, metadata.vinostoria_sha256);
     return Response.json({});
@@ -174,6 +214,11 @@ function fixture() {
     sourceObjects,
     cuvees,
     posts,
+    writes,
+    locks,
+    failNextReplacement: () => {
+      failReplacement = true;
+    },
     setDraftPublic: () => {
       draftPublic = true;
     },
@@ -411,4 +456,98 @@ Deno.test("validates bucket, paths, duplicates and optional manifest metadata", 
   assert.throws(() =>
     parseManifest({ ...manifest(), files: [{ ...original, bytes: "1" }] })
   );
+});
+
+const activePath = `${targetCuveeID}.png`;
+const archivePath = `unpublished/replaced/${targetCuveeID}/${previousHash}.png`;
+Deno.test("archives the existing bytes before replacing the same cuvée once", async () => {
+  const { options, objects, writes, objectHashes, locks } = fixture();
+  objects.set(activePath, previousPng);
+  objectHashes.set(activePath, hash);
+  const replacement = { ...options, replace: previousHash };
+  const input = parseManifest(manifest());
+
+  const [preview] = await publishCatalogBottleImages(input, replacement);
+  assert.equal(preview.action, "replace");
+  assert.deepEqual(writes, []);
+
+  const applied = { ...replacement, apply: true };
+  const [updated] = await publishCatalogBottleImages(input, applied);
+  assert.equal(updated.action, "replaced");
+  assert.deepEqual(objects.get(activePath), png);
+  assert.deepEqual(objects.get(archivePath), previousPng);
+  assert.equal(locks.has(targetCuveeID), false);
+  assert.deepEqual(writes, [
+    ["acquire", targetCuveeID],
+    ["POST", archivePath],
+    ["PUT", activePath],
+    ["release", targetCuveeID],
+  ]);
+
+  const [repeated] = await publishCatalogBottleImages(input, applied);
+  assert.equal(repeated.action, "already-replaced");
+  assert.equal(writes.length, 4);
+});
+
+Deno.test("refuses to replace a changed image or an image without permission", async () => {
+  const { options, objects, writes } = fixture();
+  objects.set(activePath, previousPng);
+  const input = parseManifest(manifest());
+  const replacement = { ...options, replace: "a".repeat(64), apply: true };
+  await assert.rejects(
+    publishCatalogBottleImages(input, replacement),
+    /差し替え前のSHA-256/,
+  );
+  const unconfirmed = draftFile("wine");
+  const noPermission = parseManifest(manifest([{
+    ...unconfirmed,
+    usagePermission: undefined,
+  }]));
+  await assert.rejects(
+    publishCatalogBottleImages(noPermission, {
+      ...options,
+      replace: previousHash,
+    }),
+    /許諾記録/,
+  );
+  assert.deepEqual(writes, []);
+  assert.deepEqual(objects.get(activePath), previousPng);
+});
+
+Deno.test("preserves the old image, archive and lock if replacement cannot be verified", async () => {
+  const { options, objects, writes, failNextReplacement, locks } = fixture();
+  objects.set(activePath, previousPng);
+  failNextReplacement();
+  const input = parseManifest(manifest());
+  const applied = { ...options, replace: previousHash, apply: true };
+
+  await assert.rejects(
+    publishCatalogBottleImages(input, applied),
+    /配信結果を確認できません/,
+  );
+  assert.deepEqual(objects.get(activePath), previousPng);
+  assert.deepEqual(objects.get(archivePath), previousPng);
+  assert.equal(locks.has(targetCuveeID), true);
+  await assert.rejects(
+    publishCatalogBottleImages(input, applied),
+    /差し替えロック/,
+  );
+  assert.equal(writes.filter(([method]) => method === "PUT").length, 1);
+});
+
+Deno.test("stops before writing when the archived image cannot be verified", async () => {
+  const { options, objects, writes } = fixture();
+  objects.set(activePath, previousPng);
+  objects.set(archivePath, png);
+  const applied = { ...options, replace: previousHash, apply: true };
+
+  await assert.rejects(
+    publishCatalogBottleImages(parseManifest(manifest()), applied),
+    /退避画像のSHA-256/,
+  );
+  assert.deepEqual(objects.get(activePath), previousPng);
+  assert.deepEqual(writes, [["acquire", targetCuveeID], [
+    "release",
+    targetCuveeID,
+  ]]);
 });
