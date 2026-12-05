@@ -30,17 +30,26 @@ type Options = {
   draft: Project;
   target: Project;
   apply?: boolean;
+  replace?: string;
   fetch?: typeof fetch;
 };
 
-type PlannedImage = {
-  producerSlug: string;
-  cuveeSlug: string;
-  draftObjectPath: string;
-  targetObjectPath: string;
-  sha256: string;
-  action: "upload" | "uploaded" | "unchanged";
-};
+type PlannedImage =
+  & {
+    producerSlug: string;
+    cuveeSlug: string;
+    draftObjectPath: string;
+    targetObjectPath: string;
+    sha256: string;
+  }
+  & (
+    | { action: "upload" | "uploaded" | "unchanged" }
+    | {
+      action: "replace" | "replaced" | "already-replaced";
+      previousSha256: string;
+      archiveObjectPath: string;
+    }
+  );
 
 export function parseManifest(input: unknown): Manifest {
   if (
@@ -120,7 +129,16 @@ export async function publishCatalogBottleImages(
   manifest: Manifest,
   options: Options,
 ): Promise<PlannedImage[]> {
-  if (options.apply) {
+  const replace = options.replace;
+  if (
+    replace !== undefined &&
+    (!sha256Pattern.test(replace) || manifest.files.length !== 1)
+  ) {
+    throw new Error(
+      "差し替えには1銘柄のマニフェストと現在のSHA-256を指定してください。",
+    );
+  }
+  if (options.apply || replace !== undefined) {
     const unconfirmed = manifest.files.find((file) =>
       !file.permissionConfirmed
     );
@@ -170,29 +188,57 @@ export async function publishCatalogBottleImages(
     const { hash } = await sourceImage(draft, file);
     const existingHash = await target.readDeliveryHash(
       targetObjectPath,
-      options.apply === true,
+      options.apply === true || replace !== undefined,
     );
-    if (existingHash !== null && existingHash !== hash) {
-      throw new Error(`配信済み画像のSHA-256が異なります。 ${key}`);
-    }
-
-    plan.push({
+    const image = {
       producerSlug: file.producerSlug,
       cuveeSlug: file.cuveeSlug,
       draftObjectPath: file.objectPath,
       targetObjectPath,
       sha256: hash,
-      action: existingHash === null ? "upload" : "unchanged",
-    });
+    };
+    if (replace !== undefined) {
+      if (
+        replace === hash || (existingHash !== replace && existingHash !== hash)
+      ) {
+        throw new Error(
+          `差し替え前のSHA-256が配信中の画像と一致しません。 ${key}`,
+        );
+      }
+      const archiveObjectPath =
+        `unpublished/replaced/${cuveeID}/${replace}.png`;
+      if (existingHash === hash) {
+        await verifyArchivedImage(target, archiveObjectPath, replace);
+      }
+      plan.push({
+        ...image,
+        previousSha256: replace,
+        archiveObjectPath,
+        action: existingHash === hash ? "already-replaced" : "replace",
+      });
+    } else {
+      if (existingHash !== null && existingHash !== hash) {
+        throw new Error(`配信済み画像のSHA-256が異なります。 ${key}`);
+      }
+      plan.push({
+        ...image,
+        action: existingHash === null ? "upload" : "unchanged",
+      });
+    }
   }
 
   if (!options.apply) return plan;
 
   for (const [index, item] of plan.entries()) {
-    if (item.action !== "upload") continue;
+    if (item.action !== "upload" && item.action !== "replace") continue;
     const { data, hash } = await sourceImage(draft, manifest.files[index]);
     if (hash !== item.sha256) {
       throw new Error(`事前確認後に下書き画像が変わりました。 ${keyFor(item)}`);
+    }
+    if (item.action === "replace") {
+      await replaceDeliveryImage(target, item, data);
+      item.action = "replaced";
+      continue;
     }
     const response = await target.uploadImage(
       item.targetObjectPath,
@@ -223,6 +269,75 @@ export async function publishCatalogBottleImages(
   }
 
   return plan;
+}
+
+async function verifyArchivedImage(
+  target: ReturnType<typeof connect>,
+  path: string,
+  expectedHash: string,
+): Promise<void> {
+  if (await target.readDeliveryHash(path, true) !== expectedHash) {
+    throw new Error(`退避画像のSHA-256を確認できません。 ${path}`);
+  }
+}
+
+async function replaceDeliveryImage(
+  target: ReturnType<typeof connect>,
+  image: Extract<PlannedImage, { previousSha256: string }>,
+  data: Uint8Array<ArrayBuffer>,
+): Promise<void> {
+  const { targetObjectPath, archiveObjectPath, previousSha256 } = image;
+  const previous = await target.readImage(deliveryBucket, targetObjectPath);
+  if (!previous || await sha256(previous) !== previousSha256) {
+    throw new Error(`差し替え前のSHA-256が変わりました。 ${targetObjectPath}`);
+  }
+
+  const cuveeID = targetObjectPath.slice(0, -".png".length);
+  const operationID = crypto.randomUUID();
+  if (!await target.changeReplacementLock("acquire", cuveeID, operationID)) {
+    throw new Error(`差し替えロックを取得できません。 ${cuveeID}`);
+  }
+
+  let releaseLock = true;
+  try {
+    if (await target.readDeliveryHash(archiveObjectPath, true) === null) {
+      const archive = await target.uploadImage(
+        archiveObjectPath,
+        previous,
+        previousSha256,
+      );
+      if (!archive.ok && archive.status !== 400 && archive.status !== 409) {
+        throw new Error(
+          `旧画像を退避できません (HTTP ${archive.status})。 ${archiveObjectPath}`,
+        );
+      }
+    }
+    await verifyArchivedImage(target, archiveObjectPath, previousSha256);
+    if (
+      await target.readDeliveryHash(targetObjectPath, true) !== previousSha256
+    ) {
+      throw new Error(
+        `差し替え前のSHA-256が変わりました。 ${targetObjectPath}`,
+      );
+    }
+
+    releaseLock = false;
+    await target.uploadImage(targetObjectPath, data, image.sha256, "PUT").catch(
+      () => null,
+    );
+    const published = await target.readDeliveryHash(targetObjectPath, true)
+      .catch(() => null);
+    if (published !== image.sha256) {
+      throw new Error(
+        `差し替え後の配信結果を確認できません。 ${cuveeID} (${operationID})`,
+      );
+    }
+    releaseLock = true;
+  } finally {
+    if (releaseLock) {
+      await target.changeReplacementLock("release", cuveeID, operationID);
+    }
+  }
 }
 
 function isObject(input: unknown): input is Record<string, unknown> {
@@ -449,16 +564,47 @@ function connect(project: Project, request: typeof fetch, label: string) {
       const image = await readImage(deliveryBucket, path);
       return image ? sha256(image) : null;
     },
+    async changeReplacementLock(
+      action: "acquire" | "release",
+      cuveeID: string,
+      operationID: string,
+    ): Promise<boolean> {
+      const response = await send(
+        `/rest/v1/rpc/${action}_catalog_image_replacement_lock`,
+        `差し替えロック ${cuveeID} (${operationID})`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            p_cuvee_id: cuveeID,
+            p_operation_id: operationID,
+          }),
+          headers: { "content-type": "application/json" },
+        },
+      );
+      const result: unknown = await response.json().catch(() => null);
+      if (!response.ok || typeof result !== "boolean") {
+        throw new Error(
+          `差し替えロックの状態を確認できません (HTTP ${response.status})。 ${cuveeID} (${operationID})`,
+        );
+      }
+      if (action === "release" && !result) {
+        throw new Error(
+          `差し替えロックを解除できません。 ${cuveeID} (${operationID})`,
+        );
+      }
+      return result;
+    },
     uploadImage(
       path: string,
       data: Uint8Array<ArrayBuffer>,
       hash: string,
+      method: "POST" | "PUT" = "POST",
     ): Promise<Response> {
       return send(
         `/storage/v1/object/${deliveryBucket}/${path}`,
         path,
         {
-          method: "POST",
+          method,
           body: data,
           headers: {
             "content-type": "image/png",
@@ -540,7 +686,7 @@ async function sha256(data: Uint8Array<ArrayBuffer>): Promise<string> {
 
 async function main(args: string[]) {
   const usage =
-    "使い方: deno run [権限] supabase/operations/publish_catalog_bottle_images.ts <manifest.json> [--apply] | --configure-target";
+    "使い方: deno run [権限] supabase/operations/publish_catalog_bottle_images.ts <manifest.json> [--replace <現在のSHA-256>] [--apply] | --configure-target";
   if (args.length === 1 && ["-h", "--help"].includes(args[0])) {
     console.log(usage);
     return;
@@ -560,10 +706,15 @@ async function main(args: string[]) {
     console.log(JSON.stringify({ bucket: deliveryBucket, result }));
     return;
   }
-  const [path, flag] = args;
+  const [path, ...flags] = args;
+  const apply = flags.at(-1) === "--apply";
+  const replacement = apply ? flags.slice(0, -1) : flags;
+  const [flag, replace] = replacement;
   if (
-    !path || path.startsWith("-") || args.length > 2 ||
-    (flag && flag !== "--apply")
+    !path || path.startsWith("-") ||
+    (replacement.length !== 0 &&
+      (replacement.length !== 2 || flag !== "--replace" ||
+        !sha256Pattern.test(replace)))
   ) {
     throw new Error(usage);
   }
@@ -573,11 +724,11 @@ async function main(args: string[]) {
   } catch {
     throw new Error("マニフェストをJSONとして読み込めません。");
   }
-  const apply = flag === "--apply";
   const images = await publishCatalogBottleImages(parseManifest(input), {
     draft: project("DRAFT"),
     target: project("TARGET"),
     apply,
+    replace,
   });
   console.log(
     JSON.stringify({ mode: apply ? "apply" : "dry-run", images }, null, 2),

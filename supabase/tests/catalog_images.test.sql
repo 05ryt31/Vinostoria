@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(6);
+select plan(13);
 
 select ok(
     (select not public and allowed_mime_types = array['image/png']
@@ -13,7 +13,8 @@ select ok(
 
 insert into storage.objects (bucket_id, name)
 values ('catalog-images', 'de100000-0000-4000-8000-000000000031.png'),
-       ('catalog-images', 'unpublished/preview.png');
+       ('catalog-images', 'unpublished/preview.png'),
+       ('catalog-images', 'unpublished/replaced/de100000-0000-4000-8000-000000000031/' || repeat('a', 64) || '.png');
 
 set local role anon;
 select is((select count(*) from storage.objects where bucket_id = 'catalog-images'), 0::bigint,
@@ -40,5 +41,52 @@ select is_empty(
     'an authenticated client cannot delete catalog objects'
 );
 
+reset role;
+select ok(
+    (select relrowsecurity from pg_class
+     where oid = 'vinostoria_private.catalog_image_replacement_locks'::regclass),
+    'replacement locks have row-level security'
+);
+select ok(
+    not has_function_privilege('anon', 'public.acquire_catalog_image_replacement_lock(uuid, uuid)', 'execute')
+    and not has_function_privilege('authenticated', 'public.acquire_catalog_image_replacement_lock(uuid, uuid)', 'execute')
+    and not has_function_privilege('anon', 'public.release_catalog_image_replacement_lock(uuid, uuid)', 'execute')
+    and not has_function_privilege('authenticated', 'public.release_catalog_image_replacement_lock(uuid, uuid)', 'execute'),
+    'only an operator can acquire or release a replacement lock'
+);
+
+set local role service_role;
+select ok(
+    public.acquire_catalog_image_replacement_lock(
+        (select id from public.wine_cuvees order by id limit 1), 'de100000-0000-4000-8000-000000000041'
+    ),
+    'a service role can acquire a replacement lock'
+);
+select ok(
+    not public.acquire_catalog_image_replacement_lock(
+        (select id from public.wine_cuvees order by id limit 1), 'de100000-0000-4000-8000-000000000042'
+    ),
+    'a second operator cannot acquire the same lock'
+);
+select ok(
+    not public.release_catalog_image_replacement_lock(
+        (select id from public.wine_cuvees order by id limit 1), 'de100000-0000-4000-8000-000000000042'
+    ),
+    'an unrelated operation cannot release the lock'
+);
+select ok(
+    public.release_catalog_image_replacement_lock(
+        (select id from public.wine_cuvees order by id limit 1), 'de100000-0000-4000-8000-000000000041'
+    ),
+    'the operation that acquired the lock can release it'
+);
+select ok(
+    public.acquire_catalog_image_replacement_lock(
+        (select id from public.wine_cuvees order by id limit 1), 'de100000-0000-4000-8000-000000000042'
+    ),
+    'another operation can acquire the released lock'
+);
+
+reset role;
 select * from finish();
 rollback;
