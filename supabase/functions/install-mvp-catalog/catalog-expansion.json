@@ -380,6 +380,24 @@
         "slug": "limari-valley",
         "name": "Limarí Valley",
         "name_ja": "リマリ・ヴァレー"
+      },
+      {
+        "country_code": "ES",
+        "slug": "castilla-la-mancha",
+        "name": "Castilla-La Mancha",
+        "name_ja": "カスティーリャ・ラ・マンチャ"
+      },
+      {
+        "country_code": "IT",
+        "slug": "abruzzo",
+        "name": "Abruzzo",
+        "name_ja": "アブルッツォ"
+      },
+      {
+        "country_code": "US",
+        "slug": "central-coast",
+        "name": "Central Coast",
+        "name_ja": "セントラル・コースト"
       }
     ],
     "grapes": [
@@ -677,6 +695,56 @@
         "slug": "cabernet-franc",
         "name": "Cabernet Franc",
         "name_ja": "カベルネ・フラン"
+      },
+      {
+        "slug": "montepulciano",
+        "name": "Montepulciano",
+        "name_ja": "モンテプルチアーノ"
+      },
+      {
+        "slug": "muscat-of-alexandria",
+        "name": "Muscat of Alexandria",
+        "name_ja": "マスカット・オブ・アレキサンドリア"
+      },
+      {
+        "slug": "arinto",
+        "name": "Arinto",
+        "name_ja": "アリント"
+      },
+      {
+        "slug": "grillo",
+        "name": "Grillo",
+        "name_ja": "グリッロ"
+      },
+      {
+        "slug": "pecorino",
+        "name": "Pecorino",
+        "name_ja": "ペコリーノ"
+      },
+      {
+        "slug": "xarel-lo",
+        "name": "Xarel·lo",
+        "name_ja": "チャレッロ"
+      },
+      {
+        "slug": "trepat",
+        "name": "Trepat",
+        "name_ja": "トレパット"
+      },
+      {
+        "slug": "glera",
+        "name": "Glera",
+        "name_ja": "グレラ"
+      },
+      {
+        "slug": "muscat-blanc",
+        "name": "Muscat Blanc à Petits Grains",
+        "name_ja": "モスカート・ビアンコ"
+      },
+      {
+        "slug": "brachetto",
+        "name": "Brachetto",
+        "name_ja": "ブラケット"
       }
     ]
   },
@@ -6677,6 +6745,9 @@
             "Guigal",
             "Ermitage",
             "Ex Voto"
+          ],
+          "excludedFragments": [
+            "Blanc"
           ]
         }
       ]
@@ -6711,6 +6782,9 @@
             "Guigal",
             "Ermitage",
             "Ex Voto"
+          ],
+          "excludedFragments": [
+            "Rouge"
           ]
         }
       ]
@@ -14804,6 +14878,1321 @@
           "fragments": [
             "Santa Rita",
             "Triple C"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "redwood-vineyards",
+      "producer": "Redwood Vineyards",
+      "producerJa": "レッドウッド・ヴィンヤーズ",
+      "slug": "california-cabernet-sauvignon",
+      "name": "California Cabernet Sauvignon",
+      "nameJa": "カリフォルニア カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/0081054614351?sFlg=2",
+        "title": "California Cabernet Sauvignon",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Redwood",
+            "Cabernet Sauvignon"
+          ]
+        },
+        {
+          "fragments": [
+            "レッドウッド",
+            "カベルネ・ソーヴィニヨン"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "hammeken-cellars",
+      "producer": "Hammeken Cellars",
+      "producerJa": "ハメケン・セラーズ",
+      "slug": "el-paso-tempranillo-syrah",
+      "name": "El Paso del Lazo Tempranillo Shiraz",
+      "nameJa": "エル・パソ テンプラニーリョ シラー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8436615100866?sFlg=2",
+        "title": "El Paso del Lazo Tempranillo Shiraz",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "El Paso",
+            "Tempranillo"
+          ],
+          "excludedFragments": [
+            "Verdejo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "bordeaux",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "noble-sceau",
+      "producer": "Noble Sceau",
+      "producerJa": "ノーブル・ソー",
+      "slug": "haut-medoc",
+      "name": "Haut-Médoc",
+      "nameJa": "オー・メドック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/3416830330434?sFlg=2",
+        "title": "Haut-Médoc",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Noble Sceau",
+            "Haut-Médoc"
+          ]
+        },
+        {
+          "fragments": [
+            "ノーブル・ソー",
+            "オー・メドック"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "alentejo",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "casa-santos-lima",
+      "producer": "Casa Santos Lima",
+      "producerJa": "カーサ・サントス・リマ",
+      "slug": "valcatrina-tinto",
+      "name": "Valcatrina Tinto",
+      "nameJa": "バルカトリナ ティント",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/5604424381001",
+        "title": "Valcatrina Tinto",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Valcatrina",
+            "Tinto"
+          ],
+          "excludedFragments": [
+            "Branco"
+          ]
+        },
+        {
+          "fragments": [
+            "Valcatrina",
+            "Red"
+          ],
+          "excludedFragments": [
+            "Branco",
+            "White"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "umbria",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "falesco",
+      "producer": "Falesco",
+      "producerJa": "ファレスコ",
+      "slug": "umbria-merlot",
+      "name": "Umbria Merlot",
+      "nameJa": "ウンブリア メルロー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8028003002298?sFlg=2",
+        "title": "Umbria Merlot",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Falesco",
+            "Umbria",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "abruzzo",
+      "grape": "montepulciano",
+      "style": "red",
+      "producerSlug": "torre-vinaria",
+      "producer": "Torre Vinaria",
+      "producerJa": "トッレ・ヴィナリア",
+      "slug": "montepulciano-d-abruzzo",
+      "name": "Montepulciano d’Abruzzo",
+      "nameJa": "モンテプルチアーノ・ダブルッツォ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8032535586379?sFlg=2",
+        "title": "Montepulciano d’Abruzzo",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Torre Vinaria",
+            "Montepulciano"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "nahe",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "klaus-kaiser",
+      "producer": "Klaus Kaiser",
+      "producerJa": "クラウス・カイザー",
+      "slug": "nahe-pinot-noir",
+      "name": "Nahe Pinot Noir",
+      "nameJa": "ナーエ ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/4006921706164?sFlg=2",
+        "title": "Nahe Pinot Noir",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Klaus Kaiser",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "montepulciano",
+      "style": "red",
+      "producerSlug": "cantine-pirovano",
+      "producer": "Cantine Pirovano",
+      "producerJa": "カンティネ・ピローヴァノ",
+      "slug": "salento-rosso-passito",
+      "name": "Salento Rosso Passito",
+      "nameJa": "サレント ロッソ パッシート",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8000013023647?sFlg=2",
+        "title": "Salento Rosso Passito",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pirovano",
+            "Salento",
+            "Passito"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "negroamaro",
+      "style": "red",
+      "producerSlug": "cantine-pirovano",
+      "producer": "Cantine Pirovano",
+      "producerJa": "カンティネ・ピローヴァノ",
+      "slug": "grande-amore-rosso-puglia",
+      "name": "Grande Amore Rosso Puglia",
+      "nameJa": "グランデ・アモーレ ロッソ プーリア",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8000013022381",
+        "title": "Grande Amore Rosso Puglia",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Grande Amore",
+            "Puglia"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "rioja",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "bodegas-cantoebro",
+      "producer": "Bodegas Cantoebro",
+      "producerJa": "ボデガス・カントエブロ",
+      "slug": "reto-rioja-crianza",
+      "name": "Reto Rioja Crianza",
+      "nameJa": "レト リオハ クリアンサ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8436011563043",
+        "title": "Reto Rioja Crianza",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Reto",
+            "Rioja",
+            "Crianza"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "corvina",
+      "style": "red",
+      "producerSlug": "tommasi",
+      "producer": "Tommasi",
+      "producerJa": "トンマージ",
+      "slug": "graticcio-appassionato-rosso",
+      "name": "Graticcio Appassionato Rosso",
+      "nameJa": "グラティッチョ アパッショナート ロッソ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8004645458105?sFlg=2",
+        "title": "Graticcio Appassionato Rosso",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Tommasi",
+            "Graticcio"
+          ],
+          "excludedFragments": [
+            "Bianco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "thorn-clarke",
+      "producer": "Thorn-Clarke Wines",
+      "producerJa": "ソーン・クラーク",
+      "slug": "milton-park-shiraz",
+      "name": "Milton Park Shiraz",
+      "nameJa": "ミルトン・パーク シラーズ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/0853065000689?sFlg=2",
+        "title": "Milton Park Shiraz",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Milton Park",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "manoir-grignon",
+      "producer": "Manoir Grignon",
+      "producerJa": "マノワール・グリニョン",
+      "slug": "pays-d-oc-cabernet-syrah",
+      "name": "Pays d’Oc Cabernet Syrah",
+      "nameJa": "ペイ・ドック カベルネ・シラー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/3700619347165",
+        "title": "Pays d’Oc Cabernet Syrah",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Manoir Grignon",
+            "Cabernet",
+            "Syrah"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "central-coast",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "yosemite-road-vineyards",
+      "producer": "Yosemite Road Vineyards",
+      "producerJa": "ヨセミテ・ロード・ヴィンヤード",
+      "slug": "special-selection-pinot-noir",
+      "name": "Special Selection Pinot Noir",
+      "nameJa": "スペシャル・セレクション ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://7premium.jp/product/search/detail?id=7484",
+        "title": "Special Selection Pinot Noir",
+        "publisher": "セブンプレミアム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yosemite Road",
+            "Special Selection",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "ヨセミテ・ロード",
+            "スペシャル・セレクション",
+            "ピノ・ノワール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "yosemite-road-vineyards",
+      "producer": "Yosemite Road Vineyards",
+      "producerJa": "ヨセミテ・ロード・ヴィンヤード",
+      "slug": "california-cabernet-sauvignon",
+      "name": "California Cabernet Sauvignon",
+      "nameJa": "カリフォルニア カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://7premium.jp/product/search/detail?id=2866",
+        "title": "California Cabernet Sauvignon",
+        "publisher": "セブンプレミアム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yosemite Road",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Special Selection",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "ヨセミテ・ロード",
+            "カベルネ・ソーヴィニョン"
+          ],
+          "excludedFragments": [
+            "スペシャル・セレクション",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "redwood-vineyards",
+      "producer": "Redwood Vineyards",
+      "producerJa": "レッドウッド・ヴィンヤーズ",
+      "slug": "california-chardonnay",
+      "name": "California Chardonnay",
+      "nameJa": "カリフォルニア シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/0081054614405",
+        "title": "California Chardonnay",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Redwood",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "レッドウッド",
+            "シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "mosel",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "joseph-drathen",
+      "producer": "Joseph Drathen",
+      "producerJa": "ジョセフ・ドラーテン",
+      "slug": "zeller-schwarze-katz",
+      "name": "Zeller Schwarze Katz",
+      "nameJa": "ツェラー・シュヴァルツェ・カッツ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/4006921010865",
+        "title": "Zeller Schwarze Katz",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Drathen",
+            "Zeller",
+            "Schwarze Katz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "muscat-of-alexandria",
+      "style": "white",
+      "producerSlug": "balance",
+      "producer": "Balance",
+      "producerJa": "バランス",
+      "slug": "sweet-muscat",
+      "name": "Sweet Muscat",
+      "nameJa": "スイート・マスカット",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/6003747002454",
+        "title": "Sweet Muscat",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Balance",
+            "Sweet Muscat"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "alentejo",
+      "grape": "arinto",
+      "style": "white",
+      "producerSlug": "casa-santos-lima",
+      "producer": "Casa Santos Lima",
+      "producerJa": "カーサ・サントス・リマ",
+      "slug": "valcatrina-branco",
+      "name": "Valcatrina Branco",
+      "nameJa": "バルカトリナ ブランコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/5604424381100",
+        "title": "Valcatrina Branco",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Valcatrina",
+            "Branco"
+          ],
+          "excludedFragments": [
+            "Tinto"
+          ]
+        },
+        {
+          "fragments": [
+            "Valcatrina",
+            "White"
+          ],
+          "excludedFragments": [
+            "Tinto",
+            "Red"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "manoir-grignon",
+      "producer": "Manoir Grignon",
+      "producerJa": "マノワール・グリニョン",
+      "slug": "pays-d-oc-chardonnay",
+      "name": "Pays d’Oc Chardonnay",
+      "nameJa": "ペイ・ドック シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/3700619347172",
+        "title": "Pays d’Oc Chardonnay",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Manoir Grignon",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "nahe",
+      "grape": "muller-thurgau",
+      "style": "white",
+      "producerSlug": "klaus-kaiser",
+      "producer": "Klaus Kaiser",
+      "producerJa": "クラウス・カイザー",
+      "slug": "nahe-muller-thurgau",
+      "name": "Nahe Müller-Thurgau",
+      "nameJa": "ナーエ ミュラー・トゥルガウ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/4006921702098",
+        "title": "Nahe Müller-Thurgau",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Klaus Kaiser",
+            "Müller-Thurgau"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "riesling",
+      "style": "white",
+      "producerSlug": "henri-ehrhart",
+      "producer": "Henri Ehrhart",
+      "producerJa": "アンリ・エーラール",
+      "slug": "alsace-riesling",
+      "name": "Alsace Riesling",
+      "nameJa": "アルザス リースリング",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/3322726805101",
+        "title": "Alsace Riesling",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henri Ehrhart",
+            "Riesling"
+          ],
+          "excludedFragments": [
+            "Grand Cru",
+            "Crémant"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "south-africa",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "pemba",
+      "producer": "Pemba",
+      "producerJa": "ペンバ",
+      "slug": "south-africa-chenin-blanc",
+      "name": "South Africa Chenin Blanc",
+      "nameJa": "南アフリカ シュナン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/6009710586419",
+        "title": "South Africa Chenin Blanc",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Pemba",
+            "Chenin Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "grillo",
+      "style": "white",
+      "producerSlug": "principe-di-granatei",
+      "producer": "Principe di Granatei",
+      "producerJa": "プリンチペ・ディ・グラナテイ",
+      "slug": "sicilia-grillo-organic",
+      "name": "Sicilia Grillo Organic",
+      "nameJa": "シチリア グリッロ オーガニック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8032700975687",
+        "title": "Sicilia Grillo Organic",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Granatei",
+            "Grillo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "abruzzo",
+      "grape": "pecorino",
+      "style": "white",
+      "producerSlug": "torre-vinaria",
+      "producer": "Torre Vinaria",
+      "producerJa": "トッレ・ヴィナリア",
+      "slug": "abruzzo-pecorino",
+      "name": "Abruzzo Pecorino",
+      "nameJa": "アブルッツォ ペコリーノ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8032535586386",
+        "title": "Abruzzo Pecorino",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Torre Vinaria",
+            "Pecorino"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "umbria",
+      "grape": "trebbiano",
+      "style": "white",
+      "producerSlug": "falesco",
+      "producer": "Falesco",
+      "producerJa": "ファレスコ",
+      "slug": "umbria-bianco",
+      "name": "Umbria Bianco",
+      "nameJa": "ウンブリア ビアンコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8028003002281",
+        "title": "Umbria Bianco",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Falesco",
+            "Umbria",
+            "Bianco"
+          ],
+          "excludedFragments": [
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "verdejo",
+      "style": "white",
+      "producerSlug": "hammeken-cellars",
+      "producer": "Hammeken Cellars",
+      "producerJa": "ハメケン・セラーズ",
+      "slug": "el-paso-blanco-verdejo-viura",
+      "name": "El Paso del Lazo Verdejo Viura",
+      "nameJa": "エル・パソ ブランコ ベルデホ・ビウラ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8436615100873",
+        "title": "El Paso del Lazo Verdejo Viura",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "El Paso",
+            "Verdejo"
+          ],
+          "excludedFragments": [
+            "Tempranillo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "central-coast",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "yosemite-road-vineyards",
+      "producer": "Yosemite Road Vineyards",
+      "producerJa": "ヨセミテ・ロード・ヴィンヤード",
+      "slug": "special-selection-chardonnay",
+      "name": "Special Selection Chardonnay",
+      "nameJa": "スペシャル・セレクション シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://7premium.jp/product/search/detail?id=6926",
+        "title": "Special Selection Chardonnay",
+        "publisher": "セブンプレミアム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yosemite Road",
+            "Special Selection",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "ヨセミテ・ロード",
+            "スペシャル・セレクション",
+            "シャルドネ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "yosemite-road-vineyards",
+      "producer": "Yosemite Road Vineyards",
+      "producerJa": "ヨセミテ・ロード・ヴィンヤード",
+      "slug": "california-chardonnay",
+      "name": "California Chardonnay",
+      "nameJa": "カリフォルニア シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://7premium.jp/product/search/detail?id=2867",
+        "title": "California Chardonnay",
+        "publisher": "セブンプレミアム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Yosemite Road",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Special Selection",
+            "Limited Selection",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "ヨセミテ・ロード",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "スペシャル・セレクション",
+            "リミテッド・セレクション",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "xarel-lo",
+      "style": "white",
+      "producerSlug": "poema",
+      "producer": "Poema",
+      "producerJa": "ポエマ",
+      "slug": "cava-brut-nature",
+      "name": "Cava Brut Nature",
+      "nameJa": "カバ ブリュット・ナチュレ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8426998267539",
+        "title": "Cava Brut Nature",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Poema",
+            "Cava",
+            "Brut Nature"
+          ]
+        },
+        {
+          "fragments": [
+            "ポエマ",
+            "ブリュット・ナチュレ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "poema",
+      "producer": "Poema",
+      "producerJa": "ポエマ",
+      "slug": "cava-brut",
+      "name": "Cava Brut",
+      "nameJa": "カバ ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8426998263753",
+        "title": "Cava Brut",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Poema",
+            "Cava",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Nature",
+            "Rose",
+            "Extra Dry",
+            "Reserva",
+            "Pura",
+            "Organic"
+          ]
+        },
+        {
+          "fragments": [
+            "ポエマ",
+            "カバ",
+            "ブリュット"
+          ],
+          "excludedFragments": [
+            "ナチュレ",
+            "ロゼ",
+            "エクストラ",
+            "レセルバ",
+            "プーラ",
+            "オーガニック"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "poema",
+      "producer": "Poema",
+      "producerJa": "ポエマ",
+      "slug": "cava-extra-dry",
+      "name": "Cava Extra Dry",
+      "nameJa": "カバ エクストラ・ドライ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8426998264750",
+        "title": "Cava Extra Dry",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Poema",
+            "Cava",
+            "Extra Dry"
+          ]
+        },
+        {
+          "fragments": [
+            "Poema",
+            "Extra Dry"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Rosé"
+          ]
+        },
+        {
+          "fragments": [
+            "ポエマ",
+            "エクストラ・ドライ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "trepat",
+      "style": "rose",
+      "producerSlug": "poema",
+      "producer": "Poema",
+      "producerJa": "ポエマ",
+      "slug": "cava-brut-rose",
+      "name": "Cava Brut Rosé",
+      "nameJa": "カバ ブリュット・ロゼ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8426998272755",
+        "title": "Cava Brut Rosé",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Poema",
+            "Cava",
+            "Brut",
+            "Rosé"
+          ]
+        },
+        {
+          "fragments": [
+            "ポエマ",
+            "ブリュット・ロゼ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "garganega",
+      "style": "white",
+      "producerSlug": "conte-d-or",
+      "producer": "Conte d’Or",
+      "producerJa": "コンテドール",
+      "slug": "gran-cuvee-brut-spumante",
+      "name": "Gran Cuvée Brut Spumante",
+      "nameJa": "スプマンテ グラン・キュヴェ ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8000013027683",
+        "title": "Gran Cuvée Brut Spumante",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Conte d’Or",
+            "Gran Cuvée",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "alsace",
+      "grape": "pinot-blanc",
+      "style": "white",
+      "producerSlug": "henri-ehrhart",
+      "producer": "Henri Ehrhart",
+      "producerJa": "アンリ・エーラール",
+      "slug": "cremant-d-alsace-brut",
+      "name": "Crémant d’Alsace Brut",
+      "nameJa": "クレマン・ダルザス ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/3322721300380",
+        "title": "Crémant d’Alsace Brut",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Henri Ehrhart",
+            "Crémant",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "glera",
+      "style": "white",
+      "producerSlug": "astoria",
+      "producer": "Astoria",
+      "producerJa": "アストリア",
+      "slug": "belta-cuvee-brut-millesimato",
+      "name": "Beltà Cuvée Brut Millesimato",
+      "nameJa": "ベルタ キュヴェ・ブリュット ミレジマート",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.kaldi.co.jp/ec/pro/disp/1/8003905046380",
+        "title": "Beltà Cuvée Brut Millesimato",
+        "publisher": "カルディコーヒーファーム"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Astoria",
+            "Beltà",
+            "Cuvée"
+          ]
+        },
+        {
+          "fragments": [
+            "アストリア",
+            "ベルタ",
+            "ブリュット"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "pinot-noir",
+      "style": "rose",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "pinot-rose",
+      "name": "Pinot Rosé",
+      "nameJa": "ピノ ロゼ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/640341",
+        "title": "Pinot Rosé",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santero",
+            "Pinot",
+            "Rosé"
+          ]
+        },
+        {
+          "fragments": [
+            "サンテロ",
+            "ピノ",
+            "ロゼ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "pinot-noir",
+      "style": "rose",
+      "producerSlug": "vina-valdivieso",
+      "producer": "Viña Valdivieso",
+      "producerJa": "ビーニャ・バルディビエソ",
+      "slug": "brut-rose",
+      "name": "Brut Rosé",
+      "nameJa": "ブリュット ロゼ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/643193",
+        "title": "Brut Rosé",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Valdivieso",
+            "Brut",
+            "Rosé"
+          ],
+          "excludedFragments": [
+            "Extra"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "parellada",
+      "style": "white",
+      "producerSlug": "freixenet",
+      "producer": "Freixenet",
+      "producerJa": "フレシネ",
+      "slug": "cava-cordon-negro-brut",
+      "name": "Cava Cordón Negro Brut",
+      "nameJa": "カバ コルドン・ネグロ ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://freixenet.com/ca/en/our-products/cava/cordon-negro-brut/",
+        "title": "Cava Cordón Negro Brut",
+        "publisher": "Freixenet"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Freixenet",
+            "Cordón Negro",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-valdivieso",
+      "producer": "Viña Valdivieso",
+      "producerJa": "ビーニャ・バルディビエソ",
+      "slug": "brut",
+      "name": "Brut",
+      "nameJa": "ブリュット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/650970",
+        "title": "Brut",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Valdivieso",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rose",
+            "Extra",
+            "Reserva",
+            "Patagon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "muscat-blanc",
+      "style": "white",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "asti-degli-angeli",
+      "name": "Asti degli Angeli",
+      "nameJa": "天使のアスティ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/650731",
+        "title": "Asti degli Angeli",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Asti",
+            "Angeli"
+          ],
+          "excludedFragments": [
+            "Moscato d’Asti"
+          ]
+        },
+        {
+          "fragments": [
+            "サンテロ",
+            "天使のアスティ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "brachetto",
+      "style": "red",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "rosso-degli-angeli",
+      "name": "Rosso degli Angeli",
+      "nameJa": "天使のロッソ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/650789",
+        "title": "Rosso degli Angeli",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Rosso",
+            "Angeli"
+          ]
+        },
+        {
+          "fragments": [
+            "サンテロ",
+            "天使のロッソ"
           ]
         }
       ]
