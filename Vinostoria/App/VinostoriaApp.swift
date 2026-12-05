@@ -34,6 +34,7 @@ struct AppServices {
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
     let discover: @Sendable (WineRecord) async throws -> WineRecordDiscovery
     let loadBottlePhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let loadRecordDetail: @Sendable (UUID, UUID) async throws -> WineRecordDetail
     let loadSavedStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let loadMapProgress: @Sendable (UUID) async throws -> [VisitedWineCountry]
@@ -88,6 +89,7 @@ struct AppServices {
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.photo(path: path, ownerID: ownerID)
                 },
+                loadCatalogPhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadRecordDetail: { recordID, ownerID in
                     guard let testStore else { throw AuthenticationFailure.configurationUnavailable }
                     return try await testStore.detail(recordID: recordID, ownerID: ownerID)
@@ -168,6 +170,7 @@ struct AppServices {
                 saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 discover: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadBottlePhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                loadCatalogPhoto: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadRecordDetail: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 loadSavedStory: { _ in throw AuthenticationFailure.configurationUnavailable },
                 loadMapProgress: { _ in throw AuthenticationFailure.configurationUnavailable },
@@ -206,6 +209,7 @@ struct AppServices {
             saveRecord: writer.save,
             discover: discovery.discover,
             loadBottlePhoto: discovery.photo,
+            loadCatalogPhoto: discovery.catalogPhoto,
             loadRecordDetail: records.detail,
             loadSavedStory: records.savedStory,
             loadMapProgress: map.progress,
@@ -307,6 +311,7 @@ private actor CandidateRecordUITestStore {
         let connection = hasPreviousRecord
             ? WineRecordDiscovery.Connection(
                 recordID: previousID,
+                cuveeID: record.cuveeID,
                 photoPath: BottlePhotoStorage.path(ownerID: owner.id, recordID: previousID),
                 tastedOn: "2026-11-27",
                 producer: "ルイ・ジャド",

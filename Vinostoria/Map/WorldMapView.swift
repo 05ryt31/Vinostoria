@@ -6,6 +6,7 @@ struct WorldMapView<Detail: View>: View {
     let progress: @Sendable (UUID) async throws -> [VisitedWineCountry]
     let records: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     @ViewBuilder let detail: (WineRecordDetail) -> Detail
 
     @State private var state: LoadState = .loading
@@ -171,7 +172,7 @@ struct WorldMapView<Detail: View>: View {
                     WineMapRegionPage(
                         ownerID: ownerID, region: region,
                         navigationTitle: region.name,
-                        records: records, loadPhoto: loadPhoto
+                        records: records, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto
                     ) { record in
                         path.append(.record(MapRecordDestination(detail: record)))
                     } header: {
@@ -319,6 +320,7 @@ private struct WineMapRegionPage<Header: View>: View {
     let navigationTitle: String
     let records: @Sendable (UUID, VisitedWineRegion, Int) async throws -> [WineRecordDetail]
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
+    let loadCatalogPhoto: @Sendable (UUID, UUID) async throws -> Data
     let openRecord: (WineRecordDetail) -> Void
     @ViewBuilder let header: () -> Header
 
@@ -340,7 +342,7 @@ private struct WineMapRegionPage<Header: View>: View {
 
             ForEach(items) { record in
                 Button { openRecord(record) } label: {
-                    SavedBottleRecordRow(record: record, loadPhoto: loadPhoto)
+                    SavedBottleRecordRow(record: record, loadPhoto: loadPhoto, loadCatalogPhoto: loadCatalogPhoto)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("map.record.\(record.id.uuidString.lowercased())")

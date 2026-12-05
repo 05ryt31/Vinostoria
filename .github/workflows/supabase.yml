@@ -29,6 +29,7 @@ jobs:
       - run: deno check supabase/functions/*/index.ts
       - run: deno lint supabase/functions
       - run: deno test supabase/functions
+      - run: deno test supabase/operations/publish_catalog_bottle_images_test.ts
 
   database:
     name: Database tests

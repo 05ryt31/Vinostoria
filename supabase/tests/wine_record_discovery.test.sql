@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
 
-select plan(14);
+select plan(15);
 
 insert into auth.users (id, email)
 values
@@ -147,6 +147,12 @@ select ok(public.wine_record_discovery('dd090000-0000-4000-8000-000000000004') @
         }
     }',
     'a second region in a known country colors only the region and connects verified shared grapes');
+
+select is(
+    public.wine_record_discovery('dd090000-0000-4000-8000-000000000004') #>> '{connection,cuvee_id}',
+    (select id::text from public.wine_cuvees where slug = 'discovery-east-red'),
+    'connection carries the previous cuvee ID when the current cuvee differs'
+);
 
 select ok(public.wine_record_discovery('dd090000-0000-4000-8000-000000000005') @>
     '{"is_first_record":false,"connection":null,
