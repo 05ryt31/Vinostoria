@@ -2,20 +2,22 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path to public, extensions;
-select plan(17);
+select plan(18);
 
 set local role anon;
 select results_eq(
     $$select count(*) filter (where geography_country_code is null),
         count(*) filter (where geography_country_code is not null and geography_region_slug is null),
         count(*) filter (where geography_region_slug is not null)
-      from public.badge_definitions where display_order is not null$$,
+      from public.badge_definitions where display_order is not null
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')$$,
     $$values (18::bigint, 12::bigint, 16::bigint)$$,
     'anonymous clients can browse all three groups of achievement definitions'
 );
 select set_eq(
     $$select geography_country_code || '/' || coalesce(geography_region_slug, '')
-      from public.badge_definitions where display_order is not null and geography_country_code is not null$$,
+      from public.badge_definitions where display_order is not null and geography_country_code is not null
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')$$,
     $$values ('AR/'), ('AU/'), ('CL/'), ('DE/'), ('ES/'), ('FR/'), ('IT/'), ('JP/'), ('NZ/'), ('PT/'), ('US/'), ('ZA/'),
         ('AR/mendoza'), ('ES/rioja'), ('FR/alsace'), ('FR/bordeaux'), ('FR/bourgogne'), ('FR/loire'), ('FR/rhone-valley'),
         ('IT/piedmont'), ('IT/sicily'), ('IT/tuscany'), ('IT/veneto'),
@@ -25,13 +27,21 @@ select set_eq(
 reset role;
 select is(
     (select count(*) from public.badge_definitions
-     where geography_country_code is not null and display_order is null),
-    17::bigint, 'unpublished definitions are retained for later catalog additions'
+     where geography_country_code is not null and display_order is null
+        and slug not in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley')),
+    13::bigint, 'unpublished definitions are retained for later catalog additions'
 );
 
 -- The default seed supplies only part of the catalog. CI also runs this test after the expanded catalog import.
 select exists (select 1 from public.wine_cuvees offset 12) as expanded_catalog \gset
 \if :expanded_catalog
+select results_eq(
+    $$select slug, display_order::integer from public.badge_definitions
+      where slug in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley') order by display_order$$,
+    $$values ('region-champagne'::text, 45), ('region-napa-valley', 54),
+              ('region-sonoma', 55), ('region-willamette-valley', 56)$$,
+    'the sourced catalog makes all four newly covered regional achievements available'
+);
 select is_empty(
     $$with recursive catalog_origins (region_id) as (
         select region_id from public.wine_cuvees where profile_source_id is not null and region_id is not null
@@ -60,6 +70,11 @@ select is_empty(
     'every published geography has an unambiguous path from a confirmed catalog wine'
 );
 \else
+select is_empty(
+    $$select slug from public.badge_definitions
+      where slug in ('region-champagne', 'region-napa-valley', 'region-sonoma', 'region-willamette-valley') and display_order is not null$$,
+    'regional achievements are withheld when their wines are not imported'
+);
 select skip('requires the expanded catalog import');
 \endif
 

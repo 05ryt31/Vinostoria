@@ -1,0 +1,72 @@
+{
+  "bucket": "catalog-image-drafts",
+  "pathPrefix": "catalog-region-diversity-v1/",
+  "files": [
+    {
+      "producerSlug": "camel-farm-winery",
+      "cuveeSlug": "yoichi-kerner",
+      "sourcePageURL": "https://vinarte.jp/collections/camel-farm-winery/products/z-cmf08",
+      "sourceImageURL": "https://vinarte.jp/cdn/shop/files/4580040960183_1200x1200.jpg?v=1718591255",
+      "objectPath": "catalog-region-diversity-v1/camel-farm-winery/yoichi-kerner.png",
+      "sha256": "21fa3fa41da4bdd1357c3276695986f902318bfe112426c5db0dabbcea39b44a",
+      "width": 183,
+      "height": 629,
+      "bytes": 111444
+    },
+    {
+      "producerSlug": "furano-wine",
+      "cuveeSlug": "furano-wine-red",
+      "sourcePageURL": "https://furanowine-onlineshop.jp/products/%E3%81%B5%E3%82%89%E3%81%AE%E3%83%AF%E3%82%A4%E3%83%B3%E8%B5%A4",
+      "sourceImageURL": "https://furanowine-onlineshop.jp/cdn/shop/products/01__r_79f42001-01ef-4c3e-a463-5812c9f5366f.png?v=1681972661",
+      "objectPath": "catalog-region-diversity-v1/furano-wine/furano-wine-red.png",
+      "sha256": "09fcc4e2c0c63892bcfce7c6ace1a6a03400bcb28de48f1f1ed4c4a8d3395089",
+      "width": 273,
+      "height": 1055,
+      "bytes": 403792
+    },
+    {
+      "producerSlug": "domaines-landron",
+      "cuveeSlug": "muscadet-sevre-et-maine-la-louvetrie",
+      "sourcePageURL": "https://www.mottox.co.jp/catalog/wine/622465",
+      "sourceImageURL": "https://diy335ne.user.webaccel.jp/cache//images/item/7c/e9/422bda6ab49137797469556a4a15935ff3667ce9.1200x1200.fill.png",
+      "objectPath": "catalog-region-diversity-v1/domaines-landron/muscadet-sevre-et-maine-la-louvetrie.png",
+      "sha256": "80e6e38e7adcc9e54d947f8bf9d210e33fa588ecfda7c57d277e4654ea96f283",
+      "width": 286,
+      "height": 1198,
+      "bytes": 357420
+    },
+    {
+      "producerSlug": "domaine-vigneau-chevreau",
+      "cuveeSlug": "vouvray-sec",
+      "sourcePageURL": "https://www.mottox.co.jp/catalog/wine/623801",
+      "sourceImageURL": "https://diy335ne.user.webaccel.jp/cache//images/item/28/5d/6257cccf513b488ed3b1afea3ec20b28789f285d.1200x1200.fill.png",
+      "objectPath": "catalog-region-diversity-v1/domaine-vigneau-chevreau/vouvray-sec.png",
+      "sha256": "7fa2f906854191a0bd71c306da0de6b44c95defb838979b5ba2355ecbcd70e9a",
+      "width": 313,
+      "height": 1198,
+      "bytes": 408735
+    },
+    {
+      "producerSlug": "carm",
+      "cuveeSlug": "douro-tinto",
+      "sourcePageURL": "https://carm.pt/wp-content/uploads/2023/06/FT_CARM_tn2021.pdf",
+      "sourceImageURL": "https://carm.pt/wp-content/uploads/2023/06/FT_CARM_tn2021.pdf#page=1",
+      "objectPath": "catalog-region-diversity-v1/carm/douro-tinto.png",
+      "sha256": "c43b3c240049babdef7bb84cd3d09aaa4454c7ad10bc071ee7973f733a3c6041",
+      "width": 262,
+      "height": 1067,
+      "bytes": 158065
+    },
+    {
+      "producerSlug": "quinta-do-vallado",
+      "cuveeSlug": "vallado-douro-branco",
+      "sourcePageURL": "https://www.quintadovallado.com/pt/vinhos/vinhos/Branco/74/",
+      "sourceImageURL": "https://www.quintadovallado.com/xms/files/Fichas_Tecnicas/01_Vallado_Branco/01._Vallado_White_2023.pdf#page=1",
+      "objectPath": "catalog-region-diversity-v1/quinta-do-vallado/vallado-douro-branco.png",
+      "sha256": "4b38b05eceaedee54825c75b3b030bf2dcd5bd1f291f43376f16266bc38bc971",
+      "width": 256,
+      "height": 1181,
+      "bytes": 311367
+    }
+  ]
+}
