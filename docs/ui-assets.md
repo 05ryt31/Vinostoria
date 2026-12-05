@@ -121,9 +121,9 @@ No.01〜26は[Figmaの支給素材](https://www.figma.com/design/VFBpwtJzPQLBqZl
 | `AchievementBadge51` | 地方別実績「ピエモンテの物語」 | PNG | 456 × 456 | 363,253 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge52` | 地方別実績「ヴェネトの物語」 | PNG | 456 × 456 | 364,755 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge53` | 地方別実績「シチリアの物語」 | PNG | 456 × 456 | 362,882 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
-| `AchievementBadge54` | 地方別実績「ナパ・バレーの物語」（公開保留） | PNG | 456 × 456 | 364,133 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
+| `AchievementBadge54` | 地方別実績「ナパ・ヴァレーの物語」（公開保留） | PNG | 456 × 456 | 364,133 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge55` | 地方別実績「ソノマの物語」（公開保留） | PNG | 456 × 456 | 363,573 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
-| `AchievementBadge56` | 地方別実績「ウィラメット・バレーの物語」（公開保留） | PNG | 456 × 456 | 344,530 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
+| `AchievementBadge56` | 地方別実績「ウィラメット・ヴァレーの物語」（公開保留） | PNG | 456 × 456 | 344,530 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge57` | 地方別実績「山梨の物語」 | PNG | 456 × 456 | 362,947 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge58` | 地方別実績「長野の物語」 | PNG | 456 × 456 | 362,155 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |
 | `AchievementBadge59` | 地方別実績「北海道の物語」 | PNG | 456 × 456 | 361,152 | 単一 | 共通 | 支給 [#109](https://github.com/05ryt31/Vinostoria/pull/109) | 装飾 | 最大表示の画素数と制作元・許諾確認 |

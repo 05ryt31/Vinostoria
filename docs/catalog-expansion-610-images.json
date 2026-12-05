@@ -1,0 +1,116 @@
+{
+  "bucket": "catalog-image-drafts",
+  "pathPrefix": "catalog-20-regions-v1/",
+  "files": [
+    {
+      "producerSlug": "moet-et-chandon",
+      "cuveeSlug": "moet-imperial",
+      "sourcePageURL": "https://www.moet.com/ja-jp/moet-imperial",
+      "sourceImageURL": "https://www.moet.com/sites/default/files/2024-01/Moet-imperial-Bottle.png",
+      "objectPath": "catalog-20-regions-v1/moet-et-chandon/moet-imperial.png",
+      "sha256": "705986db748afc2f0c49c270a7e848965c5fe19683fb0c135d3fe258c29910e0",
+      "width": 195,
+      "height": 698,
+      "bytes": 127929
+    },
+    {
+      "producerSlug": "veuve-clicquot",
+      "cuveeSlug": "yellow-label-brut",
+      "sourcePageURL": "https://www.moethennessyjapan.com/brands/veuve-clicquot",
+      "sourceImageURL": "https://www.moethennessyjapan.com/sites/default/files/2024-08/veuve_clicquot_img_product01.png",
+      "objectPath": "catalog-20-regions-v1/veuve-clicquot/yellow-label-brut.png",
+      "sha256": "e149d252854813eca69c84cd4f9781f5ffd7691e99f3974d8cc881a01c0d96c1",
+      "width": 96,
+      "height": 357,
+      "bytes": 44522
+    },
+    {
+      "producerSlug": "taittinger",
+      "cuveeSlug": "brut-reserve",
+      "sourcePageURL": "https://www.sapporobeer.jp/product/wine/MK15/",
+      "sourceImageURL": "https://www.sapporobeer.jp/product/wine/items/MK15_1500.png",
+      "objectPath": "catalog-20-regions-v1/taittinger/brut-reserve.png",
+      "sha256": "965ce9ef99c5ac8a47afa0d717a2e89524c993b29e1a9c7d6cd45fe3fa217bb3",
+      "width": 260,
+      "height": 904,
+      "bytes": 244010
+    },
+    {
+      "producerSlug": "champagne-bollinger",
+      "cuveeSlug": "special-cuvee",
+      "sourcePageURL": "https://www.winetostyle.co.jp/client/wine_in_style/ckfinder/files/TechSheets/BOL2NSC-NV.pdf",
+      "sourceImageURL": "https://www.winetostyle.co.jp/client/wine_in_style/ckfinder/files/TechSheets/BOL2NSC-NV.pdf#page=1",
+      "objectPath": "catalog-20-regions-v1/champagne-bollinger/special-cuvee.png",
+      "sha256": "977dbc52edda1a7568542c7a7f419e382b84940d069d7c9fd8ab0f265044b920",
+      "width": 346,
+      "height": 1174,
+      "bytes": 330661
+    },
+    {
+      "producerSlug": "laurent-perrier",
+      "cuveeSlug": "cuvee-rose",
+      "sourcePageURL": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+      "sourceImageURL": "https://www.laurent-perrier.com/wp-content/uploads/2023/08/Champagne-Cuvee-Rose-Laurent-Perrier.png",
+      "objectPath": "catalog-20-regions-v1/laurent-perrier/cuvee-rose.png",
+      "sha256": "e00380240acdf15b8f30fee0bd2c24623cec30394a191e7489392d50d0a8bfe3",
+      "width": 244,
+      "height": 678,
+      "bytes": 118018
+    },
+    {
+      "producerSlug": "domaine-drouhin-oregon",
+      "cuveeSlug": "dundee-hills-pinot-noir",
+      "sourcePageURL": "https://www.drouhin.com/en_US/wine/domaine-drouhin-oregon-pinot-noir-dundee-hills/2023",
+      "sourceImageURL": "https://www.drouhin.com/media/cache/resolve/bouteille_full/26/a0/efe0ff5e5500a3e9fc81597c4311.png",
+      "objectPath": "catalog-20-regions-v1/domaine-drouhin-oregon/dundee-hills-pinot-noir.png",
+      "sha256": "39eeaeafd883dc955c87e1e0416ab9b8030e08592932bcb50898779ac07eb874",
+      "width": 282,
+      "height": 1062,
+      "bytes": 170467
+    },
+    {
+      "producerSlug": "forager-wines",
+      "cuveeSlug": "forager-willamette-valley-pinot-noir",
+      "sourcePageURL": "https://cocos.co.jp/c/area/61009881_r",
+      "sourceImageURL": "https://cocoscocos.itembox.cloud/product/091/000000009147/000000009147-01.jpg?size=l&w=ODAw&t=20260216141541",
+      "objectPath": "catalog-20-regions-v1/forager-wines/forager-willamette-valley-pinot-noir.png",
+      "sha256": "c2132173e7f45eb2afa2896d46b63de88c8c52204b41ede91ce747e467a5f71b",
+      "width": 126,
+      "height": 469,
+      "bytes": 82939
+    },
+    {
+      "producerSlug": "siduri",
+      "cuveeSlug": "willamette-valley-pinot-noir",
+      "sourcePageURL": "https://www.siduri.com/siduri-willamette-valley-pinot-noir-2024-750-ml/50024458.html",
+      "sourceImageURL": "https://www.siduri.com/on/demandware.static/-/Sites-jfw-master-catalog/default/dwb228a262/images/50024458/50024458_1.png",
+      "objectPath": "catalog-20-regions-v1/siduri/willamette-valley-pinot-noir.png",
+      "sha256": "fb2891fbe06c0e34a4483def9ce0defdd67effe22acd865451bd455d9173b394",
+      "width": 266,
+      "height": 997,
+      "bytes": 242512
+    },
+    {
+      "producerSlug": "willamette-valley-vineyards",
+      "cuveeSlug": "estate-pinot-noir",
+      "sourcePageURL": "https://www.wvv.com/wp-content/uploads/2026/01/WVV_POS_Landscape-Factsheet_2023-Estate-Pinot-Noir_FLY.pdf",
+      "sourceImageURL": "https://www.wvv.com/wp-content/uploads/2026/01/WVV_POS_Landscape-Factsheet_2023-Estate-Pinot-Noir_FLY.pdf#page=1",
+      "objectPath": "catalog-20-regions-v1/willamette-valley-vineyards/estate-pinot-noir.png",
+      "sha256": "8c0ba252d0a1e4186a4378ad861233168649d971fd85ec93ee77e103e18ba4f8",
+      "width": 317,
+      "height": 1028,
+      "bytes": 143358
+    },
+    {
+      "producerSlug": "king-estate",
+      "cuveeSlug": "willamette-valley-pinot-gris",
+      "sourcePageURL": "https://kingestate.com/wp-content/uploads/2024-King-Estate-Pinot-Gris-tech-sheet.pdf",
+      "sourceImageURL": "https://kingestate.com/wp-content/uploads/2024-King-Estate-Pinot-Gris-tech-sheet.pdf#page=1",
+      "objectPath": "catalog-20-regions-v1/king-estate/willamette-valley-pinot-gris.png",
+      "sha256": "e442ace0c3f73faa791e5ec2aa27202646036850f0189f7a66d888f93222aea9",
+      "width": 309,
+      "height": 1190,
+      "bytes": 390263
+    }
+  ]
+}

@@ -398,6 +398,42 @@
         "slug": "central-coast",
         "name": "Central Coast",
         "name_ja": "セントラル・コースト"
+      },
+      {
+        "country_code": "CL",
+        "slug": "curico-valley",
+        "name": "Curicó Valley",
+        "name_ja": "クリコ・ヴァレー"
+      },
+      {
+        "country_code": "IT",
+        "slug": "emilia-romagna",
+        "name": "Emilia-Romagna",
+        "name_ja": "エミリア・ロマーニャ"
+      },
+      {
+        "country_code": "AR",
+        "slug": "san-juan",
+        "name": "San Juan",
+        "name_ja": "サン・ファン"
+      },
+      {
+        "country_code": "ES",
+        "slug": "valencia",
+        "name": "Valencia",
+        "name_ja": "バレンシア"
+      },
+      {
+        "country_code": "FR",
+        "slug": "champagne",
+        "name": "Champagne",
+        "name_ja": "シャンパーニュ"
+      },
+      {
+        "country_code": "US",
+        "slug": "oregon",
+        "name": "Oregon",
+        "name_ja": "オレゴン"
       }
     ],
     "grapes": [
@@ -745,6 +781,41 @@
         "slug": "brachetto",
         "name": "Brachetto",
         "name_ja": "ブラケット"
+      },
+      {
+        "slug": "aglianico",
+        "name": "Aglianico",
+        "name_ja": "アリアニコ"
+      },
+      {
+        "slug": "nero-d-avola",
+        "name": "Nero d’Avola",
+        "name_ja": "ネロ・ダーヴォラ"
+      },
+      {
+        "slug": "dornfelder",
+        "name": "Dornfelder",
+        "name_ja": "ドルンフェルダー"
+      },
+      {
+        "slug": "grenache-blanc",
+        "name": "Grenache Blanc",
+        "name_ja": "グルナッシュ・ブラン"
+      },
+      {
+        "slug": "seibel-13053",
+        "name": "Seibel 13053",
+        "name_ja": "セイベル13053"
+      },
+      {
+        "slug": "melon-de-bourgogne",
+        "name": "Melon de Bourgogne",
+        "name_ja": "ムロン・ド・ブルゴーニュ"
+      },
+      {
+        "slug": "rabigato",
+        "name": "Rabigato",
+        "name_ja": "ラビガト"
       }
     ]
   },
@@ -778,7 +849,11 @@
             "山梨 甲州"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748517",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -809,7 +884,11 @@
             "山梨 マスカット・ベーリーＡ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748458",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -840,7 +919,11 @@
             "穂坂 マスカット・ベーリーＡ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748432",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -871,7 +954,11 @@
             "北信 シャルドネ"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2748605",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "JP",
@@ -1473,7 +1560,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1996236",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -1516,7 +1607,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1591024",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -1559,7 +1654,11 @@
             "ピュア・ブライト"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "2032519",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "AU",
@@ -5000,7 +5099,8 @@
             "Pinot Noir"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -5026,7 +5126,8 @@
             "Chardonnay"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -7950,7 +8051,8 @@
             "Cask 23"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -7983,7 +8085,8 @@
             "Cabernet Sauvignon"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8012,7 +8115,8 @@
             "Hillside"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8038,7 +8142,8 @@
             "Cabernet Sauvignon"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8064,7 +8169,8 @@
             "Sauvignon Blanc"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8090,7 +8196,8 @@
             "Chardonnay"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8147,7 +8254,8 @@
             "Rosé"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8172,7 +8280,8 @@
             "Geyserville"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8198,7 +8307,8 @@
             "Zinfandel"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8224,7 +8334,8 @@
             "Zinfandel"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "sonoma"
     },
     {
       "country": "US",
@@ -8283,7 +8394,8 @@
             "Carneros"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8309,7 +8421,8 @@
             "Merlot"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "US",
@@ -8342,7 +8455,8 @@
             "Monitor Ledge"
           ]
         }
-      ]
+      ],
+      "cuveeSubregion": "napa-valley"
     },
     {
       "country": "AU",
@@ -16093,7 +16207,11 @@
             "Rosé"
           ]
         }
-      ]
+      ],
+      "lwin": {
+        "id": "1429976",
+        "snapshotDate": "2026-12-02"
+      }
     },
     {
       "country": "CL",
@@ -16123,7 +16241,8 @@
             "Rose",
             "Extra",
             "Reserva",
-            "Patagon"
+            "Patagon",
+            "PA TA GÓN"
           ]
         }
       ]
@@ -16196,6 +16315,2726 @@
           ]
         }
       ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "hidden-pearl-cabernet-merlot",
+      "name": "Hidden Pearl Cabernet/Merlot",
+      "nameJa": "ヒドゥン・パール カベルネ/メルロー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648400",
+        "title": "ヒドゥン・パール カベルネ/メルロー",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Hidden Pearl",
+            "Cabernet",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "hidden-pearl-shiraz",
+      "name": "Hidden Pearl Shiraz",
+      "nameJa": "ヒドゥン・パール シラーズ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648399",
+        "title": "ヒドゥン・パール シラーズ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Hidden Pearl",
+            "Shiraz"
+          ],
+          "excludedFragments": [
+            "Cabernet",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-del-pedregal",
+      "producer": "Viña del Pedregal",
+      "producerJa": "ビーニャ・デル・ペドレガル",
+      "slug": "aves-del-sur-cabernet-sauvignon",
+      "name": "Aves del sur Cabernet Sauvignon",
+      "nameJa": "デル・スール カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641186",
+        "title": "デル・スール カベルネ・ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Aves del Sur",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "Aves",
+            "Sur",
+            "Estate",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "アベス・デル・スール",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "レセルバ",
+            "レゼルヴァ",
+            "レゼルバ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "carmenere",
+      "style": "red",
+      "producerSlug": "vina-del-pedregal",
+      "producer": "Viña del Pedregal",
+      "producerJa": "ビーニャ・デル・ペドレガル",
+      "slug": "aves-del-sur-carmenere",
+      "name": "Aves del sur Carmenere",
+      "nameJa": "デル・スール カルメネール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641185",
+        "title": "デル・スール カルメネール",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Aves del Sur",
+            "Carménère"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "Aves",
+            "Sur",
+            "Estate",
+            "Carménère"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "colchagua-valley",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "vina-marchigue",
+      "producer": "Viña Marchigüe",
+      "producerJa": "ビーニャ・マルチグエ",
+      "slug": "panul-cabernet-sauvignon",
+      "name": "Panul Cabernet Sauvignon",
+      "nameJa": "パヌール カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/655616",
+        "title": "パヌール カベルネ・ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Panul",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Especial"
+          ]
+        },
+        {
+          "fragments": [
+            "パヌール",
+            "カベルネ・ソーヴィニヨン"
+          ],
+          "excludedFragments": [
+            "レセルバ",
+            "レゼルヴァ",
+            "レゼルバ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "colchagua-valley",
+      "grape": "carmenere",
+      "style": "red",
+      "producerSlug": "vina-marchigue",
+      "producer": "Viña Marchigüe",
+      "producerJa": "ビーニャ・マルチグエ",
+      "slug": "panul-carmenere",
+      "name": "Panul Carmenere",
+      "nameJa": "パヌール カルメネール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/655615",
+        "title": "パヌール カルメネール",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Panul",
+            "Carménère"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Especial"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "dominio-de-punctum",
+      "producer": "Dominio de Punctum",
+      "producerJa": "ドミニオ・デ・プンクトゥン",
+      "slug": "lobetia-cabernet-sauvignon",
+      "name": "Lobetia Cabernet Sauvignon",
+      "nameJa": "ロベティア カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/617141",
+        "title": "ロベティア カベルネ・ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Lobetia",
+            "Cabernet Sauvignon"
+          ],
+          "excludedFragments": [
+            "Tempranillo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "dominio-de-punctum",
+      "producer": "Dominio de Punctum",
+      "producerJa": "ドミニオ・デ・プンクトゥン",
+      "slug": "lobetia-tempranillo",
+      "name": "Lobetia Tempranillo",
+      "nameJa": "ロベティア テンプラニーリョ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/642868",
+        "title": "ロベティア テンプラニーリョ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Lobetia",
+            "Tempranillo"
+          ],
+          "excludedFragments": [
+            "Cabernet"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "found-stone-cabernet-sauvignon",
+      "name": "Found Stone Cabernet Sauvignon",
+      "nameJa": "ファウンド・ストーン カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/646391",
+        "title": "ファウンド・ストーン カベルネ・ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Found Stone",
+            "Cabernet Sauvignon"
+          ]
+        },
+        {
+          "fragments": [
+            "Foundstone",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "found-stone-pinot-noir",
+      "name": "Found Stone Pinot Noir",
+      "nameJa": "ファウンド・ストーン ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/624477",
+        "title": "ファウンド・ストーン ピノ・ノワール",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Found Stone",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "Foundstone",
+            "Pinot Noir"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "abruzzo",
+      "grape": "montepulciano",
+      "style": "red",
+      "producerSlug": "cantina-e-oleificio-sociale",
+      "producer": "Cantina e Oleificio Sociale",
+      "producerJa": "カンティーナ・エ・オレイフィーチョ・ソシアーレ",
+      "slug": "domodo-montepulciano-d-abruzzo",
+      "name": "Domodo Montepulciano d'Abruzzo",
+      "nameJa": "ドモード モンテプルチアーノ・ダブルッツォ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648881",
+        "title": "ドモード モンテプルチアーノ・ダブルッツォ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Domodo",
+            "Montepulciano"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "negroamaro",
+      "style": "red",
+      "producerSlug": "san-marzano",
+      "producer": "San Marzano",
+      "producerJa": "サン・マルツァーノ",
+      "slug": "il-pumo-negroamaro",
+      "name": "Il Pumo Negroamaro",
+      "nameJa": "イル・プーモ ネグロアマーロ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/651938",
+        "title": "イル・プーモ ネグロアマーロ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Il Pumo",
+            "Negroamaro"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "primitivo",
+      "style": "red",
+      "producerSlug": "san-marzano",
+      "producer": "San Marzano",
+      "producerJa": "サン・マルツァーノ",
+      "slug": "il-pumo-primitivo",
+      "name": "Il Pumo Primitivo",
+      "nameJa": "イル・プーモ プリミティーヴォ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/646764",
+        "title": "イル・プーモ プリミティーヴォ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Il Pumo",
+            "Primitivo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "grenache",
+      "style": "red",
+      "producerSlug": "domaines-paul-mas",
+      "producer": "Domaines Paul Mas",
+      "producerJa": "ドメーヌ・ポール・マス",
+      "slug": "claude-val-rouge",
+      "name": "Claude Val Rouge",
+      "nameJa": "クロード・ヴァル 赤",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/640705",
+        "title": "クロード・ヴァル 赤",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Claude Val",
+            "Rouge"
+          ],
+          "excludedFragments": [
+            "Blanc",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "alentejo",
+      "grape": "tempranillo",
+      "style": "red",
+      "producerSlug": "casa-relvas",
+      "producer": "Casa Relvas",
+      "producerJa": "カーザ・レウヴァス",
+      "slug": "atlantico-tinto",
+      "name": "Atlantico Tinto",
+      "nameJa": "アトランティコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641382",
+        "title": "アトランティコ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Atlantico",
+            "Tinto"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Branco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "freebird-wine-co",
+      "producer": "Freebird Wine Co.",
+      "producerJa": "フリーバード・ワイン",
+      "slug": "el-convertido-syrah",
+      "name": "El Convertido Syrah",
+      "nameJa": "エル・コンベルティード シラー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/613481",
+        "title": "エル・コンベルティード シラー",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "El Convertido",
+            "Syrah"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "emilia-romagna",
+      "grape": "sangiovese",
+      "style": "red",
+      "producerSlug": "terre-cevico",
+      "producer": "Terre Cevico",
+      "producerJa": "テッレ・チェヴィコ",
+      "slug": "farbio-sangiovese-merlot-organic",
+      "name": "Farbio Sangiovese Merlot Organic",
+      "nameJa": "ファルビオ サンジョヴェーゼ メルロー オーガニック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/623356",
+        "title": "ファルビオ サンジョヴェーゼ メルロー オーガニック",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Farbio",
+            "Sangiovese",
+            "Merlot"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "cabernet-sauvignon",
+      "style": "red",
+      "producerSlug": "ironstone-vineyards",
+      "producer": "Ironstone Vineyards",
+      "producerJa": "アイアンストーン・ヴィンヤーズ",
+      "slug": "stone-valley-cabernet-sauvignon",
+      "name": "Stone Valley Cabernet Sauvignon",
+      "nameJa": "ストーン・ヴァレー カベルネ・ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648409",
+        "title": "ストーン・ヴァレー カベルネ・ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stone Valley",
+            "Cabernet Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "syrah",
+      "style": "red",
+      "producerSlug": "logan-wines",
+      "producer": "Logan Wines",
+      "producerJa": "ローガン・ワインズ",
+      "slug": "apple-tree-flat-shiraz",
+      "name": "Apple Tree Flat Shiraz",
+      "nameJa": "アップル・ツリー・フラット シラーズ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/656117",
+        "title": "アップル・ツリー・フラット シラーズ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Apple Tree Flat",
+            "Shiraz"
+          ]
+        },
+        {
+          "fragments": [
+            "Apple",
+            "Tree Flat",
+            "Shiraz"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "aglianico",
+      "style": "red",
+      "producerSlug": "conti-zecca",
+      "producer": "Conti Zecca",
+      "producerJa": "コンティ・ゼッカ",
+      "slug": "donna-marzia-aglianico",
+      "name": "Donna Marzia Aglianico",
+      "nameJa": "ドンナ・マルツィア アリアニコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/645383",
+        "title": "ドンナ・マルツィア アリアニコ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Donna Marzia",
+            "Aglianico"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "nero-d-avola",
+      "style": "red",
+      "producerSlug": "feudo-arancio",
+      "producer": "Feudo Arancio",
+      "producerJa": "フェウド・アランチョ",
+      "slug": "sicilia-nero-d-avola",
+      "name": "Sicilia Nero d’Avola",
+      "nameJa": "シチリア ネロ・ダーヴォラ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/640664",
+        "title": "フェウド・アランチョ ネロ・ダーヴォラ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Feudo Arancio",
+            "Nero d’Avola"
+          ],
+          "excludedFragments": [
+            "Riserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "san-juan",
+      "grape": "malbec",
+      "style": "red",
+      "producerSlug": "bodegas-callia",
+      "producer": "Bodegas Callia",
+      "producerJa": "ボデガス・カリア",
+      "slug": "callia-malbec",
+      "name": "Callia Malbec",
+      "nameJa": "カリア マルベック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641346",
+        "title": "カリア マルベック",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Callia",
+            "Malbec"
+          ],
+          "excludedFragments": [
+            "Syrah",
+            "Alta",
+            "Amable",
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "DE",
+      "region": "mosel",
+      "grape": "dornfelder",
+      "style": "red",
+      "producerSlug": "moselland",
+      "producer": "Moselland",
+      "producerJa": "モーゼルラント",
+      "slug": "akzente-dornfelder-mosel",
+      "name": "Akzente Dornfelder Mosel",
+      "nameJa": "アクツェンテ ドルンフェルダー モーゼル",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/655966",
+        "title": "アクツェンテ ドルンフェルダー モーゼル",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Akzente",
+            "Dornfelder"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "hidden-pearl-chardonnay",
+      "name": "Hidden Pearl Chardonnay",
+      "nameJa": "ヒドゥン・パール シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648402",
+        "title": "ヒドゥン・パール シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Hidden Pearl",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "semillon",
+      "style": "white",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "hidden-pearl-semillon-sauvignon-blanc",
+      "name": "Hidden Pearl Semillon/Sauvignon Blanc",
+      "nameJa": "ヒドゥン・パール セミヨン/ソーヴィニヨン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648401",
+        "title": "ヒドゥン・パール セミヨン/ソーヴィニヨン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Hidden Pearl",
+            "Semillon",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-del-pedregal",
+      "producer": "Viña del Pedregal",
+      "producerJa": "ビーニャ・デル・ペドレガル",
+      "slug": "aves-del-sur-chardonnay",
+      "name": "Aves del sur Chardonnay",
+      "nameJa": "デル・スール シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641187",
+        "title": "デル・スール シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Aves del Sur",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "Aves",
+            "Sur",
+            "Estate",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "アベス・デル・スール",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "レセルバ",
+            "レゼルヴァ",
+            "レゼルバ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "vina-del-pedregal",
+      "producer": "Viña del Pedregal",
+      "producerJa": "ビーニャ・デル・ペドレガル",
+      "slug": "aves-del-sur-sauvignon-blanc",
+      "name": "Aves del sur Sauvignon Blanc",
+      "nameJa": "デル・スール ソーヴィニヨン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641188",
+        "title": "デル・スール ソーヴィニヨン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Aves del Sur",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "Aves",
+            "Sur",
+            "Estate",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "curico-valley",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-marchigue",
+      "producer": "Viña Marchigüe",
+      "producerJa": "ビーニャ・マルチグエ",
+      "slug": "panul-chardonnay",
+      "name": "Panul Chardonnay",
+      "nameJa": "パヌール シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/655613",
+        "title": "パヌール シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Panul",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Especial"
+          ]
+        },
+        {
+          "fragments": [
+            "パヌール",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "レセルバ",
+            "レゼルヴァ",
+            "レゼルバ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "curico-valley",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "vina-marchigue",
+      "producer": "Viña Marchigüe",
+      "producerJa": "ビーニャ・マルチグエ",
+      "slug": "panul-sauvignon-blanc",
+      "name": "Panul Sauvignon Blanc",
+      "nameJa": "パヌール ソーヴィニヨン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/655612",
+        "title": "パヌール ソーヴィニヨン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Panul",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Especial"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "dominio-de-punctum",
+      "producer": "Dominio de Punctum",
+      "producerJa": "ドミニオ・デ・プンクトゥン",
+      "slug": "lobetia-chardonnay",
+      "name": "Lobetia Chardonnay",
+      "nameJa": "ロベティア シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/642867",
+        "title": "ロベティア シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Lobetia",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "real-compania-de-vinos",
+      "producer": "Real Compañía de Vinos",
+      "producerJa": "レアル・コンパニーア・デ・ビノス",
+      "slug": "reales-vinedos-blanco",
+      "name": "Reales Vinedos Blanco",
+      "nameJa": "レアレス・ビニェードス 白",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/642955",
+        "title": "レアレス・ビニェードス 白",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Reales Viñedos",
+            "Blanco"
+          ],
+          "excludedFragments": [
+            "Tinto",
+            "Cabernet"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "found-stone-chardonnay",
+      "name": "Found Stone Chardonnay",
+      "nameJa": "ファウンド・ストーン シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/646392",
+        "title": "ファウンド・ストーン シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Found Stone",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Foundstone",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "found-stone-sauvignon-blanc",
+      "name": "Found Stone Sauvignon Blanc",
+      "nameJa": "ファウンド・ストーン ソーヴィニヨン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/624476",
+        "title": "ファウンド・ストーン ソーヴィニヨン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Found Stone",
+            "Sauvignon Blanc"
+          ]
+        },
+        {
+          "fragments": [
+            "Foundstone",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "garganega",
+      "style": "white",
+      "producerSlug": "sartori",
+      "producer": "Sartori",
+      "producerJa": "サルトーリ",
+      "slug": "villa-mura-soave",
+      "name": "Villa Mura Soave",
+      "nameJa": "ヴィッラ・ムーラ ソアーヴェ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/615152",
+        "title": "ヴィッラ・ムーラ ソアーヴェ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Villa Mura",
+            "Soave"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "cantina-e-oleificio-sociale",
+      "producer": "Cantina e Oleificio Sociale",
+      "producerJa": "カンティーナ・エ・オレイフィーチョ・ソシアーレ",
+      "slug": "domodo-chardonnay",
+      "name": "Domodo Chardonnay",
+      "nameJa": "ドモード シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/616204",
+        "title": "ドモード シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Domodo",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "cantina-e-oleificio-sociale",
+      "producer": "Cantina e Oleificio Sociale",
+      "producerJa": "カンティーナ・エ・オレイフィーチョ・ソシアーレ",
+      "slug": "domodo-pinot-grigio",
+      "name": "Domodo Pinot Grigio",
+      "nameJa": "ドモード ピノ・グリージョ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/616205",
+        "title": "ドモード ピノ・グリージョ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Domodo",
+            "Pinot Grigio"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "san-marzano",
+      "producer": "San Marzano",
+      "producerJa": "サン・マルツァーノ",
+      "slug": "il-pumo-malvasia-sauvignon",
+      "name": "Il Pumo Malvasia Sauvignon",
+      "nameJa": "イル・プーモ マルヴァジーア ソーヴィニヨン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/646763",
+        "title": "イル・プーモ マルヴァジーア ソーヴィニヨン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Il Pumo",
+            "Malvasia",
+            "Sauvignon"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "languedoc-roussillon",
+      "grape": "grenache-blanc",
+      "style": "white",
+      "producerSlug": "domaines-paul-mas",
+      "producer": "Domaines Paul Mas",
+      "producerJa": "ドメーヌ・ポール・マス",
+      "slug": "claude-val-blanc",
+      "name": "Claude Val Blanc",
+      "nameJa": "クロード・ヴァル 白",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/640704",
+        "title": "クロード・ヴァル 白",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Claude Val",
+            "Blanc"
+          ],
+          "excludedFragments": [
+            "Rouge",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "freebird-wine-co",
+      "producer": "Freebird Wine Co.",
+      "producerJa": "フリーバード・ワイン",
+      "slug": "el-convertido-sauvignon-blanc",
+      "name": "El Convertido Sauvignon Blanc",
+      "nameJa": "エル・コンベルティード ソーヴィニヨン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/613480",
+        "title": "エル・コンベルティード ソーヴィニヨン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "El Convertido",
+            "Sauvignon Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "castilla-la-mancha",
+      "grape": "verdejo",
+      "style": "white",
+      "producerSlug": "freebird-wine-co",
+      "producer": "Freebird Wine Co.",
+      "producerJa": "フリーバード・ワイン",
+      "slug": "el-convertido-verdejo",
+      "name": "El Convertido Verdejo",
+      "nameJa": "エル・コンベルティード ベルデホ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/613479",
+        "title": "エル・コンベルティード ベルデホ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "El Convertido",
+            "Verdejo"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "emilia-romagna",
+      "grape": "trebbiano",
+      "style": "white",
+      "producerSlug": "terre-cevico",
+      "producer": "Terre Cevico",
+      "producerJa": "テッレ・チェヴィコ",
+      "slug": "farbio-trebbiano-grechetto-organic",
+      "name": "Farbio Trebbiano Grechetto Organic",
+      "nameJa": "ファルビオ トレッビアーノ グレケット オーガニック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/623355",
+        "title": "ファルビオ トレッビアーノ グレケット オーガニック",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Farbio",
+            "Trebbiano",
+            "Grechetto"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "US",
+      "region": "california",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "ironstone-vineyards",
+      "producer": "Ironstone Vineyards",
+      "producerJa": "アイアンストーン・ヴィンヤーズ",
+      "slug": "stone-valley-chardonnay",
+      "name": "Stone Valley Chardonnay",
+      "nameJa": "ストーン・ヴァレー シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/648408",
+        "title": "ストーン・ヴァレー シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Stone Valley",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "new-south-wales",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "logan-wines",
+      "producer": "Logan Wines",
+      "producerJa": "ローガン・ワインズ",
+      "slug": "apple-tree-flat-chardonnay",
+      "name": "Apple Tree Flat Chardonnay",
+      "nameJa": "アップル・ツリー・フラット シャルドネ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/656115",
+        "title": "アップル・ツリー・フラット シャルドネ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Apple Tree Flat",
+            "Chardonnay"
+          ]
+        },
+        {
+          "fragments": [
+            "Apple",
+            "Tree Flat",
+            "Chardonnay"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "grillo",
+      "style": "white",
+      "producerSlug": "feudo-arancio",
+      "producer": "Feudo Arancio",
+      "producerJa": "フェウド・アランチョ",
+      "slug": "sicilia-grillo",
+      "name": "Sicilia Grillo",
+      "nameJa": "シチリア グリッロ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/640667",
+        "title": "フェウド・アランチョ グリッロ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Feudo Arancio",
+            "Grillo"
+          ],
+          "excludedFragments": [
+            "Accussì",
+            "Riserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ZA",
+      "region": "western-cape",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "boutinot",
+      "producer": "Boutinot",
+      "producerJa": "ブティノ",
+      "slug": "kleine-oranjerie-fauna-flora-chenin-blanc",
+      "name": "Kleine Oranjerie Fauna&Flora Chenin Blanc",
+      "nameJa": "クライン・オランジェリー シュナン・ブラン",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/621034",
+        "title": "クライン・オランジェリー シュナン・ブラン",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Kleine Oranjerie",
+            "Chenin Blanc"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AR",
+      "region": "san-juan",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "bodegas-callia",
+      "producer": "Bodegas Callia",
+      "producerJa": "ボデガス・カリア",
+      "slug": "callia-chardonnay-torrontes",
+      "name": "Callia Chardonnay - Torrontes",
+      "nameJa": "カリア シャルドネ/トロンテス",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/650976",
+        "title": "カリア シャルドネ/トロンテス",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Callia",
+            "Chardonnay",
+            "Torrontés"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "valencia",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "torre-oria",
+      "producer": "Torre Oria",
+      "producerJa": "トッレ・オリア",
+      "slug": "miqueta-brut",
+      "name": "Miqueta Brut",
+      "nameJa": "ミケタ ブルット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/620120",
+        "title": "ミケタ ブルット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Miqueta",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "berton-vineyards",
+      "producer": "Berton Vineyards",
+      "producerJa": "バートン・ヴィンヤーズ",
+      "slug": "found-stone-brut-cuvee",
+      "name": "Found Stone Brut Cuvee",
+      "nameJa": "ファウンド・ストーン ブリュット キュヴェ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/646394",
+        "title": "ファウンド・ストーン ブリュット キュヴェ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Found Stone",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Foundstone",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "ファウンド・ストーン",
+            "ブリュット"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-valdivieso",
+      "producer": "Viña Valdivieso",
+      "producerJa": "ビーニャ・バルディビエソ",
+      "slug": "patagon-brut-by-valdivieso",
+      "name": "Patagon Brut by Valdivieso",
+      "nameJa": "パタゴン ブリュット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/621976",
+        "title": "パタゴン ブリュット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Patagon",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Valdivieso",
+            "PA TA GÓN",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "puglia",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "san-marzano",
+      "producer": "San Marzano",
+      "producerJa": "サン・マルツァーノ",
+      "slug": "il-pumo-spumante-brut",
+      "name": "Il Pumo Spumante Brut",
+      "nameJa": "イル・プーモ スプマンテ ブリュット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/625559",
+        "title": "イル・プーモ スプマンテ ブリュット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Il Pumo",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "glera",
+      "style": "white",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "santero-black-brut",
+      "name": "Santero Black Brut",
+      "nameJa": "サンテロ ブラック ブリュット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/611788",
+        "title": "サンテロ ブラック ブリュット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santero",
+            "Black",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Santero",
+            "Vino Spumante Brut",
+            "Nasce dal connubio"
+          ],
+          "excludedFragments": [
+            "Pinot",
+            "Chardonnay",
+            "Prosecco"
+          ]
+        },
+        {
+          "fragments": [
+            "サンテロ",
+            "ブラック",
+            "ブリュット"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "sicily",
+      "grape": "grillo",
+      "style": "white",
+      "producerSlug": "feudo-arancio",
+      "producer": "Feudo Arancio",
+      "producerJa": "フェウド・アランチョ",
+      "slug": "feudo-arancio-accussi-extra-dry",
+      "name": "Feudo Arancio Accussi Extra Dry",
+      "nameJa": "フェウド・アランチョ アックシィ エクストラ・ドライ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/651819",
+        "title": "フェウド・アランチョ アックシィ エクストラ・ドライ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Accussì",
+            "Extra Dry"
+          ]
+        },
+        {
+          "fragments": [
+            "アックシィ",
+            "エクストラ・ドライ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "pinot-blanc",
+      "style": "white",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "pinot-chardonnay-spumante",
+      "name": "Pinot Chardonnay Spumante",
+      "nameJa": "ピノ シャルドネ スプマンテ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/650737",
+        "title": "ピノ シャルドネ スプマンテ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Santero",
+            "Pinot",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "valencia",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "torre-oria",
+      "producer": "Torre Oria",
+      "producerJa": "トッレ・オリア",
+      "slug": "torre-oria-cava-brut",
+      "name": "Torre Oria Cava Brut",
+      "nameJa": "トレ・オリア カバ ブルット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/619526",
+        "title": "トレ・オリア カバ ブルット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Torre Oria",
+            "Cava",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "macabeo",
+      "style": "white",
+      "producerSlug": "marques-de-monistrol",
+      "producer": "Marqués de Monistrol",
+      "producerJa": "マルケス・デ・モニストロル",
+      "slug": "monasteriolo-cava-brut",
+      "name": "Monasteriolo Cava Brut",
+      "nameJa": "モナステリオーロ カバ ブルット",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/641982",
+        "title": "モナステリオーロ カバ ブルット",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Monasteriolo",
+            "Cava",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Reserva"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "glera",
+      "style": "white",
+      "producerSlug": "santero",
+      "producer": "Santero",
+      "producerJa": "サンテロ",
+      "slug": "958-santero-love-you-extra-dry",
+      "name": "958 Santero Love You Extra Dry",
+      "nameJa": "ラヴ・ユー エクストラ・ドライ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/612922",
+        "title": "ラヴ・ユー エクストラ・ドライ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "958",
+            "Santero",
+            "Love You"
+          ]
+        },
+        {
+          "fragments": [
+            "Santero",
+            "Love You",
+            "Extra Dry"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "IT",
+      "region": "veneto",
+      "grape": "glera",
+      "style": "white",
+      "producerSlug": "serena-wines",
+      "producer": "Serena Wines 1881",
+      "producerJa": "セレナ・ワインズ1881",
+      "slug": "gran-cuvee-vino-spumante-extra-dry",
+      "name": "Gran Cuvee Vino Spumante Extra Dry",
+      "nameJa": "セレナ グラン・キュヴェ スプマンテ エクストラ・ドライ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/649907",
+        "title": "セレナ グラン・キュヴェ スプマンテ エクストラ・ドライ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Serena",
+            "Gran Cuvée",
+            "Extra Dry"
+          ]
+        },
+        {
+          "fragments": [
+            "Serena",
+            "Extra Dry",
+            "Millesimato"
+          ],
+          "excludedFragments": [
+            "Prosecco"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "ES",
+      "region": "catalonia",
+      "grape": "grenache",
+      "style": "rose",
+      "producerSlug": "bardinet",
+      "producer": "Bardinet",
+      "producerJa": "バルディネット",
+      "slug": "montsarra-cava-brut-rose",
+      "name": "Montsarra Cava Brut Rose",
+      "nameJa": "モンサラ カバ ブルット ロゼ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/616132",
+        "title": "モンサラ カバ ブルット ロゼ",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Montsarra",
+            "Cava",
+            "Rosé"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "moet-et-chandon",
+      "producer": "Moët & Chandon",
+      "producerJa": "モエ・エ・シャンドン",
+      "slug": "moet-imperial",
+      "name": "Moët Impérial",
+      "nameJa": "モエ アンペリアル",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.moet.com/ja-jp/moet-imperial",
+        "title": "Moët Impérial",
+        "publisher": "Moët & Chandon"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Moët",
+            "Impérial"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Ice",
+            "Nectar",
+            "Grand Vintage"
+          ]
+        },
+        {
+          "fragments": [
+            "モエ",
+            "アンペリアル"
+          ],
+          "excludedFragments": [
+            "ロゼ",
+            "アイス",
+            "ネクター",
+            "グラン"
+          ]
+        }
+      ],
+      "isNonVintage": true,
+      "lwin": {
+        "id": "1488100",
+        "snapshotDate": "2026-12-02"
+      }
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "veuve-clicquot",
+      "producer": "Veuve Clicquot",
+      "producerJa": "ヴーヴ・クリコ",
+      "slug": "yellow-label-brut",
+      "name": "Yellow Label Brut",
+      "nameJa": "イエローラベル ブリュット",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.moethennessyjapan.com/brands/veuve-clicquot",
+        "title": "Yellow Label Brut",
+        "publisher": "モエヘネシージャパン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Veuve Clicquot",
+            "Brut"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Vintage",
+            "La Grande Dame",
+            "Extra Brut",
+            "Extra Old"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴーヴ・クリコ",
+            "イエローラベル"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "taittinger",
+      "producer": "Taittinger",
+      "producerJa": "テタンジェ",
+      "slug": "brut-reserve",
+      "name": "Brut Réserve",
+      "nameJa": "ブリュット・レゼルヴ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.sapporobeer.jp/product/wine/MK15/",
+        "title": "Brut Réserve",
+        "publisher": "サッポロビール"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Taittinger",
+            "Brut",
+            "Réserve"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Millésimé",
+            "Prestige"
+          ]
+        },
+        {
+          "fragments": [
+            "テタンジェ",
+            "ブリュット",
+            "レゼルヴ"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "white",
+      "producerSlug": "champagne-bollinger",
+      "producer": "Champagne Bollinger",
+      "producerJa": "ボランジェ",
+      "slug": "special-cuvee",
+      "name": "Special Cuvée",
+      "nameJa": "スペシャル・キュヴェ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.winetostyle.co.jp/client/wine_in_style/ckfinder/files/TechSheets/BOL2NSC-NV.pdf",
+        "title": "Special Cuvée",
+        "publisher": "ワイン・イン・スタイル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Bollinger",
+            "Special Cuvée"
+          ],
+          "excludedFragments": [
+            "Rosé",
+            "Grande Année"
+          ]
+        },
+        {
+          "fragments": [
+            "ボランジェ",
+            "スペシャル・キュヴェ"
+          ],
+          "excludedFragments": [
+            "ロゼ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "FR",
+      "region": "champagne",
+      "grape": "pinot-noir",
+      "style": "rose",
+      "producerSlug": "laurent-perrier",
+      "producer": "Laurent-Perrier",
+      "producerJa": "ローラン・ペリエ",
+      "slug": "cuvee-rose",
+      "name": "Cuvée Rosé",
+      "nameJa": "キュヴェ ロゼ",
+      "isSparkling": true,
+      "source": {
+        "url": "https://www.suntory.co.jp/wine/special/laurent_perrier/rose/",
+        "title": "Cuvée Rosé",
+        "publisher": "サントリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Laurent-Perrier",
+            "Cuvée",
+            "Rosé"
+          ],
+          "excludedFragments": [
+            "Grand Siècle",
+            "Alexandra"
+          ]
+        },
+        {
+          "fragments": [
+            "ローラン・ペリエ",
+            "ロゼ"
+          ],
+          "excludedFragments": [
+            "アレクサンドラ"
+          ]
+        }
+      ],
+      "isNonVintage": true
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "domaine-drouhin-oregon",
+      "producer": "Domaine Drouhin Oregon",
+      "producerJa": "ドメーヌ・ドルーアン・オレゴン",
+      "slug": "dundee-hills-pinot-noir",
+      "name": "Dundee Hills Pinot Noir",
+      "nameJa": "ダンディー・ヒルズ ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.drouhin.com/en_US/wine/domaine-drouhin-oregon-pinot-noir-dundee-hills/2023",
+        "title": "Dundee Hills Pinot Noir",
+        "publisher": "Maison Joseph Drouhin"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Domaine Drouhin",
+            "Dundee Hills",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Laurène",
+            "Louise",
+            "Roserock",
+            "Origine"
+          ]
+        },
+        {
+          "fragments": [
+            "ドメーヌ・ドルーアン・オレゴン",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "ローレン",
+            "ロレーヌ",
+            "ルイーズ",
+            "ローズロック"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "forager-wines",
+      "producer": "Forager",
+      "producerJa": "フォリジャー",
+      "slug": "forager-willamette-valley-pinot-noir",
+      "name": "Forager Willamette Valley Pinot Noir",
+      "nameJa": "フォリジャー ウィラメット・ヴァレー ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.orca-international.com/client/orca/ckfinder/files/ScenicRoot/Forager_PinotNoirWillamateValley_2021.pdf",
+        "title": "フォリジャー ピノ・ノワール ウィラメット・ヴァレー 2021",
+        "publisher": "オルカ・インターナショナル株式会社"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Forager",
+            "Willamette Valley",
+            "Pinot Noir"
+          ]
+        },
+        {
+          "fragments": [
+            "フォリジャー",
+            "ウィラメット",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "siduri",
+      "producer": "Siduri",
+      "producerJa": "シデューリ",
+      "slug": "willamette-valley-pinot-noir",
+      "name": "Willamette Valley Pinot Noir",
+      "nameJa": "ウィラメット・ヴァレー ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.siduri.com/siduri-willamette-valley-pinot-noir-2024-750-ml/50024458.html",
+        "title": "Willamette Valley Pinot Noir",
+        "publisher": "Siduri"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Siduri",
+            "Willamette Valley",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Yamhill-Carlton",
+            "Gran Moraine"
+          ]
+        },
+        {
+          "fragments": [
+            "シデューリ",
+            "ウィラメット",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "willamette-valley-vineyards",
+      "producer": "Willamette Valley Vineyards",
+      "producerJa": "ウィラメット・ヴァレー・ヴィンヤーズ",
+      "slug": "estate-pinot-noir",
+      "name": "Estate Pinot Noir",
+      "nameJa": "エステート ピノ・ノワール",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.wvv.com/wp-content/uploads/2026/01/WVV_POS_Landscape-Factsheet_2023-Estate-Pinot-Noir_FLY.pdf",
+        "title": "Estate Pinot Noir",
+        "publisher": "Willamette Valley Vineyards"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Willamette Valley Vineyards",
+            "Estate",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Bernau",
+            "Tualatin",
+            "Whole Cluster",
+            "Founders"
+          ]
+        },
+        {
+          "fragments": [
+            "ウィラメット・ヴァレー・ヴィンヤーズ",
+            "エステート",
+            "ピノ・ノワール"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "US",
+      "region": "oregon",
+      "grape": "pinot-gris",
+      "style": "white",
+      "producerSlug": "king-estate",
+      "producer": "King Estate Winery",
+      "producerJa": "キング・エステート",
+      "slug": "willamette-valley-pinot-gris",
+      "name": "Willamette Valley Pinot Gris",
+      "nameJa": "ウィラメット・ヴァレー ピノ・グリ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://kingestate.com/wp-content/uploads/2024-King-Estate-Pinot-Gris-tech-sheet.pdf",
+        "title": "Willamette Valley Pinot Gris",
+        "publisher": "King Estate Winery"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "King Estate",
+            "Willamette Valley",
+            "Pinot Gris"
+          ],
+          "excludedFragments": [
+            "Domaine",
+            "Artisan",
+            "Signature",
+            "Reserve"
+          ]
+        },
+        {
+          "fragments": [
+            "キング・エステート",
+            "ウィラメット",
+            "ピノ・グリ"
+          ],
+          "excludedFragments": [
+            "ドメーヌ",
+            "アルチザン",
+            "リザーヴ"
+          ]
+        }
+      ],
+      "cuveeSubregion": "willamette-valley"
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "kerner",
+      "style": "white",
+      "producerSlug": "camel-farm-winery",
+      "producer": "Camel Farm Winery",
+      "producerJa": "キャメルファームワイナリー",
+      "slug": "yoichi-kerner",
+      "name": "Yoichi Kerner",
+      "nameJa": "余市 ケルナー",
+      "isSparkling": false,
+      "source": {
+        "url": "https://vinarte.jp/collections/camel-farm-winery/products/z-cmf08",
+        "title": "Yoichi Kerner",
+        "publisher": "VinArte"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Camel Farm",
+            "Kerner"
+          ],
+          "excludedFragments": [
+            "Private Reserve",
+            "Brut",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "キャメルファーム",
+            "ケルナー"
+          ],
+          "excludedFragments": [
+            "プライベートリザーブ",
+            "プライベート・リザーブ",
+            "ブリュット",
+            "スパークリング"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "seibel-13053",
+      "style": "red",
+      "producerSlug": "furano-wine",
+      "producer": "Furano Wine",
+      "producerJa": "富良野市ぶどう果樹研究所",
+      "slug": "furano-wine-red",
+      "name": "Furano Wine Red",
+      "nameJa": "ふらのワイン 赤",
+      "isSparkling": false,
+      "source": {
+        "url": "https://furanowine-onlineshop.jp/products/%E3%81%B5%E3%82%89%E3%81%AE%E3%83%AF%E3%82%A4%E3%83%B3%E8%B5%A4",
+        "title": "Furano Wine Red",
+        "publisher": "富良野市ぶどう果樹研究所"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Furano Wine",
+            "Red"
+          ],
+          "excludedFragments": [
+            "Muscat",
+            "Merlot"
+          ]
+        },
+        {
+          "fragments": [
+            "ふらのワイン",
+            "赤"
+          ],
+          "excludedFragments": [
+            "限定",
+            "セレクション",
+            "カベルネ",
+            "ラベンダー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "melon-de-bourgogne",
+      "style": "white",
+      "producerSlug": "domaines-landron",
+      "producer": "Domaines Landron",
+      "producerJa": "ドメーヌ・ランドロン",
+      "slug": "muscadet-sevre-et-maine-la-louvetrie",
+      "name": "Muscadet Sèvre et Maine Sur Lie La Louvetrie",
+      "nameJa": "ミュスカデ・セーヴル・エ・メーヌ シュール・リー ラ・ルヴトゥリ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/622465",
+        "title": "Muscadet Sèvre et Maine Sur Lie La Louvetrie",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Landron",
+            "La Louvetrie",
+            "Muscadet"
+          ],
+          "excludedFragments": [
+            "Nouveau",
+            "Houx",
+            "Amphibolite",
+            "Fief du Breil"
+          ]
+        },
+        {
+          "fragments": [
+            "ランドロン",
+            "ミュスカデ",
+            "ルヴトゥリ"
+          ],
+          "excludedFragments": [
+            "ヌーヴォー"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "FR",
+      "region": "loire",
+      "grape": "chenin-blanc",
+      "style": "white",
+      "producerSlug": "domaine-vigneau-chevreau",
+      "producer": "Domaine Vigneau-Chevreau",
+      "producerJa": "ドメーヌ・ヴィニョー・シュヴロー",
+      "slug": "vouvray-sec",
+      "name": "Vouvray Sec",
+      "nameJa": "ヴーヴレ セック",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.mottox.co.jp/catalog/wine/623801",
+        "title": "Vouvray Sec",
+        "publisher": "モトックス"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vigneau",
+            "Chevreau",
+            "Vouvray",
+            "Sec"
+          ],
+          "excludedFragments": [
+            "Demi-Sec",
+            "Tendre",
+            "Moelleux",
+            "Brut"
+          ]
+        },
+        {
+          "fragments": [
+            "Vigneau Sélection",
+            "Vouvray",
+            "Sec"
+          ],
+          "excludedFragments": [
+            "Demi-Sec",
+            "Tendre",
+            "Moelleux",
+            "Brut"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "douro",
+      "grape": "touriga-nacional",
+      "style": "red",
+      "producerSlug": "carm",
+      "producer": "CARM",
+      "producerJa": "カルム",
+      "slug": "douro-tinto",
+      "name": "Douro Tinto",
+      "nameJa": "ドウロ ティント",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.m-portugal.jp/items/crm-02.html",
+        "title": "Douro Tinto",
+        "publisher": "メルカード・ポルトガル"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "CARM",
+            "Douro",
+            "Tinto"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Grande Reserva",
+            "Branco"
+          ]
+        },
+        {
+          "fragments": [
+            "カルム",
+            "ティント"
+          ],
+          "excludedFragments": [
+            "レゼルヴァ",
+            "グランデ",
+            "ブランコ"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "PT",
+      "region": "douro",
+      "grape": "rabigato",
+      "style": "white",
+      "producerSlug": "quinta-do-vallado",
+      "producer": "Quinta do Vallado",
+      "producerJa": "キンタ・ド・ヴァラード",
+      "slug": "vallado-douro-branco",
+      "name": "Vallado Douro Branco",
+      "nameJa": "ヴァラード ドウロ ブランコ",
+      "isSparkling": false,
+      "source": {
+        "url": "https://www.quintadovallado.com/pt/vinhos/vinhos/Branco/74/",
+        "title": "Vallado Douro Branco",
+        "publisher": "Quinta do Vallado"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Vallado",
+            "Douro",
+            "Branco"
+          ],
+          "excludedFragments": [
+            "Reserva",
+            "Superior",
+            "Prima",
+            "Três Melros"
+          ]
+        },
+        {
+          "fragments": [
+            "ヴァラード",
+            "ブランコ"
+          ],
+          "excludedFragments": [
+            "レゼルヴァ",
+            "プリマ",
+            "スーペリオール"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "merlot",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-merlot",
+      "name": "Frontera Merlot",
+      "nameJa": "フロンテラ メルロー",
+      "source": {
+        "url": "https://fronterawines.com/wp-content/uploads/2021/05/FRON_Ficha-Comercial_ME_Corcho_750_ESP14.07.2020.pdf",
+        "title": "Frontera Merlot 技術資料",
+        "publisher": "Viña Concha y Toro"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Merlot"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva",
+            "Cabernet"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "メルロー"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ",
+            "カベルネ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1281293",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "CL",
+      "region": "valle-central",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-chardonnay",
+      "name": "Frontera Chardonnay",
+      "nameJa": "フロンテラ シャルドネ",
+      "source": {
+        "url": "https://fronterawines.com/wp-content/uploads/2021/05/FRON_Ficha-Comercial_CH_SC_750_ESP15.07.2020.pdf",
+        "title": "Frontera Chardonnay 技術資料",
+        "publisher": "Viña Concha y Toro"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Chardonnay"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva",
+            "Spritzer",
+            "Sparkling"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ",
+            "スプリッツァー",
+            "スパークリング"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1598892",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "CL",
+      "region": "chile",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "vina-concha-y-toro",
+      "producer": "Viña Concha y Toro",
+      "producerJa": "コンチャ・イ・トロ",
+      "slug": "frontera-pinot-noir",
+      "name": "Frontera Pinot Noir",
+      "nameJa": "フロンテラ ピノ・ノワール",
+      "source": {
+        "url": "https://www.kirinholdings.com/jp/newsroom/release/2019/0121_04.html",
+        "title": "フロンテラ ピノ・ノワール 国内流通・商品情報",
+        "publisher": "メルシャン"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Frontera",
+            "Pinot Noir"
+          ],
+          "excludedFragments": [
+            "Premium",
+            "Reserva"
+          ]
+        },
+        {
+          "fragments": [
+            "フロンテラ",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "プレミアム",
+            "レセルバ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "2991519",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "AU",
+      "region": "south-eastern-australia",
+      "grape": "sauvignon-blanc",
+      "style": "white",
+      "producerSlug": "casella-family-brands",
+      "producer": "Casella Family Brands",
+      "producerJa": "カセラ・ファミリー・ブランズ",
+      "slug": "yellow-tail-sauvignon-blanc",
+      "name": "[yellow tail] Sauvignon Blanc",
+      "nameJa": "［イエローテイル］ソーヴィニヨン・ブラン",
+      "source": {
+        "url": "https://www.wineaustralia.com/getmedia/d178e068-265b-43e3-9032-90f260b53543/ADT2018_Catalogue_London.pdf#page=34",
+        "title": "Casella Family Brands 出展資料（銘柄・原産地）",
+        "publisher": "Wine Australia"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "yellow tail",
+            "Sauvignon Blanc"
+          ],
+          "excludedFragments": [
+            "Reserve",
+            "Semillon"
+          ]
+        },
+        {
+          "fragments": [
+            "イエローテイル",
+            "ソーヴィニヨン・ブラン"
+          ],
+          "excludedFragments": [
+            "リザーヴ",
+            "セミヨン"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "2068095",
+        "snapshotDate": "2026-12-02"
+      },
+      "isSparkling": false
+    },
+    {
+      "country": "IT",
+      "region": "piedmont",
+      "grape": "muscat-blanc",
+      "style": "white",
+      "producerSlug": "martini-rossi",
+      "producer": "Martini & Rossi",
+      "producerJa": "マルティーニ",
+      "slug": "asti-spumante",
+      "name": "Asti Spumante",
+      "nameJa": "アスティ・スプマンテ",
+      "isSparkling": true,
+      "isNonVintage": true,
+      "source": {
+        "url": "https://www.martini.com/products/martini-asti/",
+        "title": "MARTINI Asti DOCG",
+        "publisher": "Martini & Rossi"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "Martini",
+            "Asti"
+          ],
+          "excludedFragments": [
+            "Ice",
+            "Rosé",
+            "Prosecco"
+          ]
+        },
+        {
+          "fragments": [
+            "マルティーニ",
+            "アスティ"
+          ],
+          "excludedFragments": [
+            "アイス",
+            "ロゼ",
+            "プロセッコ"
+          ]
+        }
+      ],
+      "lwin": {
+        "id": "1985029",
+        "snapshotDate": "2026-12-02"
+      }
     }
   ]
 }
