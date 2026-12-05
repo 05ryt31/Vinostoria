@@ -1,8 +1,11 @@
 import { serviceCredentials } from "../_shared/service_credentials.ts";
 import catalog from "./catalog.json" with { type: "json" };
 import expansion from "./catalog-expansion.json" with { type: "json" };
+import diWine from "./catalog-di-wine.json" with { type: "json" };
 
-const expandedEntries = expansion.entries.map(({ source, ...entry }) => ({
+const expandedEntries = [...expansion.entries, ...diWine.entries].map((
+  { source, ...entry },
+) => ({
   ...entry,
   cuveeProfile: {
     country: entry.country,

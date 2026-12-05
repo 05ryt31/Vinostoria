@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import initial from "./catalog.json" with { type: "json" };
 import expansion from "./catalog-expansion.json" with { type: "json" };
+import diWine from "./catalog-di-wine.json" with { type: "json" };
+import diWineImages from "../../../docs/catalog-di-wine-images.json" with {
+  type: "json",
+};
 
 type CatalogEntry = Pick<
   typeof expansion.entries[number],
@@ -86,7 +90,26 @@ const sample = {
 } satisfies CatalogEntry;
 
 Deno.test("catalog does not repeat cuvée identities across the import files", () => {
-  checkCatalogIdentities(initial, expansion.entries);
+  checkCatalogIdentities(initial, [...expansion.entries, ...diWine.entries]);
+});
+
+Deno.test("D-I Wine assets match their cuvée, vintage and permission records", () => {
+  assert.deepEqual(
+    diWineImages.files.map((file) =>
+      [file.producerSlug, file.cuveeSlug, file.vintage].join("/")
+    ).sort(),
+    diWine.entries.map((entry) =>
+      [entry.producerSlug, entry.slug, entry.vintage].join("/")
+    ).sort(),
+  );
+  for (const file of diWineImages.files) {
+    const source = new URL(file.sourceUrl);
+    assert.equal(source.origin, "https://files.d-i.wine");
+    assert.equal(file.usagePermission.appDisplayAllowed, true);
+    assert.equal(file.usagePermission.cutoutAllowed, true);
+    assert.equal(file.usagePermission.rightsHolder, "D-I Wine (d-i.wine)");
+    assert.match(file.sha256, /^[0-9a-f]{64}$/);
+  }
 });
 
 Deno.test("catalog identity accepts distinct vintages of one initial cuvée", () => {

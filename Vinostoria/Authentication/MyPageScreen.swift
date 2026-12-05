@@ -38,6 +38,18 @@ struct MyPageScreen: View {
                 }
                 .padding(16)
                 .paperCard()
+
+                if let source = URL(string: "https://www.d-i.wine/"),
+                   let license = URL(string: "https://creativecommons.org/licenses/by/4.0/") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("一部のカタログ写真の提供元")
+                        Link("D-I Wine (d-i.wine)", destination: source)
+                        Link("CC BY 4.0", destination: license)
+                        Text("切り抜き画像は提供時のまま掲載しています。")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(Brand.mutedInk)
+                }
             }
             .foregroundStyle(Brand.primaryInk)
             .frame(maxWidth: 520)

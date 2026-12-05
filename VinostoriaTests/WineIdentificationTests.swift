@@ -94,6 +94,58 @@ final class WineIdentificationTests: XCTestCase {
         XCTAssertEqual(offlineResult, .needsInput(.init(candidates: [], reading: reading, reason: .unavailable)))
     }
 
+    func testVisualEvidenceReordersOnlyCandidatesWithComparablePhotos() async throws {
+        let photo = try await labeledPhoto()
+        let candidates = (0..<3).map { index in
+            WineCatalogMatch(id: UUID(), producer: "生産者", wineName: "候補 \(index)",
+                vintage: nil, region: "産地", isExact: false, cuveeID: UUID())
+        }
+        let reading = WineLabelReading(lines: ["生産者"])
+        let service = WineIdentificationService(
+            recognize: { _ in reading },
+            visualDistances: { captured, available in
+                XCTAssertEqual(captured.id, photo.id)
+                XCTAssertEqual(available, candidates)
+                return [candidates[0].id: 0.8, candidates[2].id: 0.3]
+            },
+            lookup: { _ in candidates }
+        )
+
+        let result = try await service.identify(photo)
+        XCTAssertEqual(result, .needsInput(.init(
+            candidates: [candidates[2], candidates[1], candidates[0]], reading: reading, reason: .uncertain
+        )))
+    }
+
+    func testMissingOrEqualVisualEvidencePreservesOCRRank() {
+        let candidates = (0..<3).map { index in
+            WineCatalogMatch(id: UUID(), producer: "生産者", wineName: "候補 \(index)",
+                vintage: nil, region: "産地", isExact: false, cuveeID: UUID())
+        }
+        XCTAssertEqual(WineImageCandidateRanking.ranked(candidates, distances: [candidates[1].id: 0.1]),
+            candidates)
+        XCTAssertEqual(WineImageCandidateRanking.ranked(candidates, distances: [
+            candidates[0].id: 0.5, candidates[1].id: .infinity, candidates[2].id: 0.5
+        ]), candidates)
+    }
+
+    func testExactOCRResultSkipsVisualComparison() async throws {
+        let photo = try await labeledPhoto()
+        let wine = WineCatalogMatch(id: UUID(), producer: "Louis Jadot", wineName: "Couvent des Jacobins",
+            vintage: 2021, region: "Bourgogne", isExact: true, cuveeID: UUID())
+        let service = WineIdentificationService(
+            recognize: { _ in .init(lines: ["LOUIS JADOT", "2021"]) },
+            visualDistances: { _, _ in
+                XCTFail("An exact OCR result should not need image downloads.")
+                return [:]
+            },
+            lookup: { _ in [wine] }
+        )
+
+        let result = try await service.identify(photo)
+        XCTAssertEqual(result, .exact(wine))
+    }
+
     func testCancellationIsNotARequestForManualInput() async throws {
         let photo = try await labeledPhoto()
         let service = WineIdentificationService(recognize: { _ in throw CancellationError() }) { _ in

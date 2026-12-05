@@ -33,6 +33,22 @@
 
 コマンドは書き込み前に全件の銘柄ID、PNGの画像情報、マニフェストに記録した容量・画素数・SHA-256（ファイルの照合値）を確認します。新規配信時はSHA-256を画像のメタデータにも保存します。事前確認は配信先のメタデータを照合し、SHA-256が保存されていない旧画像だけ本体を読み出します。`--apply` では、既存画像と配信直後の画像の実データからSHA-256を計算し、異なる画像が同じ配信先にあれば停止します。途中で通信が切れた場合は同じコマンドを再実行できます。
 
+## D-I Wineの初回バッチを準備する
+
+[初回バッチのマニフェスト](../../docs/catalog-di-wine-images.json)に記載した3枚を配信します。先に `install-mvp-catalog` で銘柄を取り込みます。マニフェストの各 `sourceUrl` にある透過PNGを取得し、再保存する前のファイルが `sha256` と一致することを確認します。各PNGを非公開の下書きバケットの `objectPath` に登録し、上の事前確認と登録を実行します。
+
+公開APIで確認する項目は、切り抜きのURL（`imageCutoutUrl`）と権利情報（`rights`）です。アプリとカタログ取り込みはD-I WineのAPIを直接呼び出しません。銘柄名・生産者・産地・品種は、生産者資料で確認してカタログに登録します。 [運用の決定](../../docs/concept.md#データ設計の方針)
+
+2026-12-04に、D-I Wineの開発者ページで次の表示を確認しました。 [D-I WineのAPIと利用条件](https://www.d-i.wine/developers)
+
+> Open data under CC BY 4.0, credit “D-I Wine (d-i.wine)”
+
+同日に対象の3件で、`rights.license` が `CC-BY-4.0`、`rights.attribution` が `D-I Wine (d-i.wine)` であることを確認しました。各レコードの `rights.producerText` に列挙された生産者の文章には別の条件があるため、取り込み対象外です。 [D-I Wineの公開商品API](https://www.d-i.wine/api/v1/products)
+
+CC BY 4.0は、営利利用を含む掲載・再配布・加工を認めています。提供元、ライセンスへのリンク、改変の有無を示します。このバッチは提供されたPNGをそのまま配信し、マイページに提供元とライセンスへのリンク、切り抜き画像を提供時のまま掲載している旨を表示します。 [CC BY 4.0の条件](https://creativecommons.org/licenses/by/4.0/deed.ja)
+
+マニフェストの `vintage` は写真に写る収穫年です。初回バッチの2024年の画像は他の年や年不明の記録にも表示する銘柄の代表写真です。実際のボトル写真と記録した年は記録詳細で見返せます。
+
 ## 掲載条件を記録する
 
 小売店・輸入元・メーカーのサイトに掲載されている画像も、配信前にアプリでの掲載と背景の切り抜きの両方を確認します。管理担当は画像ごとの `files` 項目に `sha256` と `usagePermission` を記録します。`evidence` には画像に適用される利用規約URL、または運用担当が参照できる許諾記録の管理番号を記載します。`terms` には掲載先・期間・地域・クレジットなど該当する条件を記載し、非公開の契約書や担当者の個人情報はGitに入れません。
@@ -64,3 +80,36 @@
 ```sh
 deno test supabase/operations/publish_catalog_bottle_images_test.ts
 ```
+
+### D-I Wine初回バッチの照合確認
+
+2026-12-04、専用Supabaseに初回バッチの3銘柄と3枚を取り込みました。画像配信を再実行すると3枚とも登録済みになりました。認証済みゲストの読み戻しは全件でSHA-256が一致し、未認証の公開URLからは取得できませんでした。
+
+画像を比較するSwiftコードをmacOSのApple Visionで実行し、専用SupabaseからOCR候補と画像を取得しました。比較先はマニフェストのD-I Wine画像です。入力には多田ワイナリーと酒販店が公開した以下のボトル写真を使いました。
+
+| 入力 | 通常のOCRだけ | 通常のOCRと画像 | 生産者名だけをOCR入力にした場合の正解順位 |
+| --- | --- | --- | --- |
+| [シャルドネ 2024](https://harada-sake.jp/sorachi3/tada%20chard.png) | 候補なし | 候補なし | 2位 → 1位 |
+| [ピノ・ノワール 2024](https://ninjin-koubou.com/img/20251019pn750.webp) | 候補なし | 候補なし | 1位 → 1位 |
+| [ピノ・ノワール セレクション 2023](https://harada-sake.jp/sorachi3/tada%20pino.png) | 候補なし | 候補なし | 未収録。自動確定なし |
+| [メルロ 2024](https://harada-sake.jp/sorachi3/tada%20merlo.png) | 候補なし | 候補なし | 未収録。自動確定なし |
+
+生産者名だけの条件では、登録済み2枚の先頭候補の正解が1/2件から2/2件になり、上位3件は2/2件でした。通常のOCRでは登録済み2枚とも候補がなく、上位3件は両方式とも0/2件でした。未収録の写真の誤確定は、どちらの条件でも0/2件でした。候補順の調整は、OCRで得た最大3件の中で行います。
+
+### レビュー後のラベル照合と公開前の確認
+
+多田ワイナリーの日本語銘柄名は、生産者ページの商品名欄から収穫年を分けて登録します。英語名の `(Wild Yeast)` は「野生酵母」の訳です。D-I Wineの商品キーは画像の出典を照合するために記録します。 [シャルドネの生産者資料](https://ninjin-koubou.com/2024cd.html) · [ピノ・ノワールの生産者資料](https://ninjin-koubou.com/2024pn.html)
+
+2026-12-04に、実ラベルを目で読んだ文字列を隔離Supabaseで照合しました。多田の2銘柄は `TADA` と `WINE` を別々の行として送っても、品種表記と合わせてどちらも正解が1位に出ました。ナカジマの `DOMAINE NAKAJIMA`、`CHARDONNAY`、`MIDO VINEYARD` と2024年も正解が1位でした。ペティアン、ピノ・ノワール セレクション、品種名だけの再現ケースでは、初回バッチの銘柄への誤確定は0/3件でした。 [多田シャルドネの表ラベル](https://ninjin-koubou.com/img/2024cd750a.webp) · [多田ピノ・ノワールの表ラベル](https://ninjin-koubou.com/img/20251019pn750b.webp) · [ナカジマのボトル写真](https://www.d-i.wine/wines/domaine-nakajima-chardonnay-2024)
+
+同じApple Visionで画像から読み取った結果は次のとおりです。この表は画像で順位を調整する前の結果です。
+
+| 入力 | OCRが拾った主な文字 | 正解の順位 |
+| --- | --- | --- |
+| [多田シャルドネのボトル](https://ninjin-koubou.com/img/2024cd750.webp) | `TADA`、`WINE`、野生酵母 | 2位 |
+| [多田シャルドネの表ラベル](https://ninjin-koubou.com/img/2024cd750a.webp) | `WINE`、`CHARDONNAY`、2024。生産者名は欠落 | 候補に正解なし |
+| [多田ピノ・ノワールのボトル](https://ninjin-koubou.com/img/20251019pn750.webp) | `Pinot Noir`、2024、野生酵母。生産者名は欠落 | 候補なし |
+| [多田ピノ・ノワールの表ラベル](https://ninjin-koubou.com/img/20251019pn750b.webp) | `TADA`、`WINE`、`Pinot Noir`、2024 | 1位 |
+| [ナカジマの配信用ボトル画像](https://www.d-i.wine/wines/domaine-nakajima-chardonnay-2024) | `Domaine Nakajima`、`Chardonnay`、2024。畑名は `Mido Vinyard` と誤読 | 1位 |
+
+実物をiPhoneのカメラで撮影する検証を公開前に必ず実施します。登録3銘柄と似た未収録銘柄を使い、通常の撮影で正解が上位3件に入るか、別銘柄に自動確定しないかを確認します。ラベル別表記の再現テストと公開画像での結果は、実機確認とは別に記録します。
