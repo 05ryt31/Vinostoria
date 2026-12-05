@@ -1,0 +1,69 @@
+{
+  "bucket": "catalog-image-drafts",
+  "pathPrefix": "di-wine-001/",
+  "files": [
+    {
+      "producerSlug": "tada-wine",
+      "cuveeSlug": "chardonnay",
+      "objectPath": "di-wine-001/tada-wine/chardonnay.png",
+      "sourceUrl": "https://files.d-i.wine/photos/cutouts/tada-winery-chardonnay-54ppm-so2-2024-mv4fth-1786067050804.png",
+      "productUrl": "https://www.d-i.wine/wines/tada-winery-2024-chardonnay",
+      "sourceProductKey": "tada wine|tada winery chardonnay 54ppm so2 2024|2024",
+      "vintage": 2024,
+      "sha256": "fd17d6a23f00e3430341291dd5c19f56ab7f63c49ad82d47708c67f116de639d",
+      "bytes": 57490,
+      "width": 750,
+      "height": 750,
+      "usagePermission": {
+        "rightsHolder": "D-I Wine (d-i.wine)",
+        "evidence": "https://www.d-i.wine/developers",
+        "terms": "CC BY 4.0。D-I Wine (d-i.wine) を表示。提供された切り抜きPNGを変更せず配信。",
+        "checkedOn": "2026-12-04",
+        "appDisplayAllowed": true,
+        "cutoutAllowed": true
+      }
+    },
+    {
+      "producerSlug": "tada-wine",
+      "cuveeSlug": "pinot-noir",
+      "objectPath": "di-wine-001/tada-wine/pinot-noir.png",
+      "sourceUrl": "https://files.d-i.wine/photos/cutouts/tada-winery-pinot-noir-35ppm-so2-2024-1o1kb9-1786067064892.png",
+      "productUrl": "https://www.d-i.wine/wines/tada-winery-pinot-noir",
+      "sourceProductKey": "tada wine|tada winery pinot noir 35ppm so2 2024|2024",
+      "vintage": 2024,
+      "sha256": "626fdfa7bb60d9fb91700cedf586dbedf3afa2eda349178d45026c143658ed51",
+      "bytes": 56077,
+      "width": 750,
+      "height": 750,
+      "usagePermission": {
+        "rightsHolder": "D-I Wine (d-i.wine)",
+        "evidence": "https://www.d-i.wine/developers",
+        "terms": "CC BY 4.0。D-I Wine (d-i.wine) を表示。提供された切り抜きPNGを変更せず配信。",
+        "checkedOn": "2026-12-04",
+        "appDisplayAllowed": true,
+        "cutoutAllowed": true
+      }
+    },
+    {
+      "producerSlug": "domaine-nakajima",
+      "cuveeSlug": "mido-vineyard-chardonnay",
+      "objectPath": "di-wine-001/domaine-nakajima/mido-vineyard-chardonnay.png",
+      "sourceUrl": "https://files.d-i.wine/photos/cutouts/domaine-nakajima-chardonnay-2024-pr6yt8-1786066912655.png",
+      "productUrl": "https://www.d-i.wine/wines/domaine-nakajima-chardonnay-2024",
+      "sourceProductKey": "domaine nakajima|domaine nakajima chardonnay 2024|2024",
+      "vintage": 2024,
+      "sha256": "f52ddf607c1d71d6a2070fa9d4cf1b377504eeb0a295f5b6151940f996f88fee",
+      "bytes": 82835,
+      "width": 1088,
+      "height": 1088,
+      "usagePermission": {
+        "rightsHolder": "D-I Wine (d-i.wine)",
+        "evidence": "https://www.d-i.wine/developers",
+        "terms": "CC BY 4.0。D-I Wine (d-i.wine) を表示。提供された切り抜きPNGを変更せず配信。",
+        "checkedOn": "2026-12-04",
+        "appDisplayAllowed": true,
+        "cutoutAllowed": true
+      }
+    }
+  ]
+}

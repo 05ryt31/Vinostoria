@@ -1,0 +1,173 @@
+{
+  "entries": [
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "tada-wine",
+      "producer": "Tada Wine",
+      "producerJa": "多田ワイナリー",
+      "slug": "chardonnay",
+      "name": "Chardonnay Wild Yeast",
+      "nameJa": "シャルドネ 野生酵母",
+      "vintage": 2024,
+      "source": {
+        "url": "https://ninjin-koubou.com/2024cd.html",
+        "title": "2024年度産シャルドネ",
+        "publisher": "多田ワイナリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "TADA WINE",
+            "CHARDONNAY"
+          ],
+          "excludedFragments": [
+            "PÉTILLANT",
+            "ペティアン",
+            "ORANGE",
+            "オレンジ",
+            "SANS SOUFRE",
+            "サンスフル",
+            "SELECTION",
+            "セレクション"
+          ]
+        },
+        {
+          "fragments": [
+            "多田ワイナリー",
+            "シャルドネ"
+          ],
+          "excludedFragments": [
+            "PÉTILLANT",
+            "ペティアン",
+            "ORANGE",
+            "オレンジ",
+            "SANS SOUFRE",
+            "サンスフル",
+            "SELECTION",
+            "セレクション"
+          ]
+        },
+        {
+          "fragments": [
+            "TADA WINERY",
+            "CHARDONNAY"
+          ],
+          "excludedFragments": [
+            "PÉTILLANT",
+            "ペティアン",
+            "ORANGE",
+            "オレンジ",
+            "SANS SOUFRE",
+            "サンスフル",
+            "SELECTION",
+            "セレクション"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "hokkaido",
+      "grape": "pinot-noir",
+      "style": "red",
+      "producerSlug": "tada-wine",
+      "producer": "Tada Wine",
+      "producerJa": "多田ワイナリー",
+      "slug": "pinot-noir",
+      "name": "Pinot Noir Wild Yeast",
+      "nameJa": "ピノ・ノワール 野生酵母",
+      "vintage": 2024,
+      "source": {
+        "url": "https://ninjin-koubou.com/2024pn.html",
+        "title": "2024年度産ピノ・ノワール",
+        "publisher": "多田ワイナリー"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "TADA WINE",
+            "PINOT NOIR"
+          ],
+          "excludedFragments": [
+            "BLANC DE NOIRS",
+            "ブラン・ド・ノワール",
+            "全房",
+            "SELECTION",
+            "セレクション"
+          ]
+        },
+        {
+          "fragments": [
+            "多田ワイナリー",
+            "ピノ・ノワール"
+          ],
+          "excludedFragments": [
+            "BLANC DE NOIRS",
+            "ブラン・ド・ノワール",
+            "全房",
+            "SELECTION",
+            "セレクション"
+          ]
+        },
+        {
+          "fragments": [
+            "TADA WINERY",
+            "PINOT NOIR"
+          ],
+          "excludedFragments": [
+            "BLANC DE NOIRS",
+            "ブラン・ド・ノワール",
+            "全房",
+            "SELECTION",
+            "セレクション"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "JP",
+      "region": "nagano",
+      "grape": "chardonnay",
+      "style": "white",
+      "producerSlug": "domaine-nakajima",
+      "producer": "Domaine Nakajima",
+      "producerJa": "ドメーヌナカジマ",
+      "slug": "mido-vineyard-chardonnay",
+      "name": "Chardonnay Mido Vineyard",
+      "nameJa": "御堂畑 シャルドネ",
+      "vintage": 2024,
+      "source": {
+        "url": "https://www.d-nakajima.jp/domaine_nakajima_vintage2024.pdf#page=4",
+        "title": "自社畑ワイン 2024 vintage",
+        "publisher": "ドメーヌナカジマ"
+      },
+      "labelAliases": [
+        {
+          "fragments": [
+            "DOMAINE NAKAJIMA",
+            "CHARDONNAY",
+            "MIDO VINEYARD"
+          ],
+          "excludedFragments": [
+            "PÉTILLANT",
+            "ペティアン"
+          ]
+        },
+        {
+          "fragments": [
+            "ドメーヌナカジマ",
+            "シャルドネ",
+            "御堂"
+          ],
+          "excludedFragments": [
+            "PÉTILLANT",
+            "ペティアン"
+          ]
+        }
+      ]
+    }
+  ]
+}

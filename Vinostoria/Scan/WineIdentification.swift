@@ -1,3 +1,4 @@
+import CoreImage
 import Foundation
 import Vision
 
@@ -287,6 +288,7 @@ enum WineIdentificationResult: Equatable, Sendable {
 
 struct WineIdentificationService: Sendable {
     var recognize: @Sendable (Data) async throws -> WineLabelReading = VisionWineLabelReader.recognize
+    var visualDistances: @Sendable (ScanPhoto, [WineCatalogMatch]) async -> [UUID: Double] = { _, _ in [:] }
     let lookup: @Sendable (WineLabelLookup) async throws -> [WineCatalogMatch]
 
     func identify(_ photo: ScanPhoto) async throws -> WineIdentificationResult {
@@ -313,12 +315,140 @@ struct WineIdentificationService: Sendable {
             if exact.count == 1, let match = exact.first, let vintage = reading.vintage, match.vintage == vintage {
                 return .exact(match)
             }
-            return .needsInput(.init(candidates: Array(matches.prefix(3)), reading: reading, reason: .uncertain))
+            let candidates = Array(matches.prefix(3))
+            if candidates.count > 1, exact.isEmpty {
+                let distances = await visualDistances(photo, candidates)
+                try Task.checkCancellation()
+                return .needsInput(.init(
+                    candidates: WineImageCandidateRanking.ranked(candidates, distances: distances),
+                    reading: reading,
+                    reason: .uncertain
+                ))
+            }
+            return .needsInput(.init(candidates: candidates, reading: reading, reason: .uncertain))
         } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
             return .needsInput(.init(candidates: [], reading: reading, reason: .unavailable))
         }
+    }
+}
+
+enum WineImageCandidateRanking {
+    static func ranked(_ candidates: [WineCatalogMatch], distances: [UUID: Double]) -> [WineCatalogMatch] {
+        let scored = candidates.enumerated().compactMap { index, candidate -> (index: Int, distance: Double)? in
+            guard let distance = distances[candidate.id], distance.isFinite, distance >= 0 else { return nil }
+            return (index, distance)
+        }
+        let sorted = scored.sorted {
+            $0.distance == $1.distance ? $0.index < $1.index : $0.distance < $1.distance
+        }
+        var result = candidates
+        for (slot, match) in zip(scored, sorted) {
+            result[slot.index] = candidates[match.index]
+        }
+        return result
+    }
+}
+
+struct WineCandidatePhotoComparison: Sendable {
+    let loadPhoto: @Sendable (UUID, UUID) async throws -> Data
+    private static let imageContext = CIContext(options: [.cacheIntermediates: false])
+
+    func distances(for photo: ScanPhoto, candidates: [WineCatalogMatch]) async -> [UUID: Double] {
+        guard photo.mode == .bottle, candidates.compactMap(\.cuveeID).count > 1 else { return [:] }
+
+        let (results, continuation) = AsyncStream<[UUID: Double]>.makeStream()
+        let comparison = Task {
+            let distances = await compare(photo, candidates: candidates)
+            continuation.yield(distances)
+            continuation.finish()
+        }
+        // Stop waiting for photos even if a download is shared with another screen.
+        let deadline = Task {
+            do {
+                try await Task.sleep(for: .milliseconds(1_000))
+                continuation.finish()
+            } catch {}
+        }
+        continuation.onTermination = { _ in
+            comparison.cancel()
+            deadline.cancel()
+        }
+
+        for await distances in results { return distances }
+        return [:]
+    }
+
+    private func compare(_ photo: ScanPhoto, candidates: [WineCatalogMatch]) async -> [UUID: Double] {
+        let handler = ImageRequestHandler(photo.jpegData, orientation: .up)
+        guard let mask = try? await handler.perform(GenerateForegroundInstanceMaskRequest()),
+              mask.allInstances.count == 1,
+              let pixels = try? mask.generateMaskedImage(
+                  for: mask.allInstances, imageFrom: handler, croppedToInstancesExtent: true
+              ),
+              let reference = try? await Self.featurePrint(CIImage(cvPixelBuffer: pixels)),
+              !Task.isCancelled else { return [:] }
+
+        return await withTaskGroup(of: (UUID, Double)?.self) { group in
+            for candidate in candidates {
+                guard let cuveeID = candidate.cuveeID else { continue }
+                group.addTask {
+                    guard let data = try? await loadPhoto(cuveeID, photo.ownerID),
+                          !Task.isCancelled,
+                          let image = CIImage(data: data),
+                          let features = try? await Self.featurePrint(image),
+                          let distance = try? reference.distance(to: features) else { return nil }
+                    return (candidate.id, distance)
+                }
+            }
+            var distances: [UUID: Double] = [:]
+            for await result in group {
+                if let (id, distance) = result { distances[id] = distance }
+            }
+            return distances
+        }
+    }
+
+    private static func featurePrint(_ image: CIImage) async throws -> FeaturePrintObservation {
+        var request = GenerateImageFeaturePrintRequest(.revision2)
+        request.cropAndScaleAction = .scaleToFit
+        let bottle = croppedToVisiblePixels(image)
+        let whiteBackground = CIImage(color: .white).cropped(to: bottle.extent)
+        return try await request.perform(on: bottle.composited(over: whiteBackground), orientation: .up)
+    }
+
+    private static func croppedToVisiblePixels(_ image: CIImage) -> CIImage {
+        let extent = image.extent
+        let longEdge = max(extent.width, extent.height)
+        guard longEdge.isFinite, longEdge > 0 else { return image }
+        let scale = min(1, 256 / longEdge)
+        let preview = image.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let bounds = preview.extent.integral
+        let width = Int(bounds.width)
+        let height = Int(bounds.height)
+        let rowBytes = width * 4
+        var pixels = [UInt8](repeating: 0, count: rowBytes * height)
+        pixels.withUnsafeMutableBytes { buffer in
+            guard let address = buffer.baseAddress else { return }
+            imageContext.render(preview, toBitmap: address, rowBytes: rowBytes,
+                bounds: bounds, format: .RGBA8, colorSpace: nil)
+        }
+        var left = width
+        var right = -1
+        var bottom = height
+        var top = -1
+        for row in 0..<height {
+            for column in 0..<width where pixels[row * rowBytes + column * 4 + 3] >= 64 {
+                left = min(left, column)
+                right = max(right, column)
+                bottom = min(bottom, row)
+                top = max(top, row)
+            }
+        }
+        guard right >= left, top >= bottom else { return preview }
+        return preview.cropped(to: CGRect(x: bounds.minX + Double(left), y: bounds.minY + Double(bottom),
+            width: Double(right - left + 1), height: Double(top - bottom + 1)))
     }
 }
 

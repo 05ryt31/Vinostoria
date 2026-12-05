@@ -204,7 +204,10 @@ struct AppServices {
                     try await profile.saveDisplayName(owner, name)
                 }
             },
-            identification: WineIdentificationService(lookup: catalog.lookup),
+            identification: WineIdentificationService(
+                visualDistances: WineCandidatePhotoComparison(loadPhoto: discovery.catalogPhoto).distances,
+                lookup: catalog.lookup
+            ),
             loadStory: catalog.story,
             saveRecord: writer.save,
             discover: discovery.discover,
