@@ -32,6 +32,7 @@ struct AppServices {
     let authentication: AuthenticationSession
     let loadAccountProfile: @Sendable (AuthOwner) async throws -> AccountProfile
     let saveAccountDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
+    let deleteAccount: @Sendable (AuthOwner, AccountDeletionRequest) async throws -> AppleRevocationOutcome
     let identification: WineIdentificationService
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let saveRecord: @Sendable (WineRecordRequest, RecordSaveAuthorization) async throws -> WineRecord
@@ -76,6 +77,7 @@ struct AppServices {
                         try await authenticationBackend.saveDisplayName(owner, name)
                     }
                 },
+                deleteAccount: { owner, _ in owner.isAnonymous ? .notLinked : .revoked },
                 identification: CandidateScanUITestFixture.isEnabled
                     ? CandidateScanUITestFixture.identification
                     : unavailableCatalog,
@@ -168,6 +170,7 @@ struct AppServices {
                 authentication: AuthenticationSession(backend: UnconfiguredAuthenticationBackend()),
                 loadAccountProfile: { _ in throw AuthenticationFailure.configurationUnavailable },
                 saveAccountDisplayName: { _, _ in throw AuthenticationFailure.configurationUnavailable },
+                deleteAccount: { _, _ in throw AuthenticationFailure.configurationUnavailable },
                 identification: unavailableCatalog,
                 loadStory: { _ in throw AuthenticationFailure.configurationUnavailable },
                 saveRecord: { _, _ in throw AuthenticationFailure.configurationUnavailable },
@@ -190,6 +193,7 @@ struct AppServices {
         let backend = SupabaseAuthenticationBackend(configuration: configuration)
         let authentication = AuthenticationSession(backend: backend)
         let profile = AccountProfileClient(configuration: configuration, authentication: backend)
+        let accountDeletion = AccountDeletionClient(configuration: configuration, authentication: backend)
         let catalog = WineCatalogClient(configuration: configuration, authentication: backend)
         let writer = WineRecordWriter(configuration: configuration, authentication: backend)
         let discovery = WineRecordDiscoveryClient(configuration: configuration, authentication: backend)
@@ -207,6 +211,7 @@ struct AppServices {
                     try await profile.saveDisplayName(owner, name)
                 }
             },
+            deleteAccount: accountDeletion.delete,
             identification: WineIdentificationService(
                 visualDistances: WineCandidatePhotoComparison(loadPhoto: discovery.catalogPhoto).distances,
                 lookup: catalog.lookup

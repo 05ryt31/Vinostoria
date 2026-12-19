@@ -7,6 +7,7 @@ struct MyPageScreen: View {
     let readRevision: Int
     let loadProfile: @Sendable (AuthOwner) async throws -> AccountProfile
     let saveDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
+    let deleteAccount: @Sendable (AuthOwner, AccountDeletionRequest) async throws -> AppleRevocationOutcome
     let hasConfirmedAge: Bool
     let resolveOwner: () async throws -> AuthOwner?
     let onOwnerResolved: (UUID?) -> Void
@@ -26,6 +27,7 @@ struct MyPageScreen: View {
                     readRevision: readRevision,
                     loadProfile: loadProfile,
                     saveDisplayName: saveDisplayName,
+                    deleteAccount: deleteAccount,
                     resolveOwner: resolveOwner,
                     onOwnerResolved: onOwnerResolved
                 )
@@ -123,11 +125,14 @@ private struct MyPageSignInSection: View {
     let readRevision: Int
     let loadProfile: @Sendable (AuthOwner) async throws -> AccountProfile
     let saveDisplayName: @Sendable (AuthOwner, AccountDisplayName) async throws -> Void
+    let deleteAccount: @Sendable (AuthOwner, AccountDeletionRequest) async throws -> AppleRevocationOutcome
     let resolveOwner: () async throws -> AuthOwner?
     let onOwnerResolved: (UUID?) -> Void
     @State private var state: AccountState = .loading
     @State private var sessionEndConfirmation: SessionEnd?
     @State private var signsIn = false
+    @State private var deletionOwner: AuthOwner?
+    @AppStorage(AccountDisplayName.deviceStorageKey) private var deviceNickname: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -162,6 +167,15 @@ private struct MyPageSignInSection: View {
         } message: { request in
             Text(request.message)
         }
+        .sheet(item: $deletionOwner) { owner in
+            AccountDeletionSheet(owner: owner) { request in
+                try await authentication.deleteAccount(owner) { try await deleteAccount(owner, request) }
+            } onDeleted: {
+                deviceNickname = nil
+                state = .signedOut(nil)
+                onOwnerResolved(nil)
+            }
+        }
     }
 
     private var profileOwner: AuthOwner? {
@@ -195,6 +209,7 @@ private struct MyPageSignInSection: View {
                     .accessibilityIdentifier("account.guest")
                 failureMessage(failure)
                 signInButton(.linkGuest(owner.id))
+                deleteAccountButton(owner)
             } else {
                 Text("Appleでサインイン済みです。")
                     .foregroundStyle(Brand.mutedInk)
@@ -204,6 +219,7 @@ private struct MyPageSignInSection: View {
                     .buttonStyle(.glass)
                     .controlSize(.large)
                     .accessibilityIdentifier("account.signOut")
+                deleteAccountButton(owner)
             }
         case .confirmSwitch(let attempt):
             Text("このAppleアカウントは、すでにVinostoriaに登録されています。切り替えると、これまでのコレクションを開けます。")
@@ -265,6 +281,13 @@ private struct MyPageSignInSection: View {
     private func signInButton(_ intent: SignInIntent) -> some View {
         AppleAuthorizationButton { result in await authorize(result, intent: intent) }
             .id(intent)
+    }
+
+    private func deleteAccountButton(_ owner: AuthOwner) -> some View {
+        Button("アカウントを削除", role: .destructive) { deletionOwner = owner }
+            .font(.footnote)
+            .disabled(signsIn)
+            .accessibilityIdentifier("account.delete")
     }
 
     private func keepUsingGuest(_ guestID: UUID) -> some View {

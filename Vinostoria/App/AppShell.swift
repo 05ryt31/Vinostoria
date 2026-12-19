@@ -157,6 +157,7 @@ struct AppShell: View {
                     readRevision: readRevision,
                     loadProfile: services.loadAccountProfile,
                     saveDisplayName: services.saveAccountDisplayName,
+                    deleteAccount: services.deleteAccount,
                     hasConfirmedAge: hasConfirmedAge,
                     resolveOwner: resolveOwner,
                     onOwnerResolved: observeOwner

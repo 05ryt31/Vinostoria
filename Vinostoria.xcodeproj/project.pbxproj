@@ -35,10 +35,13 @@
 		A01D0000000000000000000C /* RecordSaveGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000002 /* RecordSaveGate.swift */; };
 		A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */; };
 		A01D0000000000000000000E /* RecordSaveButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000004 /* RecordSaveButton.swift */; };
+		A0AD00000000000000000013 /* AccountDeletionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD00000000000000000003 /* AccountDeletionTests.swift */; };
 		A01D0000000000000000000F /* AuthenticationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000005 /* AuthenticationTests.swift */; };
 		C91B00000000000000000002 /* AchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B00000000000000000001 /* AchievementTests.swift */; };
 		A01D00000000000000000020 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A01D0000000000000000001F /* Supabase */; };
 		A01D00000000000000000010 /* AppleAuthorizationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000006 /* AppleAuthorizationButton.swift */; };
+		A0AD00000000000000000011 /* AccountDeletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD00000000000000000001 /* AccountDeletion.swift */; };
+		A0AD00000000000000000012 /* AccountDeletionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD00000000000000000002 /* AccountDeletionSheet.swift */; };
 		A01D00000000000000000011 /* MyPageScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01D00000000000000000007 /* MyPageScreen.swift */; };
 		A04A00000000000000000011 /* AccountProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04A00000000000000000001 /* AccountProfile.swift */; };
 		A04A00000000000000000012 /* MyPageProfileHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04A00000000000000000002 /* MyPageProfileHeader.swift */; };
@@ -115,12 +118,15 @@
 		A01D00000000000000000002 /* RecordSaveGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSaveGate.swift; sourceTree = "<group>"; };
 		A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthenticationBackend.swift; sourceTree = "<group>"; };
 		A01D00000000000000000004 /* RecordSaveButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSaveButton.swift; sourceTree = "<group>"; };
+		A0AD00000000000000000003 /* AccountDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDeletionTests.swift; sourceTree = "<group>"; };
 		A01D00000000000000000005 /* AuthenticationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationTests.swift; sourceTree = "<group>"; };
 		C91B00000000000000000001 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		A01D00000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A01D00000000000000000018 /* Vinostoria.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vinostoria.entitlements; sourceTree = "<group>"; };
 		A01D00000000000000000029 /* VinostoriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VinostoriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A01D00000000000000000006 /* AppleAuthorizationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleAuthorizationButton.swift; sourceTree = "<group>"; };
+		A0AD00000000000000000001 /* AccountDeletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDeletion.swift; sourceTree = "<group>"; };
+		A0AD00000000000000000002 /* AccountDeletionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDeletionSheet.swift; sourceTree = "<group>"; };
 		A01D00000000000000000007 /* MyPageScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageScreen.swift; sourceTree = "<group>"; };
 		A04A00000000000000000001 /* AccountProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountProfile.swift; sourceTree = "<group>"; };
 		A04A00000000000000000002 /* MyPageProfileHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPageProfileHeader.swift; sourceTree = "<group>"; };
@@ -275,6 +281,8 @@
 				A01D00000000000000000002 /* RecordSaveGate.swift */,
 				A01D00000000000000000003 /* SupabaseAuthenticationBackend.swift */,
 				A01D00000000000000000004 /* RecordSaveButton.swift */,
+				A0AD00000000000000000001 /* AccountDeletion.swift */,
+				A0AD00000000000000000002 /* AccountDeletionSheet.swift */,
 				A01D00000000000000000007 /* MyPageScreen.swift */,
 				A04A00000000000000000001 /* AccountProfile.swift */,
 				A04A00000000000000000002 /* MyPageProfileHeader.swift */,
@@ -286,6 +294,7 @@
 		A01D00000000000000000016 /* VinostoriaTests */ = {
 			isa = PBXGroup;
 			children = (
+				A0AD00000000000000000003 /* AccountDeletionTests.swift */,
 				A01D00000000000000000005 /* AuthenticationTests.swift */,
 				C91B00000000000000000001 /* AchievementTests.swift */,
 				A01E00000000000000000006 /* BottlePhotoStorageIntegrationTests.swift */,
@@ -473,6 +482,8 @@
 				A01D0000000000000000000C /* RecordSaveGate.swift in Sources */,
 				A01D0000000000000000000D /* SupabaseAuthenticationBackend.swift in Sources */,
 				A01D0000000000000000000E /* RecordSaveButton.swift in Sources */,
+				A0AD00000000000000000011 /* AccountDeletion.swift in Sources */,
+				A0AD00000000000000000012 /* AccountDeletionSheet.swift in Sources */,
 				A01D00000000000000000011 /* MyPageScreen.swift in Sources */,
 				A04A00000000000000000011 /* AccountProfile.swift in Sources */,
 				A04A00000000000000000012 /* MyPageProfileHeader.swift in Sources */,
@@ -520,6 +531,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0AD00000000000000000013 /* AccountDeletionTests.swift in Sources */,
 				A01D0000000000000000000F /* AuthenticationTests.swift in Sources */,
 				C91B00000000000000000002 /* AchievementTests.swift in Sources */,
 				A01E00000000000000000016 /* BottlePhotoStorageIntegrationTests.swift in Sources */,
