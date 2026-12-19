@@ -1,3 +1,8 @@
+import {
+  publishableProjectKey,
+  serviceRoleHeaders,
+} from "../_shared/project_keys.ts";
+
 type WineLabel = {
   label_lines: string[];
   label_vintage: number | null;
@@ -37,12 +42,8 @@ Deno.serve(async (request) => {
   }
 
   const project = Deno.env.get("SUPABASE_URL");
-  const publishableKey = namedProjectKey(
-    "SUPABASE_PUBLISHABLE_KEYS",
-    "sb_publishable_",
-  ) || Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
-    Deno.env.get("SUPABASE_ANON_KEY");
-  const serviceHeaders = scanAttemptServiceHeaders();
+  const publishableKey = publishableProjectKey();
+  const serviceHeaders = serviceRoleHeaders();
   if (!project || !publishableKey || !serviceHeaders) {
     return failure(502, "match_unavailable");
   }
@@ -194,31 +195,6 @@ function isLabelLine(line: unknown): line is string {
   return typeof line === "string" && line.isWellFormed() &&
     !line.includes("\0") &&
     encoder.encode(line).byteLength <= 480 && [...line].length <= 160;
-}
-
-function namedProjectKey(name: string, prefix: string): string | undefined {
-  const named = Deno.env.get(name);
-  if (!named) return undefined;
-  try {
-    const keys: unknown = JSON.parse(named);
-    if (
-      typeof keys === "object" && keys !== null && "default" in keys &&
-      typeof keys.default === "string" && keys.default.startsWith(prefix)
-    ) {
-      return keys.default;
-    }
-  } catch {
-    return undefined;
-  }
-}
-
-function scanAttemptServiceHeaders(): Record<string, string> | undefined {
-  const secret = namedProjectKey("SUPABASE_SECRET_KEYS", "sb_secret_");
-  if (secret) return { apikey: secret };
-  const roleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (roleKey) {
-    return { apikey: roleKey, authorization: `Bearer ${roleKey}` };
-  }
 }
 
 function failure(

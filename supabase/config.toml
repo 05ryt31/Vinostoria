@@ -46,3 +46,6 @@ verify_jwt = false
 
 [functions.install-wine-terms]
 verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

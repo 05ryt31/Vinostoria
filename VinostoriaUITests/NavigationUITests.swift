@@ -220,6 +220,35 @@ final class NavigationUITests: XCTestCase {
     }
 
     @MainActor
+    func testGuestCanDeleteTheirAccountFromMyPage() {
+        continueAfterFailure = false
+        let app = applicationWithConfirmedAge()
+        app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"
+        launchPastOnboarding(app)
+
+        app.buttons["tab.scan"].tap()
+        XCTAssertTrue(app.buttons["scan.close"].waitForExistence(timeout: 5))
+        app.buttons["scan.close"].tap()
+        app.buttons["tab.myPage"].tap()
+        XCTAssertTrue(app.staticTexts["account.guest"].waitForExistence(timeout: 5))
+
+        let delete = app.buttons["account.delete"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        delete.tap()
+        XCTAssertTrue(app.buttons["account.deletion.confirm"].waitForExistence(timeout: 5))
+        app.buttons["キャンセル"].tap()
+        XCTAssertTrue(app.buttons["account.deletion.confirm"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["account.guest"].exists, "Cancelling must keep the guest account.")
+
+        delete.tap()
+        app.buttons["account.deletion.confirm"].tap()
+        XCTAssertTrue(app.staticTexts["account.deletion.finished"].waitForExistence(timeout: 5))
+        app.buttons["閉じる"].tap()
+        XCTAssertTrue(app.staticTexts["account.signedOut"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["account.delete"].exists)
+    }
+
+    @MainActor
     func testWineTermsAreReadableBeforeSigningInOrScanning() {
         let app = XCUIApplication()
         app.launchEnvironment["VINOSTORIA_GUEST_UI_TEST"] = "1"

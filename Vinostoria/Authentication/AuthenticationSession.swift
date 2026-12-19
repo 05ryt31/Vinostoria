@@ -9,6 +9,8 @@ struct AppleIdentity: Sendable {
     let token: String
     let nonce: String
     let appleUserID: String
+    /// Single-use code for revoking Sign in with Apple when the account is deleted.
+    var authorizationCode: String? = nil
 }
 
 enum AuthenticationFailure: Error, Equatable {
@@ -65,6 +67,7 @@ actor AuthenticationSession {
         case switchAccount
         case signOut
         case updateProfile
+        case deleteAccount
     }
 
     private struct InFlight {
@@ -180,6 +183,34 @@ actor AuthenticationSession {
             try await update()
             return owner
         }
+    }
+
+    /// Deletes the account on the server, then clears this device's session (concept.md §5.1, Issue #55).
+    func deleteAccount(
+        _ expectedOwner: AuthOwner,
+        delete: @escaping @Sendable () async throws -> AppleRevocationOutcome
+    ) async throws -> AppleRevocationOutcome {
+        guard inFlight == nil else { throw AuthenticationFailure.operationInProgress }
+
+        let deletion = Task { [backend] () throws -> AppleRevocationOutcome in
+            let owner = try await Self.requireOwner(expectedOwner.id, from: backend)
+            guard owner == expectedOwner else { throw AuthenticationFailure.ownerChanged }
+            let outcome = try await delete()
+            // The server account is gone; a stale local session is also cleared on the next lookup.
+            try? await backend.signOut(expectedOwnerID: expectedOwner.id)
+            return outcome
+        }
+        let id = UUID()
+        inFlight = InFlight(id: id, operation: .deleteAccount, result: Task {
+            _ = try await deletion.value
+            return nil
+        })
+        defer {
+            if inFlight?.id == id {
+                inFlight = nil
+            }
+        }
+        return try await deletion.value
     }
 
     private func runForOwner(
