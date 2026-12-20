@@ -73,7 +73,22 @@ struct WineStoryEdition: Decodable, Identifiable, Sendable {
         cards.compactMap(\.discovery).sorted { $0.id < $1.id }
     }
 
+    var discoveryTitle: String? {
+        let count = discoveries.count
+        return count == 0 ? nil : "この1本の発見は\(count)つ"
+    }
+
     var tastingFocus: String? { cards.last?.tastingFocus }
+
+    var sources: [Source] {
+        var seen = Set<String>()
+        return cards.map(\.source).filter { seen.insert($0.url).inserted }
+    }
+
+    var publisherNames: String {
+        var seen = Set<String>()
+        return sources.map(\.publisher).filter { seen.insert($0).inserted }.joined(separator: " / ")
+    }
 
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -108,5 +123,4 @@ struct ScanTastingHandoff {
     let edition: WineStoryEdition?
 
     var storyID: UUID? { edition?.id }
-    var tastingFocus: String? { edition?.tastingFocus }
 }

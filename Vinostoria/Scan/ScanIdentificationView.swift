@@ -199,31 +199,18 @@ struct BottleScanFlow: View {
                 onShowAchievements: { showsAchievements = true },
                 navigationBar: { navigationBar(isLoading: $0) }
             ) { handoff in
-                phase = .tasting(handoff, resume?.draft ?? QuickRecordDraft(authentication: authentication))
+                let draft = resume?.draft ?? QuickRecordDraft(authentication: authentication)
+                phase = handoff.edition == nil ? .tasting(handoff, draft) : .recording(handoff, draft)
             }
             .background(Brand.burgundy.ignoresSafeArea())
             .environment(\.colorScheme, .dark)
         case .tasting(let handoff, let draft):
-            let backToStory: (() -> Void)? = handoff.edition.map { edition in
-                { phase = .story(handoff.photo, handoff.wine, resume: StoryReturn(edition: edition, draft: draft)) }
-            }
-            page("飲んでみる", id: "scan.tasting", back: backToStory,
-                 backLabel: "ストーリーに戻る", backID: "scan.backToStory") {
+            page("飲んでみる", id: "scan.tasting") {
                 bottleImage(handoff.photo)
                 ScanWineDetails(wine: handoff.wine, titleStyle: .title2)
-                if let focus = handoff.tastingFocus {
-                    TastingFocusCard(text: focus)
-                }
-                Button {
+                StoryAction("記録する", id: "scan.beginRecord") {
                     phase = .recording(handoff, draft)
-                } label: {
-                    Text("記録する")
-                        .foregroundStyle(Brand.burgundy)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Brand.gold)
-                .accessibilityIdentifier("scan.beginRecord")
             }
         case .recording(let handoff, let draft):
             QuickRecordView(
@@ -245,7 +232,13 @@ struct BottleScanFlow: View {
                     onRecordSaved()
                     phase = .saved(handoff, record)
                 },
-                onBack: { phase = .tasting(handoff, draft) },
+                onBack: {
+                    if let edition = handoff.edition {
+                        phase = .story(handoff.photo, handoff.wine, resume: StoryReturn(edition: edition, draft: draft))
+                    } else {
+                        phase = .tasting(handoff, draft)
+                    }
+                },
                 onClose: { dismiss() }
             )
         case .saved(let handoff, let record):

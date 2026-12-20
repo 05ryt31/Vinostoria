@@ -22,6 +22,7 @@ struct RecordDetailView: View {
 
     @State private var state: LoadState = .loading
     @State private var request = 0
+    @State private var bottleImage: UIImage?
 
     var body: some View {
         ScrollView {
@@ -35,17 +36,19 @@ struct RecordDetailView: View {
                 case .loading:
                     ProgressView("記録を読み込んでいます")
                 case .loaded(let detail):
-                    if let scanPhoto {
-                        ScannedBottleImage(photo: scanPhoto)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 248)
-                    } else {
-                        SavedBottlePhoto(path: detail.record.photoPath, ownerID: ownerID, loadPhoto: loadPhoto)
-                    }
+                    SavedBottlePhoto(
+                        path: detail.record.photoPath, scanPhoto: scanPhoto, ownerID: ownerID,
+                        loadPhoto: loadPhoto, image: $bottleImage
+                    )
                     metadata(for: detail)
                     tasting(detail.record)
                     SavedStorySection(
                         record: detail.record,
+                        bottle: StoryBottle(
+                            image: bottleImage, producer: detail.producer, name: detail.wineName, region: detail.regionName,
+                            vintage: WineVintage(catalogYear: detail.record.harvestYear, isNonVintage: detail.record.isNonVintage),
+                            grapes: detail.grapes
+                        ),
                         loadStory: loadStory,
                         completeStory: completeStory,
                         loadAchievements: loadAchievements,
@@ -178,10 +181,11 @@ struct RecordDetailView: View {
 
 private struct SavedBottlePhoto: View {
     let path: String
+    let scanPhoto: ScanPhoto?
     let ownerID: UUID
     let loadPhoto: @Sendable (String, UUID) async throws -> Data
 
-    @State private var image: UIImage?
+    @Binding var image: UIImage?
     @State private var failed = false
     @State private var attempts = 0
 
@@ -192,7 +196,7 @@ private struct SavedBottlePhoto: View {
                     .resizable()
                     .scaledToFit()
                     .accessibilityLabel("ボトルの写真")
-                    .accessibilityIdentifier("record.photo")
+                    .accessibilityIdentifier(scanPhoto == nil ? "record.photo" : "scan.preview")
             } else if failed {
                 VStack(spacing: 8) {
                     Text("写真を読み込めませんでした。")
@@ -207,9 +211,15 @@ private struct SavedBottlePhoto: View {
         .frame(maxWidth: .infinity)
         .frame(height: 248)
         .task(id: attempts) {
+            guard image == nil else { return }
             failed = false
             do {
-                let bytes = try await loadPhoto(path, ownerID)
+                let bytes: Data
+                if let scanPhoto {
+                    bytes = scanPhoto.jpegData
+                } else {
+                    bytes = try await loadPhoto(path, ownerID)
+                }
                 guard let decoded = UIImage(data: bytes) else {
                     if !Task.isCancelled { failed = true }
                     return
@@ -232,6 +242,7 @@ private struct SavedStorySection: View {
     }
 
     let record: WineRecord
+    let bottle: StoryBottle
     let loadStory: @Sendable (WineRecord) async throws -> SavedWineStory?
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
@@ -290,7 +301,7 @@ private struct SavedStorySection: View {
         }
         .fullScreenCover(item: $replay) { story in
             SavedStoryReplay(
-                edition: story, record: record, completeStory: completeStory,
+                edition: story, record: record, bottle: bottle, completeStory: completeStory,
                 loadAchievements: loadAchievements, achievementRecords: achievementRecords
             ) { replay = nil }
         }
@@ -300,6 +311,7 @@ private struct SavedStorySection: View {
 private struct SavedStoryReplay: View {
     let edition: WineStoryEdition
     let record: WineRecord
+    let bottle: StoryBottle
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let loadAchievements: @Sendable (UUID?) async throws -> [AchievementBadge]
     let achievementRecords: AchievementRecordAccess
@@ -312,29 +324,18 @@ private struct SavedStoryReplay: View {
     var body: some View {
         Group {
             if isShowingSummary {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text("この1本の発見")
-                            .font(Brand.heading(.title))
-                            .accessibilityAddTraits(.isHeader)
-                        StoryAchievementNotice(
-                            achievement: achievement, complete: completeStory,
-                            onShowAchievements: { showsAchievements = true }
-                        )
-                        StoryDiscoveries(edition: edition)
-                        Button("記録に戻る", action: onClose)
-                            .buttonStyle(.glass)
-                    }
-                    .frame(maxWidth: 520, alignment: .leading)
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 12)
-                    .frame(maxWidth: .infinity)
+                StorySummary(edition: edition, bottle: bottle) {
+                    StoryAchievementNotice(
+                        achievement: achievement, complete: completeStory,
+                        onShowAchievements: { showsAchievements = true }
+                    )
+                } actions: {
+                    StoryAction("記録に戻る", id: "record.endReplay", action: onClose)
                 }
             } else {
-                StoryPager(edition: edition, startAt: .grape, onBack: onClose) {
-                    let vintage = WineVintage(catalogYear: record.harvestYear, isNonVintage: record.isNonVintage)
+                StoryPager(edition: edition, bottle: bottle, startAt: .grape, finishTitle: "まとめへ", onBack: onClose) {
                     achievement.complete(
-                        StoryReadRequest(ownerID: record.ownerID, storyID: edition.id, vintage: vintage),
+                        StoryReadRequest(ownerID: record.ownerID, storyID: edition.id, vintage: bottle.vintage),
                         using: completeStory
                     )
                 } onFinish: {
