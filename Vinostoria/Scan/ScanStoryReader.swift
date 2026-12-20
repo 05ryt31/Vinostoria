@@ -20,11 +20,16 @@ struct ScanStoryReader<NavigationBar: View>: View {
     let loadStory: @Sendable (WineStoryLookup) async throws -> WineStoryEdition?
     let completeStory: @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge]
     let onShowAchievements: () -> Void
-    let onTaste: (ScanTastingHandoff) -> Void
+    let onContinue: (ScanTastingHandoff) -> Void
     let navigationBar: (Bool) -> NavigationBar
 
     @State private var stage: Stage
     @State private var loadAttempt = 0
+    @State private var preview: UIImage?
+
+    private var bottle: StoryBottle {
+        StoryBottle(image: preview, producer: wine.producer, name: wine.wineName, region: wine.region, vintage: wine.vintage)
+    }
 
     init(
         photo: ScanPhoto,
@@ -35,7 +40,7 @@ struct ScanStoryReader<NavigationBar: View>: View {
         completeStory: @escaping @MainActor @Sendable (StoryReadRequest) async throws -> [AchievementBadge],
         onShowAchievements: @escaping () -> Void,
         @ViewBuilder navigationBar: @escaping (Bool) -> NavigationBar,
-        onTaste: @escaping (ScanTastingHandoff) -> Void
+        onContinue: @escaping (ScanTastingHandoff) -> Void
     ) {
         self.photo = photo
         self.wine = wine
@@ -43,11 +48,11 @@ struct ScanStoryReader<NavigationBar: View>: View {
         self.achievement = achievement
         self.completeStory = completeStory
         self.onShowAchievements = onShowAchievements
-        self.onTaste = onTaste
+        self.onContinue = onContinue
         self.navigationBar = navigationBar
         let initialStage: Stage
         if let resumeEdition {
-            initialStage = .reading(resumeEdition, startAt: .glass)
+            initialStage = .summary(resumeEdition)
         } else if case .catalog = wine.recordIdentity {
             initialStage = .loading
         } else {
@@ -64,7 +69,7 @@ struct ScanStoryReader<NavigationBar: View>: View {
             case .cover(let cover):
                 scrollPage { coverPage(cover) }
             case .reading(let edition, let startAt):
-                StoryPager(edition: edition, startAt: startAt) {
+                StoryPager(edition: edition, bottle: bottle, startAt: startAt, finishTitle: "飲んでみる") {
                     stage = .cover(.published(edition))
                 } onReadAll: {
                     achievement.complete(
@@ -75,7 +80,20 @@ struct ScanStoryReader<NavigationBar: View>: View {
                     stage = .summary(edition)
                 }
             case .summary(let edition):
-                scrollPage { summaryPage(edition) }
+                StorySummary(edition: edition, bottle: bottle) {
+                    StoryAchievementNotice(
+                        achievement: achievement, complete: completeStory, onShowAchievements: onShowAchievements
+                    )
+                } actions: {
+                    Button("戻る") { stage = .reading(edition, startAt: .glass) }
+                        .buttonStyle(.glass)
+                        .controlSize(.large)
+                        .accessibilityLabel("グラスに戻る")
+                        .accessibilityIdentifier("scan.backToStory")
+                    StoryAction("飲んだら記録する", id: "scan.beginRecord") {
+                        onContinue(ScanTastingHandoff(photo: photo, wine: wine, edition: edition))
+                    }
+                }
             }
         }
         .foregroundStyle(Brand.primaryInk)
@@ -86,26 +104,42 @@ struct ScanStoryReader<NavigationBar: View>: View {
                 navigationBar(false)
             }
         }
+        .task(id: photo.id) {
+            guard preview == nil, let image = UIImage(data: photo.jpegData) else { return }
+            let prepared = await image.byPreparingForDisplay() ?? image
+            if !Task.isCancelled { preview = prepared }
+        }
         .task(id: loadAttempt) { await load() }
     }
 
     @ViewBuilder
     private func coverPage(_ cover: Cover) -> some View {
-        Text("この1本の物語")
-            .font(Brand.heading(.title))
+        Text("このワインのストーリー")
+            .font(.headline)
+            .frame(maxWidth: .infinity)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("scan.storyCover")
-        ScannedBottleImage(photo: photo)
-            .frame(maxWidth: .infinity)
-            .frame(height: 280)
-        ScanWineDetails(wine: wine, titleStyle: .title2)
+        VStack(spacing: 16) {
+            bottle.cover
+            if case .published(let edition) = cover {
+                if let title = edition.discoveryTitle {
+                    Text(title)
+                        .font(Brand.heading(.title3))
+                }
+                Text("ぶどう、土地、造り手から、グラスで感じる味へ。")
+                    .font(.footnote)
+                    .foregroundStyle(Brand.mutedInk)
+                StorySources(edition: edition)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .padding(20)
+        .frame(maxWidth: .infinity)
+        .paperCard(cornerRadius: 16)
+        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold) }
 
         switch cover {
         case .published(let edition):
-            if !edition.discoveries.isEmpty {
-                Text("この1本の発見は\(edition.discoveries.count)つ")
-                    .foregroundStyle(Brand.mutedInk)
-            }
             StoryAction("ストーリーを読む", id: "story.read") {
                 stage = .reading(edition, startAt: .grape)
             }
@@ -113,7 +147,7 @@ struct ScanStoryReader<NavigationBar: View>: View {
             Text("このワインのストーリーはまだありません。")
                 .foregroundStyle(Brand.mutedInk)
                 .accessibilityIdentifier("story.unavailable")
-            tasteAction(edition: nil)
+            tasteAction
         case .failed:
             Text("ストーリーを読み込めませんでした。")
                 .foregroundStyle(Brand.mutedInk)
@@ -124,35 +158,13 @@ struct ScanStoryReader<NavigationBar: View>: View {
             .buttonStyle(.glass)
             .controlSize(.large)
             .accessibilityIdentifier("story.retry")
-            tasteAction(edition: nil)
+            tasteAction
         }
     }
 
-    @ViewBuilder
-    private func summaryPage(_ edition: WineStoryEdition) -> some View {
-        Text(
-            edition.discoveries.isEmpty
-                ? "ストーリーを読み終えました"
-                : "この1本の発見は\(edition.discoveries.count)つ"
-        )
-            .font(Brand.heading(.title))
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier("story.summary")
-        StoryAchievementNotice(
-            achievement: achievement, complete: completeStory, onShowAchievements: onShowAchievements
-        )
-        StoryDiscoveries(edition: edition)
-        tasteAction(edition: edition)
-        Button("カードに戻る") {
-            stage = .reading(edition, startAt: .glass)
-        }
-        .buttonStyle(.glass)
-        .controlSize(.large)
-    }
-
-    private func tasteAction(edition: WineStoryEdition?) -> some View {
+    private var tasteAction: some View {
         StoryAction("飲んでみる", id: "story.taste") {
-            onTaste(ScanTastingHandoff(photo: photo, wine: wine, edition: edition))
+            onContinue(ScanTastingHandoff(photo: photo, wine: wine, edition: nil))
         }
     }
 
@@ -210,6 +222,8 @@ struct StoryDiscoveries: View {
 
 struct StoryPager: View {
     let edition: WineStoryEdition
+    let bottle: StoryBottle
+    let finishTitle: LocalizedStringKey
     let onBack: () -> Void
     let onReadAll: () -> Void
     let onFinish: () -> Void
@@ -219,10 +233,12 @@ struct StoryPager: View {
     @State private var visitedThemes: Set<StoryTheme> = []
 
     init(
-        edition: WineStoryEdition, startAt: StoryTheme,
+        edition: WineStoryEdition, bottle: StoryBottle, startAt: StoryTheme, finishTitle: LocalizedStringKey,
         onBack: @escaping () -> Void, onReadAll: @escaping () -> Void, onFinish: @escaping () -> Void
     ) {
         self.edition = edition
+        self.bottle = bottle
+        self.finishTitle = finishTitle
         self.onBack = onBack
         self.onReadAll = onReadAll
         self.onFinish = onFinish
@@ -240,6 +256,8 @@ struct StoryPager: View {
                     LazyHStack(alignment: .top, spacing: 12) {
                         ForEach(edition.cards, id: \.theme) { card in
                             ScrollView {
+                                bottle.header
+                                    .padding(.bottom, 12)
                                 StoryCard(
                                     topic: topic(for: card),
                                     explanation: card.body,
@@ -270,7 +288,7 @@ struct StoryPager: View {
                 .accessibilityIdentifier("story.pager")
             }
 
-            HStack {
+            StoryControls {
                 Button("戻る") {
                     if let previous = StoryTheme.allCases.first(where: { $0.number == activeTheme.number - 1 }) {
                         move(to: previous)
@@ -281,8 +299,7 @@ struct StoryPager: View {
                 .buttonStyle(.glass)
                 .controlSize(.large)
                 .accessibilityIdentifier("story.previous")
-                Spacer()
-                StoryAction(activeTheme == .glass ? "まとめへ" : "次のカード", id: "story.next") {
+                StoryAction(activeTheme == .glass ? finishTitle : "次のカード", id: "story.next") {
                     if let next = StoryTheme.allCases.first(where: { $0.number == activeTheme.number + 1 }) {
                         move(to: next)
                     } else {
@@ -290,8 +307,6 @@ struct StoryPager: View {
                     }
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 8)
         }
     }
 
@@ -313,29 +328,6 @@ struct StoryPager: View {
         case .maker: return .maker(discovery: discovery)
         case .glass: return .glass(tastingFocus: card.tastingFocus ?? "")
         }
-    }
-}
-
-private struct StoryAction: View {
-    let title: LocalizedStringKey
-    let id: String
-    let action: () -> Void
-
-    init(_ title: LocalizedStringKey, id: String, action: @escaping () -> Void) {
-        self.title = title
-        self.id = id
-        self.action = action
-    }
-
-    var body: some View {
-        Button(action: action) {
-            Text(title)
-                .foregroundStyle(Brand.burgundy)
-        }
-        .buttonStyle(.glassProminent)
-        .controlSize(.large)
-        .tint(Brand.gold)
-        .accessibilityIdentifier(id)
     }
 }
 

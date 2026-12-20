@@ -551,7 +551,9 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ジャコバン")).firstMatch.exists)
         XCTAssertTrue(app.images["scan.preview"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["この1本の発見は3つ"].exists)
-        app.buttons["story.read"].tap()
+        let read = app.buttons["story.read"]
+        if !read.isHittable { app.swipeUp() }
+        read.tap()
 
         assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
         let pager = app.scrollViews["story.pager"].firstMatch
@@ -567,6 +569,7 @@ final class NavigationUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
         assertCloseOnRight(in: app)
 
+        XCTAssertEqual(app.buttons["story.next"].label, "飲んでみる")
         app.buttons["story.next"].tap()
         let summary = app.staticTexts["story.summary"]
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
@@ -577,6 +580,7 @@ final class NavigationUITests: XCTestCase {
         let viewAchievements = app.buttons["achievements.notice.open"]
         XCTAssertTrue(viewAchievements.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["物語のはじまり"].exists)
+        for _ in 1...3 where !viewAchievements.isHittable { app.swipeUp() }
         viewAchievements.tap()
         let progress = app.descendants(matching: .any)["achievements.progress"].firstMatch
         XCTAssertTrue(progress.wait(for: \.label, toEqual: "全2個のうち1個を取得済み", timeout: 5))
@@ -589,9 +593,10 @@ final class NavigationUITests: XCTestCase {
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
         app.buttons["achievements.close"].tap()
         XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
-        app.buttons["story.taste"].tap()
-
-        XCTAssertTrue(app.staticTexts["scan.tasting"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["story.taste"].exists)
+        XCTAssertFalse(app.staticTexts["scan.tasting"].exists)
+        XCTAssertEqual(app.buttons["scan.beginRecord"].label, "飲んだら記録する")
+        XCTAssertTrue(app.descendants(matching: .any)["story.sources"].firstMatch.exists)
         XCTAssertEqual(app.staticTexts["story.tastingFocus"].label, focus)
         XCTAssertTrue(app.images["scan.preview"].exists)
         assertCloseOnRight(in: app)
@@ -620,13 +625,13 @@ final class NavigationUITests: XCTestCase {
         let back = app.buttons["record.back"]
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
         let backToStory = app.buttons["scan.backToStory"]
         XCTAssertTrue(backToStory.waitForExistence(timeout: 5))
         backToStory.tap()
         assertStoryCard("glass", number: 4, source: "味わいの資料", in: app)
         app.buttons["story.next"].tap()
         XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
-        app.buttons["story.taste"].tap()
         XCTAssertTrue(beginRecord.waitForExistence(timeout: 5))
         beginRecord.tap()
         XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 5))
@@ -772,7 +777,12 @@ final class NavigationUITests: XCTestCase {
         reread.tap()
         assertStoryCard("grape", number: 1, source: "ぶどうの資料", in: app)
         XCTAssertFalse(app.buttons["story.taste"].exists)
-        app.buttons["record.closeReplay"].tap()
+        for _ in 1...4 { app.buttons["story.next"].tap() }
+        let endReplay = app.buttons["record.endReplay"]
+        XCTAssertTrue(endReplay.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["scan.beginRecord"].exists)
+        XCTAssertTrue(app.staticTexts["story.tastingFocus"].exists)
+        endReplay.tap()
         XCTAssertTrue(reread.waitForExistence(timeout: 5))
         app.buttons["scan.close"].tap()
 
@@ -820,19 +830,18 @@ final class NavigationUITests: XCTestCase {
 
         let read = app.buttons["story.read"]
         XCTAssertTrue(read.waitForExistence(timeout: 5))
+        if !read.isHittable { app.swipeUp() }
         read.tap()
         for _ in 1...4 {
             let next = app.buttons["story.next"]
             XCTAssertTrue(next.waitForExistence(timeout: 5))
             next.tap()
         }
-        let taste = app.buttons["story.taste"]
-        XCTAssertTrue(taste.wait(for: \.isHittable, toEqual: true, timeout: 5))
-        taste.tap()
-
+        XCTAssertTrue(app.staticTexts["story.summary"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["scan.tasting"].exists)
         let beginRecord = app.buttons["scan.beginRecord"]
         guard beginRecord.wait(for: \.isHittable, toEqual: true, timeout: 5) else {
-            XCTFail("The tasting screen must open quick recording")
+            XCTFail("The summary must open quick recording")
             return
         }
         beginRecord.tap()
@@ -845,6 +854,7 @@ final class NavigationUITests: XCTestCase {
     ) {
         let progress = app.staticTexts["story.progress.\(theme)"]
         XCTAssertTrue(progress.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.staticTexts["story.wineName"].firstMatch.label.contains("ジャコバン"), file: file, line: line)
         XCTAssertEqual(progress.label, "4枚中\(number)枚目", file: file, line: line)
         let citation = app.descendants(matching: .any)["story.source.\(theme)"].firstMatch
         XCTAssertTrue(citation.waitForExistence(timeout: 5), file: file, line: line)

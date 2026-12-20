@@ -4,6 +4,36 @@ import XCTest
 @testable import Vinostoria
 
 final class WineRecordTests: XCTestCase {
+    func testStoryRecapUsesActualDiscoveriesAndKeepsDistinctSourcesInReadingOrder() throws {
+        for count in [1, 3] {
+            let cards = StoryTheme.allCases.reversed().map { theme -> [String: Any] in
+                let source = theme == .glass ? "maker" : theme.rawValue
+                var card: [String: Any] = [
+                    "theme": theme.rawValue, "body": "本文",
+                    "sources": [
+                        "title": source, "publisher": theme == .grape ? "産地団体" : "生産者",
+                        "url": "https://example.com/\(source)"
+                    ]
+                ]
+                if theme.number <= count {
+                    card["discovery_number"] = theme.number
+                    card["discovery_text"] = "発見\(theme.number)"
+                }
+                if theme == .glass { card["tasting_focus"] = "香りに注目。" }
+                return card
+            }
+            let data = try JSONSerialization.data(withJSONObject: [
+                "id": UUID().uuidString, "wine_story_cards": cards
+            ])
+            let edition = try JSONDecoder().decode(WineStoryEdition.self, from: data)
+            XCTAssertEqual(edition.discoveryTitle, "この1本の発見は\(count)つ")
+            XCTAssertEqual(edition.discoveries.map(\.text), (1...count).map { "発見\($0)" })
+            XCTAssertEqual(edition.tastingFocus, "香りに注目。")
+            XCTAssertEqual(edition.sources.map(\.title), ["grape", "land", "maker"])
+            XCTAssertEqual(edition.publisherNames, "産地団体 / 生産者")
+        }
+    }
+
     func testOriginLabelShowsCountryAndRegionOnceEach() throws {
         func detail(country: String?, region: String?) throws -> WineRecordDetail {
             var row: [String: Any] = [

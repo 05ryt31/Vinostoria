@@ -185,3 +185,187 @@ struct TastingFocusCard: View {
         }
     }
 }
+
+@MainActor
+struct StoryBottle {
+    let image: UIImage?
+    let producer: String
+    let name: String
+    let region: String?
+    let vintage: WineVintage
+    var grapes: [String] = []
+
+    private var attributes: String {
+        var parts = [region].compactMap { $0 } + grapes
+        switch vintage {
+        case .year(let year): parts.append("\(year)年")
+        case .nonVintage: parts.append("ラベルに年の表記なし")
+        case .unknown: break
+        }
+        return parts.joined(separator: " ・ ")
+    }
+
+    private func details(centered: Bool) -> some View {
+        VStack(alignment: centered ? .center : .leading, spacing: 6) {
+            Text(producer)
+                .font(.subheadline)
+                .foregroundStyle(Brand.mutedInk)
+            Text(name)
+                .font(Brand.heading(centered ? .title : .title2))
+                .accessibilityIdentifier("story.wineName")
+            if !attributes.isEmpty {
+                Text(attributes)
+                    .font(.footnote)
+                    .foregroundStyle(Brand.mutedInk)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder private var photo: some View {
+        if let image {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .clipShape(.rect(cornerRadius: 8))
+                .accessibilityLabel("ボトルの写真")
+                .accessibilityIdentifier("scan.preview")
+        }
+    }
+
+    var cover: some View {
+        VStack(spacing: 16) {
+            photo.frame(height: 224)
+            details(centered: true)
+        }
+    }
+
+    var header: some View {
+        HStack(spacing: 16) {
+            photo.frame(width: 72, height: 140)
+            details(centered: false)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct StorySources: View {
+    let edition: WineStoryEdition
+
+    var body: some View {
+        DisclosureGroup {
+            ForEach(edition.sources, id: \.url) { source in
+                if let url = source.linkURL {
+                    Link(source.label, destination: url)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                } else {
+                    Text(source.label)
+                }
+            }
+        } label: {
+            Text("出典 ｜ \(edition.publisherNames)")
+                .font(.caption)
+                .foregroundStyle(Brand.mutedInk)
+                .frame(minHeight: 44, alignment: .leading)
+        }
+        .font(.footnote)
+        .multilineTextAlignment(.leading)
+        .tint(Brand.burgundy)
+        .accessibilityIdentifier("story.sources")
+    }
+}
+
+struct StorySummary<Notice: View, Actions: View>: View {
+    let edition: WineStoryEdition
+    let bottle: StoryBottle
+    @ViewBuilder let notice: () -> Notice
+    @ViewBuilder let actions: () -> Actions
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                bottle.header
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(edition.discoveryTitle ?? "ストーリーを読み終えました")
+                        .font(Brand.heading(.title))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("story.summary")
+                    ForEach(edition.discoveries) { discovery in
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text("発見 \(discovery.id)")
+                                .font(.caption.weight(.semibold))
+                                .fixedSize()
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Brand.gold.opacity(0.21), in: .rect(cornerRadius: 5))
+                            Text(discovery.text)
+                                .font(.subheadline.weight(.medium))
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("story.discovery.\(discovery.id)")
+                    }
+                    if let focus = edition.tastingFocus {
+                        Divider()
+                        Text(focus)
+                            .font(.body)
+                            .accessibilityIdentifier("story.tastingFocus")
+                    }
+                    StorySources(edition: edition)
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .paperCard(cornerRadius: 16)
+                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.gold) }
+                notice()
+            }
+            .frame(maxWidth: 520)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .bottom) {
+            StoryControls(content: actions)
+        }
+    }
+}
+
+struct StoryAction: View {
+    let title: LocalizedStringKey
+    let id: String
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, id: String, action: @escaping () -> Void) {
+        self.title = title
+        self.id = id
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .frame(maxWidth: .infinity)
+                .foregroundStyle(Brand.burgundy)
+        }
+        .buttonStyle(.glassProminent)
+        .controlSize(.large)
+        .tint(Brand.gold)
+        .accessibilityIdentifier(id)
+    }
+}
+
+struct StoryControls<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 16))
+        GlassEffectContainer(spacing: 8) {
+            layout { content() }
+        }
+        .frame(maxWidth: 520)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 8)
+    }
+}
